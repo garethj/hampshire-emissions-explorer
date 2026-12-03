@@ -1068,12 +1068,12 @@ test("the development banner shows on the development GitHub Pages copy only", a
     "the GitHub Pages copy is the development version and should say so");
   const publicLink = dev.window.document.querySelector("#dev-banner a");
   assert.ok(publicLink, "the dev banner should link to the public version");
-  assert.equal(publicLink.getAttribute("href"), "https://garethj.github.io/hampshire-emissions-explorer-release/");
+  assert.equal(publicLink.getAttribute("href"), "https://emissions.winacc.org.uk/");
   assert.deepEqual(dev.errors, []);
 
   // Releases, wherever they're hosted, including another github.io site and one whose path
   // merely starts with the dev repo's name.
-  for (const base of ["http://localhost/", "https://emissions.example.org/explorer/",
+  for (const base of ["http://localhost/", "https://emissions.winacc.org.uk/", "https://emissions.example.org/explorer/",
     "https://garethj.github.io/hampshire-emissions-explorer-release/",
     "https://someone-else.github.io/hampshire-emissions-explorer/"]) {
     const pub = await loadApp({ base });
