@@ -296,7 +296,8 @@
   // CVD adjacency: for charts that render categories in a *fixed* order (the historical/line
   // charts — sector, gas, generation, consumption), the sequence in which their category slots
   // are actually drawn next to each other was checked with this skill's palette validator
-  // (dataviz skill, scripts/validate_palette.js) and passes both light and dark mode. That's why
+  // (dataviz skill, scripts/validate_palette.js) and passes both light and dark mode, though dark
+  // mode's yellow next to green only just does, so it relies on the lines being labelled. That's why
   // SECTOR_ORDER and ENERGY_TECH_ORDER above aren't alphabetical, and why a couple of picks below
   // (CH4, N2O, the "Fossil fuels" simple-view group) aren't the first-choice mnemonic hue — e.g.
   // red/orange next to each other fails CVD separation, so CH4 couldn't be orange while sitting
@@ -668,6 +669,219 @@
     const yd = DATA.regions[regionKey] && DATA.regions[regionKey].years[year];
     if (!yd) return;
     ttSubRow(tt, "Population", fmtPopulation(yd.population_thousands), groupFirst, groupLast);
+  }
+
+  // ---------------- shared chart drawing ----------------
+  // Charts are drawn at the width they'll be shown at, one unit to a pixel, so their text is the same
+  // size on a phone, or zoomed in, as the text around it. Redrawn when that width changes (see
+  // redrawOnResize()).
+  function chartWidth(container) {
+    return Math.max(230, Math.min(860, container.clientWidth || 860));
+  }
+
+  // Below this width a bar's label goes above it rather than beside it, and a line chart's axis and
+  // labels take less room.
+  const NARROW_CHART = 560;
+
+  // `description` is what a screen reader says in place of the drawing.
+  function createChartSvg(container, W, H, description) {
+    const title = document.getElementById(container.id + "-title").textContent;
+    return el("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": title + ". " + description }, container);
+  }
+
+  // A rough, slightly generous width for text that hasn't been drawn yet.
+  function textWidth(text, fontSize) {
+    return text.length * fontSize * 0.56;
+  }
+
+  function wrapText(text, maxWidth, fontSize) {
+    const lines = [];
+    text.split(" ").forEach(word => {
+      const joined = lines.length ? lines[lines.length - 1] + " " + word : word;
+      if (lines.length && textWidth(joined, fontSize) <= maxWidth) lines[lines.length - 1] = joined;
+      else lines.push(word);
+    });
+    return lines;
+  }
+
+  // Text over one or more lines, `attrs.y` being the first line's baseline.
+  function drawTextLines(svg, lines, lineH, attrs) {
+    const text = el("text", attrs, svg);
+    if (lines.length === 1) {
+      text.textContent = lines[0];
+    } else {
+      lines.forEach((line, i) => {
+        el("tspan", { x: attrs.x, dy: i === 0 ? 0 : lineH }, text).textContent = line + (i < lines.length - 1 ? " " : "");
+      });
+    }
+    return text;
+  }
+
+  // Moves labels apart vertically so none overlap, keeping their order and staying between `top` and
+  // `bottom` where there's room. Each item has `y`, the centre it would like, and `h`, its height.
+  function spreadLabels(items, top, bottom) {
+    const sorted = items.slice().sort((a, b) => a.y - b.y);
+    let edge = top;
+    sorted.forEach(it => { it.y = Math.max(it.y, edge + it.h / 2); edge = it.y + it.h / 2; });
+    edge = bottom;
+    sorted.slice().reverse().forEach(it => { it.y = Math.min(it.y, edge - it.h / 2); edge = it.y - it.h / 2; });
+    return sorted;
+  }
+
+  // One labelled horizontal bar per row, drawn from zero.
+  //   rows: { label, value, valueText, color, tooltip(tt), spoken, bold, barClass }. `spoken` is the
+  //     figure with its unit, for the description, where valueText leaves the unit out.
+  //   o: { lo, hi } is the axis, `lo` being 0 or negative; { rowH, gap, barH, fontSize, left, right }
+  //     the layout beside the bars on a wide chart; { labelsLeft } lines the labels up on the left;
+  //     { wholeRow } makes the whole row respond to the pointer, for bars that can be tiny.
+  function drawBars(container, rows, o) {
+    const W = chartWidth(container), narrow = W < NARROW_CHART;
+    const M = narrow ? { top: 4, right: 2, bottom: 4, left: 2 } : { top: 10, right: o.right, bottom: 10, left: o.left };
+    const plotW = W - M.left - M.right;
+    const fontSize = narrow ? 13 : o.fontSize, lineH = 17;
+    let y = M.top;
+    const layout = rows.map(r => {
+      const lines = narrow ? wrapText(r.label, plotW - textWidth(r.valueText, fontSize) - 16, fontSize) : [r.label];
+      const box = { y: y, lines: lines, h: narrow ? lines.length * lineH + 5 + 14 : o.rowH };
+      y += box.h + (narrow ? 12 : o.gap);
+      return box;
+    });
+    const H = y - (narrow ? 12 : o.gap) + M.bottom;
+    const svg = createChartSvg(container, W, H, "Bar chart. " + rows.map(r => r.label + ": " + (r.spoken || r.valueText)).join("; ") + ".");
+    const xScale = v => M.left + ((v - o.lo) / ((o.hi - o.lo) || 1)) * plotW;
+    const zeroX = xScale(0);
+
+    rows.forEach((r, i) => {
+      const box = layout[i];
+      const barH = narrow ? 14 : o.barH;
+      const barY = narrow ? box.y + box.lines.length * lineH + 5 : box.y + (box.h - barH) / 2;
+      const x = xScale(r.value);
+      const textY = narrow ? box.y + 13 : box.y + box.h / 2 + 4;
+      const labelLeft = narrow || o.labelsLeft;
+      drawTextLines(svg, box.lines, lineH, {
+        x: labelLeft ? M.left - (narrow ? 0 : o.left - 4) : M.left - 12, y: textY, "text-anchor": labelLeft ? "start" : "end",
+        "font-size": fontSize, "font-weight": r.bold ? "700" : "400", fill: cssVar(r.bold ? "--text-primary" : "--text-secondary")
+      });
+      const bar = el("rect", { x: Math.min(x, zeroX), y: barY, width: Math.max(o.wholeRow ? 1 : 0, Math.abs(x - zeroX)), height: barH, rx: "4", fill: r.color }, svg);
+      if (r.barClass) bar.setAttribute("class", r.barClass);
+      const negative = r.value < 0;
+      const value = el("text", {
+        x: narrow ? W - M.right : x + (negative ? -8 : 8), y: textY, "text-anchor": narrow || negative ? "end" : "start",
+        "font-size": fontSize, "font-weight": "700", fill: cssVar("--text-primary")
+      }, svg);
+      value.textContent = r.valueText;
+
+      const target = o.wholeRow ? el("rect", { x: 0, y: box.y, width: W, height: box.h, fill: "transparent" }, svg) : bar;
+      target.style.cursor = "pointer";
+      target.addEventListener("pointerenter", () => bar.setAttribute("opacity", "0.82"));
+      target.addEventListener("pointerleave", () => { bar.removeAttribute("opacity"); hideTooltip(); });
+      target.addEventListener("pointermove", (ev) => showTooltip(ev.clientX, ev.clientY, r.tooltip));
+    });
+    // On a narrow chart the labels sit above the bars, so the zero line is drawn beside each bar only.
+    if (o.lo < 0 || o.wholeRow) {
+      const spans = narrow ? layout.map(box => [box.y + box.h - 16, box.y + box.h + 2]) : [[M.top, H - M.bottom]];
+      spans.forEach(([y1, y2]) => el("line", { x1: zeroX, x2: zeroX, y1: y1, y2: y2, stroke: cssVar("--baseline"), "stroke-width": "1", "pointer-events": "none" }, svg));
+    }
+  }
+
+  // The sector, gas and energy charts' historical view: one line per series, each named at its end so
+  // that telling them apart doesn't rest on colour.
+  //   series: { name, color, values }, one value per year
+  //   o: { minVal, maxVal } is the axis; axisText(v) and valueText(v) format a figure without and with
+  //     its unit; tooltip(tt, yearIndex) fills in the crosshair's tooltip.
+  function drawLines(container, years, series, o) {
+    const W = chartWidth(container), narrow = W < NARROW_CHART, H = narrow ? 320 : 340;
+    const labelSize = narrow ? 11.5 : 12, lineH = narrow ? 13 : 15;
+    const labels = series.map(s => wrapText(s.name, W < 400 ? 78 : narrow ? 140 : 200, labelSize));
+    const labelW = Math.max(...labels.flat().map(line => textWidth(line, labelSize)));
+    const ticks = [0, 1, 2, 3, 4, 5].map(t => o.minVal + ((o.maxVal - o.minVal) / 5) * t);
+    const M = {
+      top: 20, right: Math.ceil(labelW) + 26, bottom: 32,
+      left: narrow ? Math.ceil(Math.max(...ticks.map(v => textWidth(o.axisText(v), 11)))) + 12 : 64
+    };
+    const plotW = W - M.left - M.right;
+    const plotH = H - M.top - M.bottom;
+    const last = years.length - 1;
+    const svg = createChartSvg(container, W, H, "Line chart. From " + years[0] + " to " + years[last] + ": " +
+      series.map(s => s.name + " went from " + o.valueText(s.values[0]) + " to " + o.valueText(s.values[last])).join("; ") + ".");
+
+    const xScale = i => M.left + (i / last) * plotW;
+    const yScale = v => M.top + plotH - ((v - o.minVal) / (o.maxVal - o.minVal)) * plotH;
+
+    ticks.forEach(v => {
+      const y = yScale(v);
+      el("line", { x1: M.left, x2: M.left + plotW, y1: y, y2: y, stroke: cssVar("--gridline"), "stroke-width": "1" }, svg);
+      el("text", { x: M.left - 8, y: y + 4, "text-anchor": "end", fill: cssVar("--text-muted"), "font-size": "11" }, svg).textContent = o.axisText(v);
+    });
+    (plotW < 190 ? [0, 0.5, 1] : [0, 0.25, 0.5, 0.75, 1]).forEach(f => {
+      const i = Math.round(last * f);
+      el("text", { x: xScale(i), y: M.top + plotH + 20, "text-anchor": "middle", fill: cssVar("--text-muted"), "font-size": "11" }, svg).textContent = years[i];
+    });
+
+    // Zero, which can be inside the plot: LULUCF typically runs negative.
+    el("line", { x1: M.left, x2: M.left + plotW, y1: yScale(0), y2: yScale(0), stroke: cssVar("--baseline"), "stroke-width": "1" }, svg);
+
+    series.forEach(s => {
+      const d = s.values.map((v, i) => (i === 0 ? "M" : "L") + xScale(i).toFixed(1) + "," + yScale(v).toFixed(1)).join(" ");
+      el("path", { d: d, fill: "none", stroke: s.color, "stroke-width": "2", "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
+    });
+
+    const endX = M.left + plotW;
+    const items = series.map((s, i) => {
+      const lineY = yScale(s.values[last]);
+      return { color: s.color, lines: labels[i], lineY: lineY, y: lineY, h: labels[i].length * lineH + 2 };
+    });
+    spreadLabels(items, 4, H - 14).forEach(it => {
+      el("path", { class: "label-leader", d: "M" + (endX + 2) + "," + it.lineY + " L" + (endX + 7) + "," + it.lineY + " L" + (endX + 15) + "," + it.y + " L" + (endX + 19) + "," + it.y,
+        fill: "none", stroke: it.color, "stroke-width": "1.5" }, svg);
+      drawTextLines(svg, it.lines, lineH, {
+        class: "line-label", x: endX + 23, y: it.y - (it.lines.length - 1) * lineH / 2 + 4, "text-anchor": "start",
+        "font-size": labelSize, "font-weight": "500", fill: cssVar("--text-primary")
+      });
+    });
+
+    const crosshair = el("line", { x1: 0, x2: 0, y1: M.top, y2: M.top + plotH, stroke: cssVar("--text-muted"), "stroke-width": "1", opacity: "0" }, svg);
+    const hitRect = el("rect", { x: M.left, y: M.top, width: plotW, height: plotH, fill: "transparent" }, svg);
+    hitRect.addEventListener("pointermove", (ev) => {
+      const rect = svg.getBoundingClientRect();
+      const localX = (ev.clientX - rect.left) * (W / rect.width);
+      const idx = Math.max(0, Math.min(last, Math.round(((localX - M.left) / plotW) * last)));
+      const x = xScale(idx);
+      crosshair.setAttribute("x1", x); crosshair.setAttribute("x2", x); crosshair.setAttribute("opacity", "1");
+      showTooltip(ev.clientX, ev.clientY, (tt) => o.tooltip(tt, idx));
+    });
+    hitRect.addEventListener("pointerleave", () => { crosshair.setAttribute("opacity", "0"); hideTooltip(); });
+
+    const legendWrap = document.createElement("div");
+    legendWrap.className = "legend";
+    series.forEach(s => legendWrap.appendChild(legendItemLine(s.color, s.name)));
+    container.appendChild(legendWrap);
+  }
+
+  // The crosshair tooltip those charts share: every series that year, largest first, with its share of
+  // the total. `extra(tt, s, idx)` adds any rows under a series.
+  function seriesTooltip(years, series, valueText, regionKey, metric, extra) {
+    return (tt, idx) => {
+      const yearTotal = series.reduce((a, s) => a + s.values[idx], 0) || 1;
+      ttTitle(tt, String(years[idx]));
+      series.slice().sort((a, b) => b.values[idx] - a.values[idx]).forEach(s => {
+        ttRow(tt, s.color, s.name, valueText(s.values[idx]) + " (" + fmtRatioPct(s.values[idx] / yearTotal * 100) + ")");
+        if (extra) extra(tt, s, idx);
+      });
+      ttPopulationRow(tt, regionKey, years[idx], metric, true);
+    };
+  }
+
+  // Ties a chart's table, and the button that shows it, to the chart's title, so that neither is just
+  // "table" to someone who can't see where it sits on the page.
+  function labelTable(name) {
+    const wrap = document.getElementById(name + "-table");
+    const title = document.getElementById(name + "-chart-title").textContent;
+    wrap.setAttribute("aria-label", title + ", as a table");
+    wrap.querySelectorAll("thead th").forEach(th => { th.scope = "col"; });
+    const btn = document.querySelector('.table-toggle[data-target="' + wrap.id + '"]');
+    btn.setAttribute("aria-label", btn.textContent + ": " + title);
+    btn.setAttribute("aria-expanded", String(!wrap.classList.contains("is-hidden")));
   }
 
   // ---------------- data access ----------------
@@ -1168,11 +1382,6 @@
     if (reason) label.title = reason; else label.removeAttribute("title");
   }
 
-  const NARROW_SCREEN = "(max-width: 640px)"; // same breakpoint as style.css
-  function isNarrowScreen() {
-    return !!window.matchMedia && window.matchMedia(NARROW_SCREEN).matches;
-  }
-
   function footprintActive() {
     return footprintPref && footprintUnavailableReason() === null;
   }
@@ -1373,6 +1582,7 @@
     } else {
       buildTrendChartLatest(container, ly, metric);
     }
+    labelTable("trend");
   }
 
   // Target years shown on the historical trend chart. Both are "reach ~zero by year Y"
@@ -1445,14 +1655,15 @@
       return Math.max(floorVal, lastVal + (floorVal - lastVal) * t);
     }
 
-    const W = 860, H = 320;
-    const M = { top: 20, right: 30, bottom: 32, left: 56 };
+    const W = chartWidth(container), narrow = W < NARROW_CHART, H = 320;
+    const M = { top: 20, right: narrow ? 16 : 30, bottom: 32, left: narrow ? 46 : 56 };
     const plotW = W - M.left - M.right;
     const plotH = H - M.top - M.bottom;
 
-    const svg = document.createElementNS(SVG_NS, "svg");
-    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
-    container.appendChild(svg);
+    const lastText = v => (pctChange ? fmtPct(v) : fmtValue(metric, v) + " " + unitLabel(metric));
+    const svg = createChartSvg(container, W, H, "Line chart. From " + chartMinYear + " to " + lastActualYear + ": " +
+      series.map(s => s.label + (pctChange ? " changed by " : " went from " + lastText(s.values[0]) + " to ") + lastText(s.values[s.values.length - 1])).join("; ") +
+      ". Dashed lines show the pace needed to reach net zero" + (showFootprint ? ", and each area's estimated consumption footprint" : "") + ".");
 
     const autoMax = Math.max(...series.flatMap(s => s.values.concat((s.footprint || []).filter(v => v !== null))));
     // The % axis has a little headroom above 0, as some regions rose slightly before falling. It's
@@ -1474,7 +1685,8 @@
     }
 
     // x ticks
-    const xTickYears = [chartMinYear, 2015, lastActualYear, TARGET_WCC_YEAR, 2040, TARGET_NET_ZERO_YEAR];
+    const xTickYears = W < 270 ? [chartMinYear, lastActualYear, TARGET_NET_ZERO_YEAR]
+      : [chartMinYear, 2015, lastActualYear, TARGET_WCC_YEAR, 2040, TARGET_NET_ZERO_YEAR];
     xTickYears.forEach(year => {
       const xx = xScale(year);
       const txt = el("text", { x: xx, y: M.top + plotH + 20, "text-anchor": "middle", fill: cssVar("--text-muted"), "font-size": "11" }, svg);
@@ -1522,38 +1734,46 @@
     // WCC target, 2050 for the shared HCC/UK Gov target the other two regions fall back to).
     // Single-line labels (not name+sub-label stacked) to keep this corner of the chart calm.
     const NET_ZERO_MARKERS = [
-      { year: TARGET_WCC_YEAR, label: "2030: Net zero — WCC (Winchester)" },
-      { year: TARGET_NET_ZERO_YEAR, label: "2050: Net zero — HCC & UK Gov" }
+      { year: TARGET_WCC_YEAR, label: narrow ? "Net zero: WCC" : "2030: Net zero — WCC (Winchester)", rise: narrow ? 26 : 10 },
+      { year: TARGET_NET_ZERO_YEAR, label: narrow ? "Net zero: HCC & UK Gov" : "2050: Net zero — HCC & UK Gov", rise: 10 }
     ];
     const nzLabelEls = NET_ZERO_MARKERS.map(m => {
       const nzX = xScale(m.year), nzY = yScale(floorVal);
       el("circle", { cx: nzX, cy: nzY, r: "4", fill: cssVar("--text-muted") }, svg);
-      const nzLabel = el("text", { x: nzX - 8, y: nzY - 10, "text-anchor": "end", "font-size": "10.5", "font-weight": "700", fill: cssVar("--text-secondary") }, svg);
+      const nzLabel = el("text", { x: nzX - 8, y: nzY - m.rise, "text-anchor": "end", "font-size": "10.5", "font-weight": "700", fill: cssVar("--text-secondary") }, svg);
       nzLabel.textContent = m.label;
       return nzLabel;
     });
 
-    // End-of-line labels: a single compact "Name value" line per region (not name + value
-    // stacked across two rows), sitting at the latest actual year and pushed apart vertically
-    // as a group only when series end close together in value, so they don't overlap each
-    // other or the dashed lines fanning out just below them.
+    // End-of-line labels: the region's name and latest figure, at the latest actual year. Pushed
+    // apart where series end close together, with a line in the series' colour back to its own end
+    // point, and wrapped where a narrow chart leaves too little room beside it.
     const labelX = xScale(lastActualYear);
-    const MIN_LABEL_GAP = 18;
-    const endLabels = series.map(s => ({ ...s, y: yScale(s.values[s.values.length - 1]) }))
-      .sort((a, b) => a.y - b.y);
-    for (let i = 1; i < endLabels.length; i++) {
-      if (endLabels[i].y - endLabels[i - 1].y < MIN_LABEL_GAP) {
-        endLabels[i].y = endLabels[i - 1].y + MIN_LABEL_GAP;
+    const labelLineH = 15;
+    const endLabels = series.map(s => {
+      const lastVal = s.values[s.values.length - 1];
+      const value = pctChange ? fmtPct(lastVal) : fmtAxisValue(metric, lastVal) + unitShort(metric);
+      const room = W - labelX - 20;
+      const lines = narrow ? wrapText(s.label, room, 13) : [s.label];
+      const valueBelow = narrow && textWidth(lines[lines.length - 1] + "  " + value, 13) > room;
+      const lineY = yScale(lastVal);
+      return { color: s.color, lines: lines, value: value, valueBelow: valueBelow, lineY: lineY, y: lineY,
+        h: (lines.length + (valueBelow ? 1 : 0)) * labelLineH + 3 };
+    });
+    const endLabelEls = spreadLabels(endLabels, 4, yScale(floorVal) - (narrow ? 38 : 0)).map(item => {
+      const lineCount = item.lines.length + (item.valueBelow ? 1 : 0);
+      if (Math.abs(item.y - item.lineY) > 4) {
+        el("path", { class: "label-leader", d: "M" + (labelX + 5) + "," + item.lineY + " L" + (labelX + 13) + "," + item.y, fill: "none", stroke: item.color, "stroke-width": "1.5" }, svg);
       }
-    }
-    const endLabelEls = endLabels.map(item => {
-      const nameText = el("text", { x: labelX + 10, y: item.y + 4, "font-size": "12", "font-weight": "700", fill: item.color }, svg);
-      nameText.textContent = item.label;
-      const valText = el("tspan", { fill: cssVar("--text-secondary"), "font-weight": "500" });
-      const lastVal = item.values[item.values.length - 1];
-      valText.textContent = "  " + (pctChange ? fmtPct(lastVal) : fmtAxisValue(metric, lastVal) + unitShort(metric));
-      nameText.appendChild(valText);
-      return nameText;
+      // The surface-coloured edge keeps the text clear of the dashed lines running behind it.
+      const text = drawTextLines(svg, item.lines, labelLineH, {
+        x: labelX + 16, y: item.y - (lineCount - 1) * labelLineH / 2 + 4, "font-size": "12", "font-weight": "700", fill: cssVar("--text-primary"),
+        stroke: cssVar("--surface-1"), "stroke-width": "3", "stroke-linejoin": "round", "paint-order": "stroke"
+      });
+      const value = el("tspan", { fill: cssVar("--text-secondary"), "font-weight": "500" }, text);
+      if (item.valueBelow) { value.setAttribute("x", labelX + 16); value.setAttribute("dy", labelLineH); }
+      value.textContent = (item.valueBelow ? "" : "  ") + item.value;
+      return text;
     });
 
     // A net-zero marker's label can land right on top of a region's own end-of-line label —
@@ -1647,18 +1867,26 @@
     const values = regions.map(r => regionMetricValue(r.key, ly, metric));
     const prevValues = regions.map(r => regionMetricValue(r.key, py, metric));
 
-    const W = 860, H = 320;
+    const W = chartWidth(container), H = 320;
     // The UK average, as a line across the bars. Per person only: on totals it would flatten them.
     const ukValue = metric === "per_capita" ? regionMetricValue(UK_KEY, ly, metric) : null;
+    const axisMax = currentScaleMode === "fixed" ? trendGlobalMax(metric, ly) : Math.max(...values, ukValue || 0);
+    if (W < NARROW_CHART) {
+      const rows = regions.map(r => trendRow(r.key, r.label, r.color, ly, py, metric));
+      if (ukValue !== null) rows.push(trendRow(UK_KEY, "UK average", cssVar("--text-muted"), ly, py, metric));
+      buildTrendRows(container, rows, 0, axisMax, ly, metric);
+      buildTrendTableLatest(ly, regions, values, metric, ukValue);
+      return;
+    }
     const M = { top: 20, right: ukValue === null ? 40 : 84, bottom: 40, left: 64 };
     const plotW = W - M.left - M.right;
     const plotH = H - M.top - M.bottom;
 
-    const svg = document.createElementNS(SVG_NS, "svg");
-    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
-    container.appendChild(svg);
+    const spoken = regions.map((r, i) => r.label + ": " + fmtValue(metric, values[i]) + " " + unitLabel(metric))
+      .concat(ukValue === null ? [] : "UK average: " + fmtValue(metric, ukValue) + " " + unitLabel(metric));
+    const svg = createChartSvg(container, W, H, "Bar chart. " + spoken.join("; ") + ".");
 
-    const maxVal = (currentScaleMode === "fixed" ? trendGlobalMax(metric, ly) : Math.max(...values, ukValue || 0)) * 1.2;
+    const maxVal = axisMax * 1.2;
     const yScale = v => M.top + plotH - (v / maxVal) * plotH;
 
     const yTicks = 5;
@@ -1724,22 +1952,23 @@
     buildTrendTableLatest(ly, regions, values, metric, ukValue);
   }
 
+  function trendRow(key, label, color, ly, py, metric) {
+    const value = regionMetricValue(key, ly, metric), prev = regionMetricValue(key, py, metric);
+    return {
+      key: key, label: label, color: color, value: value, isReference: key === UK_KEY,
+      valueText: fmtAxisValue(metric, value) + " " + unitShort(metric),
+      tooltipText: fmtValue(metric, value) + " " + unitShort(metric) + " (" + fmtPct((value - prev) / prev * 100) + " vs " + py + ")"
+    };
+  }
+
   // Each of the county's districts' latest-year figure, largest first, with the UK average ranked among
   // them (per person only: on totals it would flatten them).
   function buildTrendChartDistricts(container, ly, metric) {
     const py = DATA.meta.years[DATA.meta.years.length - 2];
     const regions = contextRegions();
-    const row = (key, label, color) => {
-      const value = regionMetricValue(key, ly, metric), prev = regionMetricValue(key, py, metric);
-      return {
-        key: key, label: label, color: color, value: value, isReference: key === UK_KEY,
-        valueText: fmtAxisValue(metric, value) + " " + unitShort(metric),
-        tooltipText: fmtValue(metric, value) + " " + unitShort(metric) + " (" + fmtPct((value - prev) / prev * 100) + " vs " + py + ")"
-      };
-    };
-    const rows = regions.map(r => row(r.key, r.label, r.color));
+    const rows = regions.map(r => trendRow(r.key, r.label, r.color, ly, py, metric));
     const ukValue = metric === "per_capita" ? regionMetricValue(UK_KEY, ly, metric) : null;
-    if (ukValue !== null) rows.push(row(UK_KEY, "UK average", cssVar("--text-muted")));
+    if (ukValue !== null) rows.push(trendRow(UK_KEY, "UK average", cssVar("--text-muted"), ly, py, metric));
     rows.sort((a, b) => b.value - a.value);
     buildTrendRows(container, rows, 0, Math.max(...rows.map(r => r.value)), ly, metric);
 
@@ -1792,52 +2021,22 @@
     wrap.appendChild(table);
   }
 
-  // One labelled horizontal bar per row, drawn from zero, for sets of regions too long for the
-  // upright bars. Its viewBox is narrower on a phone, so 11 names stay readable there instead of
-  // shrinking with the chart. `minVal` is 0 or negative and `maxVal` 0 or positive.
+  // The trend chart as a bar per row, for sets of regions too long for the upright bars, or a chart too
+  // narrow for them. `minVal` is 0 or negative and `maxVal` 0 or positive.
   function buildTrendRows(container, rows, minVal, maxVal, ly, metric) {
-    const narrow = isNarrowScreen();
-    const W = narrow ? 330 : 860;
-    const rowH = 28, barH = 19;
-    const labelW = narrow ? 142 : 190, valueW = narrow ? 56 : 66;
-    const M = { top: 6, right: maxVal > 0 ? valueW : 6, bottom: 6, left: labelW + (minVal < 0 ? valueW : 0) };
-    const plotW = W - M.left - M.right;
-    const H = M.top + M.bottom + rows.length * rowH;
-    const svg = document.createElementNS(SVG_NS, "svg");
-    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
-    container.appendChild(svg);
-
-    const xScale = v => M.left + ((v - minVal) / ((maxVal - minVal) || 1)) * plotW;
-    const zeroX = xScale(0);
-
-    rows.forEach((r, i) => {
-      const y = M.top + i * rowH;
-      const selected = r.key === currentRegion;
-      const x = xScale(r.value);
-      const weight = selected ? "700" : "400";
-      const label = el("text", { x: 4, y: y + rowH / 2 + 4.5, "font-size": "13", "font-weight": weight, fill: cssVar(selected ? "--text-primary" : "--text-secondary") }, svg);
-      label.textContent = r.label;
-
-      const bar = el("rect", { class: "trend-row-bar" + (selected ? " is-selected" : "") + (r.isReference ? " uk-reference" : ""),
-        x: Math.min(x, zeroX), y: y + (rowH - barH) / 2, width: Math.max(1, Math.abs(x - zeroX)), height: barH, rx: "3", fill: r.color }, svg);
-
-      const value = el("text", { x: r.value < 0 ? x - 7 : x + 7, y: y + rowH / 2 + 4.5, "text-anchor": r.value < 0 ? "end" : "start", "font-size": "13", "font-weight": "700", fill: cssVar("--text-primary") }, svg);
-      value.textContent = r.valueText;
-
-      // The whole row responds, as a bar close to zero is too small to hover over or tap.
-      const hit = el("rect", { x: 0, y: y, width: W, height: rowH, fill: "transparent" }, svg);
-      hit.style.cursor = "pointer";
-      hit.addEventListener("pointerenter", () => bar.setAttribute("opacity", "0.82"));
-      hit.addEventListener("pointerleave", () => { bar.removeAttribute("opacity"); hideTooltip(); });
-      hit.addEventListener("pointermove", (ev) => {
-        showTooltip(ev.clientX, ev.clientY, (tt) => {
-          ttTitle(tt, r.label + " — " + ly);
-          ttRow(tt, r.color, metric === "total" ? "Total emissions" : "Emissions per person", r.tooltipText);
-          if (!r.isReference) ttPopulationRow(tt, r.key, ly, metric, true);
-        });
-      });
+    const valueW = 66;
+    drawBars(container, rows.map(r => ({
+      label: r.label, value: r.value, valueText: r.valueText, color: r.color, bold: r.key === currentRegion,
+      barClass: "trend-row-bar" + (r.key === currentRegion ? " is-selected" : "") + (r.isReference ? " uk-reference" : ""),
+      tooltip: (tt) => {
+        ttTitle(tt, r.label + " — " + ly);
+        ttRow(tt, r.color, metric === "total" ? "Total emissions" : "Emissions per person", r.tooltipText);
+        if (!r.isReference) ttPopulationRow(tt, r.key, ly, metric, true);
+      }
+    })), {
+      lo: minVal, hi: maxVal, rowH: 28, gap: 0, barH: 19, fontSize: 13, labelsLeft: true, wholeRow: true,
+      left: 190 + (minVal < 0 ? valueW : 0), right: maxVal > 0 ? valueW : 6
     });
-    el("line", { x1: zeroX, x2: zeroX, y1: M.top, y2: H - M.bottom, stroke: cssVar("--baseline"), "stroke-width": "1", "pointer-events": "none" }, svg);
   }
 
   function legendItemLine(color, label) {
@@ -1971,6 +2170,7 @@
     } else {
       buildSectorChartLatest(container, regionKey, ly, metric, currentDetail);
     }
+    labelTable("sector");
   }
 
   function buildSectorChartLatest(container, regionKey, ly, metric, detail) {
@@ -1980,54 +2180,16 @@
       : SECTOR_ORDER.map(s => ({ name: s, value: sectorMetricValue(regionKey, ly, s, metric) }))
           .sort((a, b) => b.value - a.value);
 
-    const W = 860;
-    const rowH = detail ? 26 : 34;
-    const gap = detail ? 3 : 6;
-    const barH = detail ? 18 : 24;
-    const labelFontSize = detail ? "11" : "12.5";
-    const M = { top: 10, right: 70, bottom: 10, left: detail ? 235 : 130 };
-    const plotW = W - M.left - M.right;
-    const H = M.top + M.bottom + rows.length * (rowH + gap);
-
-    const maxAbs = currentScaleMode === "fixed"
-      ? sectorTierMax(regionKey, metric, detail, ly)
-      : Math.max(...rows.map(r => Math.abs(r.value))) || 1;
-    const svg = document.createElementNS(SVG_NS, "svg");
-    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
-    container.appendChild(svg);
-
-    const xScale = v => (v / maxAbs) * (plotW / 2);
-    const zeroX = M.left + plotW / 2;
-
-    el("line", { x1: zeroX, x2: zeroX, y1: M.top, y2: H - M.bottom, stroke: cssVar("--baseline"), "stroke-width": "1" }, svg);
-
-    rows.forEach((r, i) => {
-      const y = M.top + i * (rowH + gap);
-      const barW = xScale(r.value);
-      const barX = r.value >= 0 ? zeroX : zeroX + barW;
+    const valueWithUnit = v => fmtValue(metric, v) + " " + unitLabel(metric);
+    const barRows = rows.map(r => {
+      const label = detail ? r.sector + " — " + shortSubsectorLabel(r.sector, r.name) : r.name;
       const color = categoryColor(detail ? r.sector : r.name);
-      const barY = y + (rowH - barH) / 2;
-
-      const label = el("text", { x: M.left - 12, y: y + rowH / 2 + 4, "text-anchor": "end", "font-size": labelFontSize, fill: cssVar("--text-secondary") }, svg);
-      label.textContent = detail ? (r.sector + " — " + shortSubsectorLabel(r.sector, r.name)) : r.name;
-
-      const rect = el("rect", {
-        x: barX, y: barY, width: Math.abs(barW), height: barH, rx: "4",
-        fill: color, class: "sector-bar"
-      }, svg);
-      rect.style.cursor = "pointer";
-
-      const valX = r.value >= 0 ? barX + Math.abs(barW) + 8 : barX - 8;
-      const valAnchor = r.value >= 0 ? "start" : "end";
-      const valText = el("text", { x: valX, y: y + rowH / 2 + 4, "text-anchor": valAnchor, "font-size": labelFontSize, "font-weight": "700", fill: cssVar("--text-primary") }, svg);
-      valText.textContent = fmtAxisValue(metric, r.value);
-
-      rect.addEventListener("pointerenter", () => rect.setAttribute("opacity", "0.82"));
-      rect.addEventListener("pointerleave", () => { rect.setAttribute("opacity", "1"); hideTooltip(); });
-      rect.addEventListener("pointermove", (ev) => {
-        showTooltip(ev.clientX, ev.clientY, (tt) => {
-          ttTitle(tt, detail ? (r.sector + " — " + shortSubsectorLabel(r.sector, r.name)) : r.name);
-          ttRow(tt, color, ly + "", fmtValue(metric, r.value) + " " + unitLabel(metric) + " (" + fmtRatioPct(r.value / regionTotal * 100) + " of total)");
+      return {
+        label: label, value: r.value, color: color, barClass: "sector-bar",
+        valueText: fmtAxisValue(metric, r.value), spoken: valueWithUnit(r.value),
+        tooltip: (tt) => {
+          ttTitle(tt, label);
+          ttRow(tt, color, ly + "", valueWithUnit(r.value) + " (" + fmtRatioPct(r.value / regionTotal * 100) + " of total)");
           // Non-detail hover shows this sector's own sub-sector breakdown, so a viewer doesn't
           // need to tick "Show sub-sector detail" just to see what's inside e.g. Transport.
           if (!detail) {
@@ -2036,8 +2198,18 @@
             });
           }
           ttPopulationRow(tt, regionKey, ly, metric, true);
-        });
-      });
+        }
+      };
+    });
+    const values = rows.map(r => r.value);
+    const fixed = currentScaleMode === "fixed";
+    const maxAbs = fixed ? sectorTierMax(regionKey, metric, detail, ly) : Math.max(...values.map(Math.abs)) || 1;
+    // Zero sits in the middle, unless the chart is too narrow to leave half of it nearly empty.
+    const fit = !fixed && chartWidth(container) < NARROW_CHART;
+    drawBars(container, barRows, {
+      lo: fit ? Math.min(0, ...values) : -maxAbs, hi: fit ? Math.max(0, ...values) : maxAbs,
+      rowH: detail ? 26 : 34, gap: detail ? 3 : 6, barH: detail ? 18 : 24, fontSize: detail ? 11 : 12.5,
+      left: detail ? 235 : 130, right: 70
     });
 
     buildSectorTableLatest(regionKey, ly, rows, metric, detail);
@@ -2051,74 +2223,15 @@
       values: years.map(y => sectorMetricValue(regionKey, y, s, metric))
     }));
 
-    const W = 860, H = 340;
-    const M = { top: 20, right: 20, bottom: 32, left: 64 };
-    const plotW = W - M.left - M.right;
-    const plotH = H - M.top - M.bottom;
-
     const allValues = series.flatMap(s => s.values);
     const fixedRange = currentScaleMode === "fixed" ? sectorTierRange(regionKey, metric) : null;
-    const maxVal = (fixedRange ? fixedRange.max : Math.max(...allValues, 0)) * 1.08;
-    const minVal = (fixedRange ? fixedRange.min : Math.min(...allValues, 0)) * 1.08;
-
-    const svg = document.createElementNS(SVG_NS, "svg");
-    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
-    container.appendChild(svg);
-
-    const xScale = i => M.left + (i / (years.length - 1)) * plotW;
-    const yScale = v => M.top + plotH - ((v - minVal) / (maxVal - minVal)) * plotH;
-
-    const yTicks = 5;
-    for (let t = 0; t <= yTicks; t++) {
-      const val = minVal + ((maxVal - minVal) / yTicks) * t;
-      const yy = yScale(val);
-      el("line", { x1: M.left, x2: M.left + plotW, y1: yy, y2: yy, stroke: cssVar("--gridline"), "stroke-width": "1" }, svg);
-      const txt = el("text", { x: M.left - 8, y: yy + 4, "text-anchor": "end", fill: cssVar("--text-muted"), "font-size": "11" }, svg);
-      txt.textContent = fmtAxisValue(metric, val);
-    }
-
-    const xTickYears = [years[0], years[Math.round((years.length - 1) * 0.25)], years[Math.round((years.length - 1) * 0.5)], years[Math.round((years.length - 1) * 0.75)], years[years.length - 1]];
-    xTickYears.forEach(y => {
-      const i = years.indexOf(y);
-      const txt = el("text", { x: xScale(i), y: M.top + plotH + 20, "text-anchor": "middle", fill: cssVar("--text-muted"), "font-size": "11" }, svg);
-      txt.textContent = y;
+    const valueText = v => fmtValue(metric, v) + " " + unitShort(metric);
+    drawLines(container, years, series, {
+      minVal: (fixedRange ? fixedRange.min : Math.min(...allValues, 0)) * 1.08,
+      maxVal: (fixedRange ? fixedRange.max : Math.max(...allValues, 0)) * 1.08,
+      axisText: v => fmtAxisValue(metric, v), valueText: valueText,
+      tooltip: seriesTooltip(years, series, valueText, regionKey, metric)
     });
-
-    // zero baseline (LULUCF typically runs negative, so this can sit inside the plot area)
-    el("line", { x1: M.left, x2: M.left + plotW, y1: yScale(0), y2: yScale(0), stroke: cssVar("--baseline"), "stroke-width": "1" }, svg);
-
-    series.forEach(s => {
-      let d = "";
-      s.values.forEach((v, i) => { d += (i === 0 ? "M" : "L") + xScale(i).toFixed(1) + "," + yScale(v).toFixed(1) + " "; });
-      el("path", { d: d, fill: "none", stroke: s.color, "stroke-width": "2", "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
-    });
-
-    const crosshair = el("line", { x1: 0, x2: 0, y1: M.top, y2: M.top + plotH, stroke: cssVar("--text-muted"), "stroke-width": "1", opacity: "0" }, svg);
-    const hitRect = el("rect", { x: M.left, y: M.top, width: plotW, height: plotH, fill: "transparent" }, svg);
-
-    hitRect.addEventListener("pointermove", (ev) => {
-      const rect = svg.getBoundingClientRect();
-      const scaleX = W / rect.width;
-      const localX = (ev.clientX - rect.left) * scaleX;
-      let idx = Math.round(((localX - M.left) / plotW) * (years.length - 1));
-      idx = Math.max(0, Math.min(years.length - 1, idx));
-      const xx = xScale(idx);
-      crosshair.setAttribute("x1", xx); crosshair.setAttribute("x2", xx); crosshair.setAttribute("opacity", "1");
-      const yearTotal = series.reduce((a, s) => a + s.values[idx], 0) || 1;
-      showTooltip(ev.clientX, ev.clientY, (tt) => {
-        ttTitle(tt, String(years[idx]));
-        series.slice().sort((a, b) => b.values[idx] - a.values[idx]).forEach(s => {
-          ttRow(tt, s.color, s.name, fmtValue(metric, s.values[idx]) + " " + unitShort(metric) + " (" + fmtRatioPct(s.values[idx] / yearTotal * 100) + ")");
-        });
-        ttPopulationRow(tt, regionKey, years[idx], metric, true);
-      });
-    });
-    hitRect.addEventListener("pointerleave", () => { crosshair.setAttribute("opacity", "0"); hideTooltip(); });
-
-    const legendWrap = document.createElement("div");
-    legendWrap.className = "legend";
-    series.forEach(s => legendWrap.appendChild(legendItemLine(s.color, s.name)));
-    container.appendChild(legendWrap);
 
     buildSectorTableHistorical(regionKey, years, series, metric);
   }
@@ -2198,48 +2311,25 @@
     } else {
       buildGasChartLatest(container, regionKey, ly, metric);
     }
+    labelTable("gas");
   }
 
   function buildGasChartLatest(container, regionKey, ly, metric) {
     const rows = GAS_ORDER.map(g => ({ key: g, name: GAS_LABEL[g], value: gasMetricValue(regionKey, ly, g, metric) }));
     const regionTotal = rows.reduce((a, r) => a + r.value, 0) || 1;
 
-    const W = 860, rowH = 40, gap = 14, barH = 26, labelFontSize = "12.5";
-    const M = { top: 10, right: 80, bottom: 10, left: 150 };
-    const plotW = W - M.left - M.right;
-    const H = M.top + M.bottom + rows.length * (rowH + gap) - gap;
-
-    const maxVal = (currentScaleMode === "fixed" ? gasTierMax(regionKey, metric, ly) : Math.max(...rows.map(r => r.value))) || 1;
-    const svg = document.createElementNS(SVG_NS, "svg");
-    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
-    container.appendChild(svg);
-
-    const xScale = v => (v / maxVal) * plotW;
-
-    rows.forEach((r, i) => {
-      const y = M.top + i * (rowH + gap);
-      const barW = xScale(r.value);
-      const color = categoryColor(r.key);
-      const barY = y + (rowH - barH) / 2;
-
-      const label = el("text", { x: M.left - 12, y: y + rowH / 2 + 4, "text-anchor": "end", "font-size": labelFontSize, fill: cssVar("--text-secondary") }, svg);
-      label.textContent = r.name;
-
-      const rect = el("rect", { x: M.left, y: barY, width: Math.max(barW, 0), height: barH, rx: "4", fill: color }, svg);
-      rect.style.cursor = "pointer";
-
-      const valText = el("text", { x: M.left + barW + 8, y: y + rowH / 2 + 4, "text-anchor": "start", "font-size": labelFontSize, "font-weight": "700", fill: cssVar("--text-primary") }, svg);
-      valText.textContent = fmtAxisValue(metric, r.value);
-
-      rect.addEventListener("pointerenter", () => rect.setAttribute("opacity", "0.82"));
-      rect.addEventListener("pointerleave", () => { rect.setAttribute("opacity", "1"); hideTooltip(); });
-      rect.addEventListener("pointermove", (ev) => {
-        showTooltip(ev.clientX, ev.clientY, (tt) => {
-          ttTitle(tt, r.name);
-          ttRow(tt, color, ly + "", fmtValue(metric, r.value) + " " + unitLabel(metric) + " (" + fmtRatioPct(r.value / regionTotal * 100) + " of total)");
-          ttPopulationRow(tt, regionKey, ly, metric, true);
-        });
-      });
+    const valueWithUnit = v => fmtValue(metric, v) + " " + unitLabel(metric);
+    drawBars(container, rows.map(r => ({
+      label: r.name, value: r.value, color: categoryColor(r.key),
+      valueText: fmtAxisValue(metric, r.value), spoken: valueWithUnit(r.value),
+      tooltip: (tt) => {
+        ttTitle(tt, r.name);
+        ttRow(tt, categoryColor(r.key), ly + "", valueWithUnit(r.value) + " (" + fmtRatioPct(r.value / regionTotal * 100) + " of total)");
+        ttPopulationRow(tt, regionKey, ly, metric, true);
+      }
+    })), {
+      lo: 0, hi: (currentScaleMode === "fixed" ? gasTierMax(regionKey, metric, ly) : Math.max(...rows.map(r => r.value))) || 1,
+      rowH: 40, gap: 14, barH: 26, fontSize: 12.5, left: 150, right: 80
     });
 
     buildGasTableLatest(ly, rows, metric);
@@ -2254,70 +2344,13 @@
       values: years.map(y => gasMetricValue(regionKey, y, g, metric))
     }));
 
-    const W = 860, H = 340;
-    const M = { top: 20, right: 20, bottom: 32, left: 64 };
-    const plotW = W - M.left - M.right;
-    const plotH = H - M.top - M.bottom;
-
-    const maxVal = (currentScaleMode === "fixed" ? gasTierMax(regionKey, metric) : Math.max(...series.flatMap(s => s.values), 0)) * 1.08 || 1;
-
-    const svg = document.createElementNS(SVG_NS, "svg");
-    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
-    container.appendChild(svg);
-
-    const xScale = i => M.left + (i / (years.length - 1)) * plotW;
-    const yScale = v => M.top + plotH - (v / maxVal) * plotH;
-
-    const yTicks = 5;
-    for (let t = 0; t <= yTicks; t++) {
-      const val = (maxVal / yTicks) * t;
-      const yy = yScale(val);
-      el("line", { x1: M.left, x2: M.left + plotW, y1: yy, y2: yy, stroke: cssVar("--gridline"), "stroke-width": "1" }, svg);
-      const txt = el("text", { x: M.left - 8, y: yy + 4, "text-anchor": "end", fill: cssVar("--text-muted"), "font-size": "11" }, svg);
-      txt.textContent = fmtAxisValue(metric, val);
-    }
-
-    const xTickYears = [years[0], years[Math.round((years.length - 1) * 0.25)], years[Math.round((years.length - 1) * 0.5)], years[Math.round((years.length - 1) * 0.75)], years[years.length - 1]];
-    xTickYears.forEach(y => {
-      const i = years.indexOf(y);
-      const txt = el("text", { x: xScale(i), y: M.top + plotH + 20, "text-anchor": "middle", fill: cssVar("--text-muted"), "font-size": "11" }, svg);
-      txt.textContent = y;
+    const valueText = v => fmtValue(metric, v) + " " + unitShort(metric);
+    drawLines(container, years, series, {
+      minVal: 0,
+      maxVal: (currentScaleMode === "fixed" ? gasTierMax(regionKey, metric) : Math.max(...series.flatMap(s => s.values), 0)) * 1.08 || 1,
+      axisText: v => fmtAxisValue(metric, v), valueText: valueText,
+      tooltip: seriesTooltip(years, series, valueText, regionKey, metric)
     });
-
-    el("line", { x1: M.left, x2: M.left + plotW, y1: yScale(0), y2: yScale(0), stroke: cssVar("--baseline"), "stroke-width": "1" }, svg);
-
-    series.forEach(s => {
-      let d = "";
-      s.values.forEach((v, i) => { d += (i === 0 ? "M" : "L") + xScale(i).toFixed(1) + "," + yScale(v).toFixed(1) + " "; });
-      el("path", { d: d, fill: "none", stroke: s.color, "stroke-width": "2", "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
-    });
-
-    const crosshair = el("line", { x1: 0, x2: 0, y1: M.top, y2: M.top + plotH, stroke: cssVar("--text-muted"), "stroke-width": "1", opacity: "0" }, svg);
-    const hitRect = el("rect", { x: M.left, y: M.top, width: plotW, height: plotH, fill: "transparent" }, svg);
-
-    hitRect.addEventListener("pointermove", (ev) => {
-      const rect = svg.getBoundingClientRect();
-      const scaleX = W / rect.width;
-      const localX = (ev.clientX - rect.left) * scaleX;
-      let idx = Math.round(((localX - M.left) / plotW) * (years.length - 1));
-      idx = Math.max(0, Math.min(years.length - 1, idx));
-      const xx = xScale(idx);
-      crosshair.setAttribute("x1", xx); crosshair.setAttribute("x2", xx); crosshair.setAttribute("opacity", "1");
-      const yearTotal = series.reduce((a, s) => a + s.values[idx], 0) || 1;
-      showTooltip(ev.clientX, ev.clientY, (tt) => {
-        ttTitle(tt, String(years[idx]));
-        series.slice().sort((a, b) => b.values[idx] - a.values[idx]).forEach(s => {
-          ttRow(tt, s.color, s.name, fmtValue(metric, s.values[idx]) + " " + unitShort(metric) + " (" + fmtRatioPct(s.values[idx] / yearTotal * 100) + ")");
-        });
-        ttPopulationRow(tt, regionKey, years[idx], metric, true);
-      });
-    });
-    hitRect.addEventListener("pointerleave", () => { crosshair.setAttribute("opacity", "0"); hideTooltip(); });
-
-    const legendWrap = document.createElement("div");
-    legendWrap.className = "legend";
-    series.forEach(s => legendWrap.appendChild(legendItemLine(s.color, s.name)));
-    container.appendChild(legendWrap);
 
     buildGasTableHistorical(years, series, metric);
   }
@@ -2423,6 +2456,7 @@
     } else {
       buildGenerationChartLatest(container, regionKey, gy, metric, unit);
     }
+    labelTable("generation");
   }
 
   function buildGenerationChartLatest(container, regionKey, gy, metric, unit) {
@@ -2430,46 +2464,18 @@
     const total = generationMetricValue(regionKey, gy, gen.total_mwh, metric);
     const rows = ENERGY_TECH_ORDER.map(t => ({ name: t, value: generationMetricValue(regionKey, gy, gen.by_technology_mwh[t], metric) }))
       .sort((a, b) => b.value - a.value);
-    const valueLabels = rows.map(r => fmtGenerationMetric(metric, unit, r.value) + " " + generationUnitLabel(metric, unit));
     const formatGenerationLabel = v => fmtGenerationMetric(metric, unit, v) + " " + generationUnitLabel(metric, unit);
     const tierMax = generationTierMax(regionKey, metric, gy);
-
-    const W = 860, rowH = 40, gap = 14, barH = 26, labelFontSize = "12.5";
-    const M = { top: 10, right: latestBarRightMargin(rows, formatGenerationLabel, tierMax), bottom: 10, left: 150 };
-    const plotW = W - M.left - M.right;
-    const H = M.top + M.bottom + rows.length * (rowH + gap) - gap;
-
-    const maxVal = currentScaleMode === "fixed" ? tierMax : (Math.max(...rows.map(r => r.value)) || 1);
-    const svg = document.createElementNS(SVG_NS, "svg");
-    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
-    container.appendChild(svg);
-
-    const xScale = v => (v / maxVal) * plotW;
-
-    rows.forEach((r, i) => {
-      const y = M.top + i * (rowH + gap);
-      const barW = xScale(r.value);
-      const color = categoryColor(r.name);
-      const barY = y + (rowH - barH) / 2;
-
-      const label = el("text", { x: M.left - 12, y: y + rowH / 2 + 4, "text-anchor": "end", "font-size": labelFontSize, fill: cssVar("--text-secondary") }, svg);
-      label.textContent = r.name;
-
-      const rect = el("rect", { x: M.left, y: barY, width: Math.max(barW, 0), height: barH, rx: "4", fill: color }, svg);
-      rect.style.cursor = "pointer";
-
-      const valText = el("text", { x: M.left + barW + 8, y: y + rowH / 2 + 4, "text-anchor": "start", "font-size": labelFontSize, "font-weight": "700", fill: cssVar("--text-primary") }, svg);
-      valText.textContent = valueLabels[i];
-
-      rect.addEventListener("pointerenter", () => rect.setAttribute("opacity", "0.82"));
-      rect.addEventListener("pointerleave", () => { rect.setAttribute("opacity", "1"); hideTooltip(); });
-      rect.addEventListener("pointermove", (ev) => {
-        showTooltip(ev.clientX, ev.clientY, (tt) => {
-          ttTitle(tt, r.name);
-          ttRow(tt, color, gy + "", fmtGenerationMetric(metric, unit, r.value) + " " + generationUnitLabel(metric, unit) + " (" + fmtRatioPct(r.value / total * 100) + " of total)");
-          ttPopulationRow(tt, regionKey, gy, metric, true);
-        });
-      });
+    drawBars(container, rows.map(r => ({
+      label: r.name, value: r.value, valueText: formatGenerationLabel(r.value), color: categoryColor(r.name),
+      tooltip: (tt) => {
+        ttTitle(tt, r.name);
+        ttRow(tt, categoryColor(r.name), gy + "", formatGenerationLabel(r.value) + " (" + fmtRatioPct(r.value / total * 100) + " of total)");
+        ttPopulationRow(tt, regionKey, gy, metric, true);
+      }
+    })), {
+      lo: 0, hi: currentScaleMode === "fixed" ? tierMax : (Math.max(...rows.map(r => r.value)) || 1),
+      rowH: 40, gap: 14, barH: 26, fontSize: 12.5, left: 150, right: latestBarRightMargin(rows, formatGenerationLabel, tierMax)
     });
 
     buildGenerationTableLatest(gy, rows, metric, unit);
@@ -2482,70 +2488,13 @@
       values: years.map(y => generationMetricValue(regionKey, y, energyGeneration(regionKey, y).by_technology_mwh[t], metric))
     }));
 
-    const W = 860, H = 340;
-    const M = { top: 20, right: 20, bottom: 32, left: 64 };
-    const plotW = W - M.left - M.right;
-    const plotH = H - M.top - M.bottom;
-
-    const maxVal = (currentScaleMode === "fixed" ? generationTierMax(regionKey, metric) : Math.max(...series.flatMap(s => s.values), 0)) * 1.08 || 1;
-
-    const svg = document.createElementNS(SVG_NS, "svg");
-    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
-    container.appendChild(svg);
-
-    const xScale = i => M.left + (i / (years.length - 1)) * plotW;
-    const yScale = v => M.top + plotH - (v / maxVal) * plotH;
-
-    const yTicks = 5;
-    for (let t = 0; t <= yTicks; t++) {
-      const val = (maxVal / yTicks) * t;
-      const yy = yScale(val);
-      el("line", { x1: M.left, x2: M.left + plotW, y1: yy, y2: yy, stroke: cssVar("--gridline"), "stroke-width": "1" }, svg);
-      const txt = el("text", { x: M.left - 8, y: yy + 4, "text-anchor": "end", fill: cssVar("--text-muted"), "font-size": "11" }, svg);
-      txt.textContent = fmtGenerationMetric(metric, unit, val);
-    }
-
-    const xTickYears = [years[0], years[Math.round((years.length - 1) * 0.25)], years[Math.round((years.length - 1) * 0.5)], years[Math.round((years.length - 1) * 0.75)], years[years.length - 1]];
-    xTickYears.forEach(y => {
-      const i = years.indexOf(y);
-      const txt = el("text", { x: xScale(i), y: M.top + plotH + 20, "text-anchor": "middle", fill: cssVar("--text-muted"), "font-size": "11" }, svg);
-      txt.textContent = y;
+    const valueText = v => fmtGenerationMetric(metric, unit, v) + " " + generationUnitLabel(metric, unit);
+    drawLines(container, years, series, {
+      minVal: 0,
+      maxVal: (currentScaleMode === "fixed" ? generationTierMax(regionKey, metric) : Math.max(...series.flatMap(s => s.values), 0)) * 1.08 || 1,
+      axisText: v => fmtGenerationMetric(metric, unit, v), valueText: valueText,
+      tooltip: seriesTooltip(years, series, valueText, regionKey, metric)
     });
-
-    el("line", { x1: M.left, x2: M.left + plotW, y1: yScale(0), y2: yScale(0), stroke: cssVar("--baseline"), "stroke-width": "1" }, svg);
-
-    series.forEach(s => {
-      let d = "";
-      s.values.forEach((v, i) => { d += (i === 0 ? "M" : "L") + xScale(i).toFixed(1) + "," + yScale(v).toFixed(1) + " "; });
-      el("path", { d: d, fill: "none", stroke: s.color, "stroke-width": "2", "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
-    });
-
-    const crosshair = el("line", { x1: 0, x2: 0, y1: M.top, y2: M.top + plotH, stroke: cssVar("--text-muted"), "stroke-width": "1", opacity: "0" }, svg);
-    const hitRect = el("rect", { x: M.left, y: M.top, width: plotW, height: plotH, fill: "transparent" }, svg);
-
-    hitRect.addEventListener("pointermove", (ev) => {
-      const rect = svg.getBoundingClientRect();
-      const scaleX = W / rect.width;
-      const localX = (ev.clientX - rect.left) * scaleX;
-      let idx = Math.round(((localX - M.left) / plotW) * (years.length - 1));
-      idx = Math.max(0, Math.min(years.length - 1, idx));
-      const xx = xScale(idx);
-      crosshair.setAttribute("x1", xx); crosshair.setAttribute("x2", xx); crosshair.setAttribute("opacity", "1");
-      const yearTotal = series.reduce((a, s) => a + s.values[idx], 0) || 1;
-      showTooltip(ev.clientX, ev.clientY, (tt) => {
-        ttTitle(tt, String(years[idx]));
-        series.slice().sort((a, b) => b.values[idx] - a.values[idx]).forEach(s => {
-          ttRow(tt, s.color, s.name, fmtGenerationMetric(metric, unit, s.values[idx]) + " " + generationUnitLabel(metric, unit) + " (" + fmtRatioPct(s.values[idx] / yearTotal * 100) + ")");
-        });
-        ttPopulationRow(tt, regionKey, years[idx], metric, true);
-      });
-    });
-    hitRect.addEventListener("pointerleave", () => { crosshair.setAttribute("opacity", "0"); hideTooltip(); });
-
-    const legendWrap = document.createElement("div");
-    legendWrap.className = "legend";
-    series.forEach(s => legendWrap.appendChild(legendItemLine(s.color, s.name)));
-    container.appendChild(legendWrap);
 
     buildGenerationTableHistorical(years, series, metric, unit);
   }
@@ -2624,9 +2573,7 @@
     document.getElementById("consumption-detail-toggle").checked = detail;
     document.getElementById("consumption-detail-toggle").disabled = axis === "sector";
     document.getElementById("consumption-detail-row").classList.toggle("is-disabled", axis === "sector");
-    document.querySelectorAll("[data-consumption-view]").forEach(b => {
-      b.classList.toggle("is-active", b.dataset.consumptionView === axis);
-    });
+    document.querySelectorAll("[data-consumption-view]").forEach(b => setSelected(b, b.dataset.consumptionView === axis));
 
     const metricLabel = metric === "total"
       ? "energy consumption by " + (axis === "sector" ? "sector" : (detail ? "fuel type" : "source"))
@@ -2648,6 +2595,18 @@
     } else {
       buildConsumptionChartLatest(container, regionKey, cy, detail, metric, unit, axis);
     }
+    labelTable("consumption");
+  }
+
+  // Under a fuel's own tooltip row: what a simple group is made of, or how an electricity figure was split.
+  function ttFuelBreakdown(tt, regionKey, year, key, detail, metric, unit, axis) {
+    if (axis === "sector") return;
+    if (detail) {
+      ttElectricitySplitCalc(tt, regionKey, year, key, metric, unit);
+      return;
+    }
+    (fuelSimpleBreakdown(regionKey, year, key, metric) || []).forEach((sub, i) =>
+      ttSubRow(tt, sub.name, fmtConsumptionMetric(metric, unit, sub.value) + " " + consumptionUnitLabel(metric, unit), i === 0));
   }
 
   function buildConsumptionChartLatest(container, regionKey, cy, detail, metric, unit, axis) {
@@ -2656,58 +2615,21 @@
     const allFuels = metric === "total" ? allFuelsRaw : allFuelsRaw / regionPopulation(regionKey, cy);
     const rows = cats.map(c => ({ key: c.key, name: c.label, value: consumptionValue(regionKey, cy, c.key, detail, metric, axis) }))
       .sort((a, b) => b.value - a.value);
-    const valueLabels = rows.map(r => fmtConsumptionMetric(metric, unit, r.value) + " " + consumptionUnitLabel(metric, unit));
     const formatConsumptionLabel = v => fmtConsumptionMetric(metric, unit, v) + " " + consumptionUnitLabel(metric, unit);
     const tierMax = consumptionTierMax(regionKey, metric, detail, axis, cy);
-
-    const W = 860, rowH = 40, gap = 14, barH = 26, labelFontSize = "12.5";
-    // The sector axis's "Industrial, commercial & other" label is longer than any fuel-type
-    // label this margin was originally sized for (the previous longest, "Manufactured fuels",
-    // fits comfortably at 150) — widen it for that axis so the label isn't clipped.
-    const M = { top: 10, right: latestBarRightMargin(rows, formatConsumptionLabel, tierMax), bottom: 10, left: axis === "sector" ? 230 : 150 };
-    const plotW = W - M.left - M.right;
-    const H = M.top + M.bottom + rows.length * (rowH + gap) - gap;
-
-    const maxVal = currentScaleMode === "fixed" ? tierMax : (Math.max(...rows.map(r => r.value)) || 1);
-    const svg = document.createElementNS(SVG_NS, "svg");
-    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
-    container.appendChild(svg);
-
-    const xScale = v => (v / maxVal) * plotW;
-
-    rows.forEach((r, i) => {
-      const y = M.top + i * (rowH + gap);
-      const barW = xScale(r.value);
-      const color = categoryColor(r.key);
-      const barY = y + (rowH - barH) / 2;
-
-      const label = el("text", { x: M.left - 12, y: y + rowH / 2 + 4, "text-anchor": "end", "font-size": labelFontSize, fill: cssVar("--text-secondary") }, svg);
-      label.textContent = r.name;
-
-      const rect = el("rect", { x: M.left, y: barY, width: Math.max(barW, 0), height: barH, rx: "4", fill: color }, svg);
-      rect.style.cursor = "pointer";
-
-      const valText = el("text", { x: M.left + barW + 8, y: y + rowH / 2 + 4, "text-anchor": "start", "font-size": labelFontSize, "font-weight": "700", fill: cssVar("--text-primary") }, svg);
-      valText.textContent = valueLabels[i];
-
-      rect.addEventListener("pointerenter", () => rect.setAttribute("opacity", "0.82"));
-      rect.addEventListener("pointerleave", () => { rect.setAttribute("opacity", "1"); hideTooltip(); });
-      rect.addEventListener("pointermove", (ev) => {
-        showTooltip(ev.clientX, ev.clientY, (tt) => {
-          ttTitle(tt, r.name);
-          ttRow(tt, color, cy + "", fmtConsumptionMetric(metric, unit, r.value) + " " + consumptionUnitLabel(metric, unit) + " (" + fmtRatioPct(r.value / allFuels * 100) + " of total)");
-          if (axis !== "sector" && !detail) {
-            const breakdown = fuelSimpleBreakdown(regionKey, cy, r.key, metric);
-            if (breakdown) {
-              breakdown.forEach((sub, i) => ttSubRow(tt, sub.name, fmtConsumptionMetric(metric, unit, sub.value) + " " + consumptionUnitLabel(metric, unit), i === 0));
-            }
-          }
-          if (axis !== "sector" && detail) {
-            ttElectricitySplitCalc(tt, regionKey, cy, r.key, metric, unit);
-          }
-          ttPopulationRow(tt, regionKey, cy, metric, true);
-        });
-      });
+    drawBars(container, rows.map(r => ({
+      label: r.name, value: r.value, valueText: formatConsumptionLabel(r.value), color: categoryColor(r.key),
+      tooltip: (tt) => {
+        ttTitle(tt, r.name);
+        ttRow(tt, categoryColor(r.key), cy + "", formatConsumptionLabel(r.value) + " (" + fmtRatioPct(r.value / allFuels * 100) + " of total)");
+        ttFuelBreakdown(tt, regionKey, cy, r.key, detail, metric, unit, axis);
+        ttPopulationRow(tt, regionKey, cy, metric, true);
+      }
+    })), {
+      lo: 0, hi: currentScaleMode === "fixed" ? tierMax : (Math.max(...rows.map(r => r.value)) || 1),
+      rowH: 40, gap: 14, barH: 26, fontSize: 12.5,
+      // The sector axis's "Industrial, commercial & other" label is longer than any fuel's.
+      left: axis === "sector" ? 230 : 150, right: latestBarRightMargin(rows, formatConsumptionLabel, tierMax)
     });
 
     buildConsumptionTableLatest(cy, rows, metric, unit);
@@ -2722,79 +2644,14 @@
       values: years.map(y => consumptionValue(regionKey, y, c.key, detail, metric, axis))
     }));
 
-    const W = 860, H = 340;
-    const M = { top: 20, right: 20, bottom: 32, left: 64 };
-    const plotW = W - M.left - M.right;
-    const plotH = H - M.top - M.bottom;
-
-    const maxVal = (currentScaleMode === "fixed" ? consumptionTierMax(regionKey, metric, detail, axis) : Math.max(...series.flatMap(s => s.values), 0)) * 1.08 || 1;
-
-    const svg = document.createElementNS(SVG_NS, "svg");
-    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
-    container.appendChild(svg);
-
-    const xScale = i => M.left + (i / (years.length - 1)) * plotW;
-    const yScale = v => M.top + plotH - (v / maxVal) * plotH;
-
-    const yTicks = 5;
-    for (let t = 0; t <= yTicks; t++) {
-      const val = (maxVal / yTicks) * t;
-      const yy = yScale(val);
-      el("line", { x1: M.left, x2: M.left + plotW, y1: yy, y2: yy, stroke: cssVar("--gridline"), "stroke-width": "1" }, svg);
-      const txt = el("text", { x: M.left - 8, y: yy + 4, "text-anchor": "end", fill: cssVar("--text-muted"), "font-size": "11" }, svg);
-      txt.textContent = fmtConsumptionMetric(metric, unit, val);
-    }
-
-    const xTickYears = [years[0], years[Math.round((years.length - 1) * 0.25)], years[Math.round((years.length - 1) * 0.5)], years[Math.round((years.length - 1) * 0.75)], years[years.length - 1]];
-    xTickYears.forEach(y => {
-      const i = years.indexOf(y);
-      const txt = el("text", { x: xScale(i), y: M.top + plotH + 20, "text-anchor": "middle", fill: cssVar("--text-muted"), "font-size": "11" }, svg);
-      txt.textContent = y;
+    const valueText = v => fmtConsumptionMetric(metric, unit, v) + " " + consumptionUnitLabel(metric, unit);
+    drawLines(container, years, series, {
+      minVal: 0,
+      maxVal: (currentScaleMode === "fixed" ? consumptionTierMax(regionKey, metric, detail, axis) : Math.max(...series.flatMap(s => s.values), 0)) * 1.08 || 1,
+      axisText: v => fmtConsumptionMetric(metric, unit, v), valueText: valueText,
+      tooltip: seriesTooltip(years, series, valueText, regionKey, metric,
+        (tt, s, idx) => ttFuelBreakdown(tt, regionKey, years[idx], s.key, detail, metric, unit, axis))
     });
-
-    el("line", { x1: M.left, x2: M.left + plotW, y1: yScale(0), y2: yScale(0), stroke: cssVar("--baseline"), "stroke-width": "1" }, svg);
-
-    series.forEach(s => {
-      let d = "";
-      s.values.forEach((v, i) => { d += (i === 0 ? "M" : "L") + xScale(i).toFixed(1) + "," + yScale(v).toFixed(1) + " "; });
-      el("path", { d: d, fill: "none", stroke: s.color, "stroke-width": "2", "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
-    });
-
-    const crosshair = el("line", { x1: 0, x2: 0, y1: M.top, y2: M.top + plotH, stroke: cssVar("--text-muted"), "stroke-width": "1", opacity: "0" }, svg);
-    const hitRect = el("rect", { x: M.left, y: M.top, width: plotW, height: plotH, fill: "transparent" }, svg);
-
-    hitRect.addEventListener("pointermove", (ev) => {
-      const rect = svg.getBoundingClientRect();
-      const scaleX = W / rect.width;
-      const localX = (ev.clientX - rect.left) * scaleX;
-      let idx = Math.round(((localX - M.left) / plotW) * (years.length - 1));
-      idx = Math.max(0, Math.min(years.length - 1, idx));
-      const xx = xScale(idx);
-      crosshair.setAttribute("x1", xx); crosshair.setAttribute("x2", xx); crosshair.setAttribute("opacity", "1");
-      const yearTotal = series.reduce((a, s) => a + s.values[idx], 0) || 1;
-      showTooltip(ev.clientX, ev.clientY, (tt) => {
-        ttTitle(tt, String(years[idx]));
-        series.slice().sort((a, b) => b.values[idx] - a.values[idx]).forEach(s => {
-          ttRow(tt, s.color, s.name, fmtConsumptionMetric(metric, unit, s.values[idx]) + " " + consumptionUnitLabel(metric, unit) + " (" + fmtRatioPct(s.values[idx] / yearTotal * 100) + ")");
-          if (axis !== "sector" && !detail) {
-            const breakdown = fuelSimpleBreakdown(regionKey, years[idx], s.key, metric);
-            if (breakdown) {
-              breakdown.forEach((sub, i) => ttSubRow(tt, sub.name, fmtConsumptionMetric(metric, unit, sub.value) + " " + consumptionUnitLabel(metric, unit), i === 0));
-            }
-          }
-          if (axis !== "sector" && detail) {
-            ttElectricitySplitCalc(tt, regionKey, years[idx], s.key, metric, unit);
-          }
-        });
-        ttPopulationRow(tt, regionKey, years[idx], metric, true);
-      });
-    });
-    hitRect.addEventListener("pointerleave", () => { crosshair.setAttribute("opacity", "0"); hideTooltip(); });
-
-    const legendWrap = document.createElement("div");
-    legendWrap.className = "legend";
-    series.forEach(s => legendWrap.appendChild(legendItemLine(s.color, s.name)));
-    container.appendChild(legendWrap);
 
     buildConsumptionTableHistorical(years, series, metric, unit);
   }
@@ -3303,11 +3160,27 @@
     }
 
     body.scrollTop = 0;
+    if (overlay.classList.contains("is-hidden")) modalOpener = document.activeElement;
     overlay.classList.remove("is-hidden");
+    setPageInert(true);
+    overlay.querySelector(".modal").focus();
+  }
+
+  // What had the focus when the dialog opened, to give it back on closing.
+  let modalOpener = null;
+
+  // While a dialog is open, the page behind it can't be tabbed into or read by a screen reader.
+  function setPageInert(inert) {
+    document.querySelectorAll("body > header, body > main, body > footer, #dev-banner").forEach(e => e.toggleAttribute("inert", inert));
   }
 
   function closeModal() {
-    document.getElementById("modal-overlay").classList.add("is-hidden");
+    const overlay = document.getElementById("modal-overlay");
+    if (overlay.classList.contains("is-hidden")) return;
+    overlay.classList.add("is-hidden");
+    setPageInert(false);
+    if (modalOpener) modalOpener.focus({ preventScroll: true });
+    modalOpener = null;
     modalStack = [];
     currentModalKey = null;
   }
@@ -3344,7 +3217,21 @@
   ];
 
   function renderPageWideCharts() {
+    drawnWidth = chartWidth(document.getElementById("trend-chart"));
     PAGE_WIDE_CHARTS.forEach(fn => fn());
+  }
+
+  // Charts are drawn to fit their width (see chartWidth()), so draw them again when it changes: a
+  // resized window, a rotated phone or a change of zoom.
+  let drawnWidth = 0;
+  function redrawOnResize() {
+    const check = () => {
+      if (chartWidth(document.getElementById("trend-chart")) === drawnWidth) return;
+      hideTooltip();
+      renderPageWideCharts();
+    };
+    if (window.ResizeObserver) new ResizeObserver(check).observe(document.getElementById("trend-chart"));
+    else window.addEventListener("resize", check);
   }
 
   function renderRegionScopedCharts() {
@@ -3383,6 +3270,10 @@
     if (regionChosen) url.searchParams.set("region", currentRegion);
     const changed = SETTINGS.filter(s => s.isSet());
     changed.forEach(s => url.searchParams.set(s.param, s.value));
+    // Says what the charts now show, for someone who can't see them change. Only when it's different.
+    const status = document.getElementById("chart-status"), showing = document.getElementById("sector-chart-title").textContent;
+    if (status.dataset.showing && status.dataset.showing !== showing) status.textContent = "Charts updated. Now showing " + showing + ".";
+    status.dataset.showing = showing;
     if (url.href !== location.href) history.replaceState(null, "", url.pathname + url.search + url.hash);
     document.getElementById("reset-controls").classList.toggle("is-hidden", changed.length === 0);
   }
@@ -3405,13 +3296,19 @@
     renderPageWideCharts();
   }
 
+  // Shows which button of a pair is selected, to screen readers as well as on screen.
+  function setSelected(btn, selected) {
+    btn.classList.toggle("is-active", selected);
+    btn.setAttribute("aria-pressed", String(selected));
+  }
+
   // Makes the page-wide controls show the current settings. The controls belonging to one chart
   // are kept in step by that chart's build function.
   function syncPageControls() {
     [["metric", currentMetric], ["view", currentView], ["horizon", currentHorizon],
       ["scaleMode", currentScaleMode], ["energyUnit", currentEnergyUnit]].forEach(([name, value]) => {
       const attr = "data-" + name.replace(/[A-Z]/g, c => "-" + c.toLowerCase());
-      document.querySelectorAll("[" + attr + "]").forEach(b => b.classList.toggle("is-active", b.dataset[name] === value));
+      document.querySelectorAll("[" + attr + "]").forEach(b => setSelected(b, b.dataset[name] === value));
     });
     document.getElementById("region-select").value = currentRegion;
     document.body.classList.toggle("horizon-gwp20", currentHorizon === "gwp20");
@@ -3585,19 +3482,19 @@
     document.getElementById("modal-overlay").addEventListener("click", (ev) => {
       if (ev.target.id === "modal-overlay") closeModal();
     });
-    document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") closeModal(); });
+    document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") { hideTooltip(); closeModal(); } });
 
     document.querySelectorAll(".table-toggle").forEach(btn => {
       btn.addEventListener("click", () => {
         const target = document.getElementById(btn.dataset.target);
         const hidden = target.classList.toggle("is-hidden");
         btn.textContent = hidden ? "Show as table" : "Hide table";
+        labelTable(btn.dataset.target.replace("-table", ""));
       });
     });
 
     if (window.matchMedia) {
       window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", renderPageWideCharts);
-      window.matchMedia(NARROW_SCREEN).addEventListener("change", buildTrendChart);
     }
   }
 
@@ -3646,6 +3543,7 @@
     syncPageControls();
     renderPageWideCharts();
     syncUrl();
+    redrawOnResize();
   }
 
   document.addEventListener("DOMContentLoaded", init);

@@ -263,6 +263,129 @@ test("a shared link opens the same view, Reset clears it without moving the page
   expect(new URL(page.url()).search).toBe("");
 });
 
+// Accessibility (WCAG 2.2 AA), as far as it can be measured. What the page says to a screen reader is
+// checked in the jsdom suite.
+const EVERYTHING = "&view=trend&footprint=1&fuels=all";
+
+for (const colorScheme of ["light", "dark"]) {
+  test(`text and chart colours have enough contrast, in ${colorScheme} mode`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme });
+    for (const query of ["?region=gosport", "?region=winchester&horizon=20" + EVERYTHING, "?region=portsmouth&compare=all" + EVERYTHING]) {
+      await page.goto("index.html" + query);
+      await page.locator(".table-toggle").evaluateAll((els) => els.forEach((e) => e.click()));
+      for (const dialog of [false, true]) {
+        if (dialog) await page.click('[data-info="trend-chart"]');
+        const problems = await page.evaluate(() => {
+          const parse = (c) => { const m = c.match(/[\d.]+/g).map(Number); return m.length < 4 ? [...m, 1] : m; };
+          const over = (a, b) => [0, 1, 2].map((i) => a[i] * a[3] + b[i] * (1 - a[3])).concat(1);
+          const lum = (c) => { const [r, g, b] = c.map((v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+          const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+          const behind = (e) => {
+            const stack = [];
+            for (; e; e = e.parentElement) { const c = parse(getComputedStyle(e).backgroundColor); if (c[3] > 0) stack.push(c); if (c[3] === 1) break; }
+            return stack.reverse().reduce((b, c) => over(c, b), [255, 255, 255, 1]);
+          };
+          const out = new Set();
+          const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+          while (walker.nextNode()) {
+            const e = walker.currentNode.parentElement;
+            // Disabled controls are exempt.
+            if (!walker.currentNode.data.trim() || e.closest("script, .is-disabled") || !e.getClientRects().length) continue;
+            const s = getComputedStyle(e), bg = behind(e);
+            const r = ratio(over(parse(e.closest("svg") ? s.fill : s.color), bg), bg);
+            if (r < 4.5) out.add(`${r.toFixed(2)} "${walker.currentNode.data.trim().slice(0, 30)}"`);
+          }
+          const probe = document.createElement("i");
+          document.querySelector(".card").append(probe);
+          const token = (name) => { probe.style.color = `var(${name})`; return parse(getComputedStyle(probe).color); };
+          for (const name of [1, 2, 3, 4, 5, 6, 7, 8].map((i) => "--series-" + i).concat("--control-active")) {
+            const r = ratio(token(name), token("--surface-1"));
+            if (r < 3) out.add(`${r.toFixed(2)} ${name}`);
+          }
+          probe.remove();
+          return [...out];
+        });
+        expect(problems, query + (dialog ? " (dialog)" : "")).toEqual([]);
+      }
+    }
+  });
+}
+
+test("chart text stays full size and inside the chart at every width, without overlapping", async ({ page }) => {
+  for (const width of [320, 360, 640, 1100]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const query of ["?region=south-west-hampshire&subsectors=1", "?region=new-forest&metric=total&units=ktoe&consumption=sector", "?region=new-forest&metric=total&fuels=all&scale=fixed",
+      "?region=winchester" + EVERYTHING, "?region=portsmouth&compare=all" + EVERYTHING, "?region=new-forest&metric=total&view=trend&consumption=sector"]) {
+      await page.goto("index.html" + query);
+      const problems = await page.evaluate(() => {
+        const out = [];
+        document.querySelectorAll(".chart-wrap svg").forEach((svg) => {
+          const where = svg.parentElement.id, edge = svg.getBoundingClientRect(), scale = svg.getScreenCTM().a;
+          const texts = Array.from(svg.querySelectorAll("text")).map((t) => ({ t, b: t.getBoundingClientRect() }));
+          texts.forEach(({ t, b }, i) => {
+            const size = Number(t.getAttribute("font-size")) * scale;
+            if (size < 10) out.push(`${where}: "${t.textContent}" is ${size.toFixed(1)}px`);
+            if (b.left < edge.left - 1 || b.right > edge.right + 1 || b.bottom > edge.bottom + 1) out.push(`${where}: "${t.textContent}" is cut off`);
+            texts.slice(i + 1).forEach((o) => {
+              const x = Math.min(b.right, o.b.right) - Math.max(b.left, o.b.left), y = Math.min(b.bottom, o.b.bottom) - Math.max(b.top, o.b.top);
+              if (x > 1 && y > 4) out.push(`${where}: "${t.textContent}" overlaps "${o.t.textContent}"`);
+            });
+          });
+        });
+        if (document.documentElement.scrollWidth > innerWidth) out.push("page scrolls sideways");
+        return out;
+      });
+      expect.soft(problems, `${query} at ${width}px`).toEqual([]);
+    }
+  }
+});
+
+test("charts are redrawn to fit when the window changes width", async ({ page }) => {
+  await page.setViewportSize({ width: 1100, height: 844 });
+  await page.goto("index.html");
+  await page.setViewportSize({ width: 360, height: 844 });
+  await expect.poll(() => page.locator("#sector-chart svg").evaluate((s) => s.getScreenCTM().a)).toBeCloseTo(1, 1);
+});
+
+test("tabbing through the page always shows the focus, never under the sticky bars, in either direction", async ({ page }) => {
+  for (const viewport of [{ width: 1100, height: 700 }, { width: 320, height: 256 }]) {
+    await page.setViewportSize(viewport);
+    await page.goto("index.html?region=mid-hampshire&metric=total");
+    for (const key of ["Tab", "Shift+Tab"]) {
+      let steps = 0;
+      for (; steps < 70; steps++) {
+        await page.keyboard.press(key);
+        const at = await page.evaluate(() => {
+          const e = document.activeElement;
+          if (e === document.body) return null;
+          const b = e.getBoundingClientRect(), s = getComputedStyle(e);
+          const seen = [[0.5, 0.5], [0.1, 0.2], [0.9, 0.8]].some(([x, y]) => {
+            const t = document.elementFromPoint(b.x + b.width * x, b.y + b.height * y);
+            return t && (e.contains(t) || t.contains(e));
+          });
+          return { name: e.id || e.dataset.info || e.textContent.trim(), seen, outline: s.outlineStyle !== "none" && parseFloat(s.outlineWidth) >= 2 };
+        });
+        if (!at) break;
+        expect(at.seen, `${at.name} hidden (${key}, ${viewport.width}px)`).toBe(true);
+        expect(at.outline, `${at.name} has no focus outline`).toBe(true);
+      }
+      expect(steps).toBeGreaterThan(30);
+    }
+  }
+});
+
+test("Tab stays inside an open dialog", async ({ page }) => {
+  await page.goto("index.html");
+  await page.focus('[data-info="metric-toggle"]');
+  await page.keyboard.press("Enter");
+  for (let i = 0; i < 8; i++) {
+    await page.keyboard.press("Tab");
+    expect(await page.evaluate(() => document.activeElement === document.body || !!document.activeElement.closest(".modal"))).toBe(true);
+  }
+  await page.keyboard.press("Escape");
+  await expect(page.locator('[data-info="metric-toggle"]')).toBeFocused();
+});
+
 test("no toolbar squashes its buttons on a narrow screen, and each scrolls to its last control", async ({ page }) => {
   for (const width of [320, 390, 500, 700]) {
     await page.setViewportSize({ width, height: 844 });

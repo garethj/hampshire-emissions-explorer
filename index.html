@@ -102,8 +102,8 @@
         </span>
       </div>
       <div class="chart-wrap" id="trend-chart"></div>
-      <button class="table-toggle" data-target="trend-table">Show as table</button>
-      <div class="table-scroll is-hidden" id="trend-table"></div>
+      <button class="table-toggle" data-target="trend-table" aria-controls="trend-table">Show as table</button>
+      <div class="table-scroll is-hidden" id="trend-table" role="region" tabindex="0"></div>
     </div>
 
     <div class="card">
@@ -118,8 +118,8 @@
         </label>
       </div>
       <div class="chart-wrap" id="sector-chart"></div>
-      <button class="table-toggle" data-target="sector-table">Show as table</button>
-      <div class="table-scroll is-hidden" id="sector-table"></div>
+      <button class="table-toggle" data-target="sector-table" aria-controls="sector-table">Show as table</button>
+      <div class="table-scroll is-hidden" id="sector-table" role="region" tabindex="0"></div>
     </div>
 
     <div class="card">
@@ -128,8 +128,8 @@
         <button class="info-btn" data-info="gas-chart" aria-label="About this chart">i</button>
       </div>
       <div class="chart-wrap" id="gas-chart"></div>
-      <button class="table-toggle" data-target="gas-table">Show as table</button>
-      <div class="table-scroll is-hidden" id="gas-table"></div>
+      <button class="table-toggle" data-target="gas-table" aria-controls="gas-table">Show as table</button>
+      <div class="table-scroll is-hidden" id="gas-table" role="region" tabindex="0"></div>
     </div>
 
     <div class="energy-scoped" id="energy-scoped">
@@ -147,8 +147,8 @@
         <button class="info-btn" data-info="generation-chart" aria-label="About this chart">i</button>
       </div>
       <div class="chart-wrap" id="generation-chart"></div>
-      <button class="table-toggle" data-target="generation-table">Show as table</button>
-      <div class="table-scroll is-hidden" id="generation-table"></div>
+      <button class="table-toggle" data-target="generation-table" aria-controls="generation-table">Show as table</button>
+      <div class="table-scroll is-hidden" id="generation-table" role="region" tabindex="0"></div>
     </div>
 
     <div class="card">
@@ -167,8 +167,8 @@
         </label>
       </div>
       <div class="chart-wrap" id="consumption-chart"></div>
-      <button class="table-toggle" data-target="consumption-table">Show as table</button>
-      <div class="table-scroll is-hidden" id="consumption-table"></div>
+      <button class="table-toggle" data-target="consumption-table" aria-controls="consumption-table">Show as table</button>
+      <div class="table-scroll is-hidden" id="consumption-table" role="region" tabindex="0"></div>
     </div>
 
     </div>
@@ -186,12 +186,14 @@
   </div>
 </footer>
 
+<div class="visually-hidden" id="chart-status" role="status"></div>
+
 <div class="modal-overlay is-hidden" id="modal-overlay">
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal" role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-head">
       <div class="modal-head-text">
         <button class="modal-back is-hidden" id="modal-back"></button>
-        <h3 id="modal-title"></h3>
+        <h2 id="modal-title"></h2>
       </div>
       <button class="modal-close" id="modal-close" aria-label="Close">&times;</button>
     </div>

@@ -367,6 +367,83 @@ test("the site title links to the plain address, wherever the site is hosted", a
   assert.equal(window.document.getElementById("site-title").href, "http://localhost/some/folder/");
 });
 
+test("every chart has a description with its figures, and its table and button are named after it", async () => {
+  for (const view of ["latest", "historical"]) {
+    const { window } = await loadApp({ region: "gosport" });
+    const doc = window.document;
+    fireClick(window, doc.querySelector(`[data-view="${view}"]`));
+    for (const name of ["trend", "sector", "gas", "generation", "consumption"]) {
+      const title = doc.getElementById(`${name}-chart-title`).textContent;
+      const svg = doc.querySelector(`#${name}-chart svg`);
+      const label = svg.getAttribute("aria-label");
+      assert.equal(svg.getAttribute("role"), "img");
+      assert.ok(label.startsWith(title + ". " + (view === "latest" ? "Bar" : "Line") + " chart."), label);
+      assert.ok(!/undefined|NaN|null/.test(label), label);
+      const btn = doc.querySelector(`[data-target="${name}-table"]`);
+      assert.equal(btn.getAttribute("aria-label"), "Show as table: " + title);
+      assert.equal(btn.getAttribute("aria-expanded"), "false");
+      fireClick(window, btn);
+      assert.equal(btn.getAttribute("aria-label"), "Hide table: " + title);
+      assert.equal(btn.getAttribute("aria-expanded"), "true");
+      assert.equal(doc.getElementById(`${name}-table`).getAttribute("aria-label"), title + ", as a table");
+      doc.querySelectorAll(`#${name}-table thead th`).forEach((th) => assert.equal(th.scope, "col"));
+      // The latest figure in the first data row is one the description gives too.
+      const rows = tableRows(window, `${name}-table`);
+      const figure = view === "latest" ? rows[0][rows[0].length - 1] : rows[rows.length - 1][1];
+      assert.ok(label.includes(figure), `${name} ${view}: ${figure} not in "${label}"`);
+    }
+  }
+});
+
+test("each trend line is named at its end, not only in the colour legend", async () => {
+  const { window } = await loadApp({ region: "gosport" });
+  const doc = window.document;
+  fireClick(window, doc.querySelector('[data-view="historical"]'));
+  for (const name of ["sector", "gas", "generation", "consumption"]) {
+    const names = (selector) => Array.from(doc.querySelectorAll(`#${name}-chart ${selector}`)).map((e) => e.textContent).sort().join("|");
+    assert.ok(names(".line-label").length > 0);
+    assert.equal(names(".line-label"), names(".legend-item"));
+  }
+});
+
+test("buttons say which of them is selected, and a change of view is announced", async () => {
+  const { window } = await loadApp();
+  const doc = window.document;
+  const check = () => doc.querySelectorAll(".seg-btn").forEach((b) =>
+    assert.equal(b.getAttribute("aria-pressed"), String(b.classList.contains("is-active")), b.textContent));
+  const status = doc.getElementById("chart-status");
+  check();
+  assert.equal(status.textContent, "");
+  fireClick(window, doc.querySelector('[data-metric="total"]'));
+  assert.equal(status.textContent, "Charts updated. Now showing " + doc.getElementById("sector-chart-title").textContent + ".");
+  for (const selector of ['[data-view="historical"]', '[data-horizon="gwp20"]', '[data-scale-mode="fixed"]', '[data-energy-unit="toe"]', '[data-consumption-view="sector"]', "#reset-controls"]) {
+    fireClick(window, doc.querySelector(selector));
+    check();
+  }
+});
+
+test("a dialog takes the focus, shuts off the page behind it, and gives the focus back", async () => {
+  const { window } = await loadApp();
+  const doc = window.document;
+  const opener = doc.querySelector('[data-info="trend-chart"]');
+  const main = doc.querySelector("main");
+  opener.focus();
+  fireClick(window, opener);
+  assert.equal(doc.activeElement, doc.querySelector(".modal"));
+  assert.ok(main.hasAttribute("inert"));
+  fireClick(window, doc.querySelector("#modal-body [data-info]")); // follow a cross-reference
+  assert.equal(doc.activeElement, doc.querySelector(".modal"));
+  const escape = () => doc.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Escape" }));
+  escape();
+  assert.ok(!main.hasAttribute("inert"));
+  assert.equal(doc.activeElement, opener);
+  // Escape with nothing open leaves the focus alone.
+  const other = doc.querySelector('[data-metric="total"]');
+  other.focus();
+  escape();
+  assert.equal(doc.activeElement, other);
+});
+
 test("info modal opens with non-empty content and closes on Escape", async () => {
   const dom = await loadApp();
   const { window } = dom;
