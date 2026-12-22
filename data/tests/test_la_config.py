@@ -101,7 +101,7 @@ class TestRegionDefs(unittest.TestCase):
         parents = {r["parent"] for r in lc.REGION_DEFS}
         for r in lc.REGION_DEFS:
             if r["group"] == "historic-district":
-                self.assertNotIn(r["key"], parents, f"{r['key']}: historic district has children")
+                self.assertNotIn(r["key"], parents, f"{r['key']}: current district has children")
 
     def test_hampshire_solent_covers_every_current_day_la_exactly_once(self):
         # Hampshire and the Solent must be built from ALL_LAS with no weighting (today's whole

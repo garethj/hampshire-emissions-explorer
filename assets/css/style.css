@@ -153,8 +153,9 @@ main.wrap { padding-top: 24px; padding-bottom: 40px; }
 
 /* ---------- Control panel ---------- */
 /* The three choices everyone needs, pinned to the top of the viewport as they govern every chart.
-   Anything more specialist goes under "More options" below, which scrolls away with the page, so
-   that what's pinned stays small. --control-panel-h is kept in sync with its height in app.js. */
+   Anything more specialist goes under "More options" below, which is only pinned while
+   it's open, so that what's pinned stays small. app.js keeps two heights in step: --control-panel-h
+   is this panel's, and --pinned-h is everything pinned. */
 .control-panel {
   display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px;
   background: var(--surface-1); border: 1px solid var(--gridline); border-radius: 10px;
@@ -178,18 +179,21 @@ main.wrap { padding-top: 24px; padding-bottom: 40px; }
 .seg-toggle { display: inline-flex; flex: none; border: 1px solid var(--gridline); border-radius: 8px; overflow: hidden; }
 
 /* ---------- More options ---------- */
-.more-row { display: flex; align-items: center; gap: 6px 18px; flex-wrap: wrap; padding: 0 4px; margin-bottom: 12px; font-size: 0.88rem; }
+.more { margin-bottom: 12px; }
+/* Open, it's pinned below the control panel, so a setting can be changed while looking at any chart. */
+.more.is-open {
+  position: sticky; top: var(--control-panel-h, 60px); z-index: 25; padding: 4px 12px 10px; margin-bottom: 18px;
+  background: var(--surface-1); border: 1px solid var(--gridline); border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.more-row { display: flex; align-items: center; gap: 6px 18px; flex-wrap: wrap; padding: 0 4px; font-size: 0.88rem; }
 .more-row .link-btn { padding: 4px 0; }
 .more-row .link-btn.is-hidden, .more-options.is-hidden { display: none; }
 .more-btn::before { content: "▸"; display: inline-block; width: 0.9em; font-size: 1.3em; line-height: 1; }
 .more-btn[aria-expanded="true"]::before { content: "▾"; }
-.more-options {
-  display: flex; flex-wrap: wrap; gap: 14px 28px; margin-bottom: 18px; padding: 12px 16px 14px;
-  background: var(--surface-1); border: 1px solid var(--gridline); border-radius: 10px;
-}
-.option { display: grid; grid-template-columns: auto auto; justify-content: start; align-items: center; gap: 6px 8px; }
-.option-name { grid-column: 1 / -1; font-size: 0.82rem; font-weight: 700; color: var(--text-secondary); }
-.option .seg-btn { font-size: 0.88rem; padding: 7px 12px; }
+.more-options { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: space-between; padding: 4px 4px 0; }
+.option { display: flex; align-items: center; gap: 6px; }
+.option-name { font-size: 0.82rem; font-weight: 700; color: var(--text-secondary); }
+.option .seg-btn { font-size: 0.85rem; padding: 6px 8px; }
 
 .section-title { font-size: 1.2rem; margin: 0 4px 10px; }
 .card + .section-title { margin-top: 30px; }
@@ -231,7 +235,7 @@ body.horizon-gwp20 .card { border-top: 3px solid var(--series-2); }
 /* ---------- Cards ---------- */
 /* scroll-margin-top keeps a card's heading, or a control reached with Tab, clear of the pinned control
    panel when the browser jumps to it (in-page search, a fragment link, keyboard focus). */
-.section-title, .card, .card-head h3, .chart-wrap, .more-row button, .more-options button, .card :is(button, input, .table-scroll) { scroll-margin-top: calc(var(--control-panel-h, 60px) + 12px); }
+.section-title, .card, .card-head h3, .chart-wrap, .more:not(.is-open) button, .card :is(button, input, .table-scroll) { scroll-margin-top: calc(var(--pinned-h, 60px) + 12px); }
 .card { background: var(--surface-1); border: 1px solid var(--gridline); border-radius: 12px; padding: 18px 20px 20px; margin-bottom: 20px; }
 .card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
 .card-head h3 { font-size: 1.05rem; }
@@ -400,6 +404,8 @@ table.data-table thead th { color: var(--text-secondary); font-weight: 700; bord
 @media (max-width: 640px) {
   .control-panel { padding: 8px 10px; gap: 8px; justify-content: space-between; }
   .area-group { flex-basis: 100%; }
+  .option { flex-basis: 100%; }
+  .option-name { width: 78px; }
   .long-label { display: none; }
   .short-label { display: inline; }
   .control-panel #region-select { font-size: 0.9rem; padding-right: 24px; }
@@ -409,11 +415,14 @@ table.data-table thead th { color: var(--text-secondary); font-weight: 700; bord
   .control-panel .control-group { gap: 6px; }
   .control-panel #region-select { font-size: 0.85rem; padding-left: 8px; }
   .status-chip { font-size: 0.72rem; padding: 4px 7px; }
+  .more.is-open { padding: 4px 6px 8px; }
+  .more-options { padding: 4px 0 0; }
+  .option .seg-btn { font-size: 0.8rem; padding: 7px 6px; }
 }
 
 /* A very short window, such as a page zoomed to 400% or a phone on its side: pinned bars would cover
    half of it, so let them scroll away. */
 @media (max-height: 420px) {
-  .control-panel { position: static; }
-  .card, .card :is(*), .section-title, .more-row button, .more-options button { scroll-margin-top: 12px !important; }
+  .control-panel, .more.is-open { position: static; }
+  .card, .card :is(*), .section-title, .more button { scroll-margin-top: 12px !important; }
 }

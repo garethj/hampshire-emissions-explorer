@@ -98,6 +98,7 @@ test("the pinned bar is small, and More options opens in place to change the sca
   await page.click("#more-options-toggle");
   await page.click('[data-scale-mode="fixed"]');
   await page.click('[data-energy-unit="toe"]');
+  await page.click("#more-options-toggle");
   await expect(page.locator("#more-options-toggle")).toHaveText("More options: fixed scale, ktoe units");
   await page.click('.table-toggle[data-target="generation-table"]');
   await expect(page.locator("#generation-table thead th").nth(1)).toContainText("toe/person");
@@ -185,6 +186,27 @@ test("bar chart value labels never overflow the chart's SVG viewBox, even for th
         }
       }
     }
+  }
+});
+
+test("More options stays in reach while open, and closing it doesn't move the charts", async ({ page }) => {
+  for (const [width, height, most] of [[1100, 800, 150], [375, 667, 280]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto("index.html");
+    await page.click("#more-options-toggle");
+    const chart = page.locator("#consumption-chart-title");
+    await chart.evaluate((e) => e.scrollIntoView());
+    const bottom = await page.locator("#more").evaluate((e) => e.getBoundingClientRect().bottom);
+    expect(bottom, "too much pinned").toBeLessThan(most);
+    expect((await chart.boundingBox()).y).toBeGreaterThanOrEqual(bottom);
+    await page.click('[data-scale-mode="fixed"]');
+    await expect(page.locator('[data-scale-mode="fixed"]')).toBeInViewport();
+    await page.evaluate(() => scrollBy(0, -60)); // off the end of the page, where there's room to move
+    const y = (await chart.boundingBox()).y;
+    await page.click("#more-options-toggle");
+    await page.waitForTimeout(150);
+    expect(Math.abs((await chart.boundingBox()).y - y)).toBeLessThan(2);
+    await expect(page.locator("#more-options-toggle")).not.toBeInViewport();
   }
 });
 

@@ -68,7 +68,7 @@
 
   // Every region this site can show — built from DATA.meta.region_index (see region_index in
   // process.py) once data loads, rather than hardcoded here, since there are 20 of them across
-  // four tiers (historic districts / current unitaries / Hampshire, the county / proposed
+  // four tiers (current districts / current unitaries / Hampshire, the county / proposed
   // unitaries) plus Hampshire and the Solent itself. Populated by initRegions() in init(). `group`
   // and `parent` drive the dropdown grouping and the context-chart hierarchy helpers just below.
   let REGIONS = [];
@@ -124,7 +124,7 @@
 
   // The nearest region (self or an ancestor) that has constituents to show — used by the
   // "compare councils" mode. A region with its own children (e.g. a proposed unitary)
-  // is its own hub; a leaf (a historic district, or a current unitary like Portsmouth) defers to
+  // is its own hub; a leaf (a current district, or a current unitary like Portsmouth) defers to
   // its parent, so picking a leaf and toggling "constituents" shows its siblings, not itself.
   function nearestHub(key) {
     return regionChildren(key).length > 0 ? key : regionParent(key);
@@ -184,7 +184,7 @@
   // (Hampshire and the Solent) isn't listed — it renders as a loose top-level option, not inside
   // a group, since it's the one region that isn't a constituent of anything else on this site.
   const REGION_GROUP_LABEL = {
-    "historic-district": "Historic districts",
+    "historic-district": "Current districts",
     "current-unitary": "Current unitaries",
     "county": "Hampshire (county)",
     "proposed-unitary": "Proposed unitaries (provisional)"
@@ -210,7 +210,7 @@
       if (!members.length) return;
       const og = document.createElement("optgroup");
       og.label = REGION_GROUP_LABEL[group];
-      // Historic districts are alphabetised (11 of them — easier to scan); the unitary groups
+      // Current districts are alphabetised (11 of them — easier to scan); the unitary groups
       // keep REGIONS' own order, which already reads sensibly (Isle of Wight, then the two
       // absorbed cities; North, Mid, South East, South West geographically).
       const ordered = group === "historic-district" ? [...members].sort((a, b) => a.label.localeCompare(b.label)) : members;
@@ -1578,7 +1578,7 @@
 
   // Which regions the top chart plots: in "context" mode, the selected region and its ancestors
   // up to Hampshire and the Solent (self first); in "constituents" mode, all siblings at the
-  // nearest level with children (see nearestHub()) — e.g. all historic districts within the
+  // nearest level with children (see nearestHub()) — e.g. all current districts within the
   // selected region's unitary, or all unitaries within Hampshire and the Solent — or, for
   // Hampshire (the county), its 11 districts.
   function contextRegionKeys() {
@@ -2709,7 +2709,7 @@
       title: "Choosing an area",
       summary: "Every current Hampshire local authority, the Combined County Authority above them, and the four unitaries proposed to replace them.",
       readIt: [
-        "\"Historic districts\" are the 11 district and borough councils that exist today, under Hampshire County Council's two-tier system.",
+        "\"Current districts\" are the 11 district and borough councils that exist today, under Hampshire County Council's two-tier system.",
         "\"Current unitaries\" are Portsmouth, Southampton and the Isle of Wight, each already covering only its own area.",
         "\"Proposed unitaries (provisional)\" are the four authorities the Government currently prefers to replace the 11 districts, Portsmouth and Southampton. This isn't a final decision, so treat their figures as provisional.",
         "\"Hampshire and the Solent\" is the Combined County Authority above all of them. It already exists, and its figures don't depend on how the reorganisation is decided."
@@ -2719,8 +2719,8 @@
         ["Parishes that move", "Two of the four new unitaries would also gain parishes moving out of a Mid-Hampshire district. South East Hampshire would gain Clanfield, Horndean and Rowlands Castle from East Hampshire, and Newlands from Winchester. South West Hampshire would gain Chilworth, Nursling and Rownhams and Valley Park from Test Valley. New Forest would stay whole within Mid-Hampshire."],
         ["Calculated here", "No official sub-district emissions data exists, so each affected district's contribution is apportioned by 2021 Census parish population share rather than left as a whole-district guess. [[general-methodology|Full methodology & sources]] gives the exact fractions, and where the method is weakest."],
         ["Hampshire and the Solent", "The Combined County Authority established 4 June 2026 (SI 2026/595), covering the whole of Hampshire plus Portsmouth, Southampton and the Isle of Wight. Its footprint doesn't depend on where any moving parish ends up, since they all stay inside it either way."],
-        ["What districts show", "Historic districts and current unitaries always show today's whole-district figures, never an LGR-adjusted fragment — even where one of them also contributes a population-weighted slice to a neighbouring proposed unitary's total."],
-        ["Current status", "This is a \"minded-to\" decision, not a final one. The Government's [[https://www.gov.uk/government/calls-for-evidence/local-government-reorganisation-in-hampshire-isle-of-wight-portsmouth-and-southampton-further-representations/local-government-reorganisation-in-hampshire-isle-of-wight-portsmouth-and-southampton-further-representations|call for representations]] runs from 10 December 2026 to 12 January 2027. A final decision and Parliamentary approval would follow. Elections to the new councils are expected in May 2028, and they would take over services on 1 April 2029. The decision replaces one made in March 2026 and withdrawn on 7 September 2026, which would also have moved four New Forest parishes (around Totton, Marchwood, Hythe and Fawley) to South West Hampshire. If the final boundaries differ, the proposed unitaries here will be recalculated to match. The historic districts, current unitaries, Hampshire and Hampshire and the Solent won't change."],
+        ["What districts show", "Current districts and unitaries always show today's whole-district figures, never an LGR-adjusted fragment — even where one of them also contributes a population-weighted slice to a neighbouring proposed unitary's total."],
+        ["Current status", "This is a \"minded-to\" decision, not a final one. The Government's [[https://www.gov.uk/government/calls-for-evidence/local-government-reorganisation-in-hampshire-isle-of-wight-portsmouth-and-southampton-further-representations/local-government-reorganisation-in-hampshire-isle-of-wight-portsmouth-and-southampton-further-representations|call for representations]] runs from 10 December 2026 to 12 January 2027. A final decision and Parliamentary approval would follow. Elections to the new councils are expected in May 2028, and they would take over services on 1 April 2029. The decision replaces one made in March 2026 and withdrawn on 7 September 2026, which would also have moved four New Forest parishes (around Totton, Marchwood, Hythe and Fawley) to South West Hampshire. If the final boundaries differ, the proposed unitaries here will be recalculated to match. The current districts, current unitaries, Hampshire and Hampshire and the Solent won't change."],
         ["Source", "Minister for Local Government's [[https://questions-statements.parliament.uk/written-statements/detail/2026-12-10/hcws568|written statement HCWS568]], 10 December 2026; Hampshire County Council, [[https://www.hants.gov.uk/News/20261210LGR_minded_to_decision|“Government sets out possible new councils for Hampshire and the Solent area”]], 10 December 2026."]
       ]
     },
@@ -2774,7 +2774,7 @@
         "The trade-off is that a small area's bars and lines can end up tiny on a fixed scale."
       ],
       method: [
-        ["Totals: one fixed scale per tier", "The sector, gas, generation and consumption charts share one scale within each tier. Historic districts share one, current unitaries another, proposed unitaries another. Tiers differ hugely in population and area, so one scale spanning all of them would flatten the smaller ones. Hampshire and the Solent has no tier-mates, so it's unaffected either way."],
+        ["Totals: one fixed scale per tier", "The sector, gas, generation and consumption charts share one scale within each tier. Current districts share one, current unitaries another, proposed unitaries another. Tiers differ hugely in population and area, so one scale spanning all of them would flatten the smaller ones. Hampshire and the Solent has no tier-mates, so it's unaffected either way."],
         ["Per person: one fixed scale for all", "Per-person values divide out exactly the population difference that tiers exist to separate, so all 20 regions share one scale — a district's and a unitary's figures are directly comparable."],
         ["The trend chart", "On fixed scale, always one maximum across all 20 regions, on either metric, because a single trend chart can show more than one tier at once: a district alongside its own unitary and Hampshire and the Solent."],
         ["Latest year vs historical", "The two views deliberately use different fixed maxima. \"Latest year\" scales to the highest value across the comparison set in that one year, so a genuine decline since 2005 doesn't leave every current bar looking artificially small against a much higher historical peak. \"Historical trend\" scales to the highest value across the set's entire published history, so its line doesn't rescale as you scan across years. The two are never on screen together, so expect the axis to change when you switch — that's by design, not a bug."],
@@ -2799,7 +2799,7 @@
       method: [
         ["Source", "DESNZ UK local authority and regional greenhouse gas emissions statistics, 2005–2024 (published 25 June 2026)."],
         ["Basis", "Territorial emissions — CO2, CH4 and N2O, combined as CO2e — summed across all eight sectors."],
-        ["Official vs calculated here", "Historic districts and current unitaries are DESNZ's own published district figures. The four proposed unitaries and Hampshire and the Solent are calculated by summing those district figures, and are not official published figures. See [[general-methodology|Full methodology & sources]]."],
+        ["Official vs calculated here", "Current districts and unitaries are DESNZ's own published district figures. The four proposed unitaries and Hampshire and the Solent are calculated by summing those district figures, and are not official published figures. See [[general-methodology|Full methodology & sources]]."],
         ["Why electricity emissions fell", () => {
           const mix = ENERGY_DATA.meta.dukes_electricity_mix;
           const ly = latestYear();
@@ -2957,7 +2957,7 @@
         ["Primary data source", "DESNZ (Department for Energy Security and Net Zero), “UK local authority and regional greenhouse gas emissions statistics, 2005–2024”, published 25 June 2026."],
         ["Basis", "Territorial emissions — what physically happens within the area's boundary — in kt CO2e (thousand tonnes carbon dioxide equivalent), combining CO2, methane (CH4) and nitrous oxide (N2O)."],
         ["Time horizon", "The default \"100-year\" view is DESNZ's own published figures, weighting CH4 and N2O by their 100-year Global Warming Potential (IPCC AR5: CH4 = 28, N2O = 265, CO2 = 1). The \"20-year\" view is calculated by this site, not DESNZ, by reweighting the same gas quantities using GWP20. See [[horizon-toggle|100-year vs 20-year time horizon]]."],
-        ["Historic districts & current unitaries", "The 11 historic districts (Basingstoke and Deane, East Hampshire, Eastleigh, Fareham, Gosport, Hart, Havant, New Forest, Rushmoor, Test Valley, Winchester) and 3 current unitaries (Portsmouth, Southampton, Isle of Wight) are DESNZ's own published district figures, used whole and unadjusted. Each represents the area as it exists today, not an LGR-adjusted fragment."],
+        ["Current districts & unitaries", "The 11 current districts (Basingstoke and Deane, East Hampshire, Eastleigh, Fareham, Gosport, Hart, Havant, New Forest, Rushmoor, Test Valley, Winchester) and 3 current unitaries (Portsmouth, Southampton, Isle of Wight) are DESNZ's own published district figures, used whole and unadjusted. Each represents the area as it exists today, not an LGR-adjusted fragment."],
         ["Mid-Hampshire boundary", "East Hampshire + Winchester + New Forest + Test Valley, per the Government's minded-to decision of 10 December 2026 (see [[region-toggle|Choosing an area]]). New Forest is included whole. The other three are scaled down to exclude the parishes moving to South East and South West Hampshire under the same decision. No official sub-district emissions data exists, so each one's contribution is reduced by its 2021 Census parish population share instead: East Hampshire to 82.0%, Winchester to 97.7%, Test Valley to 88.8%."],
         ["Limits of the population split", "Apportioning by population assumes every category is spread proportionally to population. That can overstate or understate the share moving out for anything that isn't, such as farmland, a motorway or a single large industrial site. New Forest's oil refinery and gas-fired power station aren't affected, because that district isn't split."],
         ["North Hampshire boundary", "Basingstoke and Deane + Hart + Rushmoor, whole districts. No parishes move in or out, so no population weighting is needed."],
@@ -3236,9 +3236,10 @@
     status.dataset.showing = showing;
     if (url.href !== location.href) history.replaceState(null, "", url.pathname + url.search + url.hash);
     document.getElementById("reset-controls").classList.toggle("is-hidden", changed.length === 0);
-    // The panel is usually closed, so its button says what's been changed in it.
-    const more = changed.filter(s => s.more).map(s => s.more).join(", ");
-    document.getElementById("more-options-toggle").textContent = "More options" + (more ? ": " + more : "");
+    // While the panel is closed, its button names what's been changed in it.
+    const more = document.getElementById("more-options-toggle");
+    const names = more.getAttribute("aria-expanded") === "true" ? "" : changed.filter(s => s.more).map(s => s.more).join(", ");
+    more.textContent = "More options" + (names ? ": " + names : "");
   }
 
   // Sets the region and every setting from the URL. Anything missing or unrecognised gets its
@@ -3341,13 +3342,31 @@
     renderPageWideCharts();
   }
 
-  // Tells the stylesheet the pinned control panel's height, so that jumps to a chart land below it.
+  // Tells the stylesheet how tall the pinned bars are: the control panel, which More options sits
+  // under while it's open, and the two together, so that jumps to a chart land below both.
+  function updatePinnedHeights() {
+    const h = document.getElementById("control-panel").offsetHeight, more = document.getElementById("more");
+    const style = document.documentElement.style;
+    style.setProperty("--control-panel-h", h + "px");
+    style.setProperty("--pinned-h", h + (more.classList.contains("is-open") ? more.offsetHeight : 0) + "px");
+  }
+
   function setupStickyOffset() {
-    const panel = document.getElementById("control-panel");
-    const update = () => document.documentElement.style.setProperty("--control-panel-h", panel.offsetHeight + "px");
-    update();
-    if (window.ResizeObserver) new ResizeObserver(update).observe(panel);
-    else window.addEventListener("resize", update);
+    updatePinnedHeights();
+    if (window.ResizeObserver) ["control-panel", "more"].forEach(id => new ResizeObserver(updatePinnedHeights).observe(document.getElementById(id)));
+    else window.addEventListener("resize", updatePinnedHeights);
+  }
+
+  function setMoreOptions(open) {
+    const more = document.getElementById("more"), content = document.querySelector(".section-title");
+    const top = () => content.getBoundingClientRect().top;
+    const before = top(), scrolled = before < more.getBoundingClientRect().bottom;
+    more.classList.toggle("is-open", open);
+    document.getElementById("more-options").classList.toggle("is-hidden", !open);
+    document.getElementById("more-options-toggle").setAttribute("aria-expanded", String(open));
+    updatePinnedHeights();
+    // Closed from further down the page, it gives up its space at the top: keep the charts still.
+    if (scrolled) window.scrollBy(0, top() - before);
   }
 
   function wireEvents() {
@@ -3355,10 +3374,8 @@
 
     document.getElementById("region-select").addEventListener("change", (ev) => setRegion(ev.target.value));
 
-    document.getElementById("more-options-toggle").addEventListener("click", (ev) => {
-      const hidden = document.getElementById("more-options").classList.toggle("is-hidden");
-      ev.currentTarget.setAttribute("aria-expanded", String(!hidden));
-    });
+    document.getElementById("more-options-toggle").addEventListener("click", (ev) =>
+      setMoreOptions(ev.currentTarget.getAttribute("aria-expanded") === "false"));
 
     document.getElementById("compare-constituents-toggle").addEventListener("change", (ev) => {
       setCompareMode(ev.target.checked ? "constituents" : "context");

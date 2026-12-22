@@ -54,6 +54,7 @@
       </div>
     </div>
 
+    <div class="more" id="more">
     <div class="more-row">
       <button class="link-btn more-btn" id="more-options-toggle" aria-expanded="false" aria-controls="more-options">More options</button>
       <button class="link-btn is-hidden" id="reset-controls" title="Put every setting back to its default, keeping the selected area">Reset</button>
@@ -62,7 +63,7 @@
       <div class="option">
         <span class="option-name" id="horizon-name">Time horizon</span>
         <div class="seg-toggle" role="group" aria-labelledby="horizon-name">
-          <button class="seg-btn is-active" data-horizon="gwp100">100-year (official)</button>
+          <button class="seg-btn is-active" data-horizon="gwp100">100-year<span class="long-label"> (official)</span></button>
           <button class="seg-btn" data-horizon="gwp20">20-year</button>
         </div>
         <button class="info-btn" data-info="horizon-toggle" aria-label="About time horizon">i</button>
@@ -83,6 +84,7 @@
         </div>
         <button class="info-btn" data-info="energy-unit-toggle" aria-label="About energy units">i</button>
       </div>
+    </div>
     </div>
 
     <div class="horizon-banner is-hidden" id="horizon-banner">

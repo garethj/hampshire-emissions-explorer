@@ -188,7 +188,7 @@ test("sector table rows sum to the same total shown in the trend chart, for tota
 });
 
 test("the comparison box shows the right sibling count for a leaf region vs a hub region", async () => {
-  const dom = await loadApp({ region: "eastleigh" }); // leaf: historic district under south-west-hampshire
+  const dom = await loadApp({ region: "eastleigh" }); // leaf: current district under south-west-hampshire
   const { window } = dom;
   const doc = window.document;
   const compare = (mode) => setCompare(window, mode);
@@ -513,7 +513,10 @@ test("only the area, metric and view are pinned, and More options says what's be
   fireClick(window, button);
   assert.ok(!panel.classList.contains("is-hidden"));
   assert.equal(button.getAttribute("aria-expanded"), "true");
+  assert.equal(button.textContent, "More options", "open, the panel itself shows the settings");
   fireClick(window, panel.querySelector('[data-scale-mode="fixed"]'));
+  assert.equal(button.textContent, "More options");
+  fireClick(window, button);
   assert.equal(button.textContent, "More options: 20-year horizon, fixed scale, ktoe units");
   fireClick(window, doc.getElementById("reset-controls"));
   assert.equal(button.textContent, "More options");
@@ -861,7 +864,7 @@ test("fixed scale mode gives regions in the same tier the same px-per-unit axis 
   fireChange(window, doc.getElementById("region-select"));
   const testValleyWidths = barWidthsByLabel(window, "generation-chart");
 
-  // Gosport and Test Valley are both historic districts (same tier) with a genuinely large
+  // Gosport and Test Valley are both current districts (same tier) with a genuinely large
   // (~20x) difference in per-capita solar generation — the exact "Gosport vs Test Valley" example
   // from the feedback this feature was built for. Under a shared (fixed) axis, the same
   // real-world quantity should occupy the same pixels-per-unit regardless of which region's
@@ -942,7 +945,7 @@ test("fixed scale mode also gives regions in the same tier the same px-per-unit 
     return yd.gases_kt_co2e.CO2 / yd.population_thousands;
   };
 
-  // Gosport (smallest per-capita CO2 among historic districts) vs Winchester (the largest) —
+  // Gosport (smallest per-capita CO2 among current districts) vs Winchester (the largest) —
   // neither happens to already be the tier's own max across *every* year, unlike the
   // Test-Valley-for-solar coincidence noted below, so both sides of this comparison are
   // meaningful checks, not just a restatement of "this region already sets the scale".
@@ -966,7 +969,7 @@ test("fixed scale mode also gives regions in the same tier the same px-per-unit 
 });
 
 test("per-capita fixed scale gives regions in *different* tiers the same px-per-unit axis (gas chart) — total figures don't", async () => {
-  // Gosport is a historic district, Portsmouth a current unitary — different tiers, so total
+  // Gosport is a current district, Portsmouth a current unitary — different tiers, so total
   // figures keep separate scales for them (population/area differ hugely), but per-capita figures
   // now share one scale across every region regardless of tier (see tierScopeKey in app.js), since
   // per-capita values already divide out exactly the difference tiers exist to separate.
@@ -1112,7 +1115,7 @@ test("fixed scale mode's sector chart historical trend uses the shared range's a
 
   // Independently recompute the expected max and min (not abs) — mirrors sectorTierRange in
   // app.js. Per-capita figures now share one range across *every* region, not just New Forest's
-  // own tier (historic districts — see tierScopeKey), and that range spans both GWP horizons at
+  // own tier (current districts — see tierScopeKey), and that range spans both GWP horizons at
   // once (see withHorizon in app.js), not just the currently-selected one, so both must be scanned
   // here too even though the UI itself is left on the default 100-year view. LULUCF's actual
   // negative range is far smaller in magnitude than some other sector's positive peak, so these
