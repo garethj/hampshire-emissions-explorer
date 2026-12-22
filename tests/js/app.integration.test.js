@@ -1205,7 +1205,7 @@ test("WinACC branding: header logo and footer credit link out, alongside the sou
 });
 
 test("the 'Provisional boundaries' chip shows only while a proposed unitary is selected, and opens the region dialog", async () => {
-  // The four proposed unitaries follow a withdrawn LGR decision, so they must be flagged as
+  // The four proposed unitaries follow an LGR decision that isn't final, so they must be flagged as
   // provisional wherever they're the selected region — and only there, so districts and the
   // Combined County Authority (whose figures won't change) don't carry a warning they don't need.
   const dom = await loadApp({ region: "mid-hampshire" });
@@ -1227,7 +1227,7 @@ test("the 'Provisional boundaries' chip shows only while a proposed unitary is s
   fireChange(window, sel);
   fireClick(window, chip);
   assert.equal(doc.getElementById("modal-title").textContent, "Choosing a region");
-  assert.match(doc.getElementById("modal-body").textContent, /early 2027/);
+  assert.match(doc.getElementById("modal-body").textContent, /12 January 2027/);
 });
 
 test("proposed unitaries are labelled provisional in the region select", async () => {

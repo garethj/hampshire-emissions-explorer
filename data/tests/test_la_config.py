@@ -20,9 +20,26 @@ class TestFractions(unittest.TestCase):
             self.assertAlmostEqual(retained + moved, 1.0, places=9, msg=f"{la}: fractions don't sum to 1")
 
     def test_fractions_between_zero_and_one(self):
-        for la, frac in lc.MID_HAMPSHIRE_RETAINED_FRACTION.items():
+        for la in lc.MOVING_PARISHES:
+            frac = lc.MID_HAMPSHIRE_RETAINED_FRACTION[la]
             self.assertGreater(frac, 0.0, f"{la}: retained fraction not positive")
             self.assertLess(frac, 1.0, f"{la}: retained fraction not less than 1 (moving parishes should be a subset)")
+
+    def test_new_forest_is_whole_within_mid_hampshire(self):
+        # The December 2026 minded-to decision dropped the March 2026 plan to move four New Forest
+        # parishes to South West Hampshire.
+        by_key = {r["key"]: r for r in lc.REGION_DEFS}
+        self.assertEqual(by_key["mid-hampshire"]["weight"]["New Forest"], 1.0)
+        self.assertNotIn("New Forest", by_key["south-west-hampshire"]["las"])
+
+    def test_proposed_unitaries_and_isle_of_wight_count_every_la_exactly_once(self):
+        totals = dict.fromkeys(lc.ALL_LAS, 0.0)
+        for r in lc.REGION_DEFS:
+            if r["group"] == "proposed-unitary" or r["key"] == "isle-of-wight":
+                for la in r["las"]:
+                    totals[la] += r["weight"][la] if r["weight"] else 1.0
+        for la, total in totals.items():
+            self.assertAlmostEqual(total, 1.0, places=9, msg=f"{la}: shares sum to {total}")
 
     def test_moving_parish_populations_dont_exceed_district_population(self):
         for la, parishes in lc.MOVING_PARISHES.items():

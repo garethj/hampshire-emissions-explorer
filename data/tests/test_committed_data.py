@@ -13,9 +13,13 @@ A failure here means one of:
 import json
 import math
 import os
+import sys
 import unittest
 
 DATA_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, DATA_DIR)
+
+import la_config as lc  # noqa: E402
 
 with open(os.path.join(DATA_DIR, "mid_hampshire_emissions.json")) as f:
     EMISSIONS = json.load(f)
@@ -191,6 +195,24 @@ class TestEmissionsHierarchy(unittest.TestCase):
                 solent_total = total_of("hampshire-solent")
                 assertClose(self, split_total, solent_total, 1.0,
                             f"{year} ({horizon}): split unitaries don't sum to Hampshire and the Solent")
+
+    def test_split_unitaries_match_the_configured_shares(self):
+        # The totals above balance however a district is split, so they can't tell that la_config
+        # changed without the pipeline being rerun. This can.
+        for key in ("mid-hampshire", "south-east-hampshire", "south-west-hampshire"):
+            region = next(r for r in lc.REGION_DEFS if r["key"] == key)
+            for year in YEARS:
+                expected = sum(
+                    EMISSIONS["regions"][la.lower().replace(" ", "-")]["years"][year]["total_kt_co2e"] * region["weight"][la]
+                    for la in region["las"])
+                assertClose(self, EMISSIONS["regions"][key]["years"][year]["total_kt_co2e"], expected, 0.5,
+                            f"{key} {year}: committed total doesn't match la_config's shares — rerun process.py")
+            for year, gen in ENERGY["regions"][key]["generation"].items():
+                expected = sum(
+                    ENERGY["regions"][la.lower().replace(" ", "-")]["generation"][year]["total_mwh"] * region["weight"][la]
+                    for la in region["las"])
+                assertClose(self, gen["total_mwh"], expected, 5.0,
+                            f"{key} {year}: committed generation doesn't match la_config's shares — rerun process_energy.py")
 
     def test_unweighted_historic_districts_sum_to_their_unitary(self):
         # Only valid for unitaries with weight=None in REGION_DEFS (no fractional districts):
