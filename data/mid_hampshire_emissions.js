@@ -46,15 +46,15 @@ window.MHE_DATA = {
    "New Forest",
    "Test Valley"
   ],
-  "note_boundary": "Mid-Hampshire (proposed unitary, per the Government's March 2026 LGR decision, withdrawn 7 September 2026 and under review) = East Hampshire + Winchester + New Forest + Test Valley, adjusted to exclude the 11 parishes moving to South-West/South-East Hampshire under the same decision (Clanfield, Horndean, Rowlands Castle from East Hampshire; Newlands from Winchester; Totton and Eling, Marchwood, Hythe and Dibden, Fawley from New Forest; Chilworth, Nursling and Rownhams, Valley Park from Test Valley). No official sub-district emissions data exists, so each district's contribution is scaled down by its 2021 Census parish population share instead of using the whole district \u2014 see mid_hampshire_retained_fraction.",
+  "note_boundary": "Mid-Hampshire (proposed unitary, per the Government's provisional 'minded-to' LGR decision of 10 December 2026) = East Hampshire + Winchester + New Forest + Test Valley, adjusted to exclude the 7 parishes moving to South-West/South-East Hampshire under the same decision (Clanfield, Horndean, Rowlands Castle from East Hampshire; Newlands from Winchester; Chilworth, Nursling and Rownhams, Valley Park from Test Valley). New Forest is included whole. No official sub-district emissions data exists, so each split district's contribution is scaled down by its 2021 Census parish population share instead of using the whole district \u2014 see mid_hampshire_retained_fraction.",
   "mid_hampshire_retained_fraction": {
-   "East Hampshire": 0.8195,
    "Winchester": 0.9773,
-   "New Forest": 0.6096,
+   "East Hampshire": 0.8195,
+   "New Forest": 1.0,
    "Test Valley": 0.888
   },
-  "note_hampshire_solent": "Hampshire and the Solent Combined County Authority (established 4 June 2026 under SI 2026/595) = Hampshire County Council + Portsmouth City Council + Southampton City Council + Isle of Wight Council. Modelled here as the sum of all 11 current Hampshire districts plus Portsmouth, Southampton and Isle of Wight (Hampshire CC itself isn't a DESNZ-reporting unit). This total isn't affected by the 11-parish boundary change above, since those parishes stay within the CCA regardless of which new unitary they land in.",
-  "note_other_unitaries": "The March 2026 decision would create three further new unitaries alongside Mid-Hampshire: North Hampshire (Basingstoke and Deane + Hart + Rushmoor, no parish split) and South-East/South-West Hampshire (each combining whole neighbouring districts with the moving-parish fraction of a Mid-Hampshire district that joins them instead \u2014 see note_boundary above for which parishes). Isle of Wight is unaffected and remains standalone. Portsmouth and Southampton do NOT remain standalone unitaries \u2014 they're absorbed into South-East and South-West Hampshire respectively. Sourced/cross-checked against two independent, mutually consistent accounts of the decision (Winchester Action on the Climate Crisis and Hart District Council), since this was decided after this site's data sources were last updated: https://www.winacc.org.uk/new-unitary-councils-in-hampshire-and-the-solent/ and https://www.hart.gov.uk/local-government-reorganisation/what-happening-across-hampshire. The Government withdrew the decision on 7 September 2026, following updated legal advice while Hampshire County Council was seeking a judicial review, and said on 29 October 2026 that all options remain under consideration, with an outcome by early 2027 and new councils from 2029. These four unitaries are therefore provisional and will be recalculated once the new boundaries are confirmed: https://www.gov.uk/government/news/local-government-reorganisation-moves-forward-in-five-counties",
+  "note_hampshire_solent": "Hampshire and the Solent Combined County Authority (established 4 June 2026 under SI 2026/595) = Hampshire County Council + Portsmouth City Council + Southampton City Council + Isle of Wight Council. Modelled here as the sum of all 11 current Hampshire districts plus Portsmouth, Southampton and Isle of Wight (Hampshire CC itself isn't a DESNZ-reporting unit). This total isn't affected by the 7-parish boundary change above, since those parishes stay within the CCA regardless of which new unitary they land in.",
+  "note_other_unitaries": "The minded-to decision of 10 December 2026 would create three further new unitaries alongside Mid-Hampshire: North Hampshire (Basingstoke and Deane + Hart + Rushmoor, no parish split) and South-East/South-West Hampshire (each combining whole neighbouring districts with the moving-parish fraction of a Mid-Hampshire district that joins them instead \u2014 see note_boundary above for which parishes). Isle of Wight is unaffected and remains standalone. Portsmouth and Southampton do NOT remain standalone unitaries \u2014 they're absorbed into South-East and South-West Hampshire respectively. The decision is provisional: representations close on 12 January 2027, and a final decision and Parliamentary approval would follow. It replaces the March 2026 decision, withdrawn on 7 September 2026, which also moved four New Forest parishes to South-West Hampshire. These four unitaries will be recalculated if the final boundaries differ. Sources: https://questions-statements.parliament.uk/written-statements/detail/2026-12-10/hcws568 and https://www.hants.gov.uk/News/20261210LGR_minded_to_decision",
   "region_index": [
    {
     "key": "hampshire-solent",
@@ -310,7 +310,7 @@ window.MHE_DATA = {
     }
    }
   },
-  "generated": "2026-11-25"
+  "generated": "2026-12-22"
  },
  "areas_km2": {
   "Portsmouth": 60.1359,
@@ -1930,782 +1930,782 @@ window.MHE_DATA = {
    ],
    "years": {
     "2005": {
-     "total_kt_co2e": 4877.7969,
-     "population_thousands": 403.281,
-     "per_capita_t_co2e": 12.0953,
+     "total_kt_co2e": 6010.5444,
+     "population_thousands": 470.591,
+     "per_capita_t_co2e": 12.7723,
      "sectors_kt_co2e": {
-      "Agriculture": 394.5156,
-      "Commercial": 497.9776,
-      "Domestic": 1131.6931,
-      "Industry": 1191.8531,
-      "LULUCF": -168.528,
-      "Public Sector": 180.3163,
-      "Transport": 1470.5578,
-      "Waste": 179.4114
+      "Agriculture": 436.5353,
+      "Commercial": 564.6739,
+      "Domestic": 1318.4327,
+      "Industry": 1826.4601,
+      "LULUCF": -216.4517,
+      "Public Sector": 199.3691,
+      "Transport": 1672.1724,
+      "Waste": 209.3526
      },
      "gases_kt_co2e": {
-      "CO2": 4149.6106,
-      "CH4": 550.0237,
-      "N2O": 178.1625
+      "CO2": 5107.149,
+      "CH4": 704.1734,
+      "N2O": 199.222
      },
      "gwp20": {
-      "total_kt_co2e": 5977.1721,
-      "per_capita_t_co2e": 14.8214,
+      "total_kt_co2e": 7418.1393,
+      "per_capita_t_co2e": 15.7634,
       "sectors_kt_co2e": {
-       "Agriculture": 715.5888,
-       "Commercial": 527.3787,
-       "Domestic": 1202.5857,
-       "Industry": 1504.1338,
-       "LULUCF": -158.7052,
-       "Public Sector": 190.8705,
-       "Transport": 1490.5561,
-       "Waste": 504.7637
+       "Agriculture": 796.9727,
+       "Commercial": 598.0372,
+       "Domestic": 1401.5601,
+       "Industry": 2333.5092,
+       "LULUCF": -206.0854,
+       "Public Sector": 211.0323,
+       "Transport": 1695.0173,
+       "Waste": 588.0959
       },
       "gases_kt_co2e": {
-       "CO2": 4149.6106,
-       "CH4": 1650.0712,
-       "N2O": 177.4902
+       "CO2": 5107.149,
+       "CH4": 2112.5201,
+       "N2O": 198.4702
       }
      }
     },
     "2006": {
-     "total_kt_co2e": 4685.5456,
-     "population_thousands": 405.632,
-     "per_capita_t_co2e": 11.5512,
+     "total_kt_co2e": 5718.4584,
+     "population_thousands": 473.273,
+     "per_capita_t_co2e": 12.0828,
      "sectors_kt_co2e": {
-      "Agriculture": 375.3891,
-      "Commercial": 486.2775,
-      "Domestic": 1137.9718,
-      "Industry": 1062.9748,
-      "LULUCF": -174.0471,
-      "Public Sector": 160.3825,
-      "Transport": 1459.5677,
-      "Waste": 177.0293
+      "Agriculture": 414.2101,
+      "Commercial": 543.8682,
+      "Domestic": 1322.9029,
+      "Industry": 1617.4524,
+      "LULUCF": -223.7155,
+      "Public Sector": 175.2507,
+      "Transport": 1662.0405,
+      "Waste": 206.4491
      },
      "gases_kt_co2e": {
-      "CO2": 3994.2966,
-      "CH4": 521.0997,
-      "N2O": 170.1491
+      "CO2": 4862.5622,
+      "CH4": 665.4068,
+      "N2O": 190.4894
      },
      "gwp20": {
-      "total_kt_co2e": 5727.1029,
-      "per_capita_t_co2e": 14.119,
+      "total_kt_co2e": 7048.5532,
+      "per_capita_t_co2e": 14.8932,
       "sectors_kt_co2e": {
-       "Agriculture": 676.1352,
-       "Commercial": 512.2062,
-       "Domestic": 1205.4182,
-       "Industry": 1353.0258,
-       "LULUCF": -164.3231,
-       "Public Sector": 169.1974,
-       "Transport": 1478.1387,
-       "Waste": 497.3045
+       "Agriculture": 751.7486,
+       "Commercial": 572.8948,
+       "Domestic": 1401.8687,
+       "Industry": 2088.334,
+       "LULUCF": -213.4541,
+       "Public Sector": 184.8628,
+       "Transport": 1683.2676,
+       "Waste": 579.0308
       },
       "gases_kt_co2e": {
-       "CO2": 3994.2966,
-       "CH4": 1563.2991,
-       "N2O": 169.5071
+       "CO2": 4862.5622,
+       "CH4": 1996.2203,
+       "N2O": 189.7706
       }
      }
     },
     "2007": {
-     "total_kt_co2e": 4757.672,
-     "population_thousands": 409.029,
-     "per_capita_t_co2e": 11.6316,
+     "total_kt_co2e": 5875.6199,
+     "population_thousands": 476.974,
+     "per_capita_t_co2e": 12.3185,
      "sectors_kt_co2e": {
-      "Agriculture": 380.9481,
-      "Commercial": 478.9399,
-      "Domestic": 1086.5043,
-      "Industry": 1220.094,
-      "LULUCF": -179.6361,
-      "Public Sector": 151.0923,
-      "Transport": 1473.9478,
-      "Waste": 145.7817
+      "Agriculture": 419.1706,
+      "Commercial": 535.7382,
+      "Domestic": 1263.0733,
+      "Industry": 1876.6431,
+      "LULUCF": -230.3044,
+      "Public Sector": 165.7568,
+      "Transport": 1675.7549,
+      "Waste": 169.7874
      },
      "gases_kt_co2e": {
-      "CO2": 4069.5898,
-      "CH4": 520.1629,
-      "N2O": 167.9194
+      "CO2": 5010.0661,
+      "CH4": 677.2495,
+      "N2O": 188.3042
      },
      "gwp20": {
-      "total_kt_co2e": 5797.3641,
-      "per_capita_t_co2e": 14.1735,
+      "total_kt_co2e": 7229.4081,
+      "per_capita_t_co2e": 15.1568,
       "sectors_kt_co2e": {
-       "Agriculture": 691.8338,
-       "Commercial": 503.4299,
-       "Domestic": 1149.7755,
-       "Industry": 1567.8084,
-       "LULUCF": -169.8215,
-       "Public Sector": 159.1279,
-       "Transport": 1492.2455,
-       "Waste": 402.9646
+       "Agriculture": 766.9676,
+       "Commercial": 563.1673,
+       "Domestic": 1337.0915,
+       "Industry": 2442.4429,
+       "LULUCF": -219.9215,
+       "Public Sector": 174.5563,
+       "Transport": 1696.6311,
+       "Waste": 468.4729
       },
       "gases_kt_co2e": {
-       "CO2": 4069.5898,
-       "CH4": 1560.4886,
-       "N2O": 167.2857
+       "CO2": 5010.0661,
+       "CH4": 2031.7484,
+       "N2O": 187.5936
       }
      }
     },
     "2008": {
-     "total_kt_co2e": 4619.0559,
-     "population_thousands": 412.059,
-     "per_capita_t_co2e": 11.2097,
+     "total_kt_co2e": 5676.0874,
+     "population_thousands": 480.199,
+     "per_capita_t_co2e": 11.8203,
      "sectors_kt_co2e": {
-      "Agriculture": 389.8389,
-      "Commercial": 479.994,
-      "Domestic": 1102.1029,
-      "Industry": 1118.3015,
-      "LULUCF": -189.3881,
-      "Public Sector": 150.5212,
-      "Transport": 1422.8031,
-      "Waste": 144.8824
+      "Agriculture": 427.4295,
+      "Commercial": 535.5359,
+      "Domestic": 1280.9013,
+      "Industry": 1720.3579,
+      "LULUCF": -241.8666,
+      "Public Sector": 164.0953,
+      "Transport": 1620.9761,
+      "Waste": 168.658
      },
      "gases_kt_co2e": {
-      "CO2": 3971.719,
-      "CH4": 483.2133,
-      "N2O": 164.1236
+      "CO2": 4874.5147,
+      "CH4": 620.1976,
+      "N2O": 181.3751
      },
      "gwp20": {
-      "total_kt_co2e": 5584.8631,
-      "per_capita_t_co2e": 13.5536,
+      "total_kt_co2e": 6915.7983,
+      "per_capita_t_co2e": 14.4019,
       "sectors_kt_co2e": {
-       "Agriculture": 690.3409,
-       "Commercial": 504.5456,
-       "Domestic": 1164.1455,
-       "Industry": 1407.5485,
-       "LULUCF": -179.7245,
-       "Public Sector": 158.4007,
-       "Transport": 1438.8108,
-       "Waste": 400.7956
+       "Agriculture": 763.0041,
+       "Commercial": 562.9402,
+       "Domestic": 1353.4588,
+       "Industry": 2190.2761,
+       "LULUCF": -231.6491,
+       "Public Sector": 172.6709,
+       "Transport": 1639.2773,
+       "Waste": 465.82
       },
       "gases_kt_co2e": {
-       "CO2": 3971.719,
-       "CH4": 1449.6399,
-       "N2O": 163.5043
+       "CO2": 4874.5147,
+       "CH4": 1860.5929,
+       "N2O": 180.6907
       }
      }
     },
     "2009": {
-     "total_kt_co2e": 4342.1084,
-     "population_thousands": 414.833,
-     "per_capita_t_co2e": 10.4671,
+     "total_kt_co2e": 5346.0498,
+     "population_thousands": 483.318,
+     "per_capita_t_co2e": 11.0611,
      "sectors_kt_co2e": {
-      "Agriculture": 377.6533,
-      "Commercial": 435.7229,
-      "Domestic": 1011.3224,
-      "Industry": 1078.6252,
-      "LULUCF": -189.3161,
-      "Public Sector": 138.6035,
-      "Transport": 1373.4358,
-      "Waste": 116.0614
+      "Agriculture": 414.7413,
+      "Commercial": 483.9242,
+      "Domestic": 1174.2356,
+      "Industry": 1664.8996,
+      "LULUCF": -242.5791,
+      "Public Sector": 150.115,
+      "Transport": 1562.4964,
+      "Waste": 138.2168
      },
      "gases_kt_co2e": {
-      "CO2": 3714.3678,
-      "CH4": 465.9443,
-      "N2O": 161.7963
+      "CO2": 4553.9685,
+      "CH4": 613.1953,
+      "N2O": 178.886
      },
      "gwp20": {
-      "total_kt_co2e": 5273.3866,
-      "per_capita_t_co2e": 12.7121,
+      "total_kt_co2e": 6571.7652,
+      "per_capita_t_co2e": 13.5972,
       "sectors_kt_co2e": {
-       "Agriculture": 667.2276,
-       "Commercial": 460.249,
-       "Domestic": 1072.1064,
-       "Industry": 1404.4411,
-       "LULUCF": -179.8328,
-       "Public Sector": 146.492,
-       "Transport": 1389.7807,
-       "Waste": 312.9226
+       "Agriculture": 740.528,
+       "Commercial": 511.1608,
+       "Domestic": 1245.2511,
+       "Industry": 2194.6702,
+       "LULUCF": -232.5664,
+       "Public Sector": 158.653,
+       "Transport": 1581.1295,
+       "Waste": 372.939
       },
       "gases_kt_co2e": {
-       "CO2": 3714.3678,
-       "CH4": 1397.833,
-       "N2O": 161.1858
+       "CO2": 4553.9685,
+       "CH4": 1839.5858,
+       "N2O": 178.2109
       }
      }
     },
     "2010": {
-     "total_kt_co2e": 3926.7972,
-     "population_thousands": 418.023,
-     "per_capita_t_co2e": 9.3937,
+     "total_kt_co2e": 4616.4911,
+     "population_thousands": 486.857,
+     "per_capita_t_co2e": 9.4822,
      "sectors_kt_co2e": {
-      "Agriculture": 375.4893,
-      "Commercial": 448.7999,
-      "Domestic": 1087.8773,
-      "Industry": 585.9278,
-      "LULUCF": -190.4748,
-      "Public Sector": 147.0008,
-      "Transport": 1364.1471,
-      "Waste": 108.0298
+      "Agriculture": 412.0579,
+      "Commercial": 498.7186,
+      "Domestic": 1261.7449,
+      "Industry": 846.7845,
+      "LULUCF": -244.2223,
+      "Public Sector": 159.1925,
+      "Transport": 1552.5027,
+      "Waste": 129.7123
      },
      "gases_kt_co2e": {
-      "CO2": 3376.9747,
-      "CH4": 388.5181,
-      "N2O": 161.3042
+      "CO2": 3946.219,
+      "CH4": 492.6257,
+      "N2O": 177.6464
      },
      "gwp20": {
-      "total_kt_co2e": 4703.2244,
-      "per_capita_t_co2e": 11.2511,
+      "total_kt_co2e": 5601.072,
+      "per_capita_t_co2e": 11.5046,
       "sectors_kt_co2e": {
-       "Agriculture": 660.4283,
-       "Commercial": 472.3973,
-       "Domestic": 1150.613,
-       "Industry": 779.9428,
-       "LULUCF": -180.7898,
-       "Public Sector": 155.0238,
-       "Transport": 1378.6641,
-       "Waste": 286.9449
+       "Agriculture": 732.4111,
+       "Commercial": 524.9444,
+       "Domestic": 1335.0099,
+       "Industry": 1160.3781,
+       "LULUCF": -233.9506,
+       "Public Sector": 167.8703,
+       "Transport": 1569.0595,
+       "Waste": 345.3493
       },
       "gases_kt_co2e": {
-       "CO2": 3376.9747,
-       "CH4": 1165.5543,
-       "N2O": 160.6955
+       "CO2": 3946.219,
+       "CH4": 1477.8771,
+       "N2O": 176.976
       }
      }
     },
     "2011": {
-     "total_kt_co2e": 3606.376,
-     "population_thousands": 420.641,
-     "per_capita_t_co2e": 8.5735,
+     "total_kt_co2e": 4202.6369,
+     "population_thousands": 489.656,
+     "per_capita_t_co2e": 8.5828,
      "sectors_kt_co2e": {
-      "Agriculture": 357.987,
-      "Commercial": 417.5011,
-      "Domestic": 960.0464,
-      "Industry": 476.7324,
-      "LULUCF": -196.2502,
-      "Public Sector": 132.3264,
-      "Transport": 1345.9857,
-      "Waste": 112.0472
+      "Agriculture": 392.7897,
+      "Commercial": 464.6697,
+      "Domestic": 1112.3274,
+      "Industry": 673.1586,
+      "LULUCF": -251.3272,
+      "Public Sector": 143.7015,
+      "Transport": 1531.5938,
+      "Waste": 135.7234
      },
      "gases_kt_co2e": {
-      "CO2": 3070.1044,
-      "CH4": 373.3087,
-      "N2O": 162.9631
+      "CO2": 3551.7494,
+      "CH4": 471.5028,
+      "N2O": 179.3847
      },
      "gwp20": {
-      "total_kt_co2e": 4352.3785,
-      "per_capita_t_co2e": 10.347,
+      "total_kt_co2e": 5144.9655,
+      "per_capita_t_co2e": 10.5073,
       "sectors_kt_co2e": {
-       "Agriculture": 630.1334,
-       "Commercial": 440.1829,
-       "Domestic": 1019.0269,
-       "Industry": 649.3965,
-       "LULUCF": -186.4984,
-       "Public Sector": 139.8966,
-       "Transport": 1361.9897,
-       "Waste": 298.2509
+       "Agriculture": 698.793,
+       "Commercial": 489.9233,
+       "Domestic": 1181.1187,
+       "Industry": 951.794,
+       "LULUCF": -240.9595,
+       "Public Sector": 151.904,
+       "Transport": 1549.8427,
+       "Waste": 362.5493
       },
       "gases_kt_co2e": {
-       "CO2": 3070.1044,
-       "CH4": 1119.9261,
-       "N2O": 162.3481
+       "CO2": 3551.7494,
+       "CH4": 1414.5083,
+       "N2O": 178.7078
       }
      }
     },
     "2012": {
-     "total_kt_co2e": 3740.585,
-     "population_thousands": 422.849,
-     "per_capita_t_co2e": 8.8462,
+     "total_kt_co2e": 4348.9194,
+     "population_thousands": 491.958,
+     "per_capita_t_co2e": 8.84,
      "sectors_kt_co2e": {
-      "Agriculture": 367.8961,
-      "Commercial": 451.9132,
-      "Domestic": 1028.4677,
-      "Industry": 488.2821,
-      "LULUCF": -188.4173,
-      "Public Sector": 144.6066,
-      "Transport": 1331.3775,
-      "Waste": 116.4591
+      "Agriculture": 403.0074,
+      "Commercial": 500.1947,
+      "Domestic": 1192.3749,
+      "Industry": 687.9399,
+      "LULUCF": -241.836,
+      "Public Sector": 156.3387,
+      "Transport": 1509.4781,
+      "Waste": 141.4217
      },
      "gases_kt_co2e": {
-      "CO2": 3200.7191,
-      "CH4": 376.8216,
-      "N2O": 163.0443
+      "CO2": 3692.4082,
+      "CH4": 477.1759,
+      "N2O": 179.3353
      },
      "gwp20": {
-      "total_kt_co2e": 4493.6129,
-      "per_capita_t_co2e": 10.627,
+      "total_kt_co2e": 5302.5943,
+      "per_capita_t_co2e": 10.7786,
       "sectors_kt_co2e": {
-       "Agriculture": 634.3407,
-       "Commercial": 473.6869,
-       "Domestic": 1090.4399,
-       "Industry": 664.4532,
-       "LULUCF": -178.7295,
-       "Public Sector": 152.6802,
-       "Transport": 1345.0591,
-       "Waste": 311.6824
+       "Agriculture": 702.6136,
+       "Commercial": 524.3204,
+       "Domestic": 1264.7464,
+       "Industry": 972.4765,
+       "LULUCF": -231.5309,
+       "Public Sector": 165.025,
+       "Transport": 1525.0276,
+       "Waste": 379.9157
       },
       "gases_kt_co2e": {
-       "CO2": 3200.7191,
-       "CH4": 1130.4647,
-       "N2O": 162.4291
+       "CO2": 3692.4082,
+       "CH4": 1431.5276,
+       "N2O": 178.6585
       }
      }
     },
     "2013": {
-     "total_kt_co2e": 3647.4823,
-     "population_thousands": 426.06,
-     "per_capita_t_co2e": 8.561,
+     "total_kt_co2e": 4240.5026,
+     "population_thousands": 495.298,
+     "per_capita_t_co2e": 8.5615,
      "sectors_kt_co2e": {
-      "Agriculture": 365.7131,
-      "Commercial": 424.6098,
-      "Domestic": 1003.8236,
-      "Industry": 486.9099,
-      "LULUCF": -199.2359,
-      "Public Sector": 141.1794,
-      "Transport": 1322.5853,
-      "Waste": 101.8971
+      "Agriculture": 398.6638,
+      "Commercial": 472.0687,
+      "Domestic": 1162.9248,
+      "Industry": 688.6826,
+      "LULUCF": -255.2024,
+      "Public Sector": 153.2312,
+      "Transport": 1497.6611,
+      "Waste": 122.4728
      },
      "gases_kt_co2e": {
-      "CO2": 3127.2151,
-      "CH4": 355.1548,
-      "N2O": 165.1124
+      "CO2": 3610.4555,
+      "CH4": 448.9909,
+      "N2O": 181.0562
      },
      "gwp20": {
-      "total_kt_co2e": 4357.1689,
-      "per_capita_t_co2e": 10.2267,
+      "total_kt_co2e": 5137.801,
+      "per_capita_t_co2e": 10.3731,
       "sectors_kt_co2e": {
-       "Agriculture": 631.2761,
-       "Commercial": 442.0653,
-       "Domestic": 1059.1197,
-       "Industry": 663.2998,
-       "LULUCF": -189.8588,
-       "Public Sector": 148.2913,
-       "Transport": 1335.8894,
-       "Waste": 267.0861
+       "Agriculture": 693.9914,
+       "Commercial": 491.534,
+       "Domestic": 1227.4697,
+       "Industry": 974.3377,
+       "LULUCF": -245.2745,
+       "Public Sector": 160.9184,
+       "Transport": 1512.7649,
+       "Waste": 322.0594
       },
       "gases_kt_co2e": {
-       "CO2": 3127.2151,
-       "CH4": 1065.4644,
-       "N2O": 164.4893
+       "CO2": 3610.4555,
+       "CH4": 1346.9726,
+       "N2O": 180.3729
       }
      }
     },
     "2014": {
-     "total_kt_co2e": 3257.8235,
-     "population_thousands": 429.349,
-     "per_capita_t_co2e": 7.5878,
+     "total_kt_co2e": 3718.2591,
+     "population_thousands": 498.788,
+     "per_capita_t_co2e": 7.4546,
      "sectors_kt_co2e": {
-      "Agriculture": 343.8943,
-      "Commercial": 365.2754,
-      "Domestic": 864.3873,
-      "Industry": 293.1521,
-      "LULUCF": -198.1005,
-      "Public Sector": 120.5706,
-      "Transport": 1358.1856,
-      "Waste": 110.4587
+      "Agriculture": 375.678,
+      "Commercial": 407.2606,
+      "Domestic": 1000.748,
+      "Industry": 383.5691,
+      "LULUCF": -253.7195,
+      "Public Sector": 131.2199,
+      "Transport": 1541.5772,
+      "Waste": 131.9258
      },
      "gases_kt_co2e": {
-      "CO2": 2815.4999,
-      "CH4": 281.3905,
-      "N2O": 160.9331
+      "CO2": 3218.1969,
+      "CH4": 324.3209,
+      "N2O": 175.7415
      },
      "gwp20": {
-      "total_kt_co2e": 3819.9971,
-      "per_capita_t_co2e": 8.8972,
+      "total_kt_co2e": 4366.2378,
+      "per_capita_t_co2e": 8.7537,
       "sectors_kt_co2e": {
-       "Agriculture": 611.1581,
-       "Commercial": 382.6413,
-       "Domestic": 916.681,
-       "Industry": 308.0,
-       "LULUCF": -188.4841,
-       "Public Sector": 127.2669,
-       "Transport": 1371.2192,
-       "Waste": 291.5147
+       "Agriculture": 673.1182,
+       "Commercial": 426.6601,
+       "Domestic": 1061.7392,
+       "Industry": 404.2971,
+       "LULUCF": -243.4712,
+       "Public Sector": 138.4825,
+       "Transport": 1556.405,
+       "Waste": 349.0069
       },
       "gases_kt_co2e": {
-       "CO2": 2815.4999,
-       "CH4": 844.1714,
-       "N2O": 160.3258
+       "CO2": 3218.1969,
+       "CH4": 972.9626,
+       "N2O": 175.0783
       }
      }
     },
     "2015": {
-     "total_kt_co2e": 3145.503,
-     "population_thousands": 432.97,
-     "per_capita_t_co2e": 7.265,
+     "total_kt_co2e": 3574.3138,
+     "population_thousands": 502.384,
+     "per_capita_t_co2e": 7.1147,
      "sectors_kt_co2e": {
-      "Agriculture": 358.3443,
-      "Commercial": 310.7107,
-      "Domestic": 828.4524,
-      "Industry": 241.6643,
-      "LULUCF": -206.7679,
-      "Public Sector": 105.9409,
-      "Transport": 1378.2997,
-      "Waste": 128.8586
+      "Agriculture": 390.9788,
+      "Commercial": 348.3725,
+      "Domestic": 958.6691,
+      "Industry": 308.3462,
+      "LULUCF": -264.1856,
+      "Public Sector": 115.4742,
+      "Transport": 1563.9971,
+      "Waste": 152.6615
      },
      "gases_kt_co2e": {
-      "CO2": 2693.3223,
-      "CH4": 291.0983,
-      "N2O": 161.0823
+      "CO2": 3064.0401,
+      "CH4": 334.5897,
+      "N2O": 175.684
      },
      "gwp20": {
-      "total_kt_co2e": 3727.0915,
-      "per_capita_t_co2e": 8.6082,
+      "total_kt_co2e": 4242.8301,
+      "per_capita_t_co2e": 8.4454,
       "sectors_kt_co2e": {
-       "Agriculture": 617.7742,
-       "Commercial": 326.288,
-       "Domestic": 879.7782,
-       "Industry": 251.0846,
-       "LULUCF": -197.3802,
-       "Public Sector": 111.9315,
-       "Transport": 1391.0928,
-       "Waste": 346.5224
+       "Agriculture": 680.754,
+       "Commercial": 365.854,
+       "Domestic": 1018.4935,
+       "Industry": 320.4717,
+       "LULUCF": -254.2237,
+       "Public Sector": 121.9894,
+       "Transport": 1578.548,
+       "Waste": 410.9432
       },
       "gases_kt_co2e": {
-       "CO2": 2693.3223,
-       "CH4": 873.2948,
-       "N2O": 160.4744
+       "CO2": 3064.0401,
+       "CH4": 1003.769,
+       "N2O": 175.021
       }
      }
     },
     "2016": {
-     "total_kt_co2e": 3045.5964,
-     "population_thousands": 436.1,
-     "per_capita_t_co2e": 6.9837,
+     "total_kt_co2e": 3454.6695,
+     "population_thousands": 505.531,
+     "per_capita_t_co2e": 6.8337,
      "sectors_kt_co2e": {
-      "Agriculture": 340.712,
-      "Commercial": 256.8793,
-      "Domestic": 788.8537,
-      "Industry": 226.0826,
-      "LULUCF": -196.8668,
-      "Public Sector": 87.6989,
-      "Transport": 1426.9482,
-      "Waste": 115.2885
+      "Agriculture": 371.9789,
+      "Commercial": 285.8216,
+      "Domestic": 912.3905,
+      "Industry": 289.0204,
+      "LULUCF": -252.874,
+      "Public Sector": 95.4956,
+      "Transport": 1619.007,
+      "Waste": 133.8295
      },
      "gases_kt_co2e": {
-      "CO2": 2622.0167,
-      "CH4": 268.4964,
-      "N2O": 155.0833
+      "CO2": 2978.4926,
+      "CH4": 305.6506,
+      "N2O": 170.5264
      },
      "gwp20": {
-      "total_kt_co2e": 3582.0039,
-      "per_capita_t_co2e": 8.2137,
+      "total_kt_co2e": 4065.3271,
+      "per_capita_t_co2e": 8.0417,
       "sectors_kt_co2e": {
-       "Agriculture": 590.2282,
-       "Commercial": 269.9358,
-       "Domestic": 835.7511,
-       "Industry": 235.1832,
-       "LULUCF": -187.0579,
-       "Public Sector": 92.3671,
-       "Transport": 1439.9035,
-       "Waste": 305.6929
+       "Agriculture": 650.7666,
+       "Commercial": 300.3411,
+       "Domestic": 966.9971,
+       "Industry": 301.0358,
+       "LULUCF": -242.3946,
+       "Public Sector": 100.5736,
+       "Transport": 1633.7386,
+       "Waste": 354.2689
       },
       "gases_kt_co2e": {
-       "CO2": 2622.0167,
-       "CH4": 805.4892,
-       "N2O": 154.498
+       "CO2": 2978.4926,
+       "CH4": 916.9517,
+       "N2O": 169.8829
       }
      }
     },
     "2017": {
-     "total_kt_co2e": 2966.7813,
-     "population_thousands": 438.352,
-     "per_capita_t_co2e": 6.768,
+     "total_kt_co2e": 3367.8968,
+     "population_thousands": 507.69,
+     "per_capita_t_co2e": 6.6338,
      "sectors_kt_co2e": {
-      "Agriculture": 345.7149,
-      "Commercial": 210.3018,
-      "Domestic": 741.9794,
-      "Industry": 235.4378,
-      "LULUCF": -204.9404,
-      "Public Sector": 83.1019,
-      "Transport": 1442.4096,
-      "Waste": 112.7763
+      "Agriculture": 376.8648,
+      "Commercial": 234.1258,
+      "Domestic": 857.9718,
+      "Industry": 302.3631,
+      "LULUCF": -262.9004,
+      "Public Sector": 90.8423,
+      "Transport": 1635.0754,
+      "Waste": 133.554
      },
      "gases_kt_co2e": {
-      "CO2": 2543.3003,
-      "CH4": 264.0959,
-      "N2O": 159.3853
+      "CO2": 2889.9165,
+      "CH4": 303.2897,
+      "N2O": 174.6906
      },
      "gwp20": {
-      "total_kt_co2e": 3494.3716,
-      "per_capita_t_co2e": 7.9716,
+      "total_kt_co2e": 3973.817,
+      "per_capita_t_co2e": 7.8272,
       "sectors_kt_co2e": {
-       "Agriculture": 596.1731,
-       "Commercial": 221.646,
-       "Domestic": 786.1078,
-       "Industry": 244.7624,
-       "LULUCF": -195.6097,
-       "Public Sector": 87.5896,
-       "Transport": 1456.5591,
-       "Waste": 297.1433
+       "Agriculture": 656.8999,
+       "Commercial": 246.7511,
+       "Domestic": 909.3087,
+       "Industry": 314.6859,
+       "LULUCF": -252.9951,
+       "Public Sector": 95.7507,
+       "Transport": 1651.1449,
+       "Waste": 352.2709
       },
       "gases_kt_co2e": {
-       "CO2": 2543.3003,
-       "CH4": 792.2876,
-       "N2O": 158.7838
+       "CO2": 2889.9165,
+       "CH4": 909.8692,
+       "N2O": 174.0314
       }
      }
     },
     "2018": {
-     "total_kt_co2e": 2930.4792,
-     "population_thousands": 440.468,
-     "per_capita_t_co2e": 6.6531,
+     "total_kt_co2e": 3327.138,
+     "population_thousands": 509.77,
+     "per_capita_t_co2e": 6.5267,
      "sectors_kt_co2e": {
-      "Agriculture": 316.6376,
-      "Commercial": 259.6586,
-      "Domestic": 731.285,
-      "Industry": 215.8162,
-      "LULUCF": -203.939,
-      "Public Sector": 82.9998,
-      "Transport": 1421.3912,
-      "Waste": 106.6298
+      "Agriculture": 346.7712,
+      "Commercial": 287.7403,
+      "Domestic": 844.9105,
+      "Industry": 280.7102,
+      "LULUCF": -261.5118,
+      "Public Sector": 90.05,
+      "Transport": 1610.9145,
+      "Waste": 127.5531
      },
      "gases_kt_co2e": {
-      "CO2": 2516.8842,
-      "CH4": 257.9316,
-      "N2O": 155.6633
+      "CO2": 2858.4726,
+      "CH4": 297.8316,
+      "N2O": 170.8336
      },
      "gwp20": {
-      "total_kt_co2e": 3445.7548,
-      "per_capita_t_co2e": 7.8229,
+      "total_kt_co2e": 3922.1564,
+      "per_capita_t_co2e": 7.694,
       "sectors_kt_co2e": {
-       "Agriculture": 563.7082,
-       "Commercial": 273.4427,
-       "Domestic": 775.4043,
-       "Industry": 224.3916,
-       "LULUCF": -194.4272,
-       "Public Sector": 87.2491,
-       "Transport": 1436.6931,
-       "Waste": 279.293
+       "Agriculture": 624.211,
+       "Commercial": 302.9919,
+       "Domestic": 896.2256,
+       "Industry": 292.16,
+       "LULUCF": -251.384,
+       "Public Sector": 94.6579,
+       "Transport": 1628.2825,
+       "Waste": 335.0115
       },
       "gases_kt_co2e": {
-       "CO2": 2516.8842,
-       "CH4": 773.7947,
-       "N2O": 155.0759
+       "CO2": 2858.4726,
+       "CH4": 893.4947,
+       "N2O": 170.189
       }
      }
     },
     "2019": {
-     "total_kt_co2e": 2774.8703,
-     "population_thousands": 443.014,
-     "per_capita_t_co2e": 6.2636,
+     "total_kt_co2e": 3140.1215,
+     "population_thousands": 512.155,
+     "per_capita_t_co2e": 6.1312,
      "sectors_kt_co2e": {
-      "Agriculture": 324.3413,
-      "Commercial": 216.1875,
-      "Domestic": 697.5143,
-      "Industry": 211.625,
-      "LULUCF": -206.3927,
-      "Public Sector": 70.9131,
-      "Transport": 1374.0978,
-      "Waste": 86.584
+      "Agriculture": 354.5544,
+      "Commercial": 239.8768,
+      "Domestic": 805.3854,
+      "Industry": 274.096,
+      "LULUCF": -264.4723,
+      "Public Sector": 77.6687,
+      "Transport": 1554.3022,
+      "Waste": 98.7103
      },
      "gases_kt_co2e": {
-      "CO2": 2378.8665,
-      "CH4": 234.0127,
-      "N2O": 161.9911
+      "CO2": 2698.3343,
+      "CH4": 264.4412,
+      "N2O": 177.3461
      },
      "gwp20": {
-      "total_kt_co2e": 3242.2845,
-      "per_capita_t_co2e": 7.3187,
+      "total_kt_co2e": 3668.3345,
+      "per_capita_t_co2e": 7.1625,
       "sectors_kt_co2e": {
-       "Agriculture": 567.9526,
-       "Commercial": 228.8481,
-       "Domestic": 741.3971,
-       "Industry": 220.1154,
-       "LULUCF": -197.0287,
-       "Public Sector": 74.7347,
-       "Transport": 1388.0423,
-       "Waste": 218.223
+       "Agriculture": 627.8423,
+       "Commercial": 253.9144,
+       "Domestic": 856.3734,
+       "Industry": 285.2394,
+       "LULUCF": -254.513,
+       "Public Sector": 81.856,
+       "Transport": 1570.0943,
+       "Waste": 247.5277
       },
       "gases_kt_co2e": {
-       "CO2": 2378.8665,
-       "CH4": 702.0382,
-       "N2O": 161.3798
+       "CO2": 2698.3343,
+       "CH4": 793.3235,
+       "N2O": 176.6768
       }
      }
     },
     "2020": {
-     "total_kt_co2e": 2456.8577,
-     "population_thousands": 445.973,
-     "per_capita_t_co2e": 5.509,
+     "total_kt_co2e": 2786.8924,
+     "population_thousands": 514.656,
+     "per_capita_t_co2e": 5.4151,
      "sectors_kt_co2e": {
-      "Agriculture": 311.5356,
-      "Commercial": 181.5774,
-      "Domestic": 694.2601,
-      "Industry": 199.5452,
-      "LULUCF": -209.4881,
-      "Public Sector": 69.5402,
-      "Transport": 1134.6201,
-      "Waste": 75.2672
+      "Agriculture": 340.5087,
+      "Commercial": 202.6515,
+      "Domestic": 800.9677,
+      "Industry": 259.8099,
+      "LULUCF": -268.6539,
+      "Public Sector": 76.0558,
+      "Transport": 1287.1786,
+      "Waste": 88.3741
      },
      "gases_kt_co2e": {
-      "CO2": 2091.1828,
-      "CH4": 214.671,
-      "N2O": 151.0039
+      "CO2": 2376.3352,
+      "CH4": 244.7897,
+      "N2O": 165.7674
      },
      "gwp20": {
-      "total_kt_co2e": 2885.6299,
-      "per_capita_t_co2e": 6.4704,
+      "total_kt_co2e": 3275.8461,
+      "per_capita_t_co2e": 6.3651,
       "sectors_kt_co2e": {
-       "Agriculture": 546.04,
-       "Commercial": 192.0354,
-       "Domestic": 737.6759,
-       "Industry": 206.9757,
-       "LULUCF": -200.5264,
-       "Public Sector": 73.1498,
-       "Transport": 1145.8831,
-       "Waste": 184.3964
+       "Agriculture": 603.45,
+       "Commercial": 214.301,
+       "Domestic": 851.3396,
+       "Industry": 269.3744,
+       "LULUCF": -259.1812,
+       "Public Sector": 80.0066,
+       "Transport": 1299.9661,
+       "Waste": 216.5896
       },
       "gases_kt_co2e": {
-       "CO2": 2091.1828,
-       "CH4": 644.0131,
-       "N2O": 150.4341
+       "CO2": 2376.3352,
+       "CH4": 734.3692,
+       "N2O": 165.1419
       }
      }
     },
     "2021": {
-     "total_kt_co2e": 2579.5375,
-     "population_thousands": 452.326,
-     "per_capita_t_co2e": 5.7028,
+     "total_kt_co2e": 2922.4494,
+     "population_thousands": 521.118,
+     "per_capita_t_co2e": 5.608,
      "sectors_kt_co2e": {
-      "Agriculture": 314.2629,
-      "Commercial": 207.1657,
-      "Domestic": 701.2973,
-      "Industry": 209.9641,
-      "LULUCF": -200.9692,
-      "Public Sector": 75.9517,
-      "Transport": 1196.1759,
-      "Waste": 75.6891
+      "Agriculture": 343.0884,
+      "Commercial": 231.2386,
+      "Domestic": 808.3344,
+      "Industry": 271.6993,
+      "LULUCF": -258.2788,
+      "Public Sector": 83.1546,
+      "Transport": 1355.5663,
+      "Waste": 87.6466
      },
      "gases_kt_co2e": {
-      "CO2": 2212.8282,
-      "CH4": 210.684,
-      "N2O": 156.0252
+      "CO2": 2512.5208,
+      "CH4": 239.2526,
+      "N2O": 170.676
      },
      "gwp20": {
-      "total_kt_co2e": 3000.3168,
-      "per_capita_t_co2e": 6.6331,
+      "total_kt_co2e": 3400.3105,
+      "per_capita_t_co2e": 6.525,
       "sectors_kt_co2e": {
-       "Agriculture": 543.9895,
-       "Commercial": 218.3038,
-       "Domestic": 742.5483,
-       "Industry": 217.1741,
-       "LULUCF": -191.5768,
-       "Public Sector": 79.6083,
-       "Transport": 1205.7458,
-       "Waste": 184.5238
+       "Agriculture": 601.1402,
+       "Commercial": 243.6578,
+       "Domestic": 856.1414,
+       "Industry": 280.9293,
+       "LULUCF": -248.28,
+       "Public Sector": 87.1624,
+       "Transport": 1366.422,
+       "Waste": 213.1374
       },
       "gases_kt_co2e": {
-       "CO2": 2212.8282,
-       "CH4": 632.052,
-       "N2O": 155.4364
+       "CO2": 2512.5208,
+       "CH4": 717.7579,
+       "N2O": 170.0319
       }
      }
     },
     "2022": {
-     "total_kt_co2e": 2422.4307,
-     "population_thousands": 457.349,
-     "per_capita_t_co2e": 5.2967,
+     "total_kt_co2e": 2734.267,
+     "population_thousands": 526.032,
+     "per_capita_t_co2e": 5.1979,
      "sectors_kt_co2e": {
-      "Agriculture": 289.7187,
-      "Commercial": 206.2709,
-      "Domestic": 601.3062,
-      "Industry": 177.9797,
-      "LULUCF": -194.3953,
-      "Public Sector": 69.0225,
-      "Transport": 1199.9905,
-      "Waste": 72.5375
+      "Agriculture": 315.8996,
+      "Commercial": 237.1166,
+      "Domestic": 692.843,
+      "Industry": 223.5647,
+      "LULUCF": -250.1612,
+      "Public Sector": 75.4978,
+      "Transport": 1356.8781,
+      "Waste": 82.6284
      },
      "gases_kt_co2e": {
-      "CO2": 2073.8866,
-      "CH4": 201.1997,
-      "N2O": 147.3445
+      "CO2": 2346.4256,
+      "CH4": 226.8169,
+      "N2O": 161.0244
      },
      "gwp20": {
-      "total_kt_co2e": 2824.274,
-      "per_capita_t_co2e": 6.1753,
+      "total_kt_co2e": 3187.2932,
+      "per_capita_t_co2e": 6.0591,
       "sectors_kt_co2e": {
-       "Agriculture": 513.9727,
-       "Commercial": 217.4924,
-       "Domestic": 638.5805,
-       "Industry": 184.1757,
-       "LULUCF": -184.7471,
-       "Public Sector": 72.4789,
-       "Transport": 1208.3407,
-       "Waste": 173.9802
+       "Agriculture": 567.4605,
+       "Commercial": 250.0242,
+       "Domestic": 736.0102,
+       "Industry": 231.1017,
+       "LULUCF": -239.8523,
+       "Public Sector": 79.2847,
+       "Transport": 1366.3278,
+       "Waste": 196.9364
       },
       "gases_kt_co2e": {
-       "CO2": 2073.8866,
-       "CH4": 603.599,
-       "N2O": 146.7885
+       "CO2": 2346.4256,
+       "CH4": 680.4508,
+       "N2O": 160.4167
       }
      }
     },
     "2023": {
-     "total_kt_co2e": 2334.3391,
-     "population_thousands": 462.315,
-     "per_capita_t_co2e": 5.0492,
+     "total_kt_co2e": 2633.1593,
+     "population_thousands": 530.914,
+     "per_capita_t_co2e": 4.9597,
      "sectors_kt_co2e": {
-      "Agriculture": 292.6314,
-      "Commercial": 176.7553,
-      "Domestic": 562.51,
-      "Industry": 171.478,
-      "LULUCF": -203.9617,
-      "Public Sector": 61.1007,
-      "Transport": 1184.3773,
-      "Waste": 89.4481
+      "Agriculture": 317.7014,
+      "Commercial": 203.1372,
+      "Domestic": 647.4276,
+      "Industry": 219.3689,
+      "LULUCF": -261.4177,
+      "Public Sector": 67.1093,
+      "Transport": 1338.7633,
+      "Waste": 101.0693
      },
      "gases_kt_co2e": {
-      "CO2": 1982.1298,
-      "CH4": 207.7494,
-      "N2O": 144.4599
+      "CO2": 2242.8418,
+      "CH4": 232.7147,
+      "N2O": 157.6028
      },
      "gwp20": {
-      "total_kt_co2e": 2749.2929,
-      "per_capita_t_co2e": 5.9468,
+      "total_kt_co2e": 3097.9941,
+      "per_capita_t_co2e": 5.8352,
       "sectors_kt_co2e": {
-       "Agriculture": 502.9772,
-       "Commercial": 186.6042,
-       "Domestic": 596.9358,
-       "Industry": 177.4883,
-       "LULUCF": -194.9477,
-       "Public Sector": 64.1799,
-       "Transport": 1192.5585,
-       "Waste": 223.4967
+       "Agriculture": 552.1121,
+       "Commercial": 214.4611,
+       "Domestic": 687.2757,
+       "Industry": 226.6391,
+       "LULUCF": -251.8806,
+       "Public Sector": 70.4962,
+       "Transport": 1348.0155,
+       "Waste": 250.875
       },
       "gases_kt_co2e": {
-       "CO2": 1982.1298,
-       "CH4": 623.2483,
-       "N2O": 143.9148
+       "CO2": 2242.8418,
+       "CH4": 698.1442,
+       "N2O": 157.008
       }
      }
     },
     "2024": {
-     "total_kt_co2e": 2310.9413,
-     "population_thousands": 466.491,
-     "per_capita_t_co2e": 4.9539,
+     "total_kt_co2e": 2596.6679,
+     "population_thousands": 535.243,
+     "per_capita_t_co2e": 4.8514,
      "sectors_kt_co2e": {
-      "Agriculture": 294.0497,
-      "Commercial": 163.6463,
-      "Domestic": 574.0383,
-      "Industry": 147.3318,
-      "LULUCF": -201.1675,
-      "Public Sector": 60.9782,
-      "Transport": 1192.1672,
-      "Waste": 79.8973
+      "Agriculture": 318.4363,
+      "Commercial": 185.8058,
+      "Domestic": 659.4785,
+      "Industry": 186.3134,
+      "LULUCF": -257.8613,
+      "Public Sector": 66.614,
+      "Transport": 1347.4381,
+      "Waste": 90.4431
      },
      "gases_kt_co2e": {
-      "CO2": 1972.8878,
-      "CH4": 196.727,
-      "N2O": 141.3265
+      "CO2": 2222.5874,
+      "CH4": 219.8144,
+      "N2O": 154.2662
      },
      "gwp20": {
-      "total_kt_co2e": 2703.8621,
-      "per_capita_t_co2e": 5.7962,
+      "total_kt_co2e": 3035.7145,
+      "per_capita_t_co2e": 5.6717,
       "sectors_kt_co2e": {
-       "Agriculture": 501.5549,
-       "Commercial": 173.3177,
-       "Domestic": 609.0783,
-       "Industry": 153.5933,
-       "LULUCF": -192.159,
-       "Public Sector": 64.035,
-       "Transport": 1200.3038,
-       "Waste": 194.1381
+       "Agriculture": 548.6726,
+       "Commercial": 196.8098,
+       "Domestic": 699.994,
+       "Industry": 193.8362,
+       "LULUCF": -248.3351,
+       "Public Sector": 69.9651,
+       "Transport": 1356.6198,
+       "Waste": 218.1521
       },
       "gases_kt_co2e": {
-       "CO2": 1972.8878,
-       "CH4": 590.1809,
-       "N2O": 140.7932
+       "CO2": 2222.5874,
+       "CH4": 659.4431,
+       "N2O": 153.684
       }
      }
     }
@@ -3509,787 +3509,786 @@ window.MHE_DATA = {
    "las": [
     "Eastleigh",
     "Southampton",
-    "New Forest",
     "Test Valley"
    ],
    "years": {
     "2005": {
-     "total_kt_co2e": 3873.8873,
-     "population_thousands": 424.687,
-     "per_capita_t_co2e": 9.1218,
+     "total_kt_co2e": 2741.1401,
+     "population_thousands": 357.376,
+     "per_capita_t_co2e": 7.6702,
      "sectors_kt_co2e": {
-      "Agriculture": 73.2537,
-      "Commercial": 552.9139,
-      "Domestic": 1014.7543,
-      "Industry": 911.8914,
-      "LULUCF": -42.8301,
-      "Public Sector": 208.7258,
-      "Transport": 953.3287,
-      "Waste": 201.8496
+      "Agriculture": 31.234,
+      "Commercial": 486.2177,
+      "Domestic": 828.0148,
+      "Industry": 277.2844,
+      "LULUCF": 5.0936,
+      "Public Sector": 189.6731,
+      "Transport": 751.7141,
+      "Waste": 171.9084
      },
      "gases_kt_co2e": {
-      "CO2": 3426.9228,
-      "CH4": 379.7794,
-      "N2O": 67.1852
+      "CO2": 2469.3844,
+      "CH4": 225.6298,
+      "N2O": 46.1257
      },
      "gwp20": {
-      "total_kt_co2e": 4633.1927,
-      "per_capita_t_co2e": 10.9097,
+      "total_kt_co2e": 3192.2254,
+      "per_capita_t_co2e": 8.9324,
       "sectors_kt_co2e": {
-       "Agriculture": 139.8143,
-       "Commercial": 585.9133,
-       "Domestic": 1081.8905,
-       "Industry": 1119.4612,
-       "LULUCF": -40.1646,
-       "Public Sector": 221.1151,
-       "Transport": 966.7723,
-       "Waste": 558.3906
+       "Agriculture": 58.4304,
+       "Commercial": 515.2549,
+       "Domestic": 882.9161,
+       "Industry": 290.0857,
+       "LULUCF": 7.2156,
+       "Public Sector": 200.9532,
+       "Transport": 762.3111,
+       "Waste": 475.0584
       },
       "gases_kt_co2e": {
-       "CO2": 3426.9228,
-       "CH4": 1139.3383,
-       "N2O": 66.9317
+       "CO2": 2469.3844,
+       "CH4": 676.8894,
+       "N2O": 45.9516
       }
      }
     },
     "2006": {
-     "total_kt_co2e": 3736.9551,
-     "population_thousands": 426.487,
-     "per_capita_t_co2e": 8.7622,
+     "total_kt_co2e": 2704.0423,
+     "population_thousands": 358.847,
+     "per_capita_t_co2e": 7.5354,
      "sectors_kt_co2e": {
-      "Agriculture": 69.1491,
-      "Commercial": 544.6278,
-      "Domestic": 1002.8492,
-      "Industry": 821.7433,
-      "LULUCF": -45.1401,
-      "Public Sector": 189.7108,
-      "Transport": 954.9486,
-      "Waste": 199.0664
+      "Agriculture": 30.3281,
+      "Commercial": 487.0371,
+      "Domestic": 817.9181,
+      "Industry": 267.2657,
+      "LULUCF": 4.5283,
+      "Public Sector": 174.8426,
+      "Transport": 752.4758,
+      "Waste": 169.6466
      },
      "gases_kt_co2e": {
-      "CO2": 3308.3571,
-      "CH4": 362.0081,
-      "N2O": 66.5899
+      "CO2": 2440.0915,
+      "CH4": 217.701,
+      "N2O": 46.2496
      },
      "gwp20": {
-      "total_kt_co2e": 4460.7199,
-      "per_capita_t_co2e": 10.4592,
+      "total_kt_co2e": 3139.2696,
+      "per_capita_t_co2e": 8.7482,
       "sectors_kt_co2e": {
-       "Agriculture": 131.9249,
-       "Commercial": 573.9144,
-       "Domestic": 1065.7882,
-       "Industry": 1014.135,
-       "LULUCF": -42.4888,
-       "Public Sector": 200.2755,
-       "Transport": 967.419,
-       "Waste": 549.7517
+       "Agriculture": 56.3114,
+       "Commercial": 513.2258,
+       "Domestic": 869.3377,
+       "Industry": 278.8268,
+       "LULUCF": 6.6423,
+       "Public Sector": 184.6101,
+       "Transport": 762.2901,
+       "Waste": 468.0254
       },
       "gases_kt_co2e": {
-       "CO2": 3308.3571,
-       "CH4": 1086.0243,
-       "N2O": 66.3386
+       "CO2": 2440.0915,
+       "CH4": 653.1031,
+       "N2O": 46.0751
       }
      }
     },
     "2007": {
-     "total_kt_co2e": 3708.6987,
-     "population_thousands": 428.578,
-     "per_capita_t_co2e": 8.6535,
+     "total_kt_co2e": 2590.7511,
+     "population_thousands": 360.633,
+     "per_capita_t_co2e": 7.1839,
      "sectors_kt_co2e": {
-      "Agriculture": 69.1747,
-      "Commercial": 511.1615,
-      "Domestic": 960.5215,
-      "Industry": 916.3789,
-      "LULUCF": -46.763,
-      "Public Sector": 178.0176,
-      "Transport": 937.5355,
-      "Waste": 182.672
+      "Agriculture": 30.9522,
+      "Commercial": 454.3632,
+      "Domestic": 783.9526,
+      "Industry": 259.8298,
+      "LULUCF": 3.9053,
+      "Public Sector": 163.3532,
+      "Transport": 735.7285,
+      "Waste": 158.6663
      },
      "gases_kt_co2e": {
-      "CO2": 3282.3368,
-      "CH4": 360.9041,
-      "N2O": 65.4579
+      "CO2": 2341.8605,
+      "CH4": 203.8174,
+      "N2O": 45.0731
      },
      "gwp20": {
-      "total_kt_co2e": 4430.2599,
-      "per_capita_t_co2e": 10.3371,
+      "total_kt_co2e": 2998.2159,
+      "per_capita_t_co2e": 8.3138,
       "sectors_kt_co2e": {
-       "Agriculture": 134.3693,
-       "Commercial": 537.5156,
-       "Domestic": 1019.0562,
-       "Industry": 1145.0645,
-       "LULUCF": -44.0768,
-       "Public Sector": 187.6517,
-       "Transport": 949.5861,
-       "Waste": 501.0933
+       "Agriculture": 59.2356,
+       "Commercial": 477.7783,
+       "Domestic": 831.7402,
+       "Industry": 270.43,
+       "LULUCF": 6.0231,
+       "Public Sector": 172.2233,
+       "Transport": 745.2004,
+       "Waste": 435.585
       },
       "gases_kt_co2e": {
-       "CO2": 3282.3368,
-       "CH4": 1082.7122,
-       "N2O": 65.2109
+       "CO2": 2341.8605,
+       "CH4": 611.4523,
+       "N2O": 44.903
       }
      }
     },
     "2008": {
-     "total_kt_co2e": 3610.58,
-     "population_thousands": 430.788,
-     "per_capita_t_co2e": 8.3813,
+     "total_kt_co2e": 2553.5485,
+     "population_thousands": 362.648,
+     "per_capita_t_co2e": 7.0414,
      "sectors_kt_co2e": {
-      "Agriculture": 68.914,
-      "Commercial": 516.8772,
-      "Domestic": 970.7847,
-      "Industry": 843.0284,
-      "LULUCF": -49.3429,
-      "Public Sector": 175.0926,
-      "Transport": 883.835,
-      "Waste": 201.391
+      "Agriculture": 31.3234,
+      "Commercial": 461.3353,
+      "Domestic": 791.9864,
+      "Industry": 240.972,
+      "LULUCF": 3.1356,
+      "Public Sector": 161.5185,
+      "Transport": 685.662,
+      "Waste": 177.6153
      },
      "gases_kt_co2e": {
-      "CO2": 3191.3612,
-      "CH4": 358.7729,
-      "N2O": 60.446
+      "CO2": 2288.5654,
+      "CH4": 221.7885,
+      "N2O": 43.1945
      },
      "gwp20": {
-      "total_kt_co2e": 4327.8976,
-      "per_capita_t_co2e": 10.0465,
+      "total_kt_co2e": 2996.9624,
+      "per_capita_t_co2e": 8.2641,
       "sectors_kt_co2e": {
-       "Agriculture": 131.2946,
-       "Commercial": 543.5131,
-       "Domestic": 1028.0446,
-       "Industry": 1034.0231,
-       "LULUCF": -46.684,
-       "Public Sector": 184.3593,
-       "Transport": 894.1874,
-       "Waste": 559.1595
+       "Agriculture": 58.6314,
+       "Commercial": 485.1185,
+       "Domestic": 838.7313,
+       "Industry": 251.2955,
+       "LULUCF": 5.2406,
+       "Public Sector": 170.0891,
+       "Transport": 693.7209,
+       "Waste": 494.1351
       },
       "gases_kt_co2e": {
-       "CO2": 3191.3612,
-       "CH4": 1076.3186,
-       "N2O": 60.2179
+       "CO2": 2288.5654,
+       "CH4": 665.3656,
+       "N2O": 43.0315
       }
      }
     },
     "2009": {
-     "total_kt_co2e": 3281.4919,
-     "population_thousands": 433.785,
-     "per_capita_t_co2e": 7.5648,
+     "total_kt_co2e": 2277.5506,
+     "population_thousands": 365.299,
+     "per_capita_t_co2e": 6.2348,
      "sectors_kt_co2e": {
-      "Agriculture": 67.0975,
-      "Commercial": 446.7487,
-      "Domestic": 879.11,
-      "Industry": 801.4389,
-      "LULUCF": -50.5179,
-      "Public Sector": 159.8185,
-      "Transport": 866.0895,
-      "Waste": 111.7067
+      "Agriculture": 30.0094,
+      "Commercial": 398.5475,
+      "Domestic": 716.1967,
+      "Industry": 215.1646,
+      "LULUCF": 2.7451,
+      "Public Sector": 148.307,
+      "Transport": 677.029,
+      "Waste": 89.5513
      },
      "gases_kt_co2e": {
-      "CO2": 2943.0256,
-      "CH4": 278.3853,
-      "N2O": 60.081
+      "CO2": 2103.4249,
+      "CH4": 131.1344,
+      "N2O": 42.9914
      },
      "gwp20": {
-      "total_kt_co2e": 3838.0356,
-      "per_capita_t_co2e": 8.8478,
+      "total_kt_co2e": 2539.6573,
+      "per_capita_t_co2e": 6.9523,
       "sectors_kt_co2e": {
-       "Agriculture": 129.3553,
-       "Commercial": 472.0931,
-       "Domestic": 934.6137,
-       "Industry": 1015.5157,
-       "LULUCF": -47.8964,
-       "Public Sector": 168.9779,
-       "Transport": 876.7743,
-       "Waste": 288.602
+       "Agriculture": 56.055,
+       "Commercial": 421.1814,
+       "Domestic": 761.469,
+       "Industry": 225.2867,
+       "LULUCF": 4.8372,
+       "Public Sector": 156.8169,
+       "Transport": 685.4255,
+       "Waste": 228.5856
       },
       "gases_kt_co2e": {
-       "CO2": 2943.0256,
-       "CH4": 835.1559,
-       "N2O": 59.8543
+       "CO2": 2103.4249,
+       "CH4": 393.4031,
+       "N2O": 42.8292
       }
      }
     },
     "2010": {
-     "total_kt_co2e": 3023.4371,
-     "population_thousands": 439.126,
-     "per_capita_t_co2e": 6.8851,
+     "total_kt_co2e": 2333.7432,
+     "population_thousands": 370.293,
+     "per_capita_t_co2e": 6.3024,
      "sectors_kt_co2e": {
-      "Agriculture": 66.8055,
-      "Commercial": 446.8407,
-      "Domestic": 931.3998,
-      "Industry": 490.503,
-      "LULUCF": -51.2653,
-      "Public Sector": 165.1941,
-      "Transport": 857.4363,
-      "Waste": 116.523
+      "Agriculture": 30.2369,
+      "Commercial": 396.9221,
+      "Domestic": 757.5322,
+      "Industry": 229.6463,
+      "LULUCF": 2.4822,
+      "Public Sector": 153.0023,
+      "Transport": 669.0807,
+      "Waste": 94.8405
      },
      "gases_kt_co2e": {
-      "CO2": 2724.4162,
-      "CH4": 238.9624,
-      "N2O": 60.0586
+      "CO2": 2155.1719,
+      "CH4": 134.8548,
+      "N2O": 43.7164
      },
      "gwp20": {
-      "total_kt_co2e": 3501.1353,
-      "per_capita_t_co2e": 7.973,
+      "total_kt_co2e": 2603.2877,
+      "per_capita_t_co2e": 7.0303,
       "sectors_kt_co2e": {
-       "Agriculture": 128.7321,
-       "Commercial": 470.4884,
-       "Domestic": 988.1279,
-       "Industry": 619.9496,
-       "LULUCF": -48.5776,
-       "Public Sector": 174.2842,
-       "Transport": 866.929,
-       "Waste": 301.2017
+       "Agriculture": 56.7494,
+       "Commercial": 417.9413,
+       "Domestic": 803.731,
+       "Industry": 239.5143,
+       "LULUCF": 4.5832,
+       "Public Sector": 161.4377,
+       "Transport": 676.5335,
+       "Waste": 242.7973
       },
       "gases_kt_co2e": {
-       "CO2": 2724.4162,
-       "CH4": 716.8872,
-       "N2O": 59.832
+       "CO2": 2155.1719,
+       "CH4": 404.5644,
+       "N2O": 43.5515
       }
      }
     },
     "2011": {
-     "total_kt_co2e": 2767.9048,
-     "population_thousands": 443.804,
-     "per_capita_t_co2e": 6.2368,
+     "total_kt_co2e": 2171.6441,
+     "population_thousands": 374.789,
+     "per_capita_t_co2e": 5.7943,
      "sectors_kt_co2e": {
-      "Agriculture": 64.1365,
-      "Commercial": 409.62,
-      "Domestic": 819.8732,
-      "Industry": 409.512,
-      "LULUCF": -53.1406,
-      "Public Sector": 145.8092,
-      "Transport": 844.3254,
-      "Waste": 127.7691
+      "Agriculture": 29.3339,
+      "Commercial": 362.4514,
+      "Domestic": 667.5922,
+      "Industry": 213.0858,
+      "LULUCF": 1.9364,
+      "Public Sector": 134.4342,
+      "Transport": 658.7173,
+      "Waste": 104.0929
      },
      "gases_kt_co2e": {
-      "CO2": 2467.6554,
-      "CH4": 239.555,
-      "N2O": 60.6945
+      "CO2": 1986.0103,
+      "CH4": 141.3609,
+      "N2O": 44.2728
      },
      "gwp20": {
-      "total_kt_co2e": 3246.7857,
-      "per_capita_t_co2e": 7.3158,
+      "total_kt_co2e": 2454.1988,
+      "per_capita_t_co2e": 6.5482,
       "sectors_kt_co2e": {
-       "Agriculture": 124.4685,
-       "Commercial": 431.9834,
-       "Domestic": 872.6762,
-       "Industry": 524.8974,
-       "LULUCF": -50.4223,
-       "Public Sector": 154.2482,
-       "Transport": 854.7561,
-       "Waste": 334.1782
+       "Agriculture": 55.8089,
+       "Commercial": 382.2429,
+       "Domestic": 710.5844,
+       "Industry": 222.5,
+       "LULUCF": 4.0388,
+       "Public Sector": 142.2409,
+       "Transport": 666.9031,
+       "Waste": 269.8798
       },
       "gases_kt_co2e": {
-       "CO2": 2467.6554,
-       "CH4": 718.6649,
-       "N2O": 60.4654
+       "CO2": 1986.0103,
+       "CH4": 424.0828,
+       "N2O": 44.1058
       }
      }
     },
     "2012": {
-     "total_kt_co2e": 2878.1148,
-     "population_thousands": 446.842,
-     "per_capita_t_co2e": 6.441,
+     "total_kt_co2e": 2269.7804,
+     "population_thousands": 377.733,
+     "per_capita_t_co2e": 6.009,
      "sectors_kt_co2e": {
-      "Agriculture": 65.743,
-      "Commercial": 443.911,
-      "Domestic": 880.2133,
-      "Industry": 418.7454,
-      "LULUCF": -51.4998,
-      "Public Sector": 159.8443,
-      "Transport": 829.4606,
-      "Waste": 131.697
+      "Agriculture": 30.6317,
+      "Commercial": 395.6295,
+      "Domestic": 716.3062,
+      "Industry": 219.0876,
+      "LULUCF": 1.9189,
+      "Public Sector": 148.1122,
+      "Transport": 651.3599,
+      "Waste": 106.7344
      },
      "gases_kt_co2e": {
-      "CO2": 2569.5968,
-      "CH4": 245.2546,
-      "N2O": 63.2633
+      "CO2": 2077.9077,
+      "CH4": 144.9003,
+      "N2O": 46.9724
      },
      "gwp20": {
-      "total_kt_co2e": 3368.385,
-      "per_capita_t_co2e": 7.5382,
+      "total_kt_co2e": 2559.4037,
+      "per_capita_t_co2e": 6.7757,
       "sectors_kt_co2e": {
-       "Agriculture": 125.9379,
-       "Commercial": 465.3986,
-       "Domestic": 935.7577,
-       "Industry": 536.4285,
-       "LULUCF": -48.7862,
-       "Public Sector": 168.9405,
-       "Transport": 838.3824,
-       "Waste": 346.3256
+       "Agriculture": 57.665,
+       "Commercial": 414.7652,
+       "Domestic": 761.4513,
+       "Industry": 228.4053,
+       "LULUCF": 4.0151,
+       "Public Sector": 156.5957,
+       "Transport": 658.4139,
+       "Waste": 278.0922
       },
       "gases_kt_co2e": {
-       "CO2": 2569.5968,
-       "CH4": 735.7637,
-       "N2O": 63.0246
+       "CO2": 2077.9077,
+       "CH4": 434.7008,
+       "N2O": 46.7951
       }
      }
     },
     "2013": {
-     "total_kt_co2e": 2731.1733,
-     "population_thousands": 449.303,
-     "per_capita_t_co2e": 6.0787,
+     "total_kt_co2e": 2138.153,
+     "population_thousands": 380.065,
+     "per_capita_t_co2e": 5.6258,
      "sectors_kt_co2e": {
-      "Agriculture": 62.394,
-      "Commercial": 401.1216,
-      "Domestic": 850.2182,
-      "Industry": 406.6759,
-      "LULUCF": -54.588,
-      "Public Sector": 144.0356,
-      "Transport": 813.5697,
-      "Waste": 107.7463
+      "Agriculture": 29.4433,
+      "Commercial": 353.6627,
+      "Domestic": 691.117,
+      "Industry": 204.9032,
+      "LULUCF": 1.3785,
+      "Public Sector": 131.9838,
+      "Transport": 638.494,
+      "Waste": 87.1705
      },
      "gases_kt_co2e": {
-      "CO2": 2457.3985,
-      "CH4": 210.764,
-      "N2O": 63.0108
+      "CO2": 1974.1581,
+      "CH4": 116.928,
+      "N2O": 47.067
      },
      "gwp20": {
-      "total_kt_co2e": 3152.4637,
-      "per_capita_t_co2e": 7.0163,
+      "total_kt_co2e": 2371.8313,
+      "per_capita_t_co2e": 6.2406,
       "sectors_kt_co2e": {
-       "Agriculture": 117.3146,
-       "Commercial": 417.6248,
-       "Domestic": 899.0207,
-       "Industry": 523.3411,
-       "LULUCF": -51.961,
-       "Public Sector": 151.3354,
-       "Transport": 822.1464,
-       "Waste": 273.6417
+       "Agriculture": 54.5993,
+       "Commercial": 368.156,
+       "Domestic": 730.6707,
+       "Industry": 212.3032,
+       "LULUCF": 3.4547,
+       "Public Sector": 138.7082,
+       "Transport": 645.2708,
+       "Waste": 218.6684
       },
       "gases_kt_co2e": {
-       "CO2": 2457.3985,
-       "CH4": 632.292,
-       "N2O": 62.773
+       "CO2": 1974.1581,
+       "CH4": 350.7839,
+       "N2O": 46.8894
       }
      }
     },
     "2014": {
-     "total_kt_co2e": 2419.4979,
-     "population_thousands": 452.415,
-     "per_capita_t_co2e": 5.348,
+     "total_kt_co2e": 1959.0623,
+     "population_thousands": 382.976,
+     "per_capita_t_co2e": 5.1154,
      "sectors_kt_co2e": {
-      "Agriculture": 59.2338,
-      "Commercial": 346.917,
-      "Domestic": 725.3773,
-      "Industry": 274.8599,
-      "LULUCF": -54.3193,
-      "Public Sector": 126.0181,
-      "Transport": 831.382,
-      "Waste": 110.0291
+      "Agriculture": 27.4501,
+      "Commercial": 304.9318,
+      "Domestic": 589.0166,
+      "Industry": 184.4429,
+      "LULUCF": 1.2997,
+      "Public Sector": 115.3688,
+      "Transport": 647.9904,
+      "Waste": 88.562
      },
      "gases_kt_co2e": {
-      "CO2": 2199.8412,
-      "CH4": 159.1747,
-      "N2O": 60.4822
+      "CO2": 1797.1442,
+      "CH4": 116.2443,
+      "N2O": 45.6738
      },
      "gwp20": {
-      "total_kt_co2e": 2737.6192,
-      "per_capita_t_co2e": 6.0511,
+      "total_kt_co2e": 2191.3784,
+      "per_capita_t_co2e": 5.722,
       "sectors_kt_co2e": {
-       "Agriculture": 114.2113,
-       "Commercial": 363.5086,
-       "Domestic": 771.2418,
-       "Industry": 288.1245,
-       "LULUCF": -51.6073,
-       "Public Sector": 133.1022,
-       "Transport": 839.7519,
-       "Waste": 279.2862
+       "Agriculture": 52.2513,
+       "Commercial": 319.4898,
+       "Domestic": 626.1836,
+       "Industry": 191.8273,
+       "LULUCF": 3.3798,
+       "Public Sector": 121.8866,
+       "Transport": 654.5661,
+       "Waste": 221.7939
       },
       "gases_kt_co2e": {
-       "CO2": 2199.8412,
-       "CH4": 477.524,
-       "N2O": 60.2539
+       "CO2": 1797.1442,
+       "CH4": 348.7329,
+       "N2O": 45.5014
       }
      }
     },
     "2015": {
-     "total_kt_co2e": 2300.1301,
-     "population_thousands": 456.053,
-     "per_capita_t_co2e": 5.0436,
+     "total_kt_co2e": 1871.3193,
+     "population_thousands": 386.639,
+     "per_capita_t_co2e": 4.84,
      "sectors_kt_co2e": {
-      "Agriculture": 59.3387,
-      "Commercial": 297.255,
-      "Domestic": 688.8107,
-      "Industry": 242.3933,
-      "LULUCF": -56.8093,
-      "Public Sector": 118.547,
-      "Transport": 833.5084,
-      "Waste": 117.0863
+      "Agriculture": 26.7042,
+      "Commercial": 259.5932,
+      "Domestic": 558.594,
+      "Industry": 175.7114,
+      "LULUCF": 0.6084,
+      "Public Sector": 109.0137,
+      "Transport": 647.811,
+      "Waste": 93.2834
      },
      "gases_kt_co2e": {
-      "CO2": 2078.5586,
-      "CH4": 161.2719,
-      "N2O": 60.2995
+      "CO2": 1707.8409,
+      "CH4": 117.7805,
+      "N2O": 45.6977
      },
      "gwp20": {
-      "total_kt_co2e": 2622.4464,
-      "per_capita_t_co2e": 5.7503,
+      "total_kt_co2e": 2106.7079,
+      "per_capita_t_co2e": 5.4488,
       "sectors_kt_co2e": {
-       "Agriculture": 111.5413,
-       "Commercial": 312.346,
-       "Domestic": 733.3795,
-       "Industry": 252.1837,
-       "LULUCF": -54.1706,
-       "Public Sector": 125.3638,
-       "Transport": 841.6401,
-       "Waste": 300.1626
+       "Agriculture": 48.5616,
+       "Commercial": 272.7801,
+       "Domestic": 594.6642,
+       "Industry": 182.7965,
+       "LULUCF": 2.6729,
+       "Public Sector": 115.3059,
+       "Transport": 654.1849,
+       "Waste": 235.7418
       },
       "gases_kt_co2e": {
-       "CO2": 2078.5586,
-       "CH4": 483.8158,
-       "N2O": 60.0719
+       "CO2": 1707.8409,
+       "CH4": 353.3416,
+       "N2O": 45.5253
       }
      }
     },
     "2016": {
-     "total_kt_co2e": 2167.023,
-     "population_thousands": 460.803,
-     "per_capita_t_co2e": 4.7027,
+     "total_kt_co2e": 1757.9497,
+     "population_thousands": 391.372,
+     "per_capita_t_co2e": 4.4918,
      "sectors_kt_co2e": {
-      "Agriculture": 56.5845,
-      "Commercial": 243.7626,
-      "Domestic": 650.0369,
-      "Industry": 223.7373,
-      "LULUCF": -54.885,
-      "Public Sector": 97.5605,
-      "Transport": 846.5855,
-      "Waste": 103.6407
+      "Agriculture": 25.3176,
+      "Commercial": 214.8203,
+      "Domestic": 526.5001,
+      "Industry": 160.7994,
+      "LULUCF": 1.1221,
+      "Public Sector": 89.7638,
+      "Transport": 654.5267,
+      "Waste": 85.0997
      },
      "gases_kt_co2e": {
-      "CO2": 1964.8907,
-      "CH4": 142.0801,
-      "N2O": 60.0522
+      "CO2": 1608.4148,
+      "CH4": 104.9259,
+      "N2O": 44.609
      },
      "gwp20": {
-      "total_kt_co2e": 2450.9564,
-      "per_capita_t_co2e": 5.3189,
+      "total_kt_co2e": 1967.6333,
+      "per_capita_t_co2e": 5.0275,
       "sectors_kt_co2e": {
-       "Agriculture": 106.5862,
-       "Commercial": 256.2688,
-       "Domestic": 690.2371,
-       "Industry": 232.7453,
-       "LULUCF": -52.1311,
-       "Public Sector": 102.8251,
-       "Transport": 854.6727,
-       "Waste": 259.7523
+       "Agriculture": 46.0478,
+       "Commercial": 225.8635,
+       "Domestic": 558.9912,
+       "Industry": 166.8927,
+       "LULUCF": 3.2056,
+       "Public Sector": 94.6186,
+       "Transport": 660.8376,
+       "Waste": 211.1763
       },
       "gases_kt_co2e": {
-       "CO2": 1964.8907,
-       "CH4": 426.2402,
-       "N2O": 59.8255
+       "CO2": 1608.4148,
+       "CH4": 314.7777,
+       "N2O": 44.4407
       }
      }
     },
     "2017": {
-     "total_kt_co2e": 2066.4178,
-     "population_thousands": 463.241,
-     "per_capita_t_co2e": 4.4608,
+     "total_kt_co2e": 1665.3023,
+     "population_thousands": 393.903,
+     "per_capita_t_co2e": 4.2277,
      "sectors_kt_co2e": {
-      "Agriculture": 55.4513,
-      "Commercial": 188.3941,
-      "Domestic": 610.546,
-      "Industry": 235.5419,
-      "LULUCF": -57.2599,
-      "Public Sector": 104.3266,
-      "Transport": 841.2488,
-      "Waste": 88.169
+      "Agriculture": 24.3013,
+      "Commercial": 164.5701,
+      "Domestic": 494.5536,
+      "Industry": 168.6166,
+      "LULUCF": 0.7002,
+      "Public Sector": 96.5862,
+      "Transport": 648.583,
+      "Waste": 67.3913
      },
      "gases_kt_co2e": {
-      "CO2": 1883.2209,
-      "CH4": 123.071,
-      "N2O": 60.126
+      "CO2": 1536.6047,
+      "CH4": 83.8771,
+      "N2O": 44.8206
      },
      "gwp20": {
-      "total_kt_co2e": 2312.333,
-      "per_capita_t_co2e": 4.9916,
+      "total_kt_co2e": 1832.8875,
+      "per_capita_t_co2e": 4.6531,
       "sectors_kt_co2e": {
-       "Agriculture": 104.0422,
-       "Commercial": 198.6752,
-       "Domestic": 647.9582,
-       "Industry": 245.1028,
-       "LULUCF": -54.6335,
-       "Public Sector": 109.9571,
-       "Transport": 849.8901,
-       "Waste": 211.3409
+       "Agriculture": 43.3154,
+       "Commercial": 173.5701,
+       "Domestic": 524.7572,
+       "Industry": 175.1793,
+       "LULUCF": 2.7519,
+       "Public Sector": 101.7961,
+       "Transport": 655.3042,
+       "Waste": 156.2133
       },
       "gases_kt_co2e": {
-       "CO2": 1883.2209,
-       "CH4": 369.213,
-       "N2O": 59.8991
+       "CO2": 1536.6047,
+       "CH4": 251.6314,
+       "N2O": 44.6515
       }
      }
     },
     "2018": {
-     "total_kt_co2e": 2019.0444,
-     "population_thousands": 464.784,
-     "per_capita_t_co2e": 4.344,
+     "total_kt_co2e": 1622.3857,
+     "population_thousands": 395.482,
+     "per_capita_t_co2e": 4.1023,
      "sectors_kt_co2e": {
-      "Agriculture": 53.0139,
-      "Commercial": 233.5685,
-      "Domestic": 597.8683,
-      "Industry": 201.6879,
-      "LULUCF": -56.6975,
-      "Public Sector": 93.6986,
-      "Transport": 813.0062,
-      "Waste": 82.8985
+      "Agriculture": 22.8803,
+      "Commercial": 205.4868,
+      "Domestic": 484.2428,
+      "Industry": 136.794,
+      "LULUCF": 0.8753,
+      "Public Sector": 86.6484,
+      "Transport": 623.4829,
+      "Waste": 61.9752
      },
      "gases_kt_co2e": {
-      "CO2": 1840.2042,
-      "CH4": 118.6898,
-      "N2O": 60.1504
+      "CO2": 1498.6158,
+      "CH4": 78.7898,
+      "N2O": 44.9801
      },
      "gwp20": {
-      "total_kt_co2e": 2256.1968,
-      "per_capita_t_co2e": 4.8543,
+      "total_kt_co2e": 1779.7955,
+      "per_capita_t_co2e": 4.5003,
       "sectors_kt_co2e": {
-       "Agriculture": 102.9792,
-       "Commercial": 246.1645,
-       "Domestic": 635.0541,
-       "Industry": 209.8596,
-       "LULUCF": -54.0259,
-       "Public Sector": 98.552,
-       "Transport": 822.1141,
-       "Waste": 195.4992
+       "Agriculture": 42.4764,
+       "Commercial": 216.6153,
+       "Domestic": 514.2328,
+       "Industry": 142.0913,
+       "LULUCF": 2.931,
+       "Public Sector": 91.1432,
+       "Transport": 630.5248,
+       "Waste": 139.7807
       },
       "gases_kt_co2e": {
-       "CO2": 1840.2042,
-       "CH4": 356.0693,
-       "N2O": 59.9234
+       "CO2": 1498.6158,
+       "CH4": 236.3693,
+       "N2O": 44.8103
       }
      }
     },
     "2019": {
-     "total_kt_co2e": 1896.8317,
-     "population_thousands": 465.038,
-     "per_capita_t_co2e": 4.0789,
+     "total_kt_co2e": 1531.5806,
+     "population_thousands": 395.897,
+     "per_capita_t_co2e": 3.8686,
      "sectors_kt_co2e": {
-      "Agriculture": 52.8363,
-      "Commercial": 201.4012,
-      "Domestic": 567.3734,
-      "Industry": 188.2038,
-      "LULUCF": -57.32,
-      "Public Sector": 89.5424,
-      "Transport": 776.7588,
-      "Waste": 78.0358
+      "Agriculture": 22.6231,
+      "Commercial": 177.7119,
+      "Domestic": 459.5023,
+      "Industry": 125.7328,
+      "LULUCF": 0.7596,
+      "Public Sector": 82.7869,
+      "Transport": 596.5544,
+      "Waste": 65.9096
      },
      "gases_kt_co2e": {
-      "CO2": 1724.5769,
-      "CH4": 111.5107,
-      "N2O": 60.7441
+      "CO2": 1405.1091,
+      "CH4": 81.0823,
+      "N2O": 45.3892
      },
      "gwp20": {
-      "total_kt_co2e": 2119.6241,
-      "per_capita_t_co2e": 4.558,
+      "total_kt_co2e": 1693.574,
+      "per_capita_t_co2e": 4.2778,
       "sectors_kt_co2e": {
-       "Agriculture": 101.0369,
-       "Commercial": 213.3625,
-       "Domestic": 604.3341,
-       "Industry": 196.1446,
-       "LULUCF": -54.6815,
-       "Public Sector": 94.3859,
-       "Transport": 784.9506,
-       "Waste": 180.091
+       "Agriculture": 41.1472,
+       "Commercial": 188.2962,
+       "Domestic": 489.3578,
+       "Industry": 131.0206,
+       "LULUCF": 2.8028,
+       "Public Sector": 87.2645,
+       "Transport": 602.8985,
+       "Waste": 150.7864
       },
       "gases_kt_co2e": {
-       "CO2": 1724.5769,
-       "CH4": 334.5322,
-       "N2O": 60.5149
+       "CO2": 1405.1091,
+       "CH4": 243.247,
+       "N2O": 45.2179
       }
      }
     },
     "2020": {
-     "total_kt_co2e": 1695.1299,
-     "population_thousands": 465.88,
-     "per_capita_t_co2e": 3.6386,
+     "total_kt_co2e": 1365.0952,
+     "population_thousands": 397.198,
+     "per_capita_t_co2e": 3.4368,
      "sectors_kt_co2e": {
-      "Agriculture": 52.6395,
-      "Commercial": 173.2786,
-      "Domestic": 562.9121,
-      "Industry": 173.9686,
-      "LULUCF": -58.403,
-      "Public Sector": 84.8029,
-      "Transport": 633.6494,
-      "Waste": 72.2818
+      "Agriculture": 23.6664,
+      "Commercial": 152.2046,
+      "Domestic": 456.2045,
+      "Industry": 113.7039,
+      "LULUCF": 0.7628,
+      "Public Sector": 78.2872,
+      "Transport": 481.0909,
+      "Waste": 59.1749
      },
      "gases_kt_co2e": {
-      "CO2": 1535.5757,
-      "CH4": 100.5873,
-      "N2O": 58.9667
+      "CO2": 1250.4233,
+      "CH4": 70.4687,
+      "N2O": 44.2032
      },
      "gwp20": {
-      "total_kt_co2e": 1896.082,
-      "per_capita_t_co2e": 4.0699,
+      "total_kt_co2e": 1505.8656,
+      "per_capita_t_co2e": 3.7912,
       "sectors_kt_co2e": {
-       "Agriculture": 97.2343,
-       "Commercial": 183.3814,
-       "Domestic": 599.0799,
-       "Industry": 180.6514,
-       "LULUCF": -55.874,
-       "Public Sector": 89.1893,
-       "Transport": 640.1732,
-       "Waste": 162.2465
+       "Agriculture": 39.8243,
+       "Commercial": 161.1158,
+       "Domestic": 485.4162,
+       "Industry": 118.2526,
+       "LULUCF": 2.7808,
+       "Public Sector": 82.3324,
+       "Transport": 486.0902,
+       "Waste": 130.0533
       },
       "gases_kt_co2e": {
-       "CO2": 1535.5757,
-       "CH4": 301.762,
-       "N2O": 58.7442
+       "CO2": 1250.4233,
+       "CH4": 211.406,
+       "N2O": 44.0364
       }
      }
     },
     "2021": {
-     "total_kt_co2e": 1790.1088,
-     "population_thousands": 468.113,
-     "per_capita_t_co2e": 3.8241,
+     "total_kt_co2e": 1447.1969,
+     "population_thousands": 399.322,
+     "per_capita_t_co2e": 3.6241,
      "sectors_kt_co2e": {
-      "Agriculture": 50.632,
-      "Commercial": 196.8912,
-      "Domestic": 570.7212,
-      "Industry": 189.3029,
-      "LULUCF": -56.129,
-      "Public Sector": 92.4944,
-      "Transport": 654.6379,
-      "Waste": 91.5582
+      "Agriculture": 21.8065,
+      "Commercial": 172.8183,
+      "Domestic": 463.6841,
+      "Industry": 127.5677,
+      "LULUCF": 1.1807,
+      "Public Sector": 85.2915,
+      "Transport": 495.2474,
+      "Waste": 79.6007
      },
      "gases_kt_co2e": {
-      "CO2": 1613.0049,
-      "CH4": 117.6112,
-      "N2O": 59.4927
+      "CO2": 1313.3123,
+      "CH4": 89.0426,
+      "N2O": 44.842
      },
      "gwp20": {
-      "total_kt_co2e": 2025.1067,
-      "per_capita_t_co2e": 4.3261,
+      "total_kt_co2e": 1625.1129,
+      "per_capita_t_co2e": 4.0697,
       "sectors_kt_co2e": {
-       "Agriculture": 93.5418,
-       "Commercial": 207.5992,
-       "Domestic": 604.858,
-       "Industry": 196.1246,
-       "LULUCF": -53.4797,
-       "Public Sector": 96.8913,
-       "Transport": 660.127,
-       "Waste": 219.4445
+       "Agriculture": 36.3911,
+       "Commercial": 182.2452,
+       "Domestic": 491.2649,
+       "Industry": 132.3694,
+       "LULUCF": 3.2235,
+       "Public Sector": 89.3371,
+       "Transport": 499.4508,
+       "Waste": 190.8309
       },
       "gases_kt_co2e": {
-       "CO2": 1613.0049,
-       "CH4": 352.8336,
-       "N2O": 59.2682
+       "CO2": 1313.3123,
+       "CH4": 267.1277,
+       "N2O": 44.6728
       }
      }
     },
     "2022": {
-     "total_kt_co2e": 1678.4773,
-     "population_thousands": 474.871,
-     "per_capita_t_co2e": 3.5346,
+     "total_kt_co2e": 1366.641,
+     "population_thousands": 406.189,
+     "per_capita_t_co2e": 3.3645,
      "sectors_kt_co2e": {
-      "Agriculture": 44.5559,
-      "Commercial": 197.7491,
-      "Domestic": 496.278,
-      "Industry": 158.3687,
-      "LULUCF": -54.0709,
-      "Public Sector": 86.7348,
-      "Transport": 662.2248,
-      "Waste": 86.6369
+      "Agriculture": 18.375,
+      "Commercial": 166.9034,
+      "Domestic": 404.7412,
+      "Industry": 112.7837,
+      "LULUCF": 1.695,
+      "Public Sector": 80.2595,
+      "Transport": 505.3372,
+      "Waste": 76.546
      },
      "gases_kt_co2e": {
-      "CO2": 1511.8741,
-      "CH4": 109.0779,
-      "N2O": 57.5253
+      "CO2": 1239.335,
+      "CH4": 83.4606,
+      "N2O": 43.8455
      },
      "gwp20": {
-      "total_kt_co2e": 1896.416,
-      "per_capita_t_co2e": 3.9935,
+      "total_kt_co2e": 1533.3968,
+      "per_capita_t_co2e": 3.7751,
       "sectors_kt_co2e": {
-       "Agriculture": 85.154,
-       "Commercial": 208.5221,
-       "Domestic": 527.509,
-       "Industry": 164.2141,
-       "LULUCF": -51.3514,
-       "Public Sector": 90.9987,
-       "Transport": 667.1,
-       "Waste": 204.2695
+       "Agriculture": 31.6662,
+       "Commercial": 175.9903,
+       "Domestic": 430.0793,
+       "Industry": 117.2882,
+       "LULUCF": 3.7537,
+       "Public Sector": 84.1929,
+       "Transport": 509.1129,
+       "Waste": 181.3133
       },
       "gases_kt_co2e": {
-       "CO2": 1511.8741,
-       "CH4": 327.2336,
-       "N2O": 57.3083
+       "CO2": 1239.335,
+       "CH4": 250.3819,
+       "N2O": 43.68
       }
      }
     },
     "2023": {
-     "total_kt_co2e": 1591.1727,
-     "population_thousands": 482.026,
-     "per_capita_t_co2e": 3.301,
+     "total_kt_co2e": 1292.3527,
+     "population_thousands": 413.426,
+     "per_capita_t_co2e": 3.126,
      "sectors_kt_co2e": {
-      "Agriculture": 43.8242,
-      "Commercial": 170.0305,
-      "Domestic": 456.4009,
-      "Industry": 154.1211,
-      "LULUCF": -56.3491,
-      "Public Sector": 76.8011,
-      "Transport": 657.516,
-      "Waste": 88.828
+      "Agriculture": 18.7542,
+      "Commercial": 143.6486,
+      "Domestic": 371.4833,
+      "Industry": 106.2302,
+      "LULUCF": 1.1069,
+      "Public Sector": 70.7926,
+      "Transport": 503.1301,
+      "Waste": 77.2068
      },
      "gases_kt_co2e": {
-      "CO2": 1426.7881,
-      "CH4": 106.7103,
-      "N2O": 57.6743
+      "CO2": 1166.0761,
+      "CH4": 81.745,
+      "N2O": 44.5315
      },
      "gwp20": {
-      "total_kt_co2e": 1804.3757,
-      "per_capita_t_co2e": 3.7433,
+      "total_kt_co2e": 1455.6744,
+      "per_capita_t_co2e": 3.521,
       "sectors_kt_co2e": {
-       "Agriculture": 81.4782,
-       "Commercial": 179.5573,
-       "Domestic": 485.102,
-       "Industry": 159.7585,
-       "LULUCF": -53.8011,
-       "Public Sector": 80.5812,
-       "Transport": 662.3105,
-       "Waste": 209.3891
+       "Agriculture": 32.3433,
+       "Commercial": 151.7004,
+       "Domestic": 394.7621,
+       "Industry": 110.6077,
+       "LULUCF": 3.1317,
+       "Public Sector": 74.2649,
+       "Transport": 506.8535,
+       "Waste": 182.0108
       },
       "gases_kt_co2e": {
-       "CO2": 1426.7881,
-       "CH4": 320.1309,
-       "N2O": 57.4567
+       "CO2": 1166.0761,
+       "CH4": 245.235,
+       "N2O": 44.3634
       }
      }
     },
     "2024": {
-     "total_kt_co2e": 1538.1501,
-     "population_thousands": 486.249,
-     "per_capita_t_co2e": 3.1633,
+     "total_kt_co2e": 1252.4234,
+     "population_thousands": 417.496,
+     "per_capita_t_co2e": 2.9998,
      "sectors_kt_co2e": {
-      "Agriculture": 43.5035,
-      "Commercial": 151.1401,
-      "Domestic": 457.4672,
-      "Industry": 135.4303,
-      "LULUCF": -55.447,
-      "Public Sector": 76.0582,
-      "Transport": 656.9921,
-      "Waste": 73.0057
+      "Agriculture": 19.1168,
+      "Commercial": 128.9807,
+      "Domestic": 372.027,
+      "Industry": 96.4487,
+      "LULUCF": 1.2468,
+      "Public Sector": 70.4224,
+      "Transport": 501.7212,
+      "Waste": 62.4598
      },
      "gases_kt_co2e": {
-      "CO2": 1391.3024,
-      "CH4": 89.4965,
-      "N2O": 57.3513
+      "CO2": 1141.6028,
+      "CH4": 66.4091,
+      "N2O": 44.4116
      },
      "gwp20": {
-      "total_kt_co2e": 1716.9266,
-      "per_capita_t_co2e": 3.531,
+      "total_kt_co2e": 1385.0739,
+      "per_capita_t_co2e": 3.3176,
       "sectors_kt_co2e": {
-       "Agriculture": 79.8939,
-       "Commercial": 160.2362,
-       "Domestic": 486.2905,
-       "Industry": 141.2515,
-       "LULUCF": -52.9045,
-       "Public Sector": 79.811,
-       "Transport": 661.6413,
-       "Waste": 160.7067
+       "Agriculture": 32.7761,
+       "Commercial": 136.7441,
+       "Domestic": 395.3748,
+       "Industry": 101.0086,
+       "LULUCF": 3.2715,
+       "Public Sector": 73.8809,
+       "Transport": 505.3252,
+       "Waste": 136.6927
       },
       "gases_kt_co2e": {
-       "CO2": 1391.3024,
-       "CH4": 268.4894,
-       "N2O": 57.1349
+       "CO2": 1141.6028,
+       "CH4": 199.2272,
+       "N2O": 44.244
       }
      }
     }
@@ -16230,52 +16229,52 @@ window.MHE_DATA = {
   },
   "mid-hampshire": {
    "Agriculture": {
-    "Agriculture Electricity": 5.2471,
-    "Agriculture Gas": 1.7767,
-    "Agriculture Livestock": 117.9735,
-    "Agriculture 'Other'": 75.7968,
-    "Agriculture Soils": 93.2555
+    "Agriculture Electricity": 6.1253,
+    "Agriculture Gas": 2.4174,
+    "Agriculture Livestock": 130.7592,
+    "Agriculture 'Other'": 80.9687,
+    "Agriculture Soils": 98.1658
    },
    "Commercial": {
-    "Commercial Electricity": 92.9401,
-    "Commercial Gas": 50.5477,
-    "Commercial 'Other'": 20.1584
+    "Commercial Electricity": 107.3286,
+    "Commercial Gas": 55.2363,
+    "Commercial 'Other'": 23.2409
    },
    "Domestic": {
-    "Domestic Electricity": 120.8248,
-    "Domestic Gas": 348.6182,
-    "Domestic 'Other'": 104.5954
+    "Domestic Electricity": 138.4438,
+    "Domestic Gas": 406.3012,
+    "Domestic 'Other'": 114.7335
    },
    "Industry": {
-    "Industry Electricity": 28.2979,
-    "Industry Gas": 21.8466,
-    "Industry 'Other'": 64.5634,
-    "Large Industrial Installations": 32.6238
+    "Industry Electricity": 32.5547,
+    "Industry Gas": 27.2656,
+    "Industry 'Other'": 73.5773,
+    "Large Industrial Installations": 52.9158
    },
    "LULUCF": {
-    "Net Emissions: Bioenergy crops": 0.0213,
-    "Net Emissions: Cropland mineral soils change": 52.9811,
-    "Net Emissions: Forestry": -250.5831,
-    "Net Emissions: Grassland mineral soils change": -59.4038,
-    "Net Emissions: Other LULUCF": 2.0791,
-    "Net Emissions: Peatland": 34.7998,
-    "Net Emissions: Settlements": 18.9381
+    "Net Emissions: Bioenergy crops": 0.0222,
+    "Net Emissions: Cropland mineral soils change": 55.6264,
+    "Net Emissions: Forestry": -303.7909,
+    "Net Emissions: Grassland mineral soils change": -69.4056,
+    "Net Emissions: Other LULUCF": 2.359,
+    "Net Emissions: Peatland": 34.8996,
+    "Net Emissions: Settlements": 22.428
    },
    "Public Sector": {
-    "Public Sector Electricity": 17.5104,
-    "Public Sector Gas": 33.3077,
-    "Public Sector 'Other'": 10.1602
+    "Public Sector Electricity": 19.4808,
+    "Public Sector Gas": 35.9168,
+    "Public Sector 'Other'": 11.2164
    },
    "Transport": {
-    "Diesel Railways": 12.0161,
-    "Road Transport (A roads)": 476.4843,
-    "Road Transport (Minor roads)": 426.3739,
-    "Road Transport (Motorways)": 260.0794,
-    "Transport 'Other'": 17.2135
+    "Diesel Railways": 12.915,
+    "Road Transport (A roads)": 544.6303,
+    "Road Transport (Minor roads)": 496.7838,
+    "Road Transport (Motorways)": 273.9989,
+    "Transport 'Other'": 19.1101
    },
    "Waste": {
-    "Landfill": 30.1009,
-    "Waste 'Other'": 49.7964
+    "Landfill": 33.6464,
+    "Waste 'Other'": 56.7967
    }
   },
   "south-east-hampshire": {
@@ -16330,52 +16329,52 @@ window.MHE_DATA = {
   },
   "south-west-hampshire": {
    "Agriculture": {
-    "Agriculture Electricity": 1.3695,
-    "Agriculture Gas": 1.1405,
-    "Agriculture Livestock": 20.7726,
-    "Agriculture 'Other'": 9.5954,
-    "Agriculture Soils": 10.6256
+    "Agriculture Electricity": 0.4913,
+    "Agriculture Gas": 0.4997,
+    "Agriculture Livestock": 7.9869,
+    "Agriculture 'Other'": 4.4235,
+    "Agriculture Soils": 5.7154
    },
    "Commercial": {
-    "Commercial Electricity": 89.2773,
-    "Commercial Gas": 47.0846,
-    "Commercial 'Other'": 14.7783
+    "Commercial Electricity": 74.8888,
+    "Commercial Gas": 42.396,
+    "Commercial 'Other'": 11.6958
    },
    "Domestic": {
-    "Domestic Electricity": 106.2442,
-    "Domestic Gas": 321.9901,
-    "Domestic 'Other'": 29.2329
+    "Domestic Electricity": 88.6252,
+    "Domestic Gas": 264.307,
+    "Domestic 'Other'": 19.0949
    },
    "Industry": {
-    "Industry Electricity": 31.0104,
-    "Industry Gas": 30.2492,
-    "Industry 'Other'": 53.0865,
-    "Large Industrial Installations": 21.0842
+    "Industry Electricity": 26.7536,
+    "Industry Gas": 24.8303,
+    "Industry 'Other'": 44.0726,
+    "Large Industrial Installations": 0.7922
    },
    "LULUCF": {
-    "Net Emissions: Bioenergy crops": 0.0019,
-    "Net Emissions: Cropland mineral soils change": 5.3101,
-    "Net Emissions: Forestry": -67.1055,
-    "Net Emissions: Grassland mineral soils change": -13.7078,
-    "Net Emissions: Other LULUCF": 0.3677,
-    "Net Emissions: Peatland": 8.259,
-    "Net Emissions: Settlements": 11.4276
+    "Net Emissions: Bioenergy crops": 0.0011,
+    "Net Emissions: Cropland mineral soils change": 2.6648,
+    "Net Emissions: Forestry": -13.8977,
+    "Net Emissions: Grassland mineral soils change": -3.7059,
+    "Net Emissions: Other LULUCF": 0.0878,
+    "Net Emissions: Peatland": 8.1592,
+    "Net Emissions: Settlements": 7.9376
    },
    "Public Sector": {
-    "Public Sector Electricity": 17.1438,
-    "Public Sector Gas": 50.2354,
-    "Public Sector 'Other'": 8.679
+    "Public Sector Electricity": 15.1734,
+    "Public Sector Gas": 47.6263,
+    "Public Sector 'Other'": 7.6228
    },
    "Transport": {
-    "Diesel Railways": 7.0478,
-    "Road Transport (A roads)": 191.0949,
-    "Road Transport (Minor roads)": 268.9742,
-    "Road Transport (Motorways)": 161.2752,
-    "Transport 'Other'": 28.6001
+    "Diesel Railways": 6.1488,
+    "Road Transport (A roads)": 122.9488,
+    "Road Transport (Minor roads)": 198.5643,
+    "Road Transport (Motorways)": 147.3557,
+    "Transport 'Other'": 26.7035
    },
    "Waste": {
-    "Landfill": 20.9428,
-    "Waste 'Other'": 52.0628
+    "Landfill": 17.3973,
+    "Waste 'Other'": 45.0625
    }
   },
   "isle-of-wight": {
@@ -17220,52 +17219,52 @@ window.MHE_DATA = {
    },
    "mid-hampshire": {
     "Agriculture": {
-     "Agriculture Electricity": 5.595,
-     "Agriculture Gas": 1.8558,
-     "Agriculture Livestock": 324.3921,
-     "Agriculture 'Other'": 76.7641,
-     "Agriculture Soils": 92.9478
+     "Agriculture Electricity": 6.5314,
+     "Agriculture Gas": 2.5252,
+     "Agriculture Livestock": 359.7092,
+     "Agriculture 'Other'": 82.0648,
+     "Agriculture Soils": 97.8421
     },
     "Commercial": {
-     "Commercial Electricity": 99.1031,
-     "Commercial Gas": 52.7995,
-     "Commercial 'Other'": 21.4152
+     "Commercial Electricity": 114.4456,
+     "Commercial Gas": 57.6969,
+     "Commercial 'Other'": 24.6673
     },
     "Domestic": {
-     "Domestic Electricity": 128.8368,
-     "Domestic Gas": 364.1478,
-     "Domestic 'Other'": 116.0936
+     "Domestic Electricity": 147.6242,
+     "Domestic Gas": 424.4005,
+     "Domestic 'Other'": 127.9693
     },
     "Industry": {
-     "Industry Electricity": 30.1744,
-     "Industry Gas": 22.8197,
-     "Industry 'Other'": 67.3893,
-     "Large Industrial Installations": 33.2099
+     "Industry Electricity": 34.7135,
+     "Industry Gas": 28.48,
+     "Industry 'Other'": 76.7676,
+     "Large Industrial Installations": 53.8751
     },
     "LULUCF": {
-     "Net Emissions: Bioenergy crops": 0.0213,
-     "Net Emissions: Cropland mineral soils change": 52.9712,
-     "Net Emissions: Forestry": -250.4702,
-     "Net Emissions: Grassland mineral soils change": -59.4038,
-     "Net Emissions: Other LULUCF": 2.0969,
-     "Net Emissions: Peatland": 43.6934,
-     "Net Emissions: Settlements": 18.9321
+     "Net Emissions: Bioenergy crops": 0.0222,
+     "Net Emissions: Cropland mineral soils change": 55.6159,
+     "Net Emissions: Forestry": -303.6538,
+     "Net Emissions: Grassland mineral soils change": -69.4057,
+     "Net Emissions: Other LULUCF": 2.3768,
+     "Net Emissions: Peatland": 44.2885,
+     "Net Emissions: Settlements": 22.421
     },
     "Public Sector": {
-     "Public Sector Electricity": 18.6716,
-     "Public Sector Gas": 34.7914,
-     "Public Sector 'Other'": 10.572
+     "Public Sector Electricity": 20.7727,
+     "Public Sector Gas": 37.5167,
+     "Public Sector 'Other'": 11.6756
     },
     "Transport": {
-     "Diesel Railways": 12.0853,
-     "Road Transport (A roads)": 479.3788,
-     "Road Transport (Minor roads)": 429.2514,
-     "Road Transport (Motorways)": 261.6611,
-     "Transport 'Other'": 17.9272
+     "Diesel Railways": 12.9893,
+     "Road Transport (A roads)": 547.9454,
+     "Road Transport (Minor roads)": 500.1476,
+     "Road Transport (Motorways)": 275.6664,
+     "Transport 'Other'": 19.8711
     },
     "Waste": {
-     "Landfill": 90.3027,
-     "Waste 'Other'": 103.8354
+     "Landfill": 100.9392,
+     "Waste 'Other'": 117.2129
     }
    },
    "south-east-hampshire": {
@@ -17320,52 +17319,52 @@ window.MHE_DATA = {
    },
    "south-west-hampshire": {
     "Agriculture": {
-     "Agriculture Electricity": 1.4603,
-     "Agriculture Gas": 1.1913,
-     "Agriculture Livestock": 56.8688,
-     "Agriculture 'Other'": 9.7828,
-     "Agriculture Soils": 10.5907
+     "Agriculture Electricity": 0.5239,
+     "Agriculture Gas": 0.522,
+     "Agriculture Livestock": 21.5517,
+     "Agriculture 'Other'": 4.4822,
+     "Agriculture Soils": 5.6963
     },
     "Commercial": {
-     "Commercial Electricity": 95.1973,
-     "Commercial Gas": 49.182,
-     "Commercial 'Other'": 15.8568
+     "Commercial Electricity": 79.8548,
+     "Commercial Gas": 44.2846,
+     "Commercial 'Other'": 12.6048
     },
     "Domestic": {
-     "Domestic Electricity": 113.2894,
-     "Domestic Gas": 336.3336,
-     "Domestic 'Other'": 36.6676
+     "Domestic Electricity": 94.502,
+     "Domestic Gas": 276.0809,
+     "Domestic 'Other'": 24.7919
     },
     "Industry": {
-     "Industry Electricity": 33.0667,
-     "Industry Gas": 31.5967,
-     "Industry 'Other'": 55.11,
-     "Large Industrial Installations": 21.478
+     "Industry Electricity": 28.5276,
+     "Industry Gas": 25.9364,
+     "Industry 'Other'": 45.7317,
+     "Large Industrial Installations": 0.8128
     },
     "LULUCF": {
-     "Net Emissions: Bioenergy crops": 0.0019,
-     "Net Emissions: Cropland mineral soils change": 5.309,
-     "Net Emissions: Forestry": -67.0751,
-     "Net Emissions: Grassland mineral soils change": -13.7078,
-     "Net Emissions: Other LULUCF": 0.3677,
-     "Net Emissions: Peatland": 10.7759,
-     "Net Emissions: Settlements": 11.424
+     "Net Emissions: Bioenergy crops": 0.0011,
+     "Net Emissions: Cropland mineral soils change": 2.6643,
+     "Net Emissions: Forestry": -13.8915,
+     "Net Emissions: Grassland mineral soils change": -3.7059,
+     "Net Emissions: Other LULUCF": 0.0878,
+     "Net Emissions: Peatland": 10.1807,
+     "Net Emissions: Settlements": 7.9351
     },
     "Public Sector": {
-     "Public Sector Electricity": 18.2807,
-     "Public Sector Gas": 52.4732,
-     "Public Sector 'Other'": 9.0571
+     "Public Sector Electricity": 16.1796,
+     "Public Sector Gas": 49.7478,
+     "Public Sector 'Other'": 7.9535
     },
     "Transport": {
-     "Diesel Railways": 7.0884,
-     "Road Transport (A roads)": 192.4147,
-     "Road Transport (Minor roads)": 270.9923,
-     "Road Transport (Motorways)": 162.2619,
-     "Transport 'Other'": 28.8841
+     "Diesel Railways": 6.1844,
+     "Road Transport (A roads)": 123.848,
+     "Road Transport (Minor roads)": 200.096,
+     "Road Transport (Motorways)": 148.2565,
+     "Transport 'Other'": 26.9403
     },
     "Waste": {
-     "Landfill": 62.8285,
-     "Waste 'Other'": 97.8782
+     "Landfill": 52.192,
+     "Waste 'Other'": 84.5007
     }
    },
    "isle-of-wight": {
