@@ -123,7 +123,7 @@
   }
 
   // The nearest region (self or an ancestor) that has constituents to show — used by the
-  // "compare all constituents" mode. A region with its own children (e.g. a proposed unitary)
+  // "compare councils" mode. A region with its own children (e.g. a proposed unitary)
   // is its own hub; a leaf (a historic district, or a current unitary like Portsmouth) defers to
   // its parent, so picking a leaf and toggling "constituents" shows its siblings, not itself.
   function nearestHub(key) {
@@ -175,7 +175,7 @@
   function describeSetter(setter, formatValue) {
     if (!setter) return null;
     const horizonClause = setter.horizon === "gwp20" ? ", 20-year GWP" : "";
-    const categoryClause = setter.category ? "'s " + setter.category + " in " + setter.year : "'s " + setter.year + " figure";
+    const categoryClause = setter.category ? "'s " + sectorLabel(setter.category) + " in " + setter.year : "'s " + setter.year + " figure";
     return REGION_LABEL[setter.region] + categoryClause +
       " (" + formatValue(setter.value) + horizonClause + ")";
   }
@@ -191,7 +191,7 @@
   };
   // "county" (Hampshire) sits directly after "current-unitary" so it reads as grouped with
   // Portsmouth/Southampton/Isle of Wight in the list, even though it's a separate fixed-scale tier
-  // (see REGION_DEFS in la_config.py) and excluded from their "compare all constituents" set (see
+  // (see REGION_DEFS in la_config.py) and excluded from their comparison set (see
   // regionChildren above) — this ordering is purely cosmetic, decoupled from both of those.
   const REGION_GROUP_ORDER = ["historic-district", "current-unitary", "county", "proposed-unitary"];
 
@@ -227,6 +227,9 @@
   // CVD-safe adjacent pair of colours in the historical (line) chart, which renders sectors in
   // this exact fixed sequence. See the CVD note in CATEGORY_COLOR_SLOT below; don't reorder this
   // casually without re-running the palette validator against the new adjacency.
+  // Plainer than DESNZ's own name, which the sector chart's dialog gives.
+  const SECTOR_LABEL = { "LULUCF": "Land use & forestry" };
+  const sectorLabel = s => SECTOR_LABEL[s] || s;
   const SECTOR_ORDER = ["Transport", "Domestic", "LULUCF", "Waste", "Commercial", "Agriculture", "Public Sector", "Industry"];
 
   // Gas display order — separate from the 1-8 sector slots since the sector and gas charts are
@@ -1076,7 +1079,7 @@
   function shortSubsectorLabel(sector, name) {
     let label = name;
     if (label.startsWith(sector + " ")) label = label.slice(sector.length + 1);
-    if (sector === "LULUCF") label = label.replace(/^Net Emissions:\s*/, "");
+    if (sector === "LULUCF") label = label.replace(/^Net Emissions:\s*/, "").replace("LULUCF", "land use").replace(" mineral soils change", " soils");
     return label.replace(/'/g, "");
   }
 
@@ -1457,11 +1460,9 @@
   // Historical view only: a single latest-year bar can't show it, since DEFRA's latest year lags
   // DESNZ's. 100-year horizon only: DEFRA publishes no 20-year figures, and applying a 100-year
   // ratio to 20-year territorial figures would mix the two bases.
-  function footprintUnavailableReason() {
-    if (!DATA.meta.uk_footprint) return "No UK footprint data loaded";
-    if (currentView !== "historical") return "Switch to the historical trend view to show this";
-    if (currentHorizon !== "gwp100") return "Only available on the 100-year time horizon";
-    return null;
+  // DEFRA publishes the footprint on the 100-year basis only.
+  function footprintAvailable() {
+    return !!DATA.meta.uk_footprint && currentView === "historical" && currentHorizon === "gwp100";
   }
 
   // The year the % change view compares with: the first year for the historical lines, the year
@@ -1471,19 +1472,17 @@
     return currentView === "historical" ? years[0] : years[years.length - 2];
   }
 
-  // A trend chart checkbox that doesn't apply right now is greyed out with the reason on hover,
-  // not hidden: the reader can still see the option exists, and the row doesn't move about.
-  function syncTrendToggle(id, pref, reason) {
-    const toggle = document.getElementById(id);
-    toggle.checked = pref && reason === null;
-    toggle.disabled = reason !== null;
-    document.getElementById(id + "-group").classList.toggle("is-disabled", reason !== null);
-    const label = document.getElementById(id + "-label");
-    if (reason) label.title = reason; else label.removeAttribute("title");
+  // Ticks or unticks a chart's option, and hides it when it can't be used with the current settings
+  // (the element around it is named after it). A greyed-out box only invites the question why.
+  function showOption(id, checked, available) {
+    const box = document.getElementById(id);
+    box.checked = checked && available;
+    box.disabled = !available;
+    document.getElementById(id + "-group").classList.toggle("is-hidden", !available);
   }
 
   function footprintActive() {
-    return footprintPref && footprintUnavailableReason() === null;
+    return footprintPref && footprintAvailable();
   }
 
   function footprintValue(regionKey, year, metric) {
@@ -1551,13 +1550,12 @@
   }
 
   // 11 lines on the historical chart would be unreadable, so the county's are latest-year only.
-  function constituentsUnavailableReason() {
-    return REGION_BY_KEY[currentRegion].group === "county" && currentView !== "latest"
-      ? "Switch to the latest year view to compare Hampshire's 11 districts" : null;
+  function constituentsAvailable() {
+    return REGION_BY_KEY[currentRegion].group !== "county" || currentView === "latest";
   }
 
   function activeCompareMode() {
-    return constituentsUnavailableReason() === null ? compareMode : "context";
+    return constituentsAvailable() ? compareMode : "context";
   }
 
   // The region whose constituents are compared: the county itself, else the nearest hub.
@@ -1569,6 +1567,13 @@
     return REGION_BY_KEY[currentRegion].group === "county"
       ? REGIONS.filter(r => r.group === "historic-district").map(r => r.key)
       : regionChildren(constituentsParent());
+  }
+
+  // What ticking the comparison box shows, in words: used for its label and the chart's title.
+  function constituentsName() {
+    const parent = constituentsParent();
+    if (REGION_BY_KEY[parent].group === "county") return "Hampshire's 11 districts";
+    return (REGION_BY_KEY[parent].group === "aggregate" ? "unitaries in " : "councils in ") + REGION_LABEL[parent];
   }
 
   // Which regions the top chart plots: in "context" mode, the selected region and its ancestors
@@ -1659,14 +1664,15 @@
     const metricLabel = pctChange
       ? "% change in " + (metric === "total" ? "total emissions" : "emissions per person")
       : (metric === "total" ? "Total emissions" : "Emissions per person");
-    const modeSuffix = activeCompareMode() === "constituents" ? " — constituents of " + REGION_LABEL[constituentsParent()] : "";
+    const modeSuffix = activeCompareMode() === "constituents" ? " — " + constituentsName() : "";
     document.getElementById("trend-chart-title").textContent =
       metricLabel + ", " + (view === "historical" ? (years[0] + "–" + ly) : pctChange ? (pctChangeBaseYear() + "–" + ly) : ly) + horizonTitleSuffix() + modeSuffix;
 
-    syncTrendToggle("compare-constituents-toggle", compareMode === "constituents", constituentsUnavailableReason());
+    showOption("compare-constituents-toggle", compareMode === "constituents", constituentsAvailable());
+    document.getElementById("compare-constituents-toggle-text").textContent = "Compare " + constituentsName();
     document.getElementById("pct-change-toggle").checked = pctChangePref;
     document.getElementById("pct-change-toggle-text").textContent = "% change since " + pctChangeBaseYear();
-    syncTrendToggle("footprint-toggle", footprintPref, footprintUnavailableReason());
+    showOption("footprint-toggle", footprintPref, footprintAvailable());
     updateTrendFallNote(currentRegion);
 
     const trendValueFmt = v => fmtValue(metric, v) + " " + unitLabel(metric);
@@ -2227,14 +2233,10 @@
     const metric = currentMetric;
     const view = currentView;
 
-    // The site only has sub-sector detail for the latest year, so disable it whenever the
-    // historical view is active (and force it off so the toggle doesn't lie about state).
+    // The site only has sub-sector detail for the latest year.
     const detailAvailable = view === "latest";
     if (!detailAvailable) currentDetail = false;
-    const detailToggle = document.getElementById("sector-detail-toggle");
-    detailToggle.checked = currentDetail;
-    detailToggle.disabled = !detailAvailable;
-    document.getElementById("sector-detail-row").classList.toggle("is-disabled", !detailAvailable);
+    showOption("sector-detail-toggle", currentDetail, detailAvailable);
 
     const metricLabel = metric === "total" ? "emissions by sector" : "emissions per person by sector";
     document.getElementById("sector-chart-title").textContent =
@@ -2273,7 +2275,7 @@
 
     const valueWithUnit = v => fmtValue(metric, v) + " " + unitLabel(metric);
     const barRows = rows.map(r => {
-      const label = detail ? r.sector + " — " + shortSubsectorLabel(r.sector, r.name) : r.name;
+      const label = detail ? sectorLabel(r.sector) + " — " + shortSubsectorLabel(r.sector, r.name) : sectorLabel(r.name);
       const color = categoryColor(detail ? r.sector : r.name);
       return {
         label: label, value: r.value, color: color, barClass: "sector-bar",
@@ -2309,7 +2311,7 @@
   function buildSectorChartHistorical(container, regionKey, metric) {
     const years = DATA.meta.years;
     const series = SECTOR_ORDER.map(s => ({
-      name: s,
+      name: sectorLabel(s),
       color: categoryColor(s),
       values: years.map(y => sectorMetricValue(regionKey, y, s, metric))
     }));
@@ -2328,7 +2330,7 @@
   }
 
   function buildSectorTableLatest(regionKey, ly, rows, metric, detail) {
-    renderShareTable("sector-table", detail ? ["Sector", "Sub-sector"] : ["Sector"], r => (detail ? [r.sector, r.name] : [r.name]),
+    renderShareTable("sector-table", detail ? ["Sector", "Sub-sector"] : ["Sector"], r => (detail ? [sectorLabel(r.sector), r.name.replace(/^LULUCF /, "").replace("Other LULUCF", "Other land use")] : [sectorLabel(r.name)]),
       rows, regionMetricValue(regionKey, ly, metric), v => fmtValue(metric, v), unitLabel(metric), ly,
       populationNote(regionKey, ly, metric) + (detail ? "" : "Tick \"Show sub-sector detail\" to see what each sector is made up of."));
   }
@@ -2478,14 +2480,20 @@
     labelTable("generation");
   }
 
+  function roundsToZero(v, metric, unit) {
+    return fmtGenerationMetric(metric, unit, v) === fmtGenerationMetric(metric, unit, 0);
+  }
+
   function buildGenerationChartLatest(container, regionKey, gy, metric, unit) {
     const gen = energyGeneration(regionKey, gy);
     const total = generationMetricValue(regionKey, gy, gen.total_mwh, metric);
     const rows = ENERGY_TECH_ORDER.map(t => ({ name: t, value: generationMetricValue(regionKey, gy, gen.by_technology_mwh[t], metric) }))
       .sort((a, b) => b.value - a.value);
+    // Rows that round to nothing are left to the table.
+    const shown = rows.filter(r => !roundsToZero(r.value, metric, unit));
     const formatGenerationLabel = v => fmtGenerationMetric(metric, unit, v) + " " + generationUnitLabel(metric, unit);
     const tierMax = generationTierMax(regionKey, metric, gy);
-    drawBars(container, rows.map(r => ({
+    drawBars(container, (shown.length ? shown : rows).map(r => ({
       label: r.name, value: r.value, valueText: formatGenerationLabel(r.value), color: categoryColor(r.name),
       tooltip: (tt) => {
         ttTitle(tt, r.name);
@@ -2508,7 +2516,8 @@
     }));
 
     const valueText = v => fmtGenerationMetric(metric, unit, v) + " " + generationUnitLabel(metric, unit);
-    drawLines(container, years, series, {
+    const shown = series.filter(s => s.values.some(v => !roundsToZero(v, metric, unit)));
+    drawLines(container, years, shown.length ? shown : series, {
       minVal: 0,
       maxVal: (currentScaleMode === "fixed" ? generationTierMax(regionKey, metric) : Math.max(...series.flatMap(s => s.values), 0)) * 1.08 || 1,
       axisText: v => fmtGenerationMetric(metric, unit, v), valueText: valueText,
@@ -2546,16 +2555,9 @@
     const metric = currentMetric;
     const unit = currentEnergyUnit;
 
-    // Browsers restore a checkbox's checked state across a manual refresh independently of the
-    // DOM/JS default, so force it back in line with actual app state on every render (same
-    // pattern as the sector chart's sub-sector-detail toggle below) — otherwise a page refresh
-    // with this ticked leaves the box looking ticked while currentConsumptionDetail (and thus
-    // the chart) has already reset to the simple view. The "Show all fuel types" checkbox only
-    // means anything in the "by fuel type" axis, so it's disabled (not hidden — its checked
-    // state is preserved for when the user switches back) whenever "by sector" is selected.
-    document.getElementById("consumption-detail-toggle").checked = detail;
-    document.getElementById("consumption-detail-toggle").disabled = axis === "sector";
-    document.getElementById("consumption-detail-row").classList.toggle("is-disabled", axis === "sector");
+    // Set on every render, as browsers restore a checkbox's state across a refresh by themselves. The
+    // choice of fuel detail is remembered while "By sector" is selected, where it means nothing.
+    showOption("consumption-detail-toggle", detail, axis === "fuel");
     document.querySelectorAll("[data-consumption-view]").forEach(b => setSelected(b, b.dataset.consumptionView === axis));
 
     const metricLabel = metric === "total"
@@ -2692,7 +2694,7 @@
       summary: "This tool compares greenhouse gas emissions and energy use for Hampshire's councils, today's and the proposed new ones, and it's a work in progress we'd like comments on.",
       readIt: [
         "Pick a council, a proposed unitary, or Hampshire and the Solent. You'll see how its emissions have changed since 2005 and which sectors they come from. You can also see how much renewable energy it generates and how much energy it uses.",
-        "The proposed unitaries are provisional until the Government makes its final reorganisation decision. See [[region-toggle|Choosing a region]].",
+        "The proposed unitaries are provisional until the Government makes its final reorganisation decision. See [[region-toggle|Choosing an area]].",
         "Switch to per-person figures to compare areas of different sizes.",
         "The page's address changes as you change the settings, so copy it to share exactly what you're looking at. \"Reset\" puts the settings back.",
         "We're still building it. Charts and figures may change, and you may spot mistakes.",
@@ -2704,7 +2706,7 @@
       ]
     },
     "region-toggle": {
-      title: "Choosing a region",
+      title: "Choosing an area",
       summary: "Every current Hampshire local authority, the Combined County Authority above them, and the four unitaries proposed to replace them.",
       readIt: [
         "\"Historic districts\" are the 11 district and borough councils that exist today, under Hampshire County Council's two-tier system.",
@@ -2732,12 +2734,12 @@
       ],
       method: [
         ["Source", "DESNZ's own mid-year population estimate, published in the same dataset as the emissions figures — not a separate Census or ONS source."],
-        ["Composite regions", "For a proposed unitary, or Hampshire and the Solent, population is summed across the constituent local authorities exactly as emissions are, including the same population-weighted scaling for the three districts split by the LGR boundary change. See [[region-toggle|Choosing a region]] and [[general-methodology|Full methodology & sources]]."]
+        ["Composite regions", "For a proposed unitary, or Hampshire and the Solent, population is summed across the constituent local authorities exactly as emissions are, including the same population-weighted scaling for the three districts split by the LGR boundary change. See [[region-toggle|Choosing an area]] and [[general-methodology|Full methodology & sources]]."]
       ]
     },
     "horizon-toggle": {
       title: "100-year vs 20-year time horizon",
-      summary: "Greenhouse gases are weighted against CO2 over a chosen time window. This toggle switches that window between 100 years and 20.",
+      summary: "Greenhouse gases are weighted against CO2 over a chosen time window. \"Time horizon\", under \"More options\", switches between 100 years and 20.",
       readIt: [
         "Methane (CH4) traps far more heat than CO2 but breaks down within a decade or two, while CO2 lingers for centuries. The window chosen decides how heavily methane counts.",
         "\"100-year (official)\" is DESNZ's own published basis, and this site's default.",
@@ -2751,15 +2753,15 @@
       ]
     },
     "energy-unit-toggle": {
-      title: "MWh-based vs ktoe-based units",
+      title: "Energy units",
       summary: "Puts the generation and consumption charts into one shared unit family, so the two can be compared directly.",
       readIt: [
-        "\"MWh-based\" keeps generation as DESNZ publishes it, and converts consumption into GWh or kWh per person.",
-        "\"ktoe-based\" keeps consumption as DESNZ publishes it, and converts generation into ktoe or toe per person.",
+        "\"GWh / kWh\" keeps generation as DESNZ publishes it, and converts consumption into GWh or kWh per person.",
+        "\"ktoe / toe\" keeps consumption as DESNZ publishes it, and converts generation into ktoe or toe per person.",
         "Neither is more correct than the other — pick whichever makes the two charts easier to read together."
       ],
       method: [
-        ["Native units", "The two charts come from different DESNZ datasets, each published in its own unit: generation in MWh (shown here as GWh, or kWh per person), consumption in ktoe — kilotonnes of oil equivalent (shown as ktoe, or toe per person). Each option here is named after one dataset's own published unit."],
+        ["Native units", "The two charts come from different DESNZ datasets, each published in its own unit: generation in MWh (shown here as GWh, or kWh per person), consumption in ktoe — kilotonnes of oil equivalent (shown as ktoe, or toe per person). Each option keeps one of them as published."],
         ["Conversion", "Whichever chart isn't already in the chosen family is converted using the standard DUKES/IEA factor of 1 toe = 11.63 MWh."]
       ]
     },
@@ -2767,8 +2769,8 @@
       title: "Auto vs fixed scale",
       summary: "Auto scale sizes each chart to the area you're looking at. Fixed scale keeps the same axis as you switch areas.",
       readIt: [
-        "On \"Auto scale\", each chart fills the space, so it's easier to see trends and how an area's emissions split. But bars and lines aren't the same size from one area to the next, so compare the figures, not the lengths.",
-        "Choose \"Fixed scale\" to compare areas by switching between them: a bigger area's bar is then genuinely bigger.",
+        "On \"Auto\", each chart fills the space, so it's easier to see trends and how an area's emissions split. But bars and lines aren't the same size from one area to the next, so compare the figures, not the lengths.",
+        "Choose \"Fixed\" to compare areas by switching between them: a bigger area's bar is then genuinely bigger.",
         "The trade-off is that a small area's bars and lines can end up tiny on a fixed scale."
       ],
       method: [
@@ -2786,7 +2788,7 @@
       dynamicIntro: () => trendFallNoteText,
       readIt: [
         "The chart shows the selected region in context: itself, the proposed unitary it rolls up to, and Hampshire and the Solent. Picking Eastleigh shows Eastleigh, South West Hampshire and Hampshire and the Solent.",
-        "Tick \"Compare all constituents\" to see every sibling instead — all historic districts within the selected unitary, or all unitaries within Hampshire and the Solent. To rank all 11 districts, pick Hampshire (latest year view only).",
+        "Tick the \"Compare…\" box to see an area's neighbours instead: the councils in the same proposed unitary, or the unitaries in Hampshire and the Solent. To rank all 11 districts, pick Hampshire (latest year view only).",
         "The grey line is the UK average per person. It's hidden for totals, where the UK would dwarf every area here, but shown in the % change view.",
         "In the historical view, faint dashed lines are a straight-line pathway from each region's latest figure to zero at its own net-zero target.",
         "In the latest year view, the \"% change\" tickbox ranks areas by how much their emissions rose or fell from the year before. One year can be a blip.",
@@ -2875,16 +2877,16 @@
       title: "Emissions by sector",
       summary: "The same total emissions, split across the eight DESNZ sectors.",
       readIt: [
-        "The sectors are Agriculture, Commercial, Domestic, Industry, LULUCF, Public Sector, Transport and Waste.",
-        "LULUCF (land use, land-use change and forestry) is usually negative: a net carbon sink from woodland, hedgerows and soils, which subtracts from the total rather than adding to it.",
+        "The sectors are Agriculture, Commercial, Domestic, Industry, Land use & forestry, Public Sector, Transport and Waste.",
+        "Land use & forestry is usually negative: a net carbon sink from woodland, hedgerows and soils, which subtracts from the total rather than adding to it.",
         "In the latest-year view, tick \"Show sub-sector detail\" to break each sector down further, for example Transport into road, rail and other.",
         "Switching the time horizon to \"20-year\" makes Agriculture and Waste noticeably larger, while Transport, Domestic and Commercial barely move. See [[horizon-toggle|100-year vs 20-year time horizon]]."
       ],
       axisNote: () => sectorScaleNoteText,
       method: [
-        ["Source", "DESNZ local authority greenhouse gas emissions statistics, each sector summed across its sub-sectors and gases."],
+        ["Source", "DESNZ local authority greenhouse gas emissions statistics, each sector summed across its sub-sectors and gases. DESNZ calls Land use & forestry \"LULUCF\": land use, land-use change and forestry."],
         ["Sub-sector detail", "DESNZ publishes sub-sector figures for every year from 2005, but this site currently includes only the latest year's, so that breakdown isn't available in the historical trend view."],
-        ["Composite regions", "Each sector is the sum of that sector's figure across the constituent districts, scaled as described in [[region-toggle|Choosing a region]]."]
+        ["Composite regions", "Each sector is the sum of that sector's figure across the constituent districts, scaled as described in [[region-toggle|Choosing an area]]."]
       ]
     },
     "gas-chart": {
@@ -2899,7 +2901,7 @@
       method: [
         ["Source", "DESNZ publishes three gases at local authority level: CO2, methane (CH4) and nitrous oxide (N2O). Each is already converted to CO2e using the active time horizon."],
         ["Excluded", "Fluorinated gases (HFCs and others), which DESNZ excludes from local authority statistics entirely. They're under 2% of the UK total."],
-        ["Composite regions", "Each gas is the sum of that gas's figure across the constituent districts, scaled as described in [[region-toggle|Choosing a region]]."]
+        ["Composite regions", "Each gas is the sum of that gas's figure across the constituent districts, scaled as described in [[region-toggle|Choosing an area]]."]
       ]
     },
     "generation-chart": {
@@ -2907,7 +2909,7 @@
       summary: "Renewable electricity physically produced within the area, split by technology.",
       dynamicIntro: () => generationNoteText,
       readIt: [
-        "The technologies are Solar (photovoltaics), Wind (onshore and offshore), Hydro, Bioenergy & waste, and Other (wave and tidal, plus a small residual).",
+        "The technologies are Solar (photovoltaics), Wind (onshore and offshore), Hydro, Bioenergy & waste, and Other (wave and tidal, plus a small residual). Any that generate next to nothing in an area are left off its chart, but are in its table.",
         "This is generation, not consumption: how much is produced here, regardless of where it's ultimately used.",
         "The demand comparison is not self-sufficiency. Great Britain runs one shared grid, so local generation is exported and pooled rather than routed to local homes."
       ],
@@ -2917,8 +2919,8 @@
         ["Coverage", generationCoverageText],
         ["Why the grid matters", "Electricity from a local wind farm or solar array isn't routed to local homes and businesses. It's exported to the grid and pooled with generation from everywhere else, while local demand draws from that same shared pool. A ratio near or above 100% means an area generates roughly as much renewable electricity as it consumes in total — not that it's disconnected from the grid, or self-sufficient in practice."],
         ["Suppressed figures", "DESNZ suppresses some small per-technology figures, shown as \"[X]\" in its source workbook, to avoid revealing individual plants' output. This mainly affects Wind, Hydro and Bioenergy in these mostly solar-dominated local authorities. This site treats a suppressed cell as 0 for its own technology, and folds the resulting small gap against DESNZ's own published total into \"Other\", so the bars always sum exactly to DESNZ's figure."],
-        ["Demand comparison", "The electricity consumption figure behind it is published in ktoe and converted here to MWh — see [[energy-unit-toggle|MWh-based vs ktoe-based units]]. The energy unit toggle doesn't change the percentage, since it's a ratio of two totals."],
-        ["Composite regions", "Each technology is the sum of that technology's figure across the constituent districts, scaled as described in [[region-toggle|Choosing a region]]."]
+        ["Demand comparison", "The electricity consumption figure behind it is published in ktoe and converted here to MWh — see [[energy-unit-toggle|Energy units]]. The energy units option doesn't change the percentage, since it's a ratio of two totals."],
+        ["Composite regions", "Each technology is the sum of that technology's figure across the constituent districts, scaled as described in [[region-toggle|Choosing an area]]."]
       ],
       link: { href: "https://www.gov.uk/government/statistics/regional-renewable-statistics", label: "gov.uk statistical release" }
     },
@@ -2933,7 +2935,7 @@
       ],
       axisNote: () => consumptionScaleNoteText,
       method: [
-        ["Source", "DESNZ sub-national total final energy consumption, 2005–2024, published in ktoe. The energy unit toggle can show it in the same GWh or kWh-per-person units as the generation chart — see [[energy-unit-toggle|MWh-based vs ktoe-based units]]."],
+        ["Source", "DESNZ sub-national total final energy consumption, 2005–2024, published in ktoe. The energy units option can show it in the same GWh or kWh-per-person units as the generation chart — see [[energy-unit-toggle|Energy units]]."],
         ["Basis", "Every unit of fuel burned within the local authority's boundary, including fuel used by large industrial sites — oil refining, for instance — to make products consumed elsewhere. It measures fuel burned on-site, not fuel used by local residents and businesses. DESNZ's emissions statistics attribute CO2 by point-source location under separate rules, and don't necessarily move in step with this total."],
         ["Calculated here", "DESNZ publishes six fuel categories — Coal, Manufactured fuels, Petroleum, Gas, Electricity, and Bioenergy and wastes — but doesn't say what generated the electricity, since Great Britain's grid pools generation nationally. This site splits Electricity into \"Fossil fuel electricity\" and \"Renewable electricity\" using DUKES's published national generation mix for that year, applied identically to every area. Hovering either row under \"Show all fuel types\" shows the calculation itself: this area's electricity figure, and that year's DUKES share."],
         ["Why that ratio is uniform", "Since the grid pools everything, no area's actual electricity draw can honestly differ from the national mix based on what's built nearby. Only renewable generation is published by local authority, so netting an area's own renewables off first would credit local green generation while leaving local fossil generation invisible. New Forest is the concrete case: it hosts Marchwood, a roughly 900MW gas-fired power station that no local adjustment can see. Adjusting for local renewables alone would make New Forest look greener than the national average despite that plant sitting inside it. See [[generation-chart|Renewable electricity generation by technology]]."],
@@ -2941,7 +2943,7 @@
         ["What \"Renewable electricity\" covers", "DUKES's renewable-generation figure already includes bioenergy-derived electricity — anaerobic digestion, landfill gas, biomass power stations — alongside solar, wind and hydro, so it isn't solar, wind and hydro only. No further national breakdown by technology is published at this level, so it isn't split further."],
         ["Road transport", "DESNZ's road transport figures are modelled from national and regional fuel sales data apportioned to local authorities, not measured locally."],
         ["Worked example", "Switch to \"By sector\" for New Forest and \"Industrial, Commercial and other\" dwarfs Domestic and Transport combined, driven by oil refining rather than local demand — which is also why New Forest's energy consumption looks high next to its emissions figures elsewhere on this site."],
-        ["Composite regions", "Each fuel or sector is the sum of that category's figure across the constituent districts, scaled as described in [[region-toggle|Choosing a region]]."]
+        ["Composite regions", "Each fuel or sector is the sum of that category's figure across the constituent districts, scaled as described in [[region-toggle|Choosing an area]]."]
       ],
       link: { href: "https://www.gov.uk/government/collections/total-final-energy-consumption-at-sub-national-level", label: "gov.uk statistical release" }
     },
@@ -2956,7 +2958,7 @@
         ["Basis", "Territorial emissions — what physically happens within the area's boundary — in kt CO2e (thousand tonnes carbon dioxide equivalent), combining CO2, methane (CH4) and nitrous oxide (N2O)."],
         ["Time horizon", "The default \"100-year\" view is DESNZ's own published figures, weighting CH4 and N2O by their 100-year Global Warming Potential (IPCC AR5: CH4 = 28, N2O = 265, CO2 = 1). The \"20-year\" view is calculated by this site, not DESNZ, by reweighting the same gas quantities using GWP20. See [[horizon-toggle|100-year vs 20-year time horizon]]."],
         ["Historic districts & current unitaries", "The 11 historic districts (Basingstoke and Deane, East Hampshire, Eastleigh, Fareham, Gosport, Hart, Havant, New Forest, Rushmoor, Test Valley, Winchester) and 3 current unitaries (Portsmouth, Southampton, Isle of Wight) are DESNZ's own published district figures, used whole and unadjusted. Each represents the area as it exists today, not an LGR-adjusted fragment."],
-        ["Mid-Hampshire boundary", "East Hampshire + Winchester + New Forest + Test Valley, per the Government's minded-to decision of 10 December 2026 (see [[region-toggle|Choosing a region]]). New Forest is included whole. The other three are scaled down to exclude the parishes moving to South East and South West Hampshire under the same decision. No official sub-district emissions data exists, so each one's contribution is reduced by its 2021 Census parish population share instead: East Hampshire to 82.0%, Winchester to 97.7%, Test Valley to 88.8%."],
+        ["Mid-Hampshire boundary", "East Hampshire + Winchester + New Forest + Test Valley, per the Government's minded-to decision of 10 December 2026 (see [[region-toggle|Choosing an area]]). New Forest is included whole. The other three are scaled down to exclude the parishes moving to South East and South West Hampshire under the same decision. No official sub-district emissions data exists, so each one's contribution is reduced by its 2021 Census parish population share instead: East Hampshire to 82.0%, Winchester to 97.7%, Test Valley to 88.8%."],
         ["Limits of the population split", "Apportioning by population assumes every category is spread proportionally to population. That can overstate or understate the share moving out for anything that isn't, such as farmland, a motorway or a single large industrial site. New Forest's oil refinery and gas-fired power station aren't affected, because that district isn't split."],
         ["North Hampshire boundary", "Basingstoke and Deane + Hart + Rushmoor, whole districts. No parishes move in or out, so no population weighting is needed."],
         ["South East Hampshire boundary", "Fareham + Gosport + Havant + Portsmouth, whole districts, plus the parishes moving in from Mid-Hampshire: 18.0% of East Hampshire (Clanfield, Horndean, Rowlands Castle) and 2.3% of Winchester (Newlands), by the same 2021 Census parish population share method."],
@@ -3198,20 +3200,20 @@
 
   // Every setting a link can carry, besides the region: its URL parameter, the value that stands
   // for "not the default" (every control has two states, so one value is enough), whether it's in
-  // effect on screen, and how to set it. Used to write the URL, read it, and reset. A new control
+  // effect on screen, and how to set it. `more` names those under "More options", for its button. Used to write the URL, read it, and reset. A new control
   // that changes what a chart shows belongs here. Links in the wild rely on these names, values and
   // defaults, so changing one breaks or alters every link already shared (a major version, see
   // README.md).
   const SETTINGS = [
     { param: "metric", value: "total", isSet: () => currentMetric === "total", set: on => { currentMetric = on ? "total" : "per_capita"; } },
     { param: "view", value: "trend", isSet: () => currentView === "historical", set: on => { currentView = on ? "historical" : "latest"; } },
-    { param: "horizon", value: "20", isSet: () => currentHorizon === "gwp20", set: on => { currentHorizon = on ? "gwp20" : "gwp100"; } },
-    { param: "scale", value: "fixed", isSet: () => currentScaleMode === "fixed", set: on => { currentScaleMode = on ? "fixed" : "auto"; } },
+    { param: "horizon", value: "20", more: "20-year horizon", isSet: () => currentHorizon === "gwp20", set: on => { currentHorizon = on ? "gwp20" : "gwp100"; } },
+    { param: "scale", value: "fixed", more: "fixed scale", isSet: () => currentScaleMode === "fixed", set: on => { currentScaleMode = on ? "fixed" : "auto"; } },
     { param: "compare", value: "all", isSet: () => activeCompareMode() === "constituents", set: on => { compareMode = on ? "constituents" : "context"; } },
     { param: "change", value: "1", isSet: () => pctChangePref, set: on => { pctChangePref = on; } },
     { param: "footprint", value: "1", isSet: () => footprintActive(), set: on => { footprintPref = on; } },
     { param: "subsectors", value: "1", isSet: () => currentDetail, set: on => { currentDetail = on; } },
-    { param: "units", value: "ktoe", isSet: () => currentEnergyUnit === "toe", set: on => { currentEnergyUnit = on ? "toe" : "kwh"; } },
+    { param: "units", value: "ktoe", more: "ktoe units", isSet: () => currentEnergyUnit === "toe", set: on => { currentEnergyUnit = on ? "toe" : "kwh"; } },
     { param: "consumption", value: "sector", isSet: () => currentConsumptionView === "sector", set: on => { currentConsumptionView = on ? "sector" : "fuel"; } },
     { param: "fuels", value: "all", isSet: () => currentConsumptionDetail && currentConsumptionView === "fuel", set: on => { currentConsumptionDetail = on; } }
   ];
@@ -3234,6 +3236,9 @@
     status.dataset.showing = showing;
     if (url.href !== location.href) history.replaceState(null, "", url.pathname + url.search + url.hash);
     document.getElementById("reset-controls").classList.toggle("is-hidden", changed.length === 0);
+    // The panel is usually closed, so its button says what's been changed in it.
+    const more = changed.filter(s => s.more).map(s => s.more).join(", ");
+    document.getElementById("more-options-toggle").textContent = "More options" + (more ? ": " + more : "");
   }
 
   // Sets the region and every setting from the URL. Anything missing or unrecognised gets its
@@ -3276,7 +3281,7 @@
 
   // The four proposed unitaries follow the Government's "minded-to" LGR decision of 10 December
   // 2026, which isn't final (representations close 12 January 2027) — so selecting one shows a
-  // "Provisional boundaries" chip that opens the "Choosing a region" dialog explaining why.
+  // "Provisional" chip that opens the "Choosing an area" dialog explaining why.
   function syncProvisionalChip() {
     const chip = document.getElementById("provisional-chip");
     if (chip) chip.classList.toggle("is-hidden", REGION_BY_KEY[currentRegion].group !== "proposed-unitary");
@@ -3290,7 +3295,7 @@
     renderRegionScopedCharts();
   }
 
-  // Wired to the trend chart's "Compare all constituents" checkbox — independent of setRegion()
+  // Wired to the trend chart's "Compare…" checkbox — independent of setRegion()
   // since toggling it shouldn't reset the selected region, only which set of regions the trend
   // chart plots (see contextRegionKeys()).
   function setCompareMode(mode) {
@@ -3336,38 +3341,24 @@
     renderPageWideCharts();
   }
 
-  // Keeps each sticky bar pinned directly under the one above it, whatever height each actually
-  // renders at (the control panel wraps to two rows below ~640px wide, changing everything
-  // stacked beneath it): control panel -> region toggle (now including the chart scale toggle,
-  // so its height already accounts for that) -> energy unit toggle.
+  // Tells the stylesheet the pinned control panel's height, so that jumps to a chart land below it.
   function setupStickyOffset() {
     const panel = document.getElementById("control-panel");
-    const regionRow = document.getElementById("region-scoped").querySelector(".region-toggle-row");
-    const energyUnitRow = document.getElementById("energy-unit-row");
-    const update = () => {
-      document.documentElement.style.setProperty("--control-panel-h", panel.offsetHeight + "px");
-      document.documentElement.style.setProperty("--region-toggle-h", regionRow.offsetHeight + "px");
-      // Tracks the energy-unit row's own height too — see .card's scroll-margin-top in style.css,
-      // which needs this (on top of the two above) to keep a card's own heading clear of the
-      // sticky stack when a browser-driven jump (in-page search, fragment link, Tab-to-focus)
-      // lands on it, inside #energy-scoped where all three bars stack.
-      document.documentElement.style.setProperty("--energy-unit-row-h", energyUnitRow.offsetHeight + "px");
-    };
+    const update = () => document.documentElement.style.setProperty("--control-panel-h", panel.offsetHeight + "px");
     update();
-    if (window.ResizeObserver) {
-      const ro = new ResizeObserver(update);
-      ro.observe(panel);
-      ro.observe(regionRow);
-      ro.observe(energyUnitRow);
-    } else {
-      window.addEventListener("resize", update);
-    }
+    if (window.ResizeObserver) new ResizeObserver(update).observe(panel);
+    else window.addEventListener("resize", update);
   }
 
   function wireEvents() {
     setupStickyOffset();
 
     document.getElementById("region-select").addEventListener("change", (ev) => setRegion(ev.target.value));
+
+    document.getElementById("more-options-toggle").addEventListener("click", (ev) => {
+      const hidden = document.getElementById("more-options").classList.toggle("is-hidden");
+      ev.currentTarget.setAttribute("aria-expanded", String(!hidden));
+    });
 
     document.getElementById("compare-constituents-toggle").addEventListener("change", (ev) => {
       setCompareMode(ev.target.checked ? "constituents" : "context");

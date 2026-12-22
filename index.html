@@ -35,27 +35,54 @@
   <section id="panel-dashboard">
 
     <div class="control-panel" id="control-panel">
-      <div class="control-group" role="group" aria-label="Choose metric">
-        <div class="seg-toggle">
+      <div class="control-group area-group">
+        <label for="region-select">Area</label>
+        <select id="region-select"></select>
+        <button class="status-chip is-hidden" id="provisional-chip" data-info="region-toggle" title="The Government's preferred option, not yet a final decision">Provisional</button>
+        <button class="info-btn" data-info="region-toggle" aria-label="About choosing an area">i</button>
+      </div>
+      <div class="control-group">
+        <div class="seg-toggle" role="group" aria-label="Choose metric">
           <button class="seg-btn is-active" data-metric="per_capita">Per person</button>
           <button class="seg-btn" data-metric="total">Totals</button>
         </div>
         <button class="info-btn" data-info="metric-toggle" aria-label="About per-person figures">i</button>
       </div>
-      <div class="control-group" role="group" aria-label="Choose view">
-        <div class="seg-toggle">
-          <button class="seg-btn is-active" data-view="latest">Latest year</button>
-          <button class="seg-btn" data-view="historical">Historical trend</button>
-        </div>
+      <div class="seg-toggle" role="group" aria-label="Choose view">
+        <button class="seg-btn is-active" data-view="latest">Latest year</button>
+        <button class="seg-btn" data-view="historical"><span class="long-label">Historical trend</span><span class="short-label">Trend</span></button>
       </div>
-      <div class="control-group" role="group" aria-label="Choose time horizon">
-        <div class="seg-toggle">
+    </div>
+
+    <div class="more-row">
+      <button class="link-btn more-btn" id="more-options-toggle" aria-expanded="false" aria-controls="more-options">More options</button>
+      <button class="link-btn is-hidden" id="reset-controls" title="Put every setting back to its default, keeping the selected area">Reset</button>
+    </div>
+    <div class="more-options is-hidden" id="more-options" role="group" aria-label="More options">
+      <div class="option">
+        <span class="option-name" id="horizon-name">Time horizon</span>
+        <div class="seg-toggle" role="group" aria-labelledby="horizon-name">
           <button class="seg-btn is-active" data-horizon="gwp100">100-year (official)</button>
           <button class="seg-btn" data-horizon="gwp20">20-year</button>
         </div>
         <button class="info-btn" data-info="horizon-toggle" aria-label="About time horizon">i</button>
       </div>
-      <button class="link-btn reset-btn is-hidden" id="reset-controls" title="Put every setting back to its default, keeping the selected area">Reset</button>
+      <div class="option">
+        <span class="option-name" id="scale-name">Chart scale</span>
+        <div class="seg-toggle" role="group" aria-labelledby="scale-name">
+          <button class="seg-btn is-active" data-scale-mode="auto">Auto</button>
+          <button class="seg-btn" data-scale-mode="fixed">Fixed</button>
+        </div>
+        <button class="info-btn" data-info="scale-mode-toggle" aria-label="About chart scale">i</button>
+      </div>
+      <div class="option">
+        <span class="option-name" id="unit-name">Energy units</span>
+        <div class="seg-toggle" role="group" aria-labelledby="unit-name">
+          <button class="seg-btn is-active" data-energy-unit="kwh">GWh / kWh</button>
+          <button class="seg-btn" data-energy-unit="toe">ktoe / toe</button>
+        </div>
+        <button class="info-btn" data-info="energy-unit-toggle" aria-label="About energy units">i</button>
+      </div>
     </div>
 
     <div class="horizon-banner is-hidden" id="horizon-banner">
@@ -63,30 +90,18 @@
       <button class="link-btn" data-info="horizon-toggle">Why?</button>
     </div>
 
-    <div class="region-scoped" id="region-scoped">
-    <div class="region-toggle-row">
-      <div class="region-select-wrap" role="group" aria-label="Choose region">
-        <select id="region-select" aria-label="Choose region"></select>
-      </div>
-      <button class="status-chip is-hidden" id="provisional-chip" data-info="region-toggle" title="The Government's preferred option, not yet a final decision">Provisional<span class="chip-extra"> boundaries</span></button>
-      <button class="info-btn" data-info="region-toggle" aria-label="About this selector">i</button>
-      <div class="seg-toggle" role="group" aria-label="Choose chart axis scale">
-        <button class="seg-btn is-active" data-scale-mode="auto">Auto scale</button>
-        <button class="seg-btn" data-scale-mode="fixed">Fixed scale</button>
-      </div>
-      <button class="info-btn" data-info="scale-mode-toggle" aria-label="About this scale toggle">i</button>
-    </div>
+    <h2 class="section-title">Emissions</h2>
 
     <div class="card">
       <div class="card-head">
-        <h2 id="trend-chart-title">Emissions per person, 2023</h2>
+        <h3 id="trend-chart-title">Emissions per person, 2023</h3>
         <button class="info-btn" data-info="trend-chart" aria-label="About this chart">i</button>
       </div>
       <div class="sector-detail-row" id="trend-options-row">
         <span class="detail-toggle-group" id="compare-constituents-toggle-group">
-          <label class="detail-toggle" id="compare-constituents-toggle-label">
+          <label class="detail-toggle">
             <input type="checkbox" id="compare-constituents-toggle" autocomplete="off">
-            <span>Compare all constituents</span>
+            <span id="compare-constituents-toggle-text">Compare councils in Mid-Hampshire</span>
           </label>
         </span>
         <label class="detail-toggle" id="pct-change-toggle-label">
@@ -94,7 +109,7 @@
           <span id="pct-change-toggle-text">% change since 2023</span>
         </label>
         <span class="detail-toggle-group" id="footprint-toggle-group">
-          <label class="detail-toggle" id="footprint-toggle-label">
+          <label class="detail-toggle">
             <input type="checkbox" id="footprint-toggle" autocomplete="off">
             <span>Add estimated consumption footprint</span>
           </label>
@@ -108,10 +123,10 @@
 
     <div class="card">
       <div class="card-head">
-        <h2 id="sector-chart-title">Winchester emissions per person by sector, 2023</h2>
+        <h3 id="sector-chart-title">Winchester emissions per person by sector, 2023</h3>
         <button class="info-btn" data-info="sector-chart" aria-label="About this chart">i</button>
       </div>
-      <div class="sector-detail-row" id="sector-detail-row">
+      <div class="sector-detail-row" id="sector-detail-toggle-group">
         <label class="detail-toggle">
           <input type="checkbox" id="sector-detail-toggle" autocomplete="off">
           <span>Show sub-sector detail</span>
@@ -124,7 +139,7 @@
 
     <div class="card">
       <div class="card-head">
-        <h2 id="gas-chart-title">Winchester emissions per person by greenhouse gas, 2023</h2>
+        <h3 id="gas-chart-title">Winchester emissions per person by greenhouse gas, 2023</h3>
         <button class="info-btn" data-info="gas-chart" aria-label="About this chart">i</button>
       </div>
       <div class="chart-wrap" id="gas-chart"></div>
@@ -132,18 +147,11 @@
       <div class="table-scroll is-hidden" id="gas-table" role="region" tabindex="0"></div>
     </div>
 
-    <div class="energy-scoped" id="energy-scoped">
-    <div class="energy-unit-row" id="energy-unit-row" role="group" aria-label="Choose energy unit">
-      <div class="seg-toggle">
-        <button class="seg-btn is-active" data-energy-unit="kwh">MWh-based</button>
-        <button class="seg-btn" data-energy-unit="toe">ktoe-based</button>
-      </div>
-      <button class="info-btn" data-info="energy-unit-toggle" aria-label="About this unit toggle">i</button>
-    </div>
+    <h2 class="section-title">Energy</h2>
 
     <div class="card">
       <div class="card-head">
-        <h2 id="generation-chart-title">Winchester renewable electricity generation by technology, 2024</h2>
+        <h3 id="generation-chart-title">Winchester renewable electricity generation by technology, 2024</h3>
         <button class="info-btn" data-info="generation-chart" aria-label="About this chart">i</button>
       </div>
       <div class="chart-wrap" id="generation-chart"></div>
@@ -153,7 +161,7 @@
 
     <div class="card">
       <div class="card-head">
-        <h2 id="consumption-chart-title">Winchester energy consumption by fuel, 2024</h2>
+        <h3 id="consumption-chart-title">Winchester energy consumption by fuel, 2024</h3>
         <button class="info-btn" data-info="consumption-chart" aria-label="About this chart">i</button>
       </div>
       <div class="sector-detail-row" id="consumption-detail-row">
@@ -161,7 +169,7 @@
           <button class="seg-btn is-active" data-consumption-view="fuel">By fuel type</button>
           <button class="seg-btn" data-consumption-view="sector">By sector</button>
         </div>
-        <label class="detail-toggle">
+        <label class="detail-toggle" id="consumption-detail-toggle-group">
           <input type="checkbox" id="consumption-detail-toggle" autocomplete="off">
           <span>Show all fuel types</span>
         </label>
@@ -169,10 +177,6 @@
       <div class="chart-wrap" id="consumption-chart"></div>
       <button class="table-toggle" data-target="consumption-table" aria-controls="consumption-table">Show as table</button>
       <div class="table-scroll is-hidden" id="consumption-table" role="region" tabindex="0"></div>
-    </div>
-
-    </div>
-
     </div>
 
   </section>

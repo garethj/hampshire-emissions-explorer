@@ -22,7 +22,7 @@ function num(text) {
   return Number(String(text).replace(/\(.*/, "").replace(/[^0-9.-]/g, ""));
 }
 
-// "constituents" ticks the trend chart's "Compare all constituents" box, "context" unticks it.
+// "constituents" ticks the trend chart's "Compare…" box, "context" unticks it.
 // Does nothing while the box is unavailable, as for a reader.
 function setCompare(window, mode) {
   const box = window.document.getElementById("compare-constituents-toggle");
@@ -187,7 +187,7 @@ test("sector table rows sum to the same total shown in the trend chart, for tota
   }
 });
 
-test("'Compare all constituents' shows the right sibling count for a leaf region vs a hub region", async () => {
+test("the comparison box shows the right sibling count for a leaf region vs a hub region", async () => {
   const dom = await loadApp({ region: "eastleigh" }); // leaf: historic district under south-west-hampshire
   const { window } = dom;
   const doc = window.document;
@@ -223,7 +223,7 @@ test("Hampshire's constituents are its 11 districts, ranked, on every metric and
       const at = (k) => { const yd = DATA.regions[k].years[ly]; return (horizon === "gwp20" ? yd.gwp20 : yd)[field]; };
       const ranked = districts.slice().sort((a, b) => at(b.key) - at(a.key));
 
-      assert.match(doc.getElementById("trend-chart-title").textContent, /constituents of Hampshire$/, combo);
+      assert.match(doc.getElementById("trend-chart-title").textContent, /Hampshire's 11 districts$/, combo);
       const rows = tableRows(window, "trend-table").filter((r) => !/^UK/.test(r[0]));
       assert.equal(rows.map((r) => r[0]).join(), ranked.map((r) => r.name).join(), combo);
       rows.forEach((r, i) => assert.ok(Math.abs(num(r[1]) - at(ranked[i].key)) < 0.06, `${combo}: ${r}`));
@@ -239,15 +239,15 @@ test("Hampshire's constituents are latest-year only, and come back after the tre
   const { window } = await loadApp({ region: "hampshire" });
   const doc = window.document;
   const box = doc.getElementById("compare-constituents-toggle");
-  const label = doc.getElementById("compare-constituents-toggle-label");
+  const group = doc.getElementById("compare-constituents-toggle-group");
   setCompare(window, "constituents");
   fireClick(window, doc.querySelector('[data-view="historical"]'));
   assert.ok(box.disabled && !box.checked);
-  assert.match(label.title, /latest year/);
+  assert.ok(group.classList.contains("is-hidden"));
   assert.equal(doc.querySelectorAll("#trend-chart .legend-item:not(.is-reference)").length, 2); // itself and the region
   fireClick(window, doc.querySelector('[data-view="latest"]'));
   assert.ok(!box.disabled && box.checked);
-  assert.equal(label.title, "");
+  assert.ok(!group.classList.contains("is-hidden"));
 
   // Any other region can be compared in both views, and changing region unticks the box.
   const sel = doc.getElementById("region-select");
@@ -500,26 +500,74 @@ test("info modal opens with non-empty content and closes on Escape", async () =>
   assert.ok(doc.getElementById("modal-overlay").classList.contains("is-hidden"));
 });
 
-test("energy unit toggle lives above the generation/consumption charts, not the top control panel", async () => {
-  const dom = await loadApp();
-  const doc = dom.window.document;
+test("only the area, metric and view are pinned, and More options says what's been changed inside it", async () => {
+  const { window } = await loadApp({ search: "?horizon=20&units=ktoe&metric=total" });
+  const doc = window.document;
+  const pinned = Array.from(doc.querySelectorAll("#control-panel :is(select, .seg-btn)")).map((e) => e.id || Object.keys(e.dataset)[0]);
+  assert.deepEqual([...new Set(pinned)], ["region-select", "metric", "view"]);
+  const button = doc.getElementById("more-options-toggle"), panel = doc.getElementById("more-options");
+  for (const name of ["horizon", "scale-mode", "energy-unit"]) assert.equal(panel.querySelectorAll(`[data-${name}]`).length, 2);
+  assert.equal(button.textContent, "More options: 20-year horizon, ktoe units");
+  assert.ok(panel.classList.contains("is-hidden"));
+  assert.equal(button.getAttribute("aria-expanded"), "false");
+  fireClick(window, button);
+  assert.ok(!panel.classList.contains("is-hidden"));
+  assert.equal(button.getAttribute("aria-expanded"), "true");
+  fireClick(window, panel.querySelector('[data-scale-mode="fixed"]'));
+  assert.equal(button.textContent, "More options: 20-year horizon, fixed scale, ktoe units");
+  fireClick(window, doc.getElementById("reset-controls"));
+  assert.equal(button.textContent, "More options");
+});
 
-  assert.equal(doc.querySelector("#control-panel [data-energy-unit]"), null,
-    "energy unit toggle should not be in the page-wide control panel");
+test("the comparison box says which areas it will show, for every region", async () => {
+  const { window } = await loadApp();
+  const doc = window.document, { DATA } = getData(window);
+  const byKey = Object.fromEntries(DATA.meta.region_index.map((r) => [r.key, r]));
+  const text = doc.getElementById("compare-constituents-toggle-text"), sel = doc.getElementById("region-select");
+  for (const r of DATA.meta.region_index) {
+    sel.value = r.key;
+    fireChange(window, sel);
+    const hub = r.group === "historic-district" || ["portsmouth", "southampton"].includes(r.key) ? byKey[r.parent] : r;
+    const expected = r.key === "hampshire" ? "Hampshire's 11 districts"
+      : hub.group === "proposed-unitary" ? "councils in " + hub.name : "unitaries in Hampshire and the Solent";
+    assert.equal(text.textContent, "Compare " + expected, r.key);
+    setCompare(window, "constituents");
+    assert.ok(doc.getElementById("trend-chart-title").textContent.endsWith(" — " + expected), r.key);
+  }
+});
 
-  const toggle = doc.querySelector('[data-energy-unit="toe"]');
-  assert.ok(toggle, "expected an energy-unit toggle button somewhere on the page");
+test("an option that can't be used is hidden, never greyed out", async () => {
+  for (const region of ["winchester", "hampshire"]) {
+    for (const search of ["", "&view=trend", "&view=trend&horizon=20", "&consumption=sector", "&view=trend&consumption=sector"]) {
+      const { window } = await loadApp({ search: `?region=${region}${search}` });
+      window.document.querySelectorAll("#panel-dashboard input").forEach((box) =>
+        assert.equal(!!box.closest(".is-hidden"), box.disabled, `${region}${search} ${box.id}`));
+    }
+  }
+});
 
-  const energyScoped = doc.getElementById("energy-scoped");
-  assert.ok(energyScoped, "expected an #energy-scoped wrapper");
-  assert.ok(energyScoped.contains(toggle), "toggle should live inside #energy-scoped");
-  assert.ok(energyScoped.contains(doc.getElementById("generation-chart")));
-  assert.ok(energyScoped.contains(doc.getElementById("consumption-chart")));
+test("technologies that generate next to nothing are left off the chart but not its table", async () => {
+  for (const search of ["?region=winchester", "?region=winchester&view=trend", "?region=isle-of-wight&metric=total"]) {
+    const { window } = await loadApp({ search });
+    const doc = window.document;
+    const spoken = doc.querySelector("#generation-chart svg").getAttribute("aria-label");
+    const heads = Array.from(doc.querySelectorAll("#generation-table thead th")).map((th) => th.textContent);
+    const rows = tableRows(window, "generation-table");
+    const techs = search.includes("trend")
+      ? heads.slice(1, 6).map((h, i) => [h.replace(/ \(.*/, ""), rows.some((r) => num(r[i + 1]) !== 0)])
+      : rows.map((r) => [r[0], num(r[1]) !== 0]);
+    assert.equal(techs.length, 5);
+    techs.forEach(([name, some]) => assert.equal(spoken.includes(name), some, `${search} ${name}`));
+  }
+});
 
-  // The three emissions charts don't read currentEnergyUnit, and shouldn't be inside its scope.
-  assert.ok(!energyScoped.contains(doc.getElementById("trend-chart")));
-  assert.ok(!energyScoped.contains(doc.getElementById("sector-chart")));
-  assert.ok(!energyScoped.contains(doc.getElementById("gas-chart")));
+test("LULUCF is called Land use & forestry wherever a chart names it", async () => {
+  for (const search of ["", "?subsectors=1", "?view=trend"]) {
+    const doc = (await loadApp({ search })).window.document;
+    const card = doc.getElementById("sector-chart").closest(".card");
+    assert.match(card.textContent, /Land use & forestry/);
+    assert.doesNotMatch(card.outerHTML, /LULUCF/);
+  }
 });
 
 test("energy unit toggle converts generation and consumption tables between MWh-based and ktoe-based figures", async () => {
@@ -746,8 +794,6 @@ test("switching back to 'By fuel type' from 'By sector' re-enables the fuel-deta
 
   fireClick(window, doc.querySelector('[data-consumption-view="sector"]'));
   assert.ok(doc.getElementById("consumption-detail-toggle").disabled);
-  assert.ok(doc.getElementById("consumption-detail-toggle").checked,
-    "checked state should be preserved (not reset) while the checkbox is disabled");
 
   fireClick(window, doc.querySelector('[data-consumption-view="fuel"]'));
   assert.ok(!doc.getElementById("consumption-detail-toggle").disabled);
@@ -1552,7 +1598,7 @@ test("WinACC branding: header logo and footer credit link out, alongside the sou
     /Contains public sector information licensed under the Open Government Licence v3\.0\./);
 });
 
-test("the 'Provisional boundaries' chip shows only while a proposed unitary is selected, and opens the region dialog", async () => {
+test("the 'Provisional' chip shows only while a proposed unitary is selected, and opens the region dialog", async () => {
   // The four proposed unitaries follow an LGR decision that isn't final, so they must be flagged as
   // provisional wherever they're the selected region — and only there, so districts and the
   // Combined County Authority (whose figures won't change) don't carry a warning they don't need.
@@ -1574,7 +1620,7 @@ test("the 'Provisional boundaries' chip shows only while a proposed unitary is s
   sel.value = "south-west-hampshire";
   fireChange(window, sel);
   fireClick(window, chip);
-  assert.equal(doc.getElementById("modal-title").textContent, "Choosing a region");
+  assert.equal(doc.getElementById("modal-title").textContent, "Choosing an area");
   assert.match(doc.getElementById("modal-body").textContent, /12 January 2027/);
 });
 
@@ -1602,21 +1648,21 @@ test("footprint checkbox is only available in the historical view on the 100-yea
   const box = doc.getElementById("footprint-toggle");
   const group = doc.getElementById("footprint-toggle-group");
 
-  // Default view is "Latest year": unavailable, with a reason on hover.
+  // Default view is "Latest year": not offered.
   assert.equal(box.disabled, true);
-  assert.ok(group.classList.contains("is-disabled"));
-  assert.match(doc.getElementById("footprint-toggle-label").title, /historical/);
+  assert.ok(group.classList.contains("is-hidden"));
 
   fireClick(window, doc.querySelector('[data-view="historical"]'));
   assert.equal(box.disabled, false);
+  assert.ok(!group.classList.contains("is-hidden"));
   setFootprint(window, true);
   assert.ok(doc.querySelectorAll("#trend-chart path.footprint-line").length > 0);
 
-  // 20-year horizon greys it out and removes the line…
+  // 20-year horizon hides it and removes the line…
   fireClick(window, doc.querySelector('[data-horizon="gwp20"]'));
   assert.equal(box.disabled, true);
   assert.equal(box.checked, false);
-  assert.match(doc.getElementById("footprint-toggle-label").title, /100-year/);
+  assert.ok(group.classList.contains("is-hidden"));
   assert.equal(doc.querySelectorAll("#trend-chart path.footprint-line").length, 0);
 
   // …and switching back restores the reader's choice rather than clearing it.

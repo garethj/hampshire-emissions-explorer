@@ -87,7 +87,7 @@
 * { box-sizing: border-box; }
 /* overflow-x lives on html only, not body — setting it on both establishes body as its own
    scroll container that never actually scrolls (the viewport/html does), which silently
-   breaks position: sticky for every descendant (control panel, region toggle). */
+   breaks position: sticky for every descendant (the control panel). */
 html { margin: 0; padding: 0; overflow-x: hidden; max-width: 100%; }
 body {
   margin: 0; padding: 0; max-width: 100%;
@@ -140,35 +140,6 @@ main.wrap { padding-top: 24px; padding-bottom: 40px; }
 .dev-banner a { color: #fff; }
 .dev-banner.is-hidden { display: none; }
 
-/* ---------- Region toggle ---------- */
-/* Sticks just below the control panel, but only stays stuck while its own section
-   (this row plus the region-scoped cards below it) is on screen — plain CSS sticky
-   behaviour, since the sticky item stops sticking once its containing block scrolls
-   past. --control-panel-h is kept in sync with the panel's real rendered height by
-   ResizeObserver in app.js, since it wraps to two lines on narrow screens. */
-.region-toggle-row {
-  display: flex; align-items: center; gap: 10px; overflow-x: auto;
-  position: sticky; top: var(--control-panel-h, 60px); z-index: 25;
-  background: var(--surface-1); border: 1px solid var(--gridline); border-radius: 10px;
-  padding: 10px 16px; margin-bottom: 22px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-}
-
-/* ---------- Energy unit toggle ---------- */
-/* Only the generation and consumption charts read this control, unlike the chart scale toggle in
-   the region toggle row above (which also governs trend/sector/gas) — so it lives right above
-   those two charts instead, and (like the row above it) stops sticking once its own section (this
-   row plus the three energy cards below it) scrolls past. Stacks below the control panel and
-   region toggle, so its sticky offset is their two heights combined — both kept in sync with
-   their real rendered heights by the same ResizeObserver in app.js that already tracks
-   --control-panel-h. */
-.energy-unit-row {
-  display: flex; align-items: center; gap: 10px; overflow-x: auto;
-  position: sticky; top: calc(var(--control-panel-h, 60px) + var(--region-toggle-h, 52px)); z-index: 20;
-  background: var(--surface-1); border: 1px solid var(--gridline); border-radius: 10px;
-  padding: 10px 16px; margin-bottom: 22px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-}
 .seg-btn {
   font: inherit; font-size: 0.95rem; font-weight: 500; padding: 9px 16px;
   background: var(--surface-1); color: var(--text-secondary); border: none; cursor: pointer;
@@ -180,40 +151,48 @@ main.wrap { padding-top: 24px; padding-bottom: 40px; }
 .seg-btn:focus-visible { outline-color: currentColor; outline-offset: -5px; }
 .seg-btn.is-active { background: var(--control-active); color: #fff; font-weight: 700; }
 
-/* Region select — a native <select> rather than a button row, since there are 19 regions
-   across three tiers (grouped via <optgroup>, populated from data in app.js). Styled to sit in
-   the same card-like shell the old button row used, rather than the browser's bare default. */
-.region-select-wrap { flex: 1 1 auto; min-width: 0; }
-#region-select {
-  font: inherit; font-size: 0.95rem; font-weight: 500; width: 100%;
-  background: var(--surface-1); color: var(--text-primary);
-  border: 1px solid var(--gridline); border-radius: 8px; padding: 9px 34px 9px 12px;
-  cursor: pointer; appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23898781' d='M4 6l4 4 4-4z'/%3E%3C/svg%3E");
-  background-repeat: no-repeat; background-position: right 10px center;
-}
-
 /* ---------- Control panel ---------- */
-/* Pinned to the very top of the viewport for the whole page (it governs every chart, not
-   just one section), so it needs to stay reachable while scrolling through a long page of
-   charts. The page title itself is deliberately left non-sticky — it only needs to show
-   while you're at the top of the page. */
+/* The three choices everyone needs, pinned to the top of the viewport as they govern every chart.
+   Anything more specialist goes under "More options" below, which scrolls away with the page, so
+   that what's pinned stays small. --control-panel-h is kept in sync with its height in app.js. */
 .control-panel {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px;
   background: var(--surface-1); border: 1px solid var(--gridline); border-radius: 10px;
-  padding: 10px 16px; margin-bottom: 22px;
+  padding: 10px 16px; margin-bottom: 8px;
   position: sticky; top: 0; z-index: 30;
   box-shadow: 0 2px 8px rgba(0,0,0,0.06);
 }
 .control-group { display: flex; align-items: center; gap: 8px; }
-/* Pulled in towards the last group so it fits on the same line as the controls on a desktop: the
-   panel is sticky, so wrapping as it appears would push the page down. */
-.reset-btn { flex: none; margin-left: -12px; padding: 6px 0; font-size: 0.85rem; }
-.reset-btn.is-hidden { display: none; }
-/* flex: none because overflow: hidden (for the rounded corners) otherwise lets a flex row squash the
-   buttons out of sight on a narrow screen, instead of the row overflowing and scrolling. */
+.control-panel .seg-btn { font-size: 0.9rem; padding: 8px 12px; }
+.area-group { flex: 1 1 340px; min-width: 0; }
+.area-group label { font-size: 0.9rem; font-weight: 700; }
+#region-select {
+  font: inherit; font-size: 0.95rem; font-weight: 500; flex: 1 1 0; min-width: 0; text-overflow: ellipsis;
+  background: var(--surface-1); color: var(--text-primary);
+  border: 1px solid var(--gridline); border-radius: 8px; padding: 7px 28px 7px 10px;
+  cursor: pointer; appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23898781' d='M4 6l4 4 4-4z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 8px center;
+}
+.short-label { display: none; }
 .seg-toggle { display: inline-flex; flex: none; border: 1px solid var(--gridline); border-radius: 8px; overflow: hidden; }
-.seg-toggle .seg-btn[disabled] { opacity: 0.45; cursor: not-allowed; }
+
+/* ---------- More options ---------- */
+.more-row { display: flex; align-items: center; gap: 6px 18px; flex-wrap: wrap; padding: 0 4px; margin-bottom: 12px; font-size: 0.88rem; }
+.more-row .link-btn { padding: 4px 0; }
+.more-row .link-btn.is-hidden, .more-options.is-hidden { display: none; }
+.more-btn::before { content: "▸"; display: inline-block; width: 0.9em; font-size: 1.3em; line-height: 1; }
+.more-btn[aria-expanded="true"]::before { content: "▾"; }
+.more-options {
+  display: flex; flex-wrap: wrap; gap: 14px 28px; margin-bottom: 18px; padding: 12px 16px 14px;
+  background: var(--surface-1); border: 1px solid var(--gridline); border-radius: 10px;
+}
+.option { display: grid; grid-template-columns: auto auto; justify-content: start; align-items: center; gap: 6px 8px; }
+.option-name { grid-column: 1 / -1; font-size: 0.82rem; font-weight: 700; color: var(--text-secondary); }
+.option .seg-btn { font-size: 0.88rem; padding: 7px 12px; }
+
+.section-title { font-size: 1.2rem; margin: 0 4px 10px; }
+.card + .section-title { margin-top: 30px; }
 
 /* ---------- Horizon banner & page-wide indicator ---------- */
 /* The 20-year GWP view is a page-wide reweighting, not a per-chart option, so its cue needs to
@@ -222,13 +201,13 @@ main.wrap { padding-top: 24px; padding-bottom: 40px; }
 .horizon-banner {
   display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
   background: rgba(235,104,52,0.10); border: 1px solid rgba(235,104,52,0.35);
-  border-radius: 10px; padding: 10px 16px; margin: -8px 0 22px; font-size: 0.85rem; color: var(--text-secondary);
+  border-radius: 10px; padding: 10px 16px; margin: 0 0 18px; font-size: 0.85rem; color: var(--text-secondary);
 }
 .horizon-banner.is-hidden { display: none; }
 .horizon-banner strong { color: var(--text-primary); }
 body.horizon-gwp20 .card { border-top: 3px solid var(--series-2); }
 
-/* "Provisional boundaries" chip beside the region select, shown only while a proposed unitary is
+/* "Provisional" chip beside the region select, shown only while a proposed unitary is
    selected (syncProvisionalChip in app.js). Opens the "Choosing a region" dialog, where the LGR
    status lives. Delete it once the Government confirms the new unitary boundaries. */
 .status-chip {
@@ -238,6 +217,8 @@ body.horizon-gwp20 .card { border-top: 3px solid var(--series-2); }
 }
 .status-chip:hover { border-color: var(--link); color: var(--link); }
 .status-chip.is-hidden { display: none; }
+/* The chip opens the same dialog, so it stands in for the "i". */
+.status-chip:not(.is-hidden) + .info-btn { display: none; }
 
 /* ---------- Info button ---------- */
 .info-btn {
@@ -248,21 +229,12 @@ body.horizon-gwp20 .card { border-top: 3px solid var(--series-2); }
 .info-btn:hover { border-color: var(--link); color: var(--link); }
 
 /* ---------- Cards ---------- */
-/* scroll-margin-top keeps a card's own heading clear of the sticky stack above it (control panel
-   + region toggle, and — inside #energy-scoped — the energy unit row too) whenever a browser-
-   driven jump lands on it: in-page search (Cmd/Ctrl+F), a fragment link, or Tab focusing an
-   element inside the card. It doesn't (and can't) prevent a heading from briefly sitting under
-   the sticky bars mid-scroll during ordinary continuous scrolling — that's normal for any sticky
-   header design, the same way a page heading scrolls up behind a fixed nav bar on any site — this
-   only fixes browser-chosen "jump to here" landings actually stopping in the wrong place. */
-.card, .card-head h2, .chart-wrap { scroll-margin-top: calc(var(--control-panel-h, 60px) + var(--region-toggle-h, 52px) + 12px); }
-/* Tabbing backwards up the page shouldn't leave the focused control underneath the sticky bars. */
-.card :is(button, input, .table-scroll) { scroll-margin-top: calc(var(--control-panel-h, 60px) + var(--region-toggle-h, 52px) + 12px); }
-.energy-scoped .card :is(button, input, .table-scroll) { scroll-margin-top: calc(var(--control-panel-h, 60px) + var(--region-toggle-h, 52px) + var(--energy-unit-row-h, 64px) + 12px); }
-.energy-scoped .card, .energy-scoped .card-head h2, .energy-scoped .chart-wrap { scroll-margin-top: calc(var(--control-panel-h, 60px) + var(--region-toggle-h, 52px) + var(--energy-unit-row-h, 64px) + 12px); }
+/* scroll-margin-top keeps a card's heading, or a control reached with Tab, clear of the pinned control
+   panel when the browser jumps to it (in-page search, a fragment link, keyboard focus). */
+.section-title, .card, .card-head h3, .chart-wrap, .more-row button, .more-options button, .card :is(button, input, .table-scroll) { scroll-margin-top: calc(var(--control-panel-h, 60px) + 12px); }
 .card { background: var(--surface-1); border: 1px solid var(--gridline); border-radius: 12px; padding: 18px 20px 20px; margin-bottom: 20px; }
 .card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
-.card-head h2 { font-size: 1.05rem; }
+.card-head h3 { font-size: 1.05rem; }
 .chart-wrap { width: 100%; }
 .chart-wrap svg { display: block; width: 100%; height: auto; }
 .chart-empty-note { color: var(--text-muted); font-size: 0.9rem; }
@@ -271,14 +243,9 @@ body.horizon-gwp20 .card { border-top: 3px solid var(--series-2); }
 .sector-detail-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin: -2px 0 10px; }
 .detail-toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--text-secondary); cursor: pointer; }
 .detail-toggle input { accent-color: var(--control-active); cursor: pointer; }
-.sector-detail-row.is-disabled .detail-toggle { opacity: 0.45; cursor: not-allowed; }
-.sector-detail-row.is-disabled .detail-toggle input { cursor: not-allowed; }
-/* A toggle that shares its row with others and can be unavailable on its own (the trend chart's
-   constituents and footprint checkboxes), so it's dimmed per group rather than via the row's .is-disabled. The
-   footprint's (i) button stays at full strength, since that dialog explains why it's unavailable. */
 .detail-toggle-group { display: inline-flex; align-items: center; gap: 6px; }
-.detail-toggle-group.is-disabled .detail-toggle { opacity: 0.45; cursor: not-allowed; }
-.detail-toggle-group.is-disabled .detail-toggle input { cursor: not-allowed; }
+/* An option that can't be used with the current settings isn't shown (showOption() in app.js). */
+.sector-detail-row.is-hidden, .sector-detail-row .is-hidden { display: none; }
 
 /* ---------- Table toggle & table view ---------- */
 .table-toggle {
@@ -429,23 +396,24 @@ table.data-table thead th { color: var(--text-secondary); font-weight: 700; bord
   .brand-text h1 { font-size: 1.15rem; }
 }
 
-/* All three sticky bars stay pinned while scrolling on mobile, so they need to stay a single
-   compact row rather than wrapping to two or three — wrapping would eat a large chunk of a
-   phone viewport permanently. Buttons shrink and the row scrolls horizontally instead. */
+/* The panel becomes two lines: the area, then the two pairs of buttons side by side. */
 @media (max-width: 640px) {
-  .control-panel, .region-toggle-row, .energy-unit-row { flex-wrap: nowrap; overflow-x: auto; gap: 8px 14px; padding: 8px 14px; }
-  .control-group { flex: none; }
-  .control-panel .seg-btn { padding: 7px 12px; font-size: 0.88rem; }
-  #region-select { padding: 7px 30px 7px 10px; font-size: 0.88rem; }
-  /* Keep the select readable when the provisional chip shares the row; the row scrolls instead. */
-  .region-select-wrap { min-width: 170px; }
-  .status-chip { font-size: 0.78rem; padding: 3px 8px; }
-  .status-chip .chip-extra { display: none; }
+  .control-panel { padding: 8px 10px; gap: 8px; justify-content: space-between; }
+  .area-group { flex-basis: 100%; }
+  .long-label { display: none; }
+  .short-label { display: inline; }
+  .control-panel #region-select { font-size: 0.9rem; padding-right: 24px; }
+}
+@media (max-width: 440px) {
+  .control-panel .seg-btn { font-size: 0.8rem; padding: 8px 7px; }
+  .control-panel .control-group { gap: 6px; }
+  .control-panel #region-select { font-size: 0.85rem; padding-left: 8px; }
+  .status-chip { font-size: 0.72rem; padding: 4px 7px; }
 }
 
 /* A very short window, such as a page zoomed to 400% or a phone on its side: pinned bars would cover
    half of it, so let them scroll away. */
 @media (max-height: 420px) {
-  .control-panel, .region-toggle-row, .energy-unit-row { position: static; }
-  .card, .card :is(*) { scroll-margin-top: 12px !important; }
+  .control-panel { position: static; }
+  .card, .card :is(*), .section-title, .more-row button, .more-options button { scroll-margin-top: 12px !important; }
 }

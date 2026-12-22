@@ -38,6 +38,7 @@ test("metric/view/horizon toggles switch active state and re-render without a pa
   await expect(page.locator('[data-view="historical"]')).toHaveClass(/is-active/);
   await expect(page.locator("#trend-chart svg polyline, #trend-chart svg path").first()).toBeVisible();
 
+  await page.click("#more-options-toggle");
   await page.click('[data-horizon="gwp20"]');
   await expect(page.locator("#horizon-banner")).toBeVisible();
   await expect(page.locator("body")).toHaveClass(/horizon-gwp20/);
@@ -85,34 +86,24 @@ test("modal title and close button stay in view when the body content is scrolle
   await expect(page.locator("#modal-title")).toBeInViewport();
 });
 
-// The chart scale toggle now governs every chart including the trend chart (its "fixed" scale is
-// a single site-wide maximum there, rather than a per-tier one — see trendGlobalMax in app.js),
-// so it lives in the same page-wide region toggle row as the region selector, rather than its own
-// separate sticky row, to avoid spending an extra row's worth of vertical space on it.
-test("chart scale toggle lives in the region toggle row, above every chart it governs including the trend chart", async ({ page }) => {
-  await page.goto("index.html");
-  const scaleToggle = page.locator('.region-toggle-row [data-scale-mode="fixed"]');
-  await expect(scaleToggle).toBeVisible();
-
-  const scaleToggleBox = await scaleToggle.boundingBox();
-  const trendTitleBox = await page.locator("#trend-chart-title").boundingBox();
-  expect(scaleToggleBox.y, "chart scale toggle should render above the trend chart's own title").toBeLessThan(trendTitleBox.y);
-});
-
-test("energy unit toggle sits above the generation/consumption charts, not the top control panel, and switches units live", async ({ page }) => {
-  await page.goto("index.html");
-  await expect(page.locator('#control-panel [data-energy-unit]')).toHaveCount(0);
-  await expect(page.locator('#energy-scoped [data-energy-unit="toe"]')).toBeVisible();
-
-  await page.click('.table-toggle[data-target="generation-table"]');
-  await expect(page.locator("#generation-table thead th").nth(1)).toContainText("kWh/person");
-
+test("the pinned bar is small, and More options opens in place to change the scale and units", async ({ page }) => {
+  for (const [width, height, most] of [[1100, 800, 64], [375, 667, 104]]) {
+    await page.setViewportSize({ width, height });
+    for (const query of ["", "?region=south-west-hampshire"]) {
+      await page.goto("index.html" + query);
+      expect((await page.locator("#control-panel").boundingBox()).height).toBeLessThanOrEqual(most);
+    }
+  }
+  await expect(page.locator('[data-scale-mode="fixed"]')).toBeHidden();
+  await page.click("#more-options-toggle");
+  await page.click('[data-scale-mode="fixed"]');
   await page.click('[data-energy-unit="toe"]');
-  await expect(page.locator('[data-energy-unit="toe"]')).toHaveClass(/is-active/);
+  await expect(page.locator("#more-options-toggle")).toHaveText("More options: fixed scale, ktoe units");
+  await page.click('.table-toggle[data-target="generation-table"]');
   await expect(page.locator("#generation-table thead th").nth(1)).toContainText("toe/person");
 });
 
-test("'Compare all constituents' checkbox changes the number of chart bars/lines shown", async ({ page }) => {
+test("the comparison checkbox changes the number of chart bars/lines shown", async ({ page }) => {
   await page.goto("index.html?region=eastleigh");
   await page.click('[data-view="historical"]');
   const before = await page.locator("#trend-chart .legend-item").count();
@@ -150,7 +141,7 @@ test("bar chart value labels never overflow the chart's SVG viewBox, even for th
   // at very different magnitudes.
   for (const region of ["new-forest", "hampshire-solent", "winchester"]) {
     await page.goto(`index.html?region=${region}`);
-    await page.click('[data-view="latest"]');
+    await page.click("#more-options-toggle");
 
     // Both scale modes: fixed mode's margin is sized from the tier's peak value/label rather
     // than the current region's own (see latestBarRightMargin in app.js), a different code path
@@ -197,34 +188,18 @@ test("bar chart value labels never overflow the chart's SVG viewBox, even for th
   }
 });
 
-// Regression test for a real bug: a card's own heading could render partially hidden behind the
-// sticky control panel/region toggle/energy unit row when a browser-driven scroll (in-page
-// search, a fragment link, Tab-focusing an element) landed on it, since nothing reserved enough
-// clearance above it. scroll-margin-top (see .card in style.css) fixes this for exactly those
-// browser-driven jumps — it doesn't and can't prevent a heading briefly sitting under the sticky
-// bars mid-scroll during ordinary continuous scrolling, which is normal for any sticky-header
-// design, so this test only checks the "jump to element" case, not continuous scrolling.
-test("a card's own heading clears the sticky bars above it when scrolled to directly (not covered)", async ({ page }) => {
-  await page.goto("index.html");
-
-  // A card above the energy section (two sticky bars: control panel + region toggle).
-  let overlap = await page.evaluate(() => {
-    document.getElementById("sector-chart-title").scrollIntoView();
-    const cp = document.getElementById("control-panel").getBoundingClientRect().bottom;
-    const rt = document.querySelector(".region-toggle-row").getBoundingClientRect().bottom;
-    const titleTop = document.getElementById("sector-chart-title").getBoundingClientRect().top;
-    return titleTop < Math.max(cp, rt);
-  });
-  expect(overlap, "sector chart title should clear the control panel + region toggle").toBe(false);
-
-  // A card inside #energy-scoped (three sticky bars, including the energy unit row).
-  overlap = await page.evaluate(() => {
-    document.getElementById("generation-chart-title").scrollIntoView();
-    const eur = document.getElementById("energy-unit-row").getBoundingClientRect().bottom;
-    const titleTop = document.getElementById("generation-chart-title").getBoundingClientRect().top;
-    return titleTop < eur;
-  });
-  expect(overlap, "generation chart title should clear all three sticky bars, including the energy unit row").toBe(false);
+// Regression test for a real bug: a jump to a card (in-page search, a fragment link) could leave its
+// heading behind the pinned control panel.
+test("a heading clears the pinned control panel when jumped to", async ({ page }) => {
+  for (const width of [1100, 375]) {
+    await page.setViewportSize({ width, height: 700 });
+    await page.goto("index.html");
+    const hidden = await page.evaluate(() => Array.from(document.querySelectorAll("main h2, main h3")).filter((h) => {
+      h.scrollIntoView();
+      return h.getBoundingClientRect().top < document.getElementById("control-panel").getBoundingClientRect().bottom;
+    }).map((h) => h.textContent));
+    expect(hidden).toEqual([]);
+  }
 });
 
 for (const colorScheme of ["light", "dark"]) {
@@ -289,8 +264,7 @@ for (const colorScheme of ["light", "dark"]) {
           const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
           while (walker.nextNode()) {
             const e = walker.currentNode.parentElement;
-            // Disabled controls are exempt.
-            if (!walker.currentNode.data.trim() || e.closest("script, .is-disabled") || !e.getClientRects().length) continue;
+            if (!walker.currentNode.data.trim() || e.closest("script") || !e.getClientRects().length) continue;
             const s = getComputedStyle(e), bg = behind(e);
             const r = ratio(over(parse(e.closest("svg") ? s.fill : s.color), bg), bg);
             if (r < 4.5) out.add(`${r.toFixed(2)} "${walker.currentNode.data.trim().slice(0, 30)}"`);
@@ -351,6 +325,9 @@ test("tabbing through the page always shows the focus, never under the sticky ba
   for (const viewport of [{ width: 1100, height: 700 }, { width: 320, height: 256 }]) {
     await page.setViewportSize(viewport);
     await page.goto("index.html?region=mid-hampshire&metric=total");
+    await page.click("#more-options-toggle");
+    await page.evaluate(() => { document.activeElement.blur(); scrollTo(0, 0); });
+    await page.locator("#site-title").evaluate((e) => { e.focus(); });
     for (const key of ["Tab", "Shift+Tab"]) {
       let steps = 0;
       for (; steps < 70; steps++) {
@@ -432,32 +409,36 @@ test("Tab stays inside an open dialog", async ({ page }) => {
   await expect(page.locator('[data-info="metric-toggle"]')).toBeFocused();
 });
 
-test("no toolbar squashes its buttons on a narrow screen, and each scrolls to its last control", async ({ page }) => {
-  for (const width of [320, 390, 500, 700]) {
+test("the controls fit without sideways scrolling, and no area's name is cut short, down to 360px", async ({ page }) => {
+  for (const width of [320, 360, 390, 500, 640, 700, 800, 1100]) {
     await page.setViewportSize({ width, height: 844 });
-    for (const region of ["winchester", "south-west-hampshire"]) {
-      await page.goto(`index.html?region=${region}`);
-      const problems = await page.evaluate(() => {
-        const out = [];
-        document.querySelectorAll(".control-panel, .region-toggle-row, .energy-unit-row").forEach((row) => {
-          row.querySelectorAll(".seg-toggle").forEach((t) => {
-            if (t.scrollWidth > t.clientWidth + 1) out.push(`${row.className}: ${t.textContent.trim()} is clipped`);
-          });
-          row.scrollLeft = row.scrollWidth;
-          const visible = Array.from(row.querySelectorAll("button")).filter((b) => b.offsetWidth);
-          const last = visible[visible.length - 1].getBoundingClientRect();
-          if (last.right > row.getBoundingClientRect().right + 1) out.push(`${row.className}: last control unreachable`);
+    await page.goto("index.html");
+    await page.click("#more-options-toggle");
+    const problems = await page.evaluate((width) => {
+      const out = [], sel = document.getElementById("region-select"), probe = document.createElement("span");
+      document.body.append(probe);
+      for (const { value, text } of Array.from(sel.options)) {
+        sel.value = value;
+        sel.dispatchEvent(new Event("change", { bubbles: true }));
+        document.querySelectorAll("#control-panel, #more-options").forEach((bar) => {
+          const right = bar.getBoundingClientRect().right;
+          bar.querySelectorAll("button, select").forEach((b) => { if (b.offsetWidth && b.getBoundingClientRect().right > right) out.push(`${text}: ${b.textContent.slice(0, 20)} off the side`); });
+          bar.querySelectorAll(".seg-toggle").forEach((t) => { if (t.scrollWidth > t.clientWidth + 1) out.push(`${text}: ${t.textContent.trim()} is clipped`); });
         });
-        return out;
-      });
-      expect(problems, `${region} at ${width}px`).toEqual([]);
-    }
+        const s = getComputedStyle(sel);
+        probe.style.cssText = `font:${s.font};white-space:nowrap;position:absolute`;
+        probe.textContent = text;
+        if (width >= 360 && probe.offsetWidth > sel.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight)) out.push(`${text} is cut short`);
+      }
+      return out;
+    }, width);
+    expect(problems, `at ${width}px`).toEqual([]);
   }
 });
 
 test("the trend chart's options stay on one line on a desktop", async ({ page }) => {
   await page.setViewportSize({ width: 1100, height: 900 });
-  await page.goto("index.html");
+  await page.goto("index.html?region=isle-of-wight&view=trend");
   const tops = await page.locator("#trend-options-row label").evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
   expect(tops.length).toBe(3);
   expect(Math.max(...tops) - Math.min(...tops)).toBeLessThan(6);
