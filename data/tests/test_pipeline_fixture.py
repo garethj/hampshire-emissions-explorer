@@ -39,6 +39,8 @@ FOOTPRINT_YEARS = {2019: (800.0, 450.0), 2020: (700.0, 400.0)}
 SECTORS_SUBS = {
     "Transport": ["Transport Road"],
     "Agriculture": ["Agriculture Livestock"],
+    "Domestic": ["Domestic Electricity", "Domestic Gas"],
+    "Commercial": ["Commercial Electricity"],
 }
 GASES = ["CO2", "CH4", "N2O"]
 # A local authority outside Hampshire: process.py must ignore it for every region but still count
@@ -83,9 +85,9 @@ def expected_region_total(la_list, weight, year):
     total = 0.0
     for la in la_list:
         w = weight[la] if weight else 1.0
-        for sector in SECTORS_SUBS:
+        for sector, subs in SECTORS_SUBS.items():
             for gas in GASES:
-                total += la_base_value(la, year, sector, gas) * w
+                total += la_base_value(la, year, sector, gas) * len(subs) * w
     return total
 
 
@@ -93,9 +95,9 @@ def expected_region_total_gwp20(la_list, weight, year):
     total = 0.0
     for la in la_list:
         w = weight[la] if weight else 1.0
-        for sector in SECTORS_SUBS:
+        for sector, subs in SECTORS_SUBS.items():
             for gas in GASES:
-                total += la_base_value(la, year, sector, gas) * w * (GWP20[gas] / GWP100[gas])
+                total += la_base_value(la, year, sector, gas) * len(subs) * w * (GWP20[gas] / GWP100[gas])
     return total
 
 
@@ -143,6 +145,21 @@ class TestProcessPipelineFixture(unittest.TestCase):
             expected = expected_region_total_gwp20(lc.MID_HAMPSHIRE_LAS, lc.MID_HAMPSHIRE_RETAINED_FRACTION, year)
             actual = self.out["regions"]["mid-hampshire"]["years"][str(year)]["gwp20"]["total_kt_co2e"]
             self.assertAlmostEqual(actual, expected, places=2)
+
+    def test_electricity_sums_only_electricity_subsectors_across_sectors(self):
+        # Domestic and Commercial each have one electricity sub-sector in the fixture; Domestic Gas
+        # and the other sectors must stay out of it.
+        for year in YEARS:
+            expected = expected_gwp20 = 0.0
+            for la in lc.MID_HAMPSHIRE_LAS:
+                for sector in ("Domestic", "Commercial"):
+                    for gas in GASES:
+                        v = la_base_value(la, year, sector, gas) * lc.MID_HAMPSHIRE_RETAINED_FRACTION[la]
+                        expected += v
+                        expected_gwp20 += v * GWP20[gas] / GWP100[gas]
+            yd = self.out["regions"]["mid-hampshire"]["years"][str(year)]
+            self.assertAlmostEqual(yd["electricity_kt_co2e"], expected, places=2)
+            self.assertAlmostEqual(yd["gwp20"]["electricity_kt_co2e"], expected_gwp20, places=2)
 
     def test_per_capita_matches_population_weighted_average(self):
         year = YEARS[0]

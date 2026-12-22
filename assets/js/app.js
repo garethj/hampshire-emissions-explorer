@@ -45,6 +45,11 @@
   // metric changes don't need a second render path just to keep this one sentence in sync.
   let generationNoteText = "";
 
+  // "Why did emissions fall?" for the selected region: the trend dialog's dynamicIntro, and the
+  // electricity-use comparison in its method rows. Recomputed on every buildTrendChart() call.
+  let trendFallNoteText = "";
+  let trendElectricityUseText = "";
+
   // "Which control combination currently sets this chart's fixed-scale ceiling" sentences —
   // recomputed on every build*Chart() call for the chart in question and surfaced inside that
   // chart's info modal (dynamicIntro below), the same pattern as generationNoteText above. Useful
@@ -1245,6 +1250,37 @@
     return keys.map((key, i) => ({ ...REGION_BY_KEY[key], color: colors[i] }));
   }
 
+  // How much of a region's fall since the first year came from electricity, i.e. mostly from the
+  // national grid getting cleaner rather than from anything done locally. Always on totals, not
+  // per person: population growth would otherwise blur how the fall divides up.
+  function updateTrendFallNote(regionKey) {
+    const y0 = DATA.meta.years[0], y1 = latestYear();
+    const first = yearData(regionKey, y0), last = yearData(regionKey, y1);
+    const fall = first.total_kt_co2e - last.total_kt_co2e;
+    const elecFall = first.electricity_kt_co2e - last.electricity_kt_co2e;
+    trendFallNoteText = "";
+    trendElectricityUseText = "";
+    // The sentences below only make sense for a fall that electricity contributed to. True of
+    // every region today; if new data ever breaks it, say nothing rather than something wrong.
+    if (fall <= 0 || elecFall <= 0 || elecFall > fall) return;
+
+    const pct = n => Math.round(n * 100) + "%";
+    const restFirst = first.total_kt_co2e - first.electricity_kt_co2e;
+    const restLast = last.total_kt_co2e - last.electricity_kt_co2e;
+    trendFallNoteText = "In " + REGION_LABEL[regionKey] + ", emissions fell " + pct(fall / first.total_kt_co2e) +
+      " from " + y0 + " to " + y1 + ". Electricity accounts for " + pct(elecFall / fall) +
+      " of that fall, as coal power stations closed nationally and renewables grew. Emissions from everything else fell " +
+      pct(1 - restLast / restFirst) + ". Electricity is now only " + pct(last.electricity_kt_co2e / last.total_kt_co2e) +
+      " of the total, so it can't deliver another fall on that scale.";
+
+    const use0 = energyConsumption(regionKey, y0), use1 = energyConsumption(regionKey, y1);
+    if (!use0 || !use1) return;
+    const useChange = use1.electricity_consumption_mwh / use0.electricity_consumption_mwh - 1;
+    trendElectricityUseText = "From " + y0 + " to " + y1 + ", emissions from electricity used in " + REGION_LABEL[regionKey] +
+      " fell " + pct(elecFall / first.electricity_kt_co2e) + ", while the amount of electricity used " +
+      (useChange < 0 ? "fell " : "rose ") + pct(Math.abs(useChange)) + ". Most of the difference is cleaner generation.";
+  }
+
   function buildTrendChart() {
     const container = document.getElementById("trend-chart");
     clearNode(container);
@@ -1260,6 +1296,7 @@
       metricLabel + ", " + (view === "historical" ? (years[0] + "–" + ly) : ly) + horizonTitleSuffix() + modeSuffix;
 
     syncFootprintToggle();
+    updateTrendFallNote(currentRegion);
 
     const trendValueFmt = v => fmtValue(metric, v) + " " + unitLabel(metric);
     const trendSetter = view === "historical" ? trendGlobalMaxSetter(metric, null, footprintActive()) : trendGlobalMaxSetter(metric, ly);
@@ -2572,8 +2609,8 @@
   // axisNote is the chart's live fixed-scale setter sentence, appended as the final method row.
   // It answers "why is the axis this high" — the wrong first sentence for a general reader, and
   // exactly what someone auditing the chart came for, so it belongs last and inside the method
-  // block. dynamicIntro is the opposite case: a finding worth leading with, currently only the
-  // generation chart's demand comparison.
+  // block. dynamicIntro is the opposite case: a finding worth leading with, currently the trend
+  // chart's reason for the fall and the generation chart's demand comparison.
   //
   // Any summary/readIt/method string may contain [[key|label]], rendered by renderRichText as an
   // inline button opening that entry. Each concept is explained in exactly one dialog and linked
@@ -2675,6 +2712,7 @@
     "trend-chart": {
       title: "Total emissions over time",
       summary: "Total greenhouse gas emissions for each year 2005–2024, summed across all sectors.",
+      dynamicIntro: () => trendFallNoteText,
       readIt: [
         "The chart shows the selected region in context: itself, the proposed unitary it rolls up to, and Hampshire and the Solent. Picking Eastleigh shows Eastleigh, South West Hampshire and Hampshire and the Solent.",
         "Tick \"Compare all constituents\" to see every sibling instead — all historic districts within the selected unitary, or all unitaries within Hampshire and the Solent.",
@@ -2686,6 +2724,17 @@
         ["Source", "DESNZ UK local authority and regional greenhouse gas emissions statistics, 2005–2024 (published 25 June 2026)."],
         ["Basis", "Territorial emissions — CO2, CH4 and N2O, combined as CO2e — summed across all eight sectors."],
         ["Official vs calculated here", "Historic districts and current unitaries are DESNZ's own published district figures. The four proposed unitaries and Hampshire and the Solent are calculated by summing those district figures, and are not official published figures. See [[general-methodology|Full methodology & sources]]."],
+        ["Why electricity emissions fell", () => {
+          const mix = ENERGY_DATA.meta.dukes_electricity_mix;
+          const ly = latestYear();
+          return "Coal generated about a third of the UK's electricity in 2005. The last coal power station closed in September 2024. Over the same period, renewables grew from " +
+            Math.round(mix[DATA.meta.years[0]].greenPct) + "% of Great Britain's generation to " + Math.round(mix[ly].greenPct) + "% in " + ly +
+            ". These were national changes, not local ones. See [[generation-chart|Renewable electricity generation]] for how the grid pools power, and DESNZ's [[https://www.gov.uk/government/statistics/electricity-chapter-5-digest-of-united-kingdom-energy-statistics-dukes|electricity statistics]].";
+        }],
+        ["Cleaner power or less use?", () => trendElectricityUseText],
+        ["Calculated here", "Electricity's share of the fall adds up DESNZ's electricity sub-sectors (domestic, commercial, industrial, public sector and agricultural) in the first and latest years. DESNZ counts power station emissions where the electricity is used, not where it's generated. Shares use total emissions, even when the chart shows per-person figures."],
+        ["New Forest", "Most of New Forest's fall came from large industrial installations, not electricity: DESNZ's figures for them drop from about 1,400 kt CO2e in 2005 to about 100 kt in 2014. That also affects every larger region that includes New Forest."],
+        ["Further reading", "WinACC's reports explain the trends in more detail: [[https://www.winacc.org.uk/winchester-district-the-desnz-data-on-greenhouse-gas-emissions-from-2005-to-2023-published-4-july-2025/|Winchester District, 2005–2023]], [[https://www.winacc.org.uk/hampshire-and-the-solent-the-desnz-data-on-greenhouse-gas-emissions-from-2005-to-2023-published-4-july-2025/|Hampshire and the Solent, 2005–2023]] and the earlier [[https://www.winacc.org.uk/wp-content/uploads/2021/10/greenhouse-gas-emissions-in-winchester-district-2021-web-version.pdf|Winchester District, 2005–2019 (PDF)]]. DESNZ revises past years, so their figures may differ from those here."],
         ["Target pathways", "Winchester's dashed line targets 2030, its district-wide carbon-neutral target from its Carbon Neutrality Action Plan. Every other region has no target of its own yet, so its line targets 2050: the Hampshire County Council area target, aligned to the UK Government's legally-binding 2050 target."],
         ["Caveat", "A target pathway is the simplest honest read of the numbers, not a modelled decarbonisation forecast — real pathways are rarely a straight line."],
         ["Fixed scale", "This chart uses one site-wide maximum, across all 20 regions and both GWP horizons, rather than a per-tier or per-horizon one. See [[scale-mode-toggle|Fixed vs auto scale]]."]

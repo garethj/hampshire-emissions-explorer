@@ -177,7 +177,8 @@ window.MHE_DATA = {
     "parent": "south-west-hampshire"
    }
   ],
-  "note_gwp20": "DESNZ's published figures (everything outside the 'gwp20' keys below) use 100-year Global Warming Potentials (GWP100), the international reporting standard, converting CH4 and N2O to CO2e using IPCC AR5 values. This site additionally computes an unofficial 20-year-horizon view (GWP20, same AR5 table) by rescaling each gas's already-published CO2e contribution by GWP20/GWP100 for that gas \u2014 methane is ~3x more potent on a 20-year view than on the standard 100-year one, so this shifts sectors, gases and regions with more Agriculture (livestock) and Waste (landfill) noticeably higher relative to their official figure. Nested 'gwp20' objects mirror the shape of their parent (same keys: total_kt_co2e, per_capita_t_co2e, sectors_kt_co2e, gases_kt_co2e).",
+  "note_gwp20": "DESNZ's published figures (everything outside the 'gwp20' keys below) use 100-year Global Warming Potentials (GWP100), the international reporting standard, converting CH4 and N2O to CO2e using IPCC AR5 values. This site additionally computes an unofficial 20-year-horizon view (GWP20, same AR5 table) by rescaling each gas's already-published CO2e contribution by GWP20/GWP100 for that gas \u2014 methane is ~3x more potent on a 20-year view than on the standard 100-year one, so this shifts sectors, gases and regions with more Agriculture (livestock) and Waste (landfill) noticeably higher relative to their official figure. Nested 'gwp20' objects mirror the shape of their parent (same keys: total_kt_co2e, per_capita_t_co2e, sectors_kt_co2e, gases_kt_co2e, electricity_kt_co2e).",
+  "note_electricity": "electricity_kt_co2e is the sum of DESNZ's '<sector> Electricity' sub-sectors: emissions from power stations, which DESNZ allocates to where the electricity is used. It is part of total_kt_co2e, not additional to it.",
   "gwp100_factors": {
    "CO2": 1.0,
    "CH4": 28.0,
@@ -367,6 +368,7 @@ window.MHE_DATA = {
       "CH4": 1637.726,
       "N2O": 427.1045
      },
+     "electricity_kt_co2e": 5006.7001,
      "gwp20": {
       "total_kt_co2e": 19702.7648,
       "per_capita_t_co2e": 10.8065,
@@ -384,7 +386,8 @@ window.MHE_DATA = {
        "CO2": 14364.0939,
        "CH4": 4913.1781,
        "N2O": 425.4928
-      }
+      },
+      "electricity_kt_co2e": 5312.6024
      }
     },
     "2006": {
@@ -406,6 +409,7 @@ window.MHE_DATA = {
       "CH4": 1573.0695,
       "N2O": 413.7495
      },
+     "electricity_kt_co2e": 5156.9056,
      "gwp20": {
       "total_kt_co2e": 19188.2371,
       "per_capita_t_co2e": 10.4689,
@@ -423,7 +427,8 @@ window.MHE_DATA = {
        "CO2": 14056.8404,
        "CH4": 4719.2086,
        "N2O": 412.1881
-      }
+      },
+      "electricity_kt_co2e": 5436.0404
      }
     },
     "2007": {
@@ -445,6 +450,7 @@ window.MHE_DATA = {
       "CH4": 1503.0269,
       "N2O": 402.4135
      },
+     "electricity_kt_co2e": 4990.8483,
      "gwp20": {
       "total_kt_co2e": 18825.2835,
       "per_capita_t_co2e": 10.2097,
@@ -462,7 +468,8 @@ window.MHE_DATA = {
        "CO2": 13915.3077,
        "CH4": 4509.0808,
        "N2O": 400.8949
-      }
+      },
+      "electricity_kt_co2e": 5248.9436
      }
     },
     "2008": {
@@ -484,6 +491,7 @@ window.MHE_DATA = {
       "CH4": 1438.0123,
       "N2O": 387.4312
      },
+     "electricity_kt_co2e": 5038.857,
      "gwp20": {
       "total_kt_co2e": 18364.4846,
       "per_capita_t_co2e": 9.8908,
@@ -501,7 +509,8 @@ window.MHE_DATA = {
        "CO2": 13664.4785,
        "CH4": 4314.0369,
        "N2O": 385.9692
-      }
+      },
+      "electricity_kt_co2e": 5302.0978
      }
     },
     "2009": {
@@ -523,6 +532,7 @@ window.MHE_DATA = {
       "CH4": 1336.3045,
       "N2O": 380.4696
      },
+     "electricity_kt_co2e": 4462.9915,
      "gwp20": {
       "total_kt_co2e": 16974.2439,
       "per_capita_t_co2e": 9.0817,
@@ -540,7 +550,8 @@ window.MHE_DATA = {
        "CO2": 12586.2963,
        "CH4": 4008.9136,
        "N2O": 379.0339
-      }
+      },
+      "electricity_kt_co2e": 4722.7108
      }
     },
     "2010": {
@@ -562,6 +573,7 @@ window.MHE_DATA = {
       "CH4": 1187.1133,
       "N2O": 382.3646
      },
+     "electricity_kt_co2e": 4545.8757,
      "gwp20": {
       "total_kt_co2e": 16255.2727,
       "per_capita_t_co2e": 8.6166,
@@ -579,7 +591,8 @@ window.MHE_DATA = {
        "CO2": 12313.0109,
        "CH4": 3561.34,
        "N2O": 380.9218
-      }
+      },
+      "electricity_kt_co2e": 4789.7131
      }
     },
     "2011": {
@@ -601,6 +614,7 @@ window.MHE_DATA = {
       "CH4": 1162.9105,
       "N2O": 388.7714
      },
+     "electricity_kt_co2e": 4287.7284,
      "gwp20": {
       "total_kt_co2e": 15101.3575,
       "per_capita_t_co2e": 7.9405,
@@ -618,7 +632,8 @@ window.MHE_DATA = {
        "CO2": 11225.3216,
        "CH4": 3488.7315,
        "N2O": 387.3044
-      }
+      },
+      "electricity_kt_co2e": 4520.9668
      }
     },
     "2012": {
@@ -640,6 +655,7 @@ window.MHE_DATA = {
       "CH4": 1167.9005,
       "N2O": 399.6868
      },
+     "electricity_kt_co2e": 4554.3289,
      "gwp20": {
       "total_kt_co2e": 15590.1709,
       "per_capita_t_co2e": 8.1452,
@@ -657,7 +673,8 @@ window.MHE_DATA = {
        "CO2": 11688.2908,
        "CH4": 3503.7015,
        "N2O": 398.1786
-      }
+      },
+      "electricity_kt_co2e": 4764.5383
      }
     },
     "2013": {
@@ -679,6 +696,7 @@ window.MHE_DATA = {
       "CH4": 1098.9264,
       "N2O": 391.7019
      },
+     "electricity_kt_co2e": 4135.6496,
      "gwp20": {
       "total_kt_co2e": 14987.5744,
       "per_capita_t_co2e": 7.7919,
@@ -696,7 +714,8 @@ window.MHE_DATA = {
        "CO2": 11300.5711,
        "CH4": 3296.7793,
        "N2O": 390.2238
-      }
+      },
+      "electricity_kt_co2e": 4293.5516
      }
     },
     "2014": {
@@ -718,6 +737,7 @@ window.MHE_DATA = {
       "CH4": 948.5507,
       "N2O": 387.9934
      },
+     "electricity_kt_co2e": 3520.7673,
      "gwp20": {
       "total_kt_co2e": 13437.6457,
       "per_capita_t_co2e": 6.9399,
@@ -735,7 +755,8 @@ window.MHE_DATA = {
        "CO2": 10205.4643,
        "CH4": 2845.6521,
        "N2O": 386.5293
-      }
+      },
+      "electricity_kt_co2e": 3682.6496
      }
     },
     "2015": {
@@ -757,6 +778,7 @@ window.MHE_DATA = {
       "CH4": 945.322,
       "N2O": 387.3131
      },
+     "electricity_kt_co2e": 2978.6907,
      "gwp20": {
       "total_kt_co2e": 12976.2561,
       "per_capita_t_co2e": 6.6538,
@@ -774,7 +796,8 @@ window.MHE_DATA = {
        "CO2": 9754.4384,
        "CH4": 2835.9661,
        "N2O": 385.8515
-      }
+      },
+      "electricity_kt_co2e": 3124.7315
      }
     },
     "2016": {
@@ -796,6 +819,7 @@ window.MHE_DATA = {
       "CH4": 894.2222,
       "N2O": 377.9601
      },
+     "electricity_kt_co2e": 2385.5978,
      "gwp20": {
       "total_kt_co2e": 12396.0638,
       "per_capita_t_co2e": 6.3031,
@@ -813,7 +837,8 @@ window.MHE_DATA = {
        "CO2": 9336.8635,
        "CH4": 2682.6665,
        "N2O": 376.5338
-      }
+      },
+      "electricity_kt_co2e": 2504.6249
      }
     },
     "2017": {
@@ -835,6 +860,7 @@ window.MHE_DATA = {
       "CH4": 868.2589,
       "N2O": 387.2464
      },
+     "electricity_kt_co2e": 2091.2905,
      "gwp20": {
       "total_kt_co2e": 11917.2988,
       "per_capita_t_co2e": 6.0294,
@@ -852,7 +878,8 @@ window.MHE_DATA = {
        "CO2": 8926.737,
        "CH4": 2604.7767,
        "N2O": 385.7851
-      }
+      },
+      "electricity_kt_co2e": 2200.2305
      }
     },
     "2018": {
@@ -874,6 +901,7 @@ window.MHE_DATA = {
       "CH4": 855.9784,
       "N2O": 381.857
      },
+     "electricity_kt_co2e": 1929.0046,
      "gwp20": {
       "total_kt_co2e": 11736.7382,
       "per_capita_t_co2e": 5.9221,
@@ -891,7 +919,8 @@ window.MHE_DATA = {
        "CO2": 8788.387,
        "CH4": 2567.9351,
        "N2O": 380.416
-      }
+      },
+      "electricity_kt_co2e": 2032.7089
      }
     },
     "2019": {
@@ -913,6 +942,7 @@ window.MHE_DATA = {
       "CH4": 757.4846,
       "N2O": 393.8718
      },
+     "electricity_kt_co2e": 1710.7965,
      "gwp20": {
       "total_kt_co2e": 10952.0801,
       "per_capita_t_co2e": 5.5147,
@@ -930,7 +960,8 @@ window.MHE_DATA = {
        "CO2": 8287.2406,
        "CH4": 2272.4539,
        "N2O": 392.3855
-      }
+      },
+      "electricity_kt_co2e": 1814.18
      }
     },
     "2020": {
@@ -952,6 +983,7 @@ window.MHE_DATA = {
       "CH4": 674.5668,
       "N2O": 371.879
      },
+     "electricity_kt_co2e": 1472.2753,
      "gwp20": {
       "total_kt_co2e": 9768.2799,
       "per_capita_t_co2e": 4.9086,
@@ -969,7 +1001,8 @@ window.MHE_DATA = {
        "CO2": 7374.104,
        "CH4": 2023.7003,
        "N2O": 370.4757
-      }
+      },
+      "electricity_kt_co2e": 1563.3098
      }
     },
     "2021": {
@@ -991,6 +1024,7 @@ window.MHE_DATA = {
       "CH4": 671.8332,
       "N2O": 379.6707
      },
+     "electricity_kt_co2e": 1596.7903,
      "gwp20": {
       "total_kt_co2e": 10186.9065,
       "per_capita_t_co2e": 5.0889,
@@ -1008,7 +1042,8 @@ window.MHE_DATA = {
        "CO2": 7793.1689,
        "CH4": 2015.4996,
        "N2O": 378.238
-      }
+      },
+      "electricity_kt_co2e": 1688.2666
      }
     },
     "2022": {
@@ -1030,6 +1065,7 @@ window.MHE_DATA = {
       "CH4": 633.9458,
       "N2O": 359.0606
      },
+     "electricity_kt_co2e": 1514.0758,
      "gwp20": {
       "total_kt_co2e": 9505.1325,
       "per_capita_t_co2e": 4.7044,
@@ -1047,7 +1083,8 @@ window.MHE_DATA = {
        "CO2": 7245.5896,
        "CH4": 1901.8373,
        "N2O": 357.7057
-      }
+      },
+      "electricity_kt_co2e": 1600.2213
      }
     },
     "2023": {
@@ -1069,6 +1106,7 @@ window.MHE_DATA = {
       "CH4": 628.7089,
       "N2O": 356.4461
      },
+     "electricity_kt_co2e": 1291.7266,
      "gwp20": {
       "total_kt_co2e": 9080.4463,
       "per_capita_t_co2e": 4.4377,
@@ -1086,7 +1124,8 @@ window.MHE_DATA = {
        "CO2": 6839.2186,
        "CH4": 1886.1266,
        "N2O": 355.101
-      }
+      },
+      "electricity_kt_co2e": 1368.5943
      }
     },
     "2024": {
@@ -1108,6 +1147,7 @@ window.MHE_DATA = {
       "CH4": 584.0206,
       "N2O": 351.8968
      },
+     "electricity_kt_co2e": 1085.5224,
      "gwp20": {
       "total_kt_co2e": 8851.028,
       "per_capita_t_co2e": 4.2912,
@@ -1125,7 +1165,8 @@ window.MHE_DATA = {
        "CO2": 6748.3975,
        "CH4": 1752.0618,
        "N2O": 350.5689
-      }
+      },
+      "electricity_kt_co2e": 1157.5044
      }
     }
    }
@@ -1157,6 +1198,7 @@ window.MHE_DATA = {
       "CH4": 253.2725,
       "N2O": 93.732
      },
+     "electricity_kt_co2e": 951.1536,
      "gwp20": {
       "total_kt_co2e": 3532.8254,
       "per_capita_t_co2e": 10.5439,
@@ -1174,7 +1216,8 @@ window.MHE_DATA = {
        "CO2": 2679.6294,
        "CH4": 759.8176,
        "N2O": 93.3783
-      }
+      },
+      "electricity_kt_co2e": 1009.2677
      }
     },
     "2006": {
@@ -1196,6 +1239,7 @@ window.MHE_DATA = {
       "CH4": 247.0256,
       "N2O": 89.8901
      },
+     "electricity_kt_co2e": 1009.9993,
      "gwp20": {
       "total_kt_co2e": 3524.4293,
       "per_capita_t_co2e": 10.4056,
@@ -1213,7 +1257,8 @@ window.MHE_DATA = {
        "CO2": 2693.8014,
        "CH4": 741.0769,
        "N2O": 89.5509
-      }
+      },
+      "electricity_kt_co2e": 1064.6689
      }
     },
     "2007": {
@@ -1235,6 +1280,7 @@ window.MHE_DATA = {
       "CH4": 216.0791,
       "N2O": 84.6987
      },
+     "electricity_kt_co2e": 985.4515,
      "gwp20": {
       "total_kt_co2e": 3375.6232,
       "per_capita_t_co2e": 9.872,
@@ -1252,7 +1298,8 @@ window.MHE_DATA = {
        "CO2": 2643.0069,
        "CH4": 648.2373,
        "N2O": 84.3791
-      }
+      },
+      "electricity_kt_co2e": 1036.4129
      }
     },
     "2008": {
@@ -1274,6 +1321,7 @@ window.MHE_DATA = {
       "CH4": 210.5071,
       "N2O": 80.6218
      },
+     "electricity_kt_co2e": 992.3801,
      "gwp20": {
       "total_kt_co2e": 3335.2125,
       "per_capita_t_co2e": 9.6619,
@@ -1291,7 +1339,8 @@ window.MHE_DATA = {
        "CO2": 2623.3734,
        "CH4": 631.5214,
        "N2O": 80.3175
-      }
+      },
+      "electricity_kt_co2e": 1044.2242
      }
     },
     "2009": {
@@ -1313,6 +1362,7 @@ window.MHE_DATA = {
       "CH4": 224.3423,
       "N2O": 77.8194
      },
+     "electricity_kt_co2e": 891.1677,
      "gwp20": {
       "total_kt_co2e": 3161.2675,
       "per_capita_t_co2e": 9.0921,
@@ -1330,7 +1380,8 @@ window.MHE_DATA = {
        "CO2": 2410.7147,
        "CH4": 673.027,
        "N2O": 77.5257
-      }
+      },
+      "electricity_kt_co2e": 943.0283
      }
     },
     "2010": {
@@ -1352,6 +1403,7 @@ window.MHE_DATA = {
       "CH4": 200.1689,
       "N2O": 78.3593
      },
+     "electricity_kt_co2e": 898.6712,
      "gwp20": {
       "total_kt_co2e": 3171.4795,
       "per_capita_t_co2e": 9.0346,
@@ -1369,7 +1421,8 @@ window.MHE_DATA = {
        "CO2": 2492.9093,
        "CH4": 600.5066,
        "N2O": 78.0636
-      }
+      },
+      "electricity_kt_co2e": 946.8753
      }
     },
     "2011": {
@@ -1391,6 +1444,7 @@ window.MHE_DATA = {
       "CH4": 194.9304,
       "N2O": 84.746
      },
+     "electricity_kt_co2e": 859.2001,
      "gwp20": {
       "total_kt_co2e": 2967.6495,
       "per_capita_t_co2e": 8.3698,
@@ -1408,7 +1462,8 @@ window.MHE_DATA = {
        "CO2": 2298.432,
        "CH4": 584.7913,
        "N2O": 84.4262
-      }
+      },
+      "electricity_kt_co2e": 905.9378
      }
     },
     "2012": {
@@ -1430,6 +1485,7 @@ window.MHE_DATA = {
       "CH4": 187.7839,
       "N2O": 90.7954
      },
+     "electricity_kt_co2e": 886.5128,
      "gwp20": {
       "total_kt_co2e": 3016.4663,
       "per_capita_t_co2e": 8.3976,
@@ -1447,7 +1503,8 @@ window.MHE_DATA = {
        "CO2": 2362.6618,
        "CH4": 563.3517,
        "N2O": 90.4528
-      }
+      },
+      "electricity_kt_co2e": 927.4306
      }
     },
     "2013": {
@@ -1469,6 +1526,7 @@ window.MHE_DATA = {
       "CH4": 181.6323,
       "N2O": 81.3051
      },
+     "electricity_kt_co2e": 796.94,
      "gwp20": {
       "total_kt_co2e": 2906.7137,
       "per_capita_t_co2e": 8.015,
@@ -1486,7 +1544,8 @@ window.MHE_DATA = {
        "CO2": 2280.8187,
        "CH4": 544.8968,
        "N2O": 80.9983
-      }
+      },
+      "electricity_kt_co2e": 827.3678
      }
     },
     "2014": {
@@ -1508,6 +1567,7 @@ window.MHE_DATA = {
       "CH4": 170.9503,
       "N2O": 83.5873
      },
+     "electricity_kt_co2e": 684.2522,
      "gwp20": {
       "total_kt_co2e": 2699.4649,
       "per_capita_t_co2e": 7.3726,
@@ -1525,7 +1585,8 @@ window.MHE_DATA = {
        "CO2": 2103.3423,
        "CH4": 512.8508,
        "N2O": 83.2719
-      }
+      },
+      "electricity_kt_co2e": 715.7136
      }
     },
     "2015": {
@@ -1547,6 +1608,7 @@ window.MHE_DATA = {
       "CH4": 165.7151,
       "N2O": 82.4155
      },
+     "electricity_kt_co2e": 593.2276,
      "gwp20": {
       "total_kt_co2e": 2618.6602,
       "per_capita_t_co2e": 7.0911,
@@ -1564,7 +1626,8 @@ window.MHE_DATA = {
        "CO2": 2039.4104,
        "CH4": 497.1453,
        "N2O": 82.1045
-      }
+      },
+      "electricity_kt_co2e": 622.3127
      }
     },
     "2016": {
@@ -1586,6 +1649,7 @@ window.MHE_DATA = {
       "CH4": 177.9525,
       "N2O": 82.766
      },
+     "electricity_kt_co2e": 480.1394,
      "gwp20": {
       "total_kt_co2e": 2581.5746,
       "per_capita_t_co2e": 6.9156,
@@ -1603,7 +1667,8 @@ window.MHE_DATA = {
        "CO2": 1965.2635,
        "CH4": 533.8574,
        "N2O": 82.4537
-      }
+      },
+      "electricity_kt_co2e": 504.0955
      }
     },
     "2017": {
@@ -1625,6 +1690,7 @@ window.MHE_DATA = {
       "CH4": 195.3026,
       "N2O": 85.8695
      },
+     "electricity_kt_co2e": 419.6393,
      "gwp20": {
       "total_kt_co2e": 2539.2601,
       "per_capita_t_co2e": 6.7715,
@@ -1642,7 +1708,8 @@ window.MHE_DATA = {
        "CO2": 1867.8069,
        "CH4": 585.9077,
        "N2O": 85.5454
-      }
+      },
+      "electricity_kt_co2e": 441.4992
      }
     },
     "2018": {
@@ -1664,6 +1731,7 @@ window.MHE_DATA = {
       "CH4": 194.1382,
       "N2O": 84.7716
      },
+     "electricity_kt_co2e": 388.7967,
      "gwp20": {
       "total_kt_co2e": 2527.0885,
       "per_capita_t_co2e": 6.717,
@@ -1681,7 +1749,8 @@ window.MHE_DATA = {
        "CO2": 1860.2222,
        "CH4": 582.4147,
        "N2O": 84.4517
-      }
+      },
+      "electricity_kt_co2e": 409.6985
      }
     },
     "2019": {
@@ -1703,6 +1772,7 @@ window.MHE_DATA = {
       "CH4": 149.5376,
       "N2O": 88.9523
      },
+     "electricity_kt_co2e": 350.0789,
      "gwp20": {
       "total_kt_co2e": 2313.476,
       "per_capita_t_co2e": 6.1061,
@@ -1720,7 +1790,8 @@ window.MHE_DATA = {
        "CO2": 1776.2467,
        "CH4": 448.6127,
        "N2O": 88.6166
-      }
+      },
+      "electricity_kt_co2e": 371.2342
      }
     },
     "2020": {
@@ -1742,6 +1813,7 @@ window.MHE_DATA = {
       "CH4": 134.4343,
       "N2O": 80.4186
      },
+     "electricity_kt_co2e": 310.5879,
      "gwp20": {
       "total_kt_co2e": 2051.1908,
       "per_capita_t_co2e": 5.3757,
@@ -1759,7 +1831,8 @@ window.MHE_DATA = {
        "CO2": 1567.7729,
        "CH4": 403.3029,
        "N2O": 80.1151
-      }
+      },
+      "electricity_kt_co2e": 329.7922
      }
     },
     "2021": {
@@ -1781,6 +1854,7 @@ window.MHE_DATA = {
       "CH4": 130.3967,
       "N2O": 81.0234
      },
+     "electricity_kt_co2e": 337.2784,
      "gwp20": {
       "total_kt_co2e": 2141.5393,
       "per_capita_t_co2e": 5.547,
@@ -1798,7 +1872,8 @@ window.MHE_DATA = {
        "CO2": 1669.6316,
        "CH4": 391.1901,
        "N2O": 80.7176
-      }
+      },
+      "electricity_kt_co2e": 356.6003
      }
     },
     "2022": {
@@ -1820,6 +1895,7 @@ window.MHE_DATA = {
       "CH4": 127.5995,
       "N2O": 76.7951
      },
+     "electricity_kt_co2e": 317.9979,
      "gwp20": {
       "total_kt_co2e": 1990.6668,
       "per_capita_t_co2e": 5.1026,
@@ -1837,7 +1913,8 @@ window.MHE_DATA = {
        "CO2": 1531.3631,
        "CH4": 382.7984,
        "N2O": 76.5053
-      }
+      },
+      "electricity_kt_co2e": 336.0909
      }
     },
     "2023": {
@@ -1859,6 +1936,7 @@ window.MHE_DATA = {
       "CH4": 129.5622,
       "N2O": 77.1859
      },
+     "electricity_kt_co2e": 268.9567,
      "gwp20": {
       "total_kt_co2e": 1905.6728,
       "per_capita_t_co2e": 4.8034,
@@ -1876,7 +1954,8 @@ window.MHE_DATA = {
        "CO2": 1440.0917,
        "CH4": 388.6865,
        "N2O": 76.8946
-      }
+      },
+      "electricity_kt_co2e": 284.9618
      }
     },
     "2024": {
@@ -1898,6 +1977,7 @@ window.MHE_DATA = {
       "CH4": 124.9119,
       "N2O": 76.4807
      },
+     "electricity_kt_co2e": 230.3303,
      "gwp20": {
       "total_kt_co2e": 1885.8415,
       "per_capita_t_co2e": 4.6909,
@@ -1915,7 +1995,8 @@ window.MHE_DATA = {
        "CO2": 1434.9137,
        "CH4": 374.7358,
        "N2O": 76.1921
-      }
+      },
+      "electricity_kt_co2e": 245.6036
      }
     }
    }
@@ -1948,6 +2029,7 @@ window.MHE_DATA = {
       "CH4": 704.1734,
       "N2O": 199.222
      },
+     "electricity_kt_co2e": 1315.8293,
      "gwp20": {
       "total_kt_co2e": 7418.1393,
       "per_capita_t_co2e": 15.7634,
@@ -1965,7 +2047,8 @@ window.MHE_DATA = {
        "CO2": 5107.149,
        "CH4": 2112.5201,
        "N2O": 198.4702
-      }
+      },
+      "electricity_kt_co2e": 1396.2246
      }
     },
     "2006": {
@@ -1987,6 +2070,7 @@ window.MHE_DATA = {
       "CH4": 665.4068,
       "N2O": 190.4894
      },
+     "electricity_kt_co2e": 1344.2153,
      "gwp20": {
       "total_kt_co2e": 7048.5532,
       "per_capita_t_co2e": 14.8932,
@@ -2004,7 +2088,8 @@ window.MHE_DATA = {
        "CO2": 4862.5622,
        "CH4": 1996.2203,
        "N2O": 189.7706
-      }
+      },
+      "electricity_kt_co2e": 1416.9755
      }
     },
     "2007": {
@@ -2026,6 +2111,7 @@ window.MHE_DATA = {
       "CH4": 677.2495,
       "N2O": 188.3042
      },
+     "electricity_kt_co2e": 1327.0828,
      "gwp20": {
       "total_kt_co2e": 7229.4081,
       "per_capita_t_co2e": 15.1568,
@@ -2043,7 +2129,8 @@ window.MHE_DATA = {
        "CO2": 5010.0661,
        "CH4": 2031.7484,
        "N2O": 187.5936
-      }
+      },
+      "electricity_kt_co2e": 1395.7111
      }
     },
     "2008": {
@@ -2065,6 +2152,7 @@ window.MHE_DATA = {
       "CH4": 620.1976,
       "N2O": 181.3751
      },
+     "electricity_kt_co2e": 1332.0994,
      "gwp20": {
       "total_kt_co2e": 6915.7983,
       "per_capita_t_co2e": 14.4019,
@@ -2082,7 +2170,8 @@ window.MHE_DATA = {
        "CO2": 4874.5147,
        "CH4": 1860.5929,
        "N2O": 180.6907
-      }
+      },
+      "electricity_kt_co2e": 1401.6912
      }
     },
     "2009": {
@@ -2104,6 +2193,7 @@ window.MHE_DATA = {
       "CH4": 613.1953,
       "N2O": 178.886
      },
+     "electricity_kt_co2e": 1201.3827,
      "gwp20": {
       "total_kt_co2e": 6571.7652,
       "per_capita_t_co2e": 13.5972,
@@ -2121,7 +2211,8 @@ window.MHE_DATA = {
        "CO2": 4553.9685,
        "CH4": 1839.5858,
        "N2O": 178.2109
-      }
+      },
+      "electricity_kt_co2e": 1271.2959
      }
     },
     "2010": {
@@ -2143,6 +2234,7 @@ window.MHE_DATA = {
       "CH4": 492.6257,
       "N2O": 177.6464
      },
+     "electricity_kt_co2e": 1231.5151,
      "gwp20": {
       "total_kt_co2e": 5601.072,
       "per_capita_t_co2e": 11.5046,
@@ -2160,7 +2252,8 @@ window.MHE_DATA = {
        "CO2": 3946.219,
        "CH4": 1477.8771,
        "N2O": 176.976
-      }
+      },
+      "electricity_kt_co2e": 1297.5726
      }
     },
     "2011": {
@@ -2182,6 +2275,7 @@ window.MHE_DATA = {
       "CH4": 471.5028,
       "N2O": 179.3847
      },
+     "electricity_kt_co2e": 1174.5397,
      "gwp20": {
       "total_kt_co2e": 5144.9655,
       "per_capita_t_co2e": 10.5073,
@@ -2199,7 +2293,8 @@ window.MHE_DATA = {
        "CO2": 3551.7494,
        "CH4": 1414.5083,
        "N2O": 178.7078
-      }
+      },
+      "electricity_kt_co2e": 1238.4308
      }
     },
     "2012": {
@@ -2221,6 +2316,7 @@ window.MHE_DATA = {
       "CH4": 477.1759,
       "N2O": 179.3353
      },
+     "electricity_kt_co2e": 1251.6444,
      "gwp20": {
       "total_kt_co2e": 5302.5943,
       "per_capita_t_co2e": 10.7786,
@@ -2238,7 +2334,8 @@ window.MHE_DATA = {
        "CO2": 3692.4082,
        "CH4": 1431.5276,
        "N2O": 178.6585
-      }
+      },
+      "electricity_kt_co2e": 1309.4153
      }
     },
     "2013": {
@@ -2260,6 +2357,7 @@ window.MHE_DATA = {
       "CH4": 448.9909,
       "N2O": 181.0562
      },
+     "electricity_kt_co2e": 1146.2316,
      "gwp20": {
       "total_kt_co2e": 5137.801,
       "per_capita_t_co2e": 10.3731,
@@ -2277,7 +2375,8 @@ window.MHE_DATA = {
        "CO2": 3610.4555,
        "CH4": 1346.9726,
        "N2O": 180.3729
-      }
+      },
+      "electricity_kt_co2e": 1189.9956
      }
     },
     "2014": {
@@ -2299,6 +2398,7 @@ window.MHE_DATA = {
       "CH4": 324.3209,
       "N2O": 175.7415
      },
+     "electricity_kt_co2e": 975.5738,
      "gwp20": {
       "total_kt_co2e": 4366.2378,
       "per_capita_t_co2e": 8.7537,
@@ -2316,7 +2416,8 @@ window.MHE_DATA = {
        "CO2": 3218.1969,
        "CH4": 972.9626,
        "N2O": 175.0783
-      }
+      },
+      "electricity_kt_co2e": 1020.43
      }
     },
     "2015": {
@@ -2338,6 +2439,7 @@ window.MHE_DATA = {
       "CH4": 334.5897,
       "N2O": 175.684
      },
+     "electricity_kt_co2e": 818.7971,
      "gwp20": {
       "total_kt_co2e": 4242.8301,
       "per_capita_t_co2e": 8.4454,
@@ -2355,7 +2457,8 @@ window.MHE_DATA = {
        "CO2": 3064.0401,
        "CH4": 1003.769,
        "N2O": 175.021
-      }
+      },
+      "electricity_kt_co2e": 858.9415
      }
     },
     "2016": {
@@ -2377,6 +2480,7 @@ window.MHE_DATA = {
       "CH4": 305.6506,
       "N2O": 170.5264
      },
+     "electricity_kt_co2e": 653.5482,
      "gwp20": {
       "total_kt_co2e": 4065.3271,
       "per_capita_t_co2e": 8.0417,
@@ -2394,7 +2498,8 @@ window.MHE_DATA = {
        "CO2": 2978.4926,
        "CH4": 916.9517,
        "N2O": 169.8829
-      }
+      },
+      "electricity_kt_co2e": 686.1564
      }
     },
     "2017": {
@@ -2416,6 +2521,7 @@ window.MHE_DATA = {
       "CH4": 303.2897,
       "N2O": 174.6906
      },
+     "electricity_kt_co2e": 579.3042,
      "gwp20": {
       "total_kt_co2e": 3973.817,
       "per_capita_t_co2e": 7.8272,
@@ -2433,7 +2539,8 @@ window.MHE_DATA = {
        "CO2": 2889.9165,
        "CH4": 909.8692,
        "N2O": 174.0314
-      }
+      },
+      "electricity_kt_co2e": 609.4814
      }
     },
     "2018": {
@@ -2455,6 +2562,7 @@ window.MHE_DATA = {
       "CH4": 297.8316,
       "N2O": 170.8336
      },
+     "electricity_kt_co2e": 532.4277,
      "gwp20": {
       "total_kt_co2e": 3922.1564,
       "per_capita_t_co2e": 7.694,
@@ -2472,7 +2580,8 @@ window.MHE_DATA = {
        "CO2": 2858.4726,
        "CH4": 893.4947,
        "N2O": 170.189
-      }
+      },
+      "electricity_kt_co2e": 561.0513
      }
     },
     "2019": {
@@ -2494,6 +2603,7 @@ window.MHE_DATA = {
       "CH4": 264.4412,
       "N2O": 177.3461
      },
+     "electricity_kt_co2e": 473.4345,
      "gwp20": {
       "total_kt_co2e": 3668.3345,
       "per_capita_t_co2e": 7.1625,
@@ -2511,7 +2621,8 @@ window.MHE_DATA = {
        "CO2": 2698.3343,
        "CH4": 793.3235,
        "N2O": 176.6768
-      }
+      },
+      "electricity_kt_co2e": 502.0443
      }
     },
     "2020": {
@@ -2533,6 +2644,7 @@ window.MHE_DATA = {
       "CH4": 244.7897,
       "N2O": 165.7674
      },
+     "electricity_kt_co2e": 415.2657,
      "gwp20": {
       "total_kt_co2e": 3275.8461,
       "per_capita_t_co2e": 6.3651,
@@ -2550,7 +2662,8 @@ window.MHE_DATA = {
        "CO2": 2376.3352,
        "CH4": 734.3692,
        "N2O": 165.1419
-      }
+      },
+      "electricity_kt_co2e": 440.9427
      }
     },
     "2021": {
@@ -2572,6 +2685,7 @@ window.MHE_DATA = {
       "CH4": 239.2526,
       "N2O": 170.676
      },
+     "electricity_kt_co2e": 451.3913,
      "gwp20": {
       "total_kt_co2e": 3400.3105,
       "per_capita_t_co2e": 6.525,
@@ -2589,7 +2703,8 @@ window.MHE_DATA = {
        "CO2": 2512.5208,
        "CH4": 717.7579,
        "N2O": 170.0319
-      }
+      },
+      "electricity_kt_co2e": 477.2505
      }
     },
     "2022": {
@@ -2611,6 +2726,7 @@ window.MHE_DATA = {
       "CH4": 226.8169,
       "N2O": 161.0244
      },
+     "electricity_kt_co2e": 428.2007,
      "gwp20": {
       "total_kt_co2e": 3187.2932,
       "per_capita_t_co2e": 6.0591,
@@ -2628,7 +2744,8 @@ window.MHE_DATA = {
        "CO2": 2346.4256,
        "CH4": 680.4508,
        "N2O": 160.4167
-      }
+      },
+      "electricity_kt_co2e": 452.5638
      }
     },
     "2023": {
@@ -2650,6 +2767,7 @@ window.MHE_DATA = {
       "CH4": 232.7147,
       "N2O": 157.6028
      },
+     "electricity_kt_co2e": 364.7503,
      "gwp20": {
       "total_kt_co2e": 3097.9941,
       "per_capita_t_co2e": 5.8352,
@@ -2667,7 +2785,8 @@ window.MHE_DATA = {
        "CO2": 2242.8418,
        "CH4": 698.1442,
        "N2O": 157.008
-      }
+      },
+      "electricity_kt_co2e": 386.4557
      }
     },
     "2024": {
@@ -2689,6 +2808,7 @@ window.MHE_DATA = {
       "CH4": 219.8144,
       "N2O": 154.2662
      },
+     "electricity_kt_co2e": 303.9333,
      "gwp20": {
       "total_kt_co2e": 3035.7145,
       "per_capita_t_co2e": 5.6717,
@@ -2706,7 +2826,8 @@ window.MHE_DATA = {
        "CO2": 2222.5874,
        "CH4": 659.4431,
        "N2O": 153.684
-      }
+      },
+      "electricity_kt_co2e": 324.0874
      }
     }
    }
@@ -2741,6 +2862,7 @@ window.MHE_DATA = {
       "CH4": 294.5328,
       "N2O": 59.8425
      },
+     "electricity_kt_co2e": 1381.3102,
      "gwp20": {
       "total_kt_co2e": 4271.5825,
       "per_capita_t_co2e": 8.1671,
@@ -2758,7 +2880,8 @@ window.MHE_DATA = {
        "CO2": 3328.3675,
        "CH4": 883.5984,
        "N2O": 59.6166
-      }
+      },
+      "electricity_kt_co2e": 1465.7063
      }
     },
     "2006": {
@@ -2780,6 +2903,7 @@ window.MHE_DATA = {
       "CH4": 287.9203,
       "N2O": 59.605
      },
+     "electricity_kt_co2e": 1416.4599,
      "gwp20": {
       "total_kt_co2e": 4219.8768,
       "per_capita_t_co2e": 8.048,
@@ -2797,7 +2921,8 @@ window.MHE_DATA = {
        "CO2": 3296.7359,
        "CH4": 863.7608,
        "N2O": 59.3801
-      }
+      },
+      "electricity_kt_co2e": 1493.1305
      }
     },
     "2007": {
@@ -2819,6 +2944,7 @@ window.MHE_DATA = {
       "CH4": 247.876,
       "N2O": 57.6674
      },
+     "electricity_kt_co2e": 1361.5504,
      "gwp20": {
       "total_kt_co2e": 3987.491,
       "per_capita_t_co2e": 7.5804,
@@ -2836,7 +2962,8 @@ window.MHE_DATA = {
        "CO2": 3186.4131,
        "CH4": 743.6281,
        "N2O": 57.4498
-      }
+      },
+      "electricity_kt_co2e": 1431.9612
      }
     },
     "2008": {
@@ -2858,6 +2985,7 @@ window.MHE_DATA = {
       "CH4": 209.2041,
       "N2O": 55.3835
      },
+     "electricity_kt_co2e": 1375.2317,
      "gwp20": {
       "total_kt_co2e": 3836.4857,
       "per_capita_t_co2e": 7.2385,
@@ -2875,7 +3003,8 @@ window.MHE_DATA = {
        "CO2": 3153.6988,
        "CH4": 627.6124,
        "N2O": 55.1745
-      }
+      },
+      "electricity_kt_co2e": 1447.0767
      }
     },
     "2009": {
@@ -2897,6 +3026,7 @@ window.MHE_DATA = {
       "CH4": 232.203,
       "N2O": 54.5337
      },
+     "electricity_kt_co2e": 1203.8882,
      "gwp20": {
       "total_kt_co2e": 3625.8921,
       "per_capita_t_co2e": 6.785,
@@ -2914,7 +3044,8 @@ window.MHE_DATA = {
        "CO2": 2874.9554,
        "CH4": 696.6089,
        "N2O": 54.3279
-      }
+      },
+      "electricity_kt_co2e": 1273.9473
      }
     },
     "2010": {
@@ -2936,6 +3067,7 @@ window.MHE_DATA = {
       "CH4": 227.071,
       "N2O": 56.0904
      },
+     "electricity_kt_co2e": 1239.0152,
      "gwp20": {
       "total_kt_co2e": 3732.8819,
       "per_capita_t_co2e": 6.9134,
@@ -2953,7 +3085,8 @@ window.MHE_DATA = {
        "CO2": 2995.7902,
        "CH4": 681.2131,
        "N2O": 55.8787
-      }
+      },
+      "electricity_kt_co2e": 1305.4751
      }
     },
     "2011": {
@@ -2975,6 +3108,7 @@ window.MHE_DATA = {
       "CH4": 233.4443,
       "N2O": 56.4187
      },
+     "electricity_kt_co2e": 1156.0228,
      "gwp20": {
       "total_kt_co2e": 3502.1385,
       "per_capita_t_co2e": 6.4329,
@@ -2992,7 +3126,8 @@ window.MHE_DATA = {
        "CO2": 2745.5999,
        "CH4": 700.3328,
        "N2O": 56.2058
-      }
+      },
+      "electricity_kt_co2e": 1218.9067
      }
     },
     "2012": {
@@ -3014,6 +3149,7 @@ window.MHE_DATA = {
       "CH4": 223.3302,
       "N2O": 58.5876
      },
+     "electricity_kt_co2e": 1230.9587,
      "gwp20": {
       "total_kt_co2e": 3601.7199,
       "per_capita_t_co2e": 6.5905,
@@ -3031,7 +3167,8 @@ window.MHE_DATA = {
        "CO2": 2873.3629,
        "CH4": 669.9906,
        "N2O": 58.3665
-      }
+      },
+      "electricity_kt_co2e": 1287.7748
      }
     },
     "2013": {
@@ -3053,6 +3190,7 @@ window.MHE_DATA = {
       "CH4": 201.6309,
       "N2O": 58.4624
      },
+     "electricity_kt_co2e": 1126.6806,
      "gwp20": {
       "total_kt_co2e": 3452.5047,
       "per_capita_t_co2e": 6.3081,
@@ -3070,7 +3208,8 @@ window.MHE_DATA = {
        "CO2": 2789.3703,
        "CH4": 604.8926,
        "N2O": 58.2418
-      }
+      },
+      "electricity_kt_co2e": 1169.6979
      }
     },
     "2014": {
@@ -3092,6 +3231,7 @@ window.MHE_DATA = {
       "CH4": 176.5067,
       "N2O": 58.9393
      },
+     "electricity_kt_co2e": 952.2498,
      "gwp20": {
       "total_kt_co2e": 3092.3863,
       "per_capita_t_co2e": 5.628,
@@ -3109,7 +3249,8 @@ window.MHE_DATA = {
        "CO2": 2504.1492,
        "CH4": 529.5201,
        "N2O": 58.7169
-      }
+      },
+      "electricity_kt_co2e": 996.0334
      }
     },
     "2015": {
@@ -3131,6 +3272,7 @@ window.MHE_DATA = {
       "CH4": 179.8808,
       "N2O": 59.5477
      },
+     "electricity_kt_co2e": 804.6177,
      "gwp20": {
       "total_kt_co2e": 2976.5954,
       "per_capita_t_co2e": 5.3868,
@@ -3148,7 +3290,8 @@ window.MHE_DATA = {
        "CO2": 2377.6299,
        "CH4": 539.6424,
        "N2O": 59.323
-      }
+      },
+      "electricity_kt_co2e": 844.0668
      }
     },
     "2016": {
@@ -3170,6 +3313,7 @@ window.MHE_DATA = {
       "CH4": 168.2015,
       "N2O": 57.7732
      },
+     "electricity_kt_co2e": 641.6234,
      "gwp20": {
       "total_kt_co2e": 2810.1543,
       "per_capita_t_co2e": 5.0469,
@@ -3187,7 +3331,8 @@ window.MHE_DATA = {
        "CO2": 2247.9946,
        "CH4": 504.6046,
        "N2O": 57.5552
-      }
+      },
+      "electricity_kt_co2e": 673.6366
      }
     },
     "2017": {
@@ -3209,6 +3354,7 @@ window.MHE_DATA = {
       "CH4": 175.8453,
       "N2O": 59.3092
      },
+     "electricity_kt_co2e": 553.4902,
      "gwp20": {
       "total_kt_co2e": 2719.6137,
       "per_capita_t_co2e": 4.8682,
@@ -3226,7 +3372,8 @@ window.MHE_DATA = {
        "CO2": 2132.9923,
        "CH4": 527.536,
        "N2O": 59.0854
-      }
+      },
+      "electricity_kt_co2e": 582.3229
      }
     },
     "2018": {
@@ -3248,6 +3395,7 @@ window.MHE_DATA = {
       "CH4": 167.3657,
       "N2O": 58.3342
      },
+     "electricity_kt_co2e": 510.5032,
      "gwp20": {
       "total_kt_co2e": 2643.3759,
       "per_capita_t_co2e": 4.7311,
@@ -3265,7 +3413,8 @@ window.MHE_DATA = {
        "CO2": 2083.1647,
        "CH4": 502.097,
        "N2O": 58.1141
-      }
+      },
+      "electricity_kt_co2e": 537.9481
      }
     },
     "2019": {
@@ -3287,6 +3436,7 @@ window.MHE_DATA = {
       "CH4": 123.8953,
       "N2O": 58.9377
      },
+     "electricity_kt_co2e": 449.0695,
      "gwp20": {
       "total_kt_co2e": 2383.8241,
       "per_capita_t_co2e": 4.2776,
@@ -3304,7 +3454,8 @@ window.MHE_DATA = {
        "CO2": 1953.4228,
        "CH4": 371.6859,
        "N2O": 58.7153
-      }
+      },
+      "electricity_kt_co2e": 476.2068
      }
     },
     "2020": {
@@ -3326,6 +3477,7 @@ window.MHE_DATA = {
       "CH4": 122.3785,
       "N2O": 60.3129
      },
+     "electricity_kt_co2e": 375.2888,
      "gwp20": {
       "total_kt_co2e": 2190.9825,
       "per_capita_t_co2e": 3.9426,
@@ -3343,7 +3495,8 @@ window.MHE_DATA = {
        "CO2": 1763.7617,
        "CH4": 367.1355,
        "N2O": 60.0853
-      }
+      },
+      "electricity_kt_co2e": 398.4939
      }
     },
     "2021": {
@@ -3365,6 +3518,7 @@ window.MHE_DATA = {
       "CH4": 133.5322,
       "N2O": 61.9716
      },
+     "electricity_kt_co2e": 404.3744,
      "gwp20": {
       "total_kt_co2e": 2312.4148,
       "per_capita_t_co2e": 4.1711,
@@ -3382,7 +3536,8 @@ window.MHE_DATA = {
        "CO2": 1850.0805,
        "CH4": 400.5966,
        "N2O": 61.7378
-      }
+      },
+      "electricity_kt_co2e": 427.54
      }
     },
     "2022": {
@@ -3404,6 +3559,7 @@ window.MHE_DATA = {
       "CH4": 129.4695,
       "N2O": 57.6478
      },
+     "electricity_kt_co2e": 383.1326,
      "gwp20": {
       "total_kt_co2e": 2166.1231,
       "per_capita_t_co2e": 3.8863,
@@ -3421,7 +3577,8 @@ window.MHE_DATA = {
        "CO2": 1720.2844,
        "CH4": 388.4084,
        "N2O": 57.4303
-      }
+      },
+      "electricity_kt_co2e": 404.9314
      }
     },
     "2023": {
@@ -3443,6 +3600,7 @@ window.MHE_DATA = {
       "CH4": 116.3303,
       "N2O": 57.9368
      },
+     "electricity_kt_co2e": 327.7681,
      "gwp20": {
       "total_kt_co2e": 2018.3931,
       "per_capita_t_co2e": 3.5798,
@@ -3460,7 +3618,8 @@ window.MHE_DATA = {
        "CO2": 1611.6841,
        "CH4": 348.9908,
        "N2O": 57.7182
-      }
+      },
+      "electricity_kt_co2e": 347.2728
      }
     },
     "2024": {
@@ -3482,6 +3641,7 @@ window.MHE_DATA = {
       "CH4": 109.3903,
       "N2O": 58.2745
      },
+     "electricity_kt_co2e": 273.1374,
      "gwp20": {
       "total_kt_co2e": 1959.3917,
       "per_capita_t_co2e": 3.4606,
@@ -3499,7 +3659,8 @@ window.MHE_DATA = {
        "CO2": 1573.1661,
        "CH4": 328.171,
        "N2O": 58.0546
-      }
+      },
+      "electricity_kt_co2e": 291.2495
      }
     }
    }
@@ -3531,6 +3692,7 @@ window.MHE_DATA = {
       "CH4": 225.6298,
       "N2O": 46.1257
      },
+     "electricity_kt_co2e": 1020.1063,
      "gwp20": {
       "total_kt_co2e": 3192.2254,
       "per_capita_t_co2e": 8.9324,
@@ -3548,7 +3710,8 @@ window.MHE_DATA = {
        "CO2": 2469.3844,
        "CH4": 676.8894,
        "N2O": 45.9516
-      }
+      },
+      "electricity_kt_co2e": 1082.4334
      }
     },
     "2006": {
@@ -3570,6 +3733,7 @@ window.MHE_DATA = {
       "CH4": 217.701,
       "N2O": 46.2496
      },
+     "electricity_kt_co2e": 1043.4236,
      "gwp20": {
       "total_kt_co2e": 3139.2696,
       "per_capita_t_co2e": 8.7482,
@@ -3587,7 +3751,8 @@ window.MHE_DATA = {
        "CO2": 2440.0915,
        "CH4": 653.1031,
        "N2O": 46.0751
-      }
+      },
+      "electricity_kt_co2e": 1099.9025
      }
     },
     "2007": {
@@ -3609,6 +3774,7 @@ window.MHE_DATA = {
       "CH4": 203.8174,
       "N2O": 45.0731
      },
+     "electricity_kt_co2e": 988.9515,
      "gwp20": {
       "total_kt_co2e": 2998.2159,
       "per_capita_t_co2e": 8.3138,
@@ -3626,7 +3792,8 @@ window.MHE_DATA = {
        "CO2": 2341.8605,
        "CH4": 611.4523,
        "N2O": 44.903
-      }
+      },
+      "electricity_kt_co2e": 1040.0939
      }
     },
     "2008": {
@@ -3648,6 +3815,7 @@ window.MHE_DATA = {
       "CH4": 221.7885,
       "N2O": 43.1945
      },
+     "electricity_kt_co2e": 1003.7882,
      "gwp20": {
       "total_kt_co2e": 2996.9624,
       "per_capita_t_co2e": 8.2641,
@@ -3665,7 +3833,8 @@ window.MHE_DATA = {
        "CO2": 2288.5654,
        "CH4": 665.3656,
        "N2O": 43.0315
-      }
+      },
+      "electricity_kt_co2e": 1056.2282
      }
     },
     "2009": {
@@ -3687,6 +3856,7 @@ window.MHE_DATA = {
       "CH4": 131.1344,
       "N2O": 42.9914
      },
+     "electricity_kt_co2e": 872.4019,
      "gwp20": {
       "total_kt_co2e": 2539.6573,
       "per_capita_t_co2e": 6.9523,
@@ -3704,7 +3874,8 @@ window.MHE_DATA = {
        "CO2": 2103.4249,
        "CH4": 393.4031,
        "N2O": 42.8292
-      }
+      },
+      "electricity_kt_co2e": 923.1704
      }
     },
     "2010": {
@@ -3726,6 +3897,7 @@ window.MHE_DATA = {
       "CH4": 134.8548,
       "N2O": 43.7164
      },
+     "electricity_kt_co2e": 872.6094,
      "gwp20": {
       "total_kt_co2e": 2603.2877,
       "per_capita_t_co2e": 7.0303,
@@ -3743,7 +3915,8 @@ window.MHE_DATA = {
        "CO2": 2155.1719,
        "CH4": 404.5644,
        "N2O": 43.5515
-      }
+      },
+      "electricity_kt_co2e": 919.4155
      }
     },
     "2011": {
@@ -3765,6 +3938,7 @@ window.MHE_DATA = {
       "CH4": 141.3609,
       "N2O": 44.2728
      },
+     "electricity_kt_co2e": 821.6482,
      "gwp20": {
       "total_kt_co2e": 2454.1988,
       "per_capita_t_co2e": 6.5482,
@@ -3782,7 +3956,8 @@ window.MHE_DATA = {
        "CO2": 1986.0103,
        "CH4": 424.0828,
        "N2O": 44.1058
-      }
+      },
+      "electricity_kt_co2e": 866.3432
      }
     },
     "2012": {
@@ -3804,6 +3979,7 @@ window.MHE_DATA = {
       "CH4": 144.9003,
       "N2O": 46.9724
      },
+     "electricity_kt_co2e": 881.7615,
      "gwp20": {
       "total_kt_co2e": 2559.4037,
       "per_capita_t_co2e": 6.7757,
@@ -3821,7 +3997,8 @@ window.MHE_DATA = {
        "CO2": 2077.9077,
        "CH4": 434.7008,
        "N2O": 46.7951
-      }
+      },
+      "electricity_kt_co2e": 922.46
      }
     },
     "2013": {
@@ -3843,6 +4020,7 @@ window.MHE_DATA = {
       "CH4": 116.928,
       "N2O": 47.067
      },
+     "electricity_kt_co2e": 791.6246,
      "gwp20": {
       "total_kt_co2e": 2371.8313,
       "per_capita_t_co2e": 6.2406,
@@ -3860,7 +4038,8 @@ window.MHE_DATA = {
        "CO2": 1974.1581,
        "CH4": 350.7839,
        "N2O": 46.8894
-      }
+      },
+      "electricity_kt_co2e": 821.8494
      }
     },
     "2014": {
@@ -3882,6 +4061,7 @@ window.MHE_DATA = {
       "CH4": 116.2443,
       "N2O": 45.6738
      },
+     "electricity_kt_co2e": 669.3158,
      "gwp20": {
       "total_kt_co2e": 2191.3784,
       "per_capita_t_co2e": 5.722,
@@ -3899,7 +4079,8 @@ window.MHE_DATA = {
        "CO2": 1797.1442,
        "CH4": 348.7329,
        "N2O": 45.5014
-      }
+      },
+      "electricity_kt_co2e": 700.0905
      }
     },
     "2015": {
@@ -3921,6 +4102,7 @@ window.MHE_DATA = {
       "CH4": 117.7805,
       "N2O": 45.6977
      },
+     "electricity_kt_co2e": 560.3669,
      "gwp20": {
       "total_kt_co2e": 2106.7079,
       "per_capita_t_co2e": 5.4488,
@@ -3938,7 +4120,8 @@ window.MHE_DATA = {
        "CO2": 1707.8409,
        "CH4": 353.3416,
        "N2O": 45.5253
-      }
+      },
+      "electricity_kt_co2e": 587.8409
      }
     },
     "2016": {
@@ -3960,6 +4143,7 @@ window.MHE_DATA = {
       "CH4": 104.9259,
       "N2O": 44.609
      },
+     "electricity_kt_co2e": 446.5221,
      "gwp20": {
       "total_kt_co2e": 1967.6333,
       "per_capita_t_co2e": 5.0275,
@@ -3977,7 +4161,8 @@ window.MHE_DATA = {
        "CO2": 1608.4148,
        "CH4": 314.7777,
        "N2O": 44.4407
-      }
+      },
+      "electricity_kt_co2e": 468.8008
      }
     },
     "2017": {
@@ -3999,6 +4184,7 @@ window.MHE_DATA = {
       "CH4": 83.8771,
       "N2O": 44.8206
      },
+     "electricity_kt_co2e": 395.2369,
      "gwp20": {
       "total_kt_co2e": 1832.8875,
       "per_capita_t_co2e": 4.6531,
@@ -4016,7 +4202,8 @@ window.MHE_DATA = {
        "CO2": 1536.6047,
        "CH4": 251.6314,
        "N2O": 44.6515
-      }
+      },
+      "electricity_kt_co2e": 415.8257
      }
     },
     "2018": {
@@ -4038,6 +4225,7 @@ window.MHE_DATA = {
       "CH4": 78.7898,
       "N2O": 44.9801
      },
+     "electricity_kt_co2e": 365.3637,
      "gwp20": {
       "total_kt_co2e": 1779.7955,
       "per_capita_t_co2e": 4.5003,
@@ -4055,7 +4243,8 @@ window.MHE_DATA = {
        "CO2": 1498.6158,
        "CH4": 236.3693,
        "N2O": 44.8103
-      }
+      },
+      "electricity_kt_co2e": 385.0059
      }
     },
     "2019": {
@@ -4077,6 +4266,7 @@ window.MHE_DATA = {
       "CH4": 81.0823,
       "N2O": 45.3892
      },
+     "electricity_kt_co2e": 321.2248,
      "gwp20": {
       "total_kt_co2e": 1693.574,
       "per_capita_t_co2e": 4.2778,
@@ -4094,7 +4284,8 @@ window.MHE_DATA = {
        "CO2": 1405.1091,
        "CH4": 243.247,
        "N2O": 45.2179
-      }
+      },
+      "electricity_kt_co2e": 340.6363
      }
     },
     "2020": {
@@ -4116,6 +4307,7 @@ window.MHE_DATA = {
       "CH4": 70.4687,
       "N2O": 44.2032
      },
+     "electricity_kt_co2e": 271.3029,
      "gwp20": {
       "total_kt_co2e": 1505.8656,
       "per_capita_t_co2e": 3.7912,
@@ -4133,7 +4325,8 @@ window.MHE_DATA = {
        "CO2": 1250.4233,
        "CH4": 211.406,
        "N2O": 44.0364
-      }
+      },
+      "electricity_kt_co2e": 288.0782
      }
     },
     "2021": {
@@ -4155,6 +4348,7 @@ window.MHE_DATA = {
       "CH4": 89.0426,
       "N2O": 44.842
      },
+     "electricity_kt_co2e": 294.9293,
      "gwp20": {
       "total_kt_co2e": 1625.1129,
       "per_capita_t_co2e": 4.0697,
@@ -4172,7 +4366,8 @@ window.MHE_DATA = {
        "CO2": 1313.3123,
        "CH4": 267.1277,
        "N2O": 44.6728
-      }
+      },
+      "electricity_kt_co2e": 311.825
      }
     },
     "2022": {
@@ -4194,6 +4389,7 @@ window.MHE_DATA = {
       "CH4": 83.4606,
       "N2O": 43.8455
      },
+     "electricity_kt_co2e": 281.9483,
      "gwp20": {
       "total_kt_co2e": 1533.3968,
       "per_capita_t_co2e": 3.7751,
@@ -4211,7 +4407,8 @@ window.MHE_DATA = {
        "CO2": 1239.335,
        "CH4": 250.3819,
        "N2O": 43.68
-      }
+      },
+      "electricity_kt_co2e": 297.9901
      }
     },
     "2023": {
@@ -4233,6 +4430,7 @@ window.MHE_DATA = {
       "CH4": 81.745,
       "N2O": 44.5315
      },
+     "electricity_kt_co2e": 242.9458,
      "gwp20": {
       "total_kt_co2e": 1455.6744,
       "per_capita_t_co2e": 3.521,
@@ -4250,7 +4448,8 @@ window.MHE_DATA = {
        "CO2": 1166.0761,
        "CH4": 245.235,
        "N2O": 44.3634
-      }
+      },
+      "electricity_kt_co2e": 257.4029
      }
     },
     "2024": {
@@ -4272,6 +4471,7 @@ window.MHE_DATA = {
       "CH4": 66.4091,
       "N2O": 44.4116
      },
+     "electricity_kt_co2e": 205.9323,
      "gwp20": {
       "total_kt_co2e": 1385.0739,
       "per_capita_t_co2e": 3.3176,
@@ -4289,7 +4489,8 @@ window.MHE_DATA = {
        "CO2": 1141.6028,
        "CH4": 199.2272,
        "N2O": 44.244
-      }
+      },
+      "electricity_kt_co2e": 219.5879
      }
     }
    }
@@ -4319,6 +4520,7 @@ window.MHE_DATA = {
       "CH4": 160.1175,
       "N2O": 28.1824
      },
+     "electricity_kt_co2e": 338.3007,
      "gwp20": {
       "total_kt_co2e": 1287.9922,
       "per_capita_t_co2e": 9.3891,
@@ -4336,7 +4538,8 @@ window.MHE_DATA = {
        "CO2": 779.5636,
        "CH4": 480.3526,
        "N2O": 28.076
-      }
+      },
+      "electricity_kt_co2e": 358.9704
      }
     },
     "2006": {
@@ -4358,6 +4561,7 @@ window.MHE_DATA = {
       "CH4": 155.0158,
       "N2O": 27.5154
      },
+     "electricity_kt_co2e": 342.8074,
      "gwp20": {
       "total_kt_co2e": 1256.1083,
       "per_capita_t_co2e": 9.1203,
@@ -4375,7 +4579,8 @@ window.MHE_DATA = {
        "CO2": 763.6494,
        "CH4": 465.0474,
        "N2O": 27.4115
-      }
+      },
+      "electricity_kt_co2e": 361.3631
      }
     },
     "2007": {
@@ -4397,6 +4602,7 @@ window.MHE_DATA = {
       "CH4": 158.0049,
       "N2O": 26.6701
      },
+     "electricity_kt_co2e": 327.8121,
      "gwp20": {
       "total_kt_co2e": 1234.5451,
       "per_capita_t_co2e": 8.9273,
@@ -4414,7 +4620,8 @@ window.MHE_DATA = {
        "CO2": 733.9611,
        "CH4": 474.0146,
        "N2O": 26.5694
-      }
+      },
+      "electricity_kt_co2e": 344.7645
      }
     },
     "2008": {
@@ -4436,6 +4643,7 @@ window.MHE_DATA = {
       "CH4": 176.3148,
       "N2O": 26.8563
      },
+     "electricity_kt_co2e": 335.3577,
      "gwp20": {
       "total_kt_co2e": 1280.0258,
       "per_capita_t_co2e": 9.2304,
@@ -4453,7 +4661,8 @@ window.MHE_DATA = {
        "CO2": 724.3262,
        "CH4": 528.9445,
        "N2O": 26.755
-      }
+      },
+      "electricity_kt_co2e": 352.8775
      }
     },
     "2009": {
@@ -4475,6 +4684,7 @@ window.MHE_DATA = {
       "CH4": 135.4296,
       "N2O": 26.2392
      },
+     "electricity_kt_co2e": 294.1511,
      "gwp20": {
       "total_kt_co2e": 1075.6618,
       "per_capita_t_co2e": 7.7743,
@@ -4492,7 +4702,8 @@ window.MHE_DATA = {
        "CO2": 643.2328,
        "CH4": 406.2888,
        "N2O": 26.1402
-      }
+      },
+      "electricity_kt_co2e": 311.2689
      }
     },
     "2010": {
@@ -4514,6 +4725,7 @@ window.MHE_DATA = {
       "CH4": 132.3929,
       "N2O": 26.5522
      },
+     "electricity_kt_co2e": 304.0649,
      "gwp20": {
       "total_kt_co2e": 1146.5513,
       "per_capita_t_co2e": 8.2865,
@@ -4531,7 +4743,8 @@ window.MHE_DATA = {
        "CO2": 722.9205,
        "CH4": 397.1788,
        "N2O": 26.452
-      }
+      },
+      "electricity_kt_co2e": 320.3747
      }
     },
     "2011": {
@@ -4553,6 +4766,7 @@ window.MHE_DATA = {
       "CH4": 121.6721,
       "N2O": 23.9492
      },
+     "electricity_kt_co2e": 276.3176,
      "gwp20": {
       "total_kt_co2e": 1032.4049,
       "per_capita_t_co2e": 7.46,
@@ -4570,7 +4784,8 @@ window.MHE_DATA = {
        "CO2": 643.5299,
        "CH4": 365.0163,
        "N2O": 23.8588
-      }
+      },
+      "electricity_kt_co2e": 291.3484
      }
     },
     "2012": {
@@ -4592,6 +4807,7 @@ window.MHE_DATA = {
       "CH4": 134.7103,
       "N2O": 23.9961
      },
+     "electricity_kt_co2e": 303.4515,
      "gwp20": {
       "total_kt_co2e": 1109.9868,
       "per_capita_t_co2e": 8.0067,
@@ -4609,7 +4825,8 @@ window.MHE_DATA = {
        "CO2": 681.9502,
        "CH4": 404.1309,
        "N2O": 23.9056
-      }
+      },
+      "electricity_kt_co2e": 317.4576
      }
     },
     "2013": {
@@ -4631,6 +4848,7 @@ window.MHE_DATA = {
       "CH4": 149.7445,
       "N2O": 23.8113
      },
+     "electricity_kt_co2e": 274.1728,
      "gwp20": {
       "total_kt_co2e": 1118.7234,
       "per_capita_t_co2e": 8.0981,
@@ -4648,7 +4866,8 @@ window.MHE_DATA = {
        "CO2": 645.7685,
        "CH4": 449.2335,
        "N2O": 23.7215
-      }
+      },
+      "electricity_kt_co2e": 284.6409
      }
     },
     "2014": {
@@ -4670,6 +4889,7 @@ window.MHE_DATA = {
       "CH4": 160.5286,
       "N2O": 24.0515
      },
+     "electricity_kt_co2e": 239.3756,
      "gwp20": {
       "total_kt_co2e": 1088.1783,
       "per_capita_t_co2e": 7.8343,
@@ -4687,7 +4907,8 @@ window.MHE_DATA = {
        "CO2": 582.6318,
        "CH4": 481.5858,
        "N2O": 23.9607
-      }
+      },
+      "electricity_kt_co2e": 250.382
      }
     },
     "2015": {
@@ -4709,6 +4930,7 @@ window.MHE_DATA = {
       "CH4": 147.356,
       "N2O": 23.9682
      },
+     "electricity_kt_co2e": 201.6815,
      "gwp20": {
       "total_kt_co2e": 1031.4626,
       "per_capita_t_co2e": 7.4038,
@@ -4726,7 +4948,8 @@ window.MHE_DATA = {
        "CO2": 565.5171,
        "CH4": 442.0679,
        "N2O": 23.8777
-      }
+      },
+      "electricity_kt_co2e": 211.5696
      }
     },
     "2016": {
@@ -4748,6 +4971,7 @@ window.MHE_DATA = {
       "CH4": 137.4917,
       "N2O": 22.2854
      },
+     "electricity_kt_co2e": 163.7647,
      "gwp20": {
       "total_kt_co2e": 971.3746,
       "per_capita_t_co2e": 6.9558,
@@ -4765,7 +4989,8 @@ window.MHE_DATA = {
        "CO2": 536.698,
        "CH4": 412.4751,
        "N2O": 22.2013
-      }
+      },
+      "electricity_kt_co2e": 171.9356
      }
     },
     "2017": {
@@ -4787,6 +5012,7 @@ window.MHE_DATA = {
       "CH4": 109.9441,
       "N2O": 22.5565
      },
+     "electricity_kt_co2e": 143.6199,
      "gwp20": {
       "total_kt_co2e": 851.7203,
       "per_capita_t_co2e": 6.0287,
@@ -4804,7 +5030,8 @@ window.MHE_DATA = {
        "CO2": 499.4166,
        "CH4": 329.8324,
        "N2O": 22.4714
-      }
+      },
+      "electricity_kt_co2e": 151.1013
      }
     },
     "2018": {
@@ -4826,6 +5053,7 @@ window.MHE_DATA = {
       "CH4": 117.8532,
       "N2O": 22.9375
      },
+     "electricity_kt_co2e": 131.9132,
      "gwp20": {
       "total_kt_co2e": 864.3221,
       "per_capita_t_co2e": 6.1012,
@@ -4843,7 +5071,8 @@ window.MHE_DATA = {
        "CO2": 487.9117,
        "CH4": 353.5595,
        "N2O": 22.8509
-      }
+      },
+      "electricity_kt_co2e": 139.005
      }
     },
     "2019": {
@@ -4865,6 +5094,7 @@ window.MHE_DATA = {
       "CH4": 138.5283,
       "N2O": 23.2466
      },
+     "electricity_kt_co2e": 116.9888,
      "gwp20": {
       "total_kt_co2e": 892.8713,
       "per_capita_t_co2e": 6.2983,
@@ -4882,7 +5112,8 @@ window.MHE_DATA = {
        "CO2": 454.1278,
        "CH4": 415.5848,
        "N2O": 23.1589
-      }
+      },
+      "electricity_kt_co2e": 124.0584
      }
     },
     "2020": {
@@ -4904,6 +5135,7 @@ window.MHE_DATA = {
       "CH4": 102.4956,
       "N2O": 21.1769
      },
+     "electricity_kt_co2e": 99.83,
      "gwp20": {
       "total_kt_co2e": 744.3946,
       "per_capita_t_co2e": 5.2826,
@@ -4921,7 +5153,8 @@ window.MHE_DATA = {
        "CO2": 415.8108,
        "CH4": 307.4868,
        "N2O": 21.097
-      }
+      },
+      "electricity_kt_co2e": 106.0029
      }
     },
     "2021": {
@@ -4943,6 +5176,7 @@ window.MHE_DATA = {
       "CH4": 79.6091,
       "N2O": 21.1578
      },
+     "electricity_kt_co2e": 108.8169,
      "gwp20": {
       "total_kt_co2e": 707.529,
       "per_capita_t_co2e": 5.022,
@@ -4960,7 +5194,8 @@ window.MHE_DATA = {
        "CO2": 447.6237,
        "CH4": 238.8273,
        "N2O": 21.0779
-      }
+      },
+      "electricity_kt_co2e": 115.0508
      }
     },
     "2022": {
@@ -4982,6 +5217,7 @@ window.MHE_DATA = {
       "CH4": 66.5993,
       "N2O": 19.7478
      },
+     "electricity_kt_co2e": 102.7963,
      "gwp20": {
       "total_kt_co2e": 627.6527,
       "per_capita_t_co2e": 4.4592,
@@ -4999,7 +5235,8 @@ window.MHE_DATA = {
        "CO2": 408.1816,
        "CH4": 199.7978,
        "N2O": 19.6733
-      }
+      },
+      "electricity_kt_co2e": 108.6451
      }
     },
     "2023": {
@@ -5021,6 +5258,7 @@ window.MHE_DATA = {
       "CH4": 68.3567,
       "N2O": 19.1891
      },
+     "electricity_kt_co2e": 87.3057,
      "gwp20": {
       "total_kt_co2e": 602.7118,
       "per_capita_t_co2e": 4.266,
@@ -5038,7 +5276,8 @@ window.MHE_DATA = {
        "CO2": 378.525,
        "CH4": 205.0701,
        "N2O": 19.1167
-      }
+      },
+      "electricity_kt_co2e": 92.5011
      }
     },
     "2024": {
@@ -5060,6 +5299,7 @@ window.MHE_DATA = {
       "CH4": 63.4949,
       "N2O": 18.4638
      },
+     "electricity_kt_co2e": 72.1891,
      "gwp20": {
       "total_kt_co2e": 585.0064,
       "per_capita_t_co2e": 4.1297,
@@ -5077,7 +5317,8 @@ window.MHE_DATA = {
        "CO2": 376.1275,
        "CH4": 190.4846,
        "N2O": 18.3941
-      }
+      },
+      "electricity_kt_co2e": 76.9759
      }
     }
    }
@@ -5107,6 +5348,7 @@ window.MHE_DATA = {
       "CH4": 93.2008,
       "N2O": 10.669
      },
+     "electricity_kt_co2e": 582.863,
      "gwp20": {
       "total_kt_co2e": 1595.5431,
       "per_capita_t_co2e": 8.1273,
@@ -5124,7 +5366,8 @@ window.MHE_DATA = {
        "CO2": 1305.312,
        "CH4": 279.6025,
        "N2O": 10.6287
-      }
+      },
+      "electricity_kt_co2e": 618.4751
      }
     },
     "2006": {
@@ -5146,6 +5389,7 @@ window.MHE_DATA = {
       "CH4": 91.12,
       "N2O": 10.841
      },
+     "electricity_kt_co2e": 592.3575,
      "gwp20": {
       "total_kt_co2e": 1563.8687,
       "per_capita_t_co2e": 7.9804,
@@ -5163,7 +5407,8 @@ window.MHE_DATA = {
        "CO2": 1279.7084,
        "CH4": 273.3601,
        "N2O": 10.8001
-      }
+      },
+      "electricity_kt_co2e": 624.4208
      }
     },
     "2007": {
@@ -5185,6 +5430,7 @@ window.MHE_DATA = {
       "CH4": 79.8996,
       "N2O": 10.5527
      },
+     "electricity_kt_co2e": 563.1227,
      "gwp20": {
       "total_kt_co2e": 1475.7178,
       "per_capita_t_co2e": 7.5714,
@@ -5202,7 +5448,8 @@ window.MHE_DATA = {
        "CO2": 1225.5063,
        "CH4": 239.6987,
        "N2O": 10.5128
-      }
+      },
+      "electricity_kt_co2e": 592.2438
      }
     },
     "2008": {
@@ -5224,6 +5471,7 @@ window.MHE_DATA = {
       "CH4": 44.4726,
       "N2O": 9.825
      },
+     "electricity_kt_co2e": 577.915,
      "gwp20": {
       "total_kt_co2e": 1365.6015,
       "per_capita_t_co2e": 6.9661,
@@ -5241,7 +5489,8 @@ window.MHE_DATA = {
        "CO2": 1222.3957,
        "CH4": 133.4178,
        "N2O": 9.788
-      }
+      },
+      "electricity_kt_co2e": 608.1066
      }
     },
     "2009": {
@@ -5263,6 +5512,7 @@ window.MHE_DATA = {
       "CH4": 62.5908,
       "N2O": 9.6107
      },
+     "electricity_kt_co2e": 515.1714,
      "gwp20": {
       "total_kt_co2e": 1324.1602,
       "per_capita_t_co2e": 6.6546,
@@ -5280,7 +5530,8 @@ window.MHE_DATA = {
        "CO2": 1126.8133,
        "CH4": 187.7724,
        "N2O": 9.5744
-      }
+      },
+      "electricity_kt_co2e": 545.1512
      }
     },
     "2010": {
@@ -5302,6 +5553,7 @@ window.MHE_DATA = {
       "CH4": 68.7041,
       "N2O": 10.0794
      },
+     "electricity_kt_co2e": 529.0424,
      "gwp20": {
       "total_kt_co2e": 1396.7715,
       "per_capita_t_co2e": 6.8908,
@@ -5319,7 +5571,8 @@ window.MHE_DATA = {
        "CO2": 1180.6178,
        "CH4": 206.1123,
        "N2O": 10.0414
-      }
+      },
+      "electricity_kt_co2e": 557.4198
      }
     },
     "2011": {
@@ -5341,6 +5594,7 @@ window.MHE_DATA = {
       "CH4": 75.5154,
       "N2O": 10.3674
      },
+     "electricity_kt_co2e": 515.7955,
      "gwp20": {
       "total_kt_co2e": 1333.63,
       "per_capita_t_co2e": 6.4918,
@@ -5358,7 +5612,8 @@ window.MHE_DATA = {
        "CO2": 1096.7556,
        "CH4": 226.5462,
        "N2O": 10.3283
-      }
+      },
+      "electricity_kt_co2e": 543.8531
      }
     },
     "2012": {
@@ -5380,6 +5635,7 @@ window.MHE_DATA = {
       "CH4": 75.986,
       "N2O": 11.4188
      },
+     "electricity_kt_co2e": 547.7488,
      "gwp20": {
       "total_kt_co2e": 1385.6851,
       "per_capita_t_co2e": 6.7355,
@@ -5397,7 +5653,8 @@ window.MHE_DATA = {
        "CO2": 1146.3516,
        "CH4": 227.9579,
        "N2O": 11.3757
-      }
+      },
+      "electricity_kt_co2e": 573.0306
      }
     },
     "2013": {
@@ -5419,6 +5676,7 @@ window.MHE_DATA = {
       "CH4": 44.6199,
       "N2O": 11.4206
      },
+     "electricity_kt_co2e": 500.4197,
      "gwp20": {
       "total_kt_co2e": 1255.9818,
       "per_capita_t_co2e": 6.0998,
@@ -5436,7 +5694,8 @@ window.MHE_DATA = {
        "CO2": 1110.7446,
        "CH4": 133.8596,
        "N2O": 11.3775
-      }
+      },
+      "electricity_kt_co2e": 519.5261
      }
     },
     "2014": {
@@ -5458,6 +5717,7 @@ window.MHE_DATA = {
       "CH4": 46.0577,
       "N2O": 11.4054
      },
+     "electricity_kt_co2e": 419.9229,
      "gwp20": {
       "total_kt_co2e": 1138.0555,
       "per_capita_t_co2e": 5.5192,
@@ -5475,7 +5735,8 @@ window.MHE_DATA = {
        "CO2": 988.5202,
        "CH4": 138.1732,
        "N2O": 11.3623
-      }
+      },
+      "electricity_kt_co2e": 439.2306
      }
     },
     "2015": {
@@ -5497,6 +5758,7 @@ window.MHE_DATA = {
       "CH4": 50.9227,
       "N2O": 11.4476
      },
+     "electricity_kt_co2e": 349.452,
      "gwp20": {
       "total_kt_co2e": 1091.3778,
       "per_capita_t_co2e": 5.2502,
@@ -5514,7 +5776,8 @@ window.MHE_DATA = {
        "CO2": 927.2054,
        "CH4": 152.768,
        "N2O": 11.4044
-      }
+      },
+      "electricity_kt_co2e": 366.5851
      }
     },
     "2016": {
@@ -5536,6 +5799,7 @@ window.MHE_DATA = {
       "CH4": 61.7006,
       "N2O": 11.0694
      },
+     "electricity_kt_co2e": 276.3978,
      "gwp20": {
       "total_kt_co2e": 1063.2812,
       "per_capita_t_co2e": 5.0644,
@@ -5553,7 +5817,8 @@ window.MHE_DATA = {
        "CO2": 867.1518,
        "CH4": 185.1017,
        "N2O": 11.0276
-      }
+      },
+      "electricity_kt_co2e": 290.1884
      }
     },
     "2017": {
@@ -5575,6 +5840,7 @@ window.MHE_DATA = {
       "CH4": 73.2247,
       "N2O": 11.0547
      },
+     "electricity_kt_co2e": 233.5995,
      "gwp20": {
       "total_kt_co2e": 1039.0482,
       "per_capita_t_co2e": 4.9252,
@@ -5592,7 +5858,8 @@ window.MHE_DATA = {
        "CO2": 808.361,
        "CH4": 219.6742,
        "N2O": 11.0129
-      }
+      },
+      "electricity_kt_co2e": 245.7682
      }
     },
     "2018": {
@@ -5614,6 +5881,7 @@ window.MHE_DATA = {
       "CH4": 67.4264,
       "N2O": 11.1694
      },
+     "electricity_kt_co2e": 220.2149,
      "gwp20": {
       "total_kt_co2e": 1001.403,
       "per_capita_t_co2e": 4.7412,
@@ -5631,7 +5899,8 @@ window.MHE_DATA = {
        "CO2": 787.9965,
        "CH4": 202.2793,
        "N2O": 11.1273
-      }
+      },
+      "electricity_kt_co2e": 232.0537
      }
     },
     "2019": {
@@ -5653,6 +5922,7 @@ window.MHE_DATA = {
       "CH4": 48.4604,
       "N2O": 10.9973
      },
+     "electricity_kt_co2e": 192.9113,
      "gwp20": {
       "total_kt_co2e": 900.4465,
       "per_capita_t_co2e": 4.2794,
@@ -5670,7 +5940,8 @@ window.MHE_DATA = {
        "CO2": 744.1095,
        "CH4": 145.3813,
        "N2O": 10.9558
-      }
+      },
+      "electricity_kt_co2e": 204.5689
      }
     },
     "2020": {
@@ -5692,6 +5963,7 @@ window.MHE_DATA = {
       "CH4": 50.0336,
       "N2O": 13.7722
      },
+     "electricity_kt_co2e": 153.1953,
      "gwp20": {
       "total_kt_co2e": 846.5928,
       "per_capita_t_co2e": 4.0479,
@@ -5709,7 +5981,8 @@ window.MHE_DATA = {
        "CO2": 682.7719,
        "CH4": 150.1007,
        "N2O": 13.7202
-      }
+      },
+      "electricity_kt_co2e": 162.6678
      }
     },
     "2021": {
@@ -5731,6 +6004,7 @@ window.MHE_DATA = {
       "CH4": 54.7831,
       "N2O": 13.801
      },
+     "electricity_kt_co2e": 166.5647,
      "gwp20": {
       "total_kt_co2e": 895.6193,
       "per_capita_t_co2e": 4.3242,
@@ -5748,7 +6022,8 @@ window.MHE_DATA = {
        "CO2": 717.5211,
        "CH4": 164.3493,
        "N2O": 13.7489
-      }
+      },
+      "electricity_kt_co2e": 176.1067
      }
     },
     "2022": {
@@ -5770,6 +6045,7 @@ window.MHE_DATA = {
       "CH4": 50.4483,
       "N2O": 10.4047
      },
+     "electricity_kt_co2e": 159.954,
      "gwp20": {
       "total_kt_co2e": 838.0404,
       "per_capita_t_co2e": 3.9983,
@@ -5787,7 +6063,8 @@ window.MHE_DATA = {
        "CO2": 676.3304,
        "CH4": 151.3448,
        "N2O": 10.3654
-      }
+      },
+      "electricity_kt_co2e": 169.0548
      }
     },
     "2023": {
@@ -5809,6 +6086,7 @@ window.MHE_DATA = {
       "CH4": 35.9697,
       "N2O": 10.8996
      },
+     "electricity_kt_co2e": 136.0313,
      "gwp20": {
       "total_kt_co2e": 739.9218,
       "per_capita_t_co2e": 3.458,
@@ -5826,7 +6104,8 @@ window.MHE_DATA = {
        "CO2": 621.1542,
        "CH4": 107.909,
        "N2O": 10.8585
-      }
+      },
+      "electricity_kt_co2e": 144.1263
      }
     },
     "2024": {
@@ -5848,6 +6127,7 @@ window.MHE_DATA = {
       "CH4": 36.4121,
       "N2O": 10.9318
      },
+     "electricity_kt_co2e": 112.7238,
      "gwp20": {
       "total_kt_co2e": 725.7333,
       "per_capita_t_co2e": 3.3862,
@@ -5865,7 +6145,8 @@ window.MHE_DATA = {
        "CO2": 605.6065,
        "CH4": 109.2362,
        "N2O": 10.8906
-      }
+      },
+      "electricity_kt_co2e": 120.1987
      }
     }
    }
@@ -5895,6 +6176,7 @@ window.MHE_DATA = {
       "CH4": 137.5773,
       "N2O": 26.5074
      },
+     "electricity_kt_co2e": 677.3994,
      "gwp20": {
       "total_kt_co2e": 1925.7433,
       "per_capita_t_co2e": 8.4964,
@@ -5912,7 +6194,8 @@ window.MHE_DATA = {
        "CO2": 1486.6038,
        "CH4": 412.7319,
        "N2O": 26.4074
-      }
+      },
+      "electricity_kt_co2e": 718.7875
      }
     },
     "2006": {
@@ -5934,6 +6217,7 @@ window.MHE_DATA = {
       "CH4": 132.9717,
       "N2O": 27.1899
      },
+     "electricity_kt_co2e": 684.2387,
      "gwp20": {
       "total_kt_co2e": 1891.5592,
       "per_capita_t_co2e": 8.344,
@@ -5951,7 +6235,8 @@ window.MHE_DATA = {
        "CO2": 1465.5569,
        "CH4": 398.9151,
        "N2O": 27.0873
-      }
+      },
+      "electricity_kt_co2e": 721.2754
      }
     },
     "2007": {
@@ -5973,6 +6258,7 @@ window.MHE_DATA = {
       "CH4": 128.9861,
       "N2O": 26.2706
      },
+     "electricity_kt_co2e": 640.4683,
      "gwp20": {
       "total_kt_co2e": 1799.8463,
       "per_capita_t_co2e": 7.9211,
@@ -5990,7 +6276,8 @@ window.MHE_DATA = {
        "CO2": 1386.7164,
        "CH4": 386.9584,
        "N2O": 26.1714
-      }
+      },
+      "electricity_kt_co2e": 673.5893
      }
     },
     "2008": {
@@ -6012,6 +6299,7 @@ window.MHE_DATA = {
       "CH4": 148.7183,
       "N2O": 25.152
      },
+     "electricity_kt_co2e": 652.5361,
      "gwp20": {
       "total_kt_co2e": 1831.1095,
       "per_capita_t_co2e": 8.0155,
@@ -6029,7 +6317,8 @@ window.MHE_DATA = {
        "CO2": 1359.8974,
        "CH4": 446.1549,
        "N2O": 25.0571
-      }
+      },
+      "electricity_kt_co2e": 686.6261
      }
     },
     "2009": {
@@ -6051,6 +6340,7 @@ window.MHE_DATA = {
       "CH4": 77.9984,
       "N2O": 25.0639
      },
+     "electricity_kt_co2e": 560.6842,
      "gwp20": {
       "total_kt_co2e": 1499.4915,
       "per_capita_t_co2e": 6.519,
@@ -6068,7 +6358,8 @@ window.MHE_DATA = {
        "CO2": 1240.527,
        "CH4": 233.9952,
        "N2O": 24.9693
-      }
+      },
+      "electricity_kt_co2e": 593.3126
      }
     },
     "2010": {
@@ -6090,6 +6381,7 @@ window.MHE_DATA = {
       "CH4": 85.8248,
       "N2O": 25.3417
      },
+     "electricity_kt_co2e": 554.0955,
      "gwp20": {
       "total_kt_co2e": 1539.1265,
       "per_capita_t_co2e": 6.6033,
@@ -6107,7 +6399,8 @@ window.MHE_DATA = {
        "CO2": 1256.4061,
        "CH4": 257.4744,
        "N2O": 25.2461
-      }
+      },
+      "electricity_kt_co2e": 583.8168
      }
     },
     "2011": {
@@ -6129,6 +6422,7 @@ window.MHE_DATA = {
       "CH4": 90.7067,
       "N2O": 25.6584
      },
+     "electricity_kt_co2e": 518.4031,
      "gwp20": {
       "total_kt_co2e": 1446.6192,
       "per_capita_t_co2e": 6.1331,
@@ -6146,7 +6440,8 @@ window.MHE_DATA = {
        "CO2": 1148.9376,
        "CH4": 272.12,
        "N2O": 25.5616
-      }
+      },
+      "electricity_kt_co2e": 546.6025
      }
     },
     "2012": {
@@ -6168,6 +6463,7 @@ window.MHE_DATA = {
       "CH4": 92.2446,
       "N2O": 27.6905
      },
+     "electricity_kt_co2e": 558.2055,
      "gwp20": {
       "total_kt_co2e": 1516.9434,
       "per_capita_t_co2e": 6.3711,
@@ -6185,7 +6481,8 @@ window.MHE_DATA = {
        "CO2": 1212.6236,
        "CH4": 276.7338,
        "N2O": 27.586
-      }
+      },
+      "electricity_kt_co2e": 583.97
      }
     },
     "2013": {
@@ -6207,6 +6504,7 @@ window.MHE_DATA = {
       "CH4": 71.0851,
       "N2O": 27.5035
      },
+     "electricity_kt_co2e": 491.9079,
      "gwp20": {
       "total_kt_co2e": 1368.9194,
       "per_capita_t_co2e": 5.7161,
@@ -6224,7 +6522,8 @@ window.MHE_DATA = {
        "CO2": 1128.2644,
        "CH4": 213.2554,
        "N2O": 27.3997
-      }
+      },
+      "electricity_kt_co2e": 510.6893
      }
     },
     "2014": {
@@ -6246,6 +6545,7 @@ window.MHE_DATA = {
       "CH4": 70.5536,
       "N2O": 26.2656
      },
+     "electricity_kt_co2e": 415.2234,
      "gwp20": {
       "total_kt_co2e": 1258.2609,
       "per_capita_t_co2e": 5.216,
@@ -6263,7 +6563,8 @@ window.MHE_DATA = {
        "CO2": 1020.4335,
        "CH4": 211.6608,
        "N2O": 26.1665
-      }
+      },
+      "electricity_kt_co2e": 434.3151
      }
     },
     "2015": {
@@ -6285,6 +6586,7 @@ window.MHE_DATA = {
       "CH4": 71.3427,
       "N2O": 26.5297
      },
+     "electricity_kt_co2e": 346.597,
      "gwp20": {
       "total_kt_co2e": 1202.7006,
       "per_capita_t_co2e": 4.9157,
@@ -6302,7 +6604,8 @@ window.MHE_DATA = {
        "CO2": 962.2429,
        "CH4": 214.028,
        "N2O": 26.4296
-      }
+      },
+      "electricity_kt_co2e": 363.5901
      }
     },
     "2016": {
@@ -6324,6 +6627,7 @@ window.MHE_DATA = {
       "CH4": 63.1716,
       "N2O": 26.0772
      },
+     "electricity_kt_co2e": 273.1253,
      "gwp20": {
       "total_kt_co2e": 1104.2612,
       "per_capita_t_co2e": 4.4408,
@@ -6341,7 +6645,8 @@ window.MHE_DATA = {
        "CO2": 888.7677,
        "CH4": 189.5147,
        "N2O": 25.9788
-      }
+      },
+      "electricity_kt_co2e": 286.7526
      }
     },
     "2017": {
@@ -6363,6 +6668,7 @@ window.MHE_DATA = {
       "CH4": 43.3208,
       "N2O": 26.3575
      },
+     "electricity_kt_co2e": 241.3758,
      "gwp20": {
       "total_kt_co2e": 995.3723,
       "per_capita_t_co2e": 3.9737,
@@ -6380,7 +6686,8 @@ window.MHE_DATA = {
        "CO2": 839.1518,
        "CH4": 129.9624,
        "N2O": 26.258
-      }
+      },
+      "electricity_kt_co2e": 253.9496
      }
     },
     "2018": {
@@ -6402,6 +6709,7 @@ window.MHE_DATA = {
       "CH4": 38.2541,
       "N2O": 26.7269
      },
+     "electricity_kt_co2e": 224.4766,
      "gwp20": {
       "total_kt_co2e": 962.4901,
       "per_capita_t_co2e": 3.8376,
@@ -6419,7 +6727,8 @@ window.MHE_DATA = {
        "CO2": 821.1015,
        "CH4": 114.7624,
        "N2O": 26.6261
-      }
+      },
+      "electricity_kt_co2e": 236.5446
      }
     },
     "2019": {
@@ -6441,6 +6750,7 @@ window.MHE_DATA = {
       "CH4": 45.8218,
       "N2O": 26.8574
      },
+     "electricity_kt_co2e": 193.8762,
      "gwp20": {
       "total_kt_co2e": 929.8278,
       "per_capita_t_co2e": 3.7278,
@@ -6458,7 +6768,8 @@ window.MHE_DATA = {
        "CO2": 765.6064,
        "CH4": 137.4654,
        "N2O": 26.756
-      }
+      },
+      "electricity_kt_co2e": 205.5922
      }
     },
     "2020": {
@@ -6480,6 +6791,7 @@ window.MHE_DATA = {
       "CH4": 39.3753,
       "N2O": 26.6493
      },
+     "electricity_kt_co2e": 162.8233,
      "gwp20": {
       "total_kt_co2e": 819.8723,
       "per_capita_t_co2e": 3.2969,
@@ -6497,7 +6809,8 @@ window.MHE_DATA = {
        "CO2": 675.1977,
        "CH4": 118.1259,
        "N2O": 26.5487
-      }
+      },
+      "electricity_kt_co2e": 172.8911
      }
     },
     "2021": {
@@ -6519,6 +6832,7 @@ window.MHE_DATA = {
       "CH4": 57.3497,
       "N2O": 26.8987
      },
+     "electricity_kt_co2e": 178.5238,
      "gwp20": {
       "total_kt_co2e": 909.2846,
       "per_capita_t_co2e": 3.6713,
@@ -6536,7 +6850,8 @@ window.MHE_DATA = {
        "CO2": 710.4384,
        "CH4": 172.049,
        "N2O": 26.7972
-      }
+      },
+      "electricity_kt_co2e": 188.751
      }
     },
     "2022": {
@@ -6558,6 +6873,7 @@ window.MHE_DATA = {
       "CH4": 52.603,
       "N2O": 26.6928
      },
+     "electricity_kt_co2e": 171.5438,
      "gwp20": {
       "total_kt_co2e": 854.2606,
       "per_capita_t_co2e": 3.3875,
@@ -6575,7 +6891,8 @@ window.MHE_DATA = {
        "CO2": 669.8595,
        "CH4": 157.809,
        "N2O": 26.5921
-      }
+      },
+      "electricity_kt_co2e": 181.304
      }
     },
     "2023": {
@@ -6597,6 +6914,7 @@ window.MHE_DATA = {
       "CH4": 47.8258,
       "N2O": 27.4569
      },
+     "electricity_kt_co2e": 149.3437,
      "gwp20": {
       "total_kt_co2e": 799.8933,
       "per_capita_t_co2e": 3.1077,
@@ -6614,7 +6932,8 @@ window.MHE_DATA = {
        "CO2": 629.0625,
        "CH4": 143.4775,
        "N2O": 27.3533
-      }
+      },
+      "electricity_kt_co2e": 158.2309
      }
     },
     "2024": {
@@ -6636,6 +6955,7 @@ window.MHE_DATA = {
       "CH4": 34.6438,
       "N2O": 27.1804
      },
+     "electricity_kt_co2e": 127.4212,
      "gwp20": {
       "total_kt_co2e": 743.7701,
       "per_capita_t_co2e": 2.867,
@@ -6653,7 +6973,8 @@ window.MHE_DATA = {
        "CO2": 612.7609,
        "CH4": 103.9315,
        "N2O": 27.0779
-      }
+      },
+      "electricity_kt_co2e": 135.8706
      }
     }
    }
@@ -6693,6 +7014,7 @@ window.MHE_DATA = {
       "CH4": 1246.8304,
       "N2O": 361.7458
      },
+     "electricity_kt_co2e": 3408.137,
      "gwp20": {
       "total_kt_co2e": 14893.4865,
       "per_capita_t_co2e": 11.7915,
@@ -6710,7 +7032,8 @@ window.MHE_DATA = {
        "CO2": 10792.6144,
        "CH4": 3740.4911,
        "N2O": 360.3807
-      }
+      },
+      "electricity_kt_co2e": 3616.3693
      }
     },
     "2006": {
@@ -6732,6 +7055,7 @@ window.MHE_DATA = {
       "CH4": 1193.962,
       "N2O": 348.2032
      },
+     "electricity_kt_co2e": 3537.502,
      "gwp20": {
       "total_kt_co2e": 14476.701,
       "per_capita_t_co2e": 11.3766,
@@ -6749,7 +7073,8 @@ window.MHE_DATA = {
        "CO2": 10547.9257,
        "CH4": 3581.886,
        "N2O": 346.8893
-      }
+      },
+      "electricity_kt_co2e": 3728.9812
      }
     },
     "2007": {
@@ -6771,6 +7096,7 @@ window.MHE_DATA = {
       "CH4": 1136.1364,
       "N2O": 338.9202
      },
+     "electricity_kt_co2e": 3459.4452,
      "gwp20": {
       "total_kt_co2e": 14315.1743,
       "per_capita_t_co2e": 11.1537,
@@ -6788,7 +7114,8 @@ window.MHE_DATA = {
        "CO2": 10569.1239,
        "CH4": 3408.4091,
        "N2O": 337.6413
-      }
+      },
+      "electricity_kt_co2e": 3638.3459
      }
     },
     "2008": {
@@ -6810,6 +7137,7 @@ window.MHE_DATA = {
       "CH4": 1068.5066,
       "N2O": 325.5978
      },
+     "electricity_kt_co2e": 3473.0482,
      "gwp20": {
       "total_kt_co2e": 13887.7481,
       "per_capita_t_co2e": 10.736,
@@ -6827,7 +7155,8 @@ window.MHE_DATA = {
        "CO2": 10357.8592,
        "CH4": 3205.5197,
        "N2O": 324.3692
-      }
+      },
+      "electricity_kt_co2e": 3654.4876
      }
     },
     "2009": {
@@ -6849,6 +7178,7 @@ window.MHE_DATA = {
       "CH4": 1060.2857,
       "N2O": 319.5559
      },
+     "electricity_kt_co2e": 3092.9849,
      "gwp20": {
       "total_kt_co2e": 13074.9305,
       "per_capita_t_co2e": 10.0445,
@@ -6866,7 +7196,8 @@ window.MHE_DATA = {
        "CO2": 9575.7233,
        "CH4": 3180.8572,
        "N2O": 318.3501
-      }
+      },
+      "electricity_kt_co2e": 3272.978
      }
     },
     "2010": {
@@ -6888,6 +7219,7 @@ window.MHE_DATA = {
       "CH4": 900.1915,
       "N2O": 320.3914
      },
+     "electricity_kt_co2e": 3158.673,
      "gwp20": {
       "total_kt_co2e": 12172.8234,
       "per_capita_t_co2e": 9.2756,
@@ -6905,7 +7237,8 @@ window.MHE_DATA = {
        "CO2": 9153.0665,
        "CH4": 2700.5745,
        "N2O": 319.1824
-      }
+      },
+      "electricity_kt_co2e": 3328.1018
      }
     },
     "2011": {
@@ -6927,6 +7260,7 @@ window.MHE_DATA = {
       "CH4": 875.0163,
       "N2O": 328.7964
      },
+     "electricity_kt_co2e": 2977.2122,
      "gwp20": {
       "total_kt_co2e": 11288.7032,
       "per_capita_t_co2e": 8.5383,
@@ -6944,7 +7278,8 @@ window.MHE_DATA = {
        "CO2": 8336.0986,
        "CH4": 2625.049,
        "N2O": 327.5557
-      }
+      },
+      "electricity_kt_co2e": 3139.1628
      }
     },
     "2012": {
@@ -6966,6 +7301,7 @@ window.MHE_DATA = {
       "CH4": 864.9597,
       "N2O": 336.5814
      },
+     "electricity_kt_co2e": 3144.9231,
      "gwp20": {
       "total_kt_co2e": 11577.5557,
       "per_capita_t_co2e": 8.6947,
@@ -6983,7 +7319,8 @@ window.MHE_DATA = {
        "CO2": 8647.3654,
        "CH4": 2594.879,
        "N2O": 335.3113
-      }
+      },
+      "electricity_kt_co2e": 3290.0801
      }
     },
     "2013": {
@@ -7005,6 +7342,7 @@ window.MHE_DATA = {
       "CH4": 833.477,
       "N2O": 328.9665
      },
+     "electricity_kt_co2e": 2869.1492,
      "gwp20": {
       "total_kt_co2e": 11243.9496,
       "per_capita_t_co2e": 8.3913,
@@ -7022,7 +7360,8 @@ window.MHE_DATA = {
        "CO2": 8415.7935,
        "CH4": 2500.4309,
        "N2O": 327.7251
-      }
+      },
+      "electricity_kt_co2e": 2978.6953
      }
     },
     "2014": {
@@ -7044,6 +7383,7 @@ window.MHE_DATA = {
       "CH4": 671.4108,
       "N2O": 326.2709
      },
+     "electricity_kt_co2e": 2446.2453,
      "gwp20": {
       "total_kt_co2e": 9953.151,
       "per_capita_t_co2e": 7.373,
@@ -7061,7 +7401,8 @@ window.MHE_DATA = {
        "CO2": 7613.8789,
        "CH4": 2014.2323,
        "N2O": 325.0397
-      }
+      },
+      "electricity_kt_co2e": 2558.7218
      }
     },
     "2015": {
@@ -7083,6 +7424,7 @@ window.MHE_DATA = {
       "CH4": 675.7008,
       "N2O": 325.3676
      },
+     "electricity_kt_co2e": 2080.9602,
      "gwp20": {
       "total_kt_co2e": 9650.715,
       "per_capita_t_co2e": 7.1048,
@@ -7100,7 +7442,8 @@ window.MHE_DATA = {
        "CO2": 7299.473,
        "CH4": 2027.1023,
        "N2O": 324.1398
-      }
+      },
+      "electricity_kt_co2e": 2182.9866
      }
     },
     "2016": {
@@ -7122,6 +7465,7 @@ window.MHE_DATA = {
       "CH4": 631.8583,
       "N2O": 318.5281
      },
+     "electricity_kt_co2e": 1672.3101,
      "gwp20": {
       "total_kt_co2e": 9257.147,
       "per_capita_t_co2e": 6.765,
@@ -7139,7 +7483,8 @@ window.MHE_DATA = {
        "CO2": 7044.2459,
        "CH4": 1895.575,
        "N2O": 317.3261
-      }
+      },
+      "electricity_kt_co2e": 1755.7483
      }
     },
     "2017": {
@@ -7161,6 +7506,7 @@ window.MHE_DATA = {
       "CH4": 641.7692,
       "N2O": 327.2777
      },
+     "electricity_kt_co2e": 1472.6953,
      "gwp20": {
       "total_kt_co2e": 9031.158,
       "per_capita_t_co2e": 6.5739,
@@ -7178,7 +7524,8 @@ window.MHE_DATA = {
        "CO2": 6779.8076,
        "CH4": 1925.3077,
        "N2O": 326.0427
-      }
+      },
+      "electricity_kt_co2e": 1549.4113
      }
     },
     "2018": {
@@ -7200,6 +7547,7 @@ window.MHE_DATA = {
       "CH4": 632.4446,
       "N2O": 321.0232
      },
+     "electricity_kt_co2e": 1352.3999,
      "gwp20": {
       "total_kt_co2e": 8908.5231,
       "per_capita_t_co2e": 6.464,
@@ -7217,7 +7565,8 @@ window.MHE_DATA = {
        "CO2": 6691.3774,
        "CH4": 1897.3338,
        "N2O": 319.8118
-      }
+      },
+      "electricity_kt_co2e": 1425.1056
      }
     },
     "2019": {
@@ -7239,6 +7588,7 @@ window.MHE_DATA = {
       "CH4": 524.6742,
       "N2O": 332.7705
      },
+     "electricity_kt_co2e": 1207.0202,
      "gwp20": {
       "total_kt_co2e": 8228.9342,
       "per_capita_t_co2e": 5.9441,
@@ -7256,7 +7606,8 @@ window.MHE_DATA = {
        "CO2": 6323.397,
        "CH4": 1574.0225,
        "N2O": 331.5148
-      }
+      },
+      "electricity_kt_co2e": 1279.9605
      }
     },
     "2020": {
@@ -7278,6 +7629,7 @@ window.MHE_DATA = {
       "CH4": 482.6623,
       "N2O": 310.2806
      },
+     "electricity_kt_co2e": 1056.4266,
      "gwp20": {
       "total_kt_co2e": 7357.4202,
       "per_capita_t_co2e": 5.2881,
@@ -7295,7 +7647,8 @@ window.MHE_DATA = {
        "CO2": 5600.3235,
        "CH4": 1447.9869,
        "N2O": 309.1098
-      }
+      },
+      "electricity_kt_co2e": 1121.7481
      }
     },
     "2021": {
@@ -7317,6 +7670,7 @@ window.MHE_DATA = {
       "CH4": 480.0913,
       "N2O": 317.8133
      },
+     "electricity_kt_co2e": 1142.885,
      "gwp20": {
       "total_kt_co2e": 7674.4737,
       "per_capita_t_co2e": 5.4579,
@@ -7334,7 +7688,8 @@ window.MHE_DATA = {
        "CO2": 5917.5857,
        "CH4": 1440.274,
        "N2O": 316.614
-      }
+      },
+      "electricity_kt_co2e": 1208.358
      }
     },
     "2022": {
@@ -7356,6 +7711,7 @@ window.MHE_DATA = {
       "CH4": 464.2952,
       "N2O": 302.2153
      },
+     "electricity_kt_co2e": 1079.7817,
      "gwp20": {
       "total_kt_co2e": 7185.1787,
       "per_capita_t_co2e": 5.0673,
@@ -7373,7 +7729,8 @@ window.MHE_DATA = {
        "CO2": 5491.2182,
        "CH4": 1392.8856,
        "N2O": 301.0749
-      }
+      },
+      "electricity_kt_co2e": 1141.2174
      }
     },
     "2023": {
@@ -7395,6 +7752,7 @@ window.MHE_DATA = {
       "CH4": 476.5567,
       "N2O": 298.9004
      },
+     "electricity_kt_co2e": 919.0458,
      "gwp20": {
       "total_kt_co2e": 6937.9192,
       "per_capita_t_co2e": 4.8397,
@@ -7412,7 +7770,8 @@ window.MHE_DATA = {
        "CO2": 5210.4769,
        "CH4": 1429.67,
        "N2O": 297.7725
-      }
+      },
+      "electricity_kt_co2e": 973.7362
      }
     },
     "2024": {
@@ -7434,6 +7793,7 @@ window.MHE_DATA = {
       "CH4": 449.4698,
       "N2O": 295.3207
      },
+     "electricity_kt_co2e": 773.1883,
      "gwp20": {
       "total_kt_co2e": 6796.5183,
       "per_capita_t_co2e": 4.6963,
@@ -7451,7 +7811,8 @@ window.MHE_DATA = {
        "CO2": 5153.9026,
        "CH4": 1348.4095,
        "N2O": 294.2063
-      }
+      },
+      "electricity_kt_co2e": 824.4592
      }
     }
    }
@@ -7481,6 +7842,7 @@ window.MHE_DATA = {
       "CH4": 123.106,
       "N2O": 59.4535
      },
+     "electricity_kt_co2e": 352.4624,
      "gwp20": {
       "total_kt_co2e": 1529.6546,
       "per_capita_t_co2e": 13.9127,
@@ -7498,7 +7860,8 @@ window.MHE_DATA = {
        "CO2": 1101.1076,
        "CH4": 369.318,
        "N2O": 59.2292
-      }
+      },
+      "electricity_kt_co2e": 373.9974
      }
     },
     "2006": {
@@ -7520,6 +7883,7 @@ window.MHE_DATA = {
       "CH4": 120.9524,
       "N2O": 58.6902
      },
+     "electricity_kt_co2e": 365.6874,
      "gwp20": {
       "total_kt_co2e": 1500.8942,
       "per_capita_t_co2e": 13.567,
@@ -7537,7 +7901,8 @@ window.MHE_DATA = {
        "CO2": 1079.5682,
        "CH4": 362.8573,
        "N2O": 58.4687
-      }
+      },
+      "electricity_kt_co2e": 385.4815
      }
     },
     "2007": {
@@ -7559,6 +7924,7 @@ window.MHE_DATA = {
       "CH4": 108.7061,
       "N2O": 56.9903
      },
+     "electricity_kt_co2e": 364.9952,
      "gwp20": {
       "total_kt_co2e": 1451.6075,
       "per_capita_t_co2e": 12.9816,
@@ -7576,7 +7942,8 @@ window.MHE_DATA = {
        "CO2": 1068.714,
        "CH4": 326.1182,
        "N2O": 56.7753
-      }
+      },
+      "electricity_kt_co2e": 383.8705
      }
     },
     "2008": {
@@ -7598,6 +7965,7 @@ window.MHE_DATA = {
       "CH4": 108.0335,
       "N2O": 57.1825
      },
+     "electricity_kt_co2e": 372.3098,
      "gwp20": {
       "total_kt_co2e": 1444.727,
       "per_capita_t_co2e": 12.7551,
@@ -7615,7 +7983,8 @@ window.MHE_DATA = {
        "CO2": 1063.6597,
        "CH4": 324.1004,
        "N2O": 56.9667
-      }
+      },
+      "electricity_kt_co2e": 391.7601
      }
     },
     "2009": {
@@ -7637,6 +8006,7 @@ window.MHE_DATA = {
       "CH4": 91.1413,
       "N2O": 56.8755
      },
+     "electricity_kt_co2e": 340.8452,
      "gwp20": {
       "total_kt_co2e": 1328.7636,
       "per_capita_t_co2e": 11.6044,
@@ -7654,7 +8024,8 @@ window.MHE_DATA = {
        "CO2": 998.6787,
        "CH4": 273.424,
        "N2O": 56.6609
-      }
+      },
+      "electricity_kt_co2e": 360.6803
      }
     },
     "2010": {
@@ -7676,6 +8047,7 @@ window.MHE_DATA = {
       "CH4": 89.5857,
       "N2O": 58.8093
      },
+     "electricity_kt_co2e": 352.0851,
      "gwp20": {
       "total_kt_co2e": 1358.1848,
       "per_capita_t_co2e": 11.7298,
@@ -7693,7 +8065,8 @@ window.MHE_DATA = {
        "CO2": 1030.8403,
        "CH4": 268.7572,
        "N2O": 58.5874
-      }
+      },
+      "electricity_kt_co2e": 370.9706
      }
     },
     "2011": {
@@ -7715,6 +8088,7 @@ window.MHE_DATA = {
       "CH4": 91.0375,
       "N2O": 59.4309
      },
+     "electricity_kt_co2e": 331.8697,
      "gwp20": {
       "total_kt_co2e": 1294.196,
       "per_capita_t_co2e": 11.0785,
@@ -7732,7 +8106,8 @@ window.MHE_DATA = {
        "CO2": 961.877,
        "CH4": 273.1124,
        "N2O": 59.2067
-      }
+      },
+      "electricity_kt_co2e": 349.9224
      }
     },
     "2012": {
@@ -7754,6 +8129,7 @@ window.MHE_DATA = {
       "CH4": 91.4492,
       "N2O": 59.1257
      },
+     "electricity_kt_co2e": 353.5055,
      "gwp20": {
       "total_kt_co2e": 1332.3529,
       "per_capita_t_co2e": 11.3114,
@@ -7771,7 +8147,8 @@ window.MHE_DATA = {
        "CO2": 999.1027,
        "CH4": 274.3476,
        "N2O": 58.9026
-      }
+      },
+      "electricity_kt_co2e": 369.8219
      }
     },
     "2013": {
@@ -7793,6 +8170,7 @@ window.MHE_DATA = {
       "CH4": 84.3095,
       "N2O": 58.9744
      },
+     "electricity_kt_co2e": 321.5012,
      "gwp20": {
       "total_kt_co2e": 1282.642,
       "per_capita_t_co2e": 10.8025,
@@ -7810,7 +8188,8 @@ window.MHE_DATA = {
        "CO2": 970.9615,
        "CH4": 252.9286,
        "N2O": 58.7519
-      }
+      },
+      "electricity_kt_co2e": 333.7763
      }
     },
     "2014": {
@@ -7832,6 +8211,7 @@ window.MHE_DATA = {
       "CH4": 88.3743,
       "N2O": 58.6729
      },
+     "electricity_kt_co2e": 269.7289,
      "gwp20": {
       "total_kt_co2e": 1224.0121,
       "per_capita_t_co2e": 10.2055,
@@ -7849,7 +8229,8 @@ window.MHE_DATA = {
        "CO2": 900.4376,
        "CH4": 265.123,
        "N2O": 58.4514
-      }
+      },
+      "electricity_kt_co2e": 282.1309
      }
     },
     "2015": {
@@ -7871,6 +8252,7 @@ window.MHE_DATA = {
       "CH4": 90.0585,
       "N2O": 58.6908
      },
+     "electricity_kt_co2e": 224.7471,
      "gwp20": {
       "total_kt_co2e": 1195.5632,
       "per_capita_t_co2e": 9.8449,
@@ -7888,7 +8270,8 @@ window.MHE_DATA = {
        "CO2": 866.9186,
        "CH4": 270.1754,
        "N2O": 58.4693
-      }
+      },
+      "electricity_kt_co2e": 235.7661
      }
     },
     "2016": {
@@ -7910,6 +8293,7 @@ window.MHE_DATA = {
       "CH4": 81.5556,
       "N2O": 55.737
      },
+     "electricity_kt_co2e": 178.6671,
      "gwp20": {
       "total_kt_co2e": 1139.3025,
       "per_capita_t_co2e": 9.2744,
@@ -7927,7 +8311,8 @@ window.MHE_DATA = {
        "CO2": 839.109,
        "CH4": 244.6668,
        "N2O": 55.5267
-      }
+      },
+      "electricity_kt_co2e": 187.5816
      }
     },
     "2017": {
@@ -7949,6 +8334,7 @@ window.MHE_DATA = {
       "CH4": 83.5694,
       "N2O": 57.1479
      },
+     "electricity_kt_co2e": 156.9624,
      "gwp20": {
       "total_kt_co2e": 1124.2939,
       "per_capita_t_co2e": 9.0837,
@@ -7966,7 +8352,8 @@ window.MHE_DATA = {
        "CO2": 816.6535,
        "CH4": 250.7081,
        "N2O": 56.9323
-      }
+      },
+      "electricity_kt_co2e": 165.139
      }
     },
     "2018": {
@@ -7988,6 +8375,7 @@ window.MHE_DATA = {
       "CH4": 80.9211,
       "N2O": 55.3735
      },
+     "electricity_kt_co2e": 144.0939,
      "gwp20": {
       "total_kt_co2e": 1103.7288,
       "per_capita_t_co2e": 8.9099,
@@ -8005,7 +8393,8 @@ window.MHE_DATA = {
        "CO2": 805.8011,
        "CH4": 242.7632,
        "N2O": 55.1645
-      }
+      },
+      "electricity_kt_co2e": 151.8405
      }
     },
     "2019": {
@@ -8027,6 +8416,7 @@ window.MHE_DATA = {
       "CH4": 84.152,
       "N2O": 59.0245
      },
+     "electricity_kt_co2e": 127.6389,
      "gwp20": {
       "total_kt_co2e": 1069.2642,
       "per_capita_t_co2e": 8.5949,
@@ -8044,7 +8434,8 @@ window.MHE_DATA = {
        "CO2": 758.0065,
        "CH4": 252.456,
        "N2O": 58.8017
-      }
+      },
+      "electricity_kt_co2e": 135.3522
      }
     },
     "2020": {
@@ -8066,6 +8457,7 @@ window.MHE_DATA = {
       "CH4": 75.7725,
       "N2O": 53.6613
      },
+     "electricity_kt_co2e": 109.8637,
      "gwp20": {
       "total_kt_co2e": 944.1388,
       "per_capita_t_co2e": 7.5078,
@@ -8083,7 +8475,8 @@ window.MHE_DATA = {
        "CO2": 663.3625,
        "CH4": 227.3176,
        "N2O": 53.4588
-      }
+      },
+      "electricity_kt_co2e": 116.6569
      }
     },
     "2021": {
@@ -8105,6 +8498,7 @@ window.MHE_DATA = {
       "CH4": 71.9661,
       "N2O": 55.8665
      },
+     "electricity_kt_co2e": 120.614,
      "gwp20": {
       "total_kt_co2e": 977.3607,
       "per_capita_t_co2e": 7.6403,
@@ -8122,7 +8516,8 @@ window.MHE_DATA = {
        "CO2": 705.8068,
        "CH4": 215.8982,
        "N2O": 55.6557
-      }
+      },
+      "electricity_kt_co2e": 127.5237
      }
     },
     "2022": {
@@ -8144,6 +8539,7 @@ window.MHE_DATA = {
       "CH4": 72.2602,
       "N2O": 52.2907
      },
+     "electricity_kt_co2e": 117.0664,
      "gwp20": {
       "total_kt_co2e": 944.9456,
       "per_capita_t_co2e": 7.235,
@@ -8161,7 +8557,8 @@ window.MHE_DATA = {
        "CO2": 676.0715,
        "CH4": 216.7807,
        "N2O": 52.0934
-      }
+      },
+      "electricity_kt_co2e": 123.727
      }
     },
     "2023": {
@@ -8183,6 +8580,7 @@ window.MHE_DATA = {
       "CH4": 70.3103,
       "N2O": 52.901
      },
+     "electricity_kt_co2e": 101.1327,
      "gwp20": {
       "total_kt_co2e": 912.681,
       "per_capita_t_co2e": 6.8492,
@@ -8200,7 +8598,8 @@ window.MHE_DATA = {
        "CO2": 649.0487,
        "CH4": 210.9309,
        "N2O": 52.7014
-      }
+      },
+      "electricity_kt_co2e": 107.1508
      }
     },
     "2024": {
@@ -8222,6 +8621,7 @@ window.MHE_DATA = {
       "CH4": 69.886,
       "N2O": 51.5598
      },
+     "electricity_kt_co2e": 85.7963,
      "gwp20": {
       "total_kt_co2e": 920.7208,
       "per_capita_t_co2e": 6.7884,
@@ -8239,7 +8639,8 @@ window.MHE_DATA = {
        "CO2": 659.6975,
        "CH4": 209.6581,
        "N2O": 51.3652
-      }
+      },
+      "electricity_kt_co2e": 91.4855
      }
     }
    }
@@ -8269,6 +8670,7 @@ window.MHE_DATA = {
       "CH4": 107.3056,
       "N2O": 43.4015
      },
+     "electricity_kt_co2e": 275.1027,
      "gwp20": {
       "total_kt_co2e": 1183.9697,
       "per_capita_t_co2e": 10.7164,
@@ -8286,7 +8688,8 @@ window.MHE_DATA = {
        "CO2": 818.8153,
        "CH4": 321.9167,
        "N2O": 43.2377
-      }
+      },
+      "electricity_kt_co2e": 291.9111
      }
     },
     "2006": {
@@ -8308,6 +8711,7 @@ window.MHE_DATA = {
       "CH4": 100.2876,
       "N2O": 40.7644
      },
+     "electricity_kt_co2e": 281.5116,
      "gwp20": {
       "total_kt_co2e": 1148.1579,
       "per_capita_t_co2e": 10.3316,
@@ -8325,7 +8729,8 @@ window.MHE_DATA = {
        "CO2": 806.6846,
        "CH4": 300.8627,
        "N2O": 40.6106
-      }
+      },
+      "electricity_kt_co2e": 296.7495
      }
     },
     "2007": {
@@ -8347,6 +8752,7 @@ window.MHE_DATA = {
       "CH4": 94.6322,
       "N2O": 39.3431
      },
+     "electricity_kt_co2e": 273.3597,
      "gwp20": {
       "total_kt_co2e": 1115.148,
       "per_capita_t_co2e": 9.9304,
@@ -8364,7 +8770,8 @@ window.MHE_DATA = {
        "CO2": 792.0567,
        "CH4": 283.8965,
        "N2O": 39.1946
-      }
+      },
+      "electricity_kt_co2e": 287.4961
      }
     },
     "2008": {
@@ -8386,6 +8793,7 @@ window.MHE_DATA = {
       "CH4": 92.021,
       "N2O": 39.5343
      },
+     "electricity_kt_co2e": 276.1439,
      "gwp20": {
       "total_kt_co2e": 1104.3424,
       "per_capita_t_co2e": 9.7581,
@@ -8403,7 +8811,8 @@ window.MHE_DATA = {
        "CO2": 788.8944,
        "CH4": 276.0629,
        "N2O": 39.3851
-      }
+      },
+      "electricity_kt_co2e": 290.5702
      }
     },
     "2009": {
@@ -8425,6 +8834,7 @@ window.MHE_DATA = {
       "CH4": 71.2638,
       "N2O": 37.9393
      },
+     "electricity_kt_co2e": 252.5334,
      "gwp20": {
       "total_kt_co2e": 982.0539,
       "per_capita_t_co2e": 8.5948,
@@ -8442,7 +8852,8 @@ window.MHE_DATA = {
        "CO2": 730.4663,
        "CH4": 213.7914,
        "N2O": 37.7962
-      }
+      },
+      "electricity_kt_co2e": 267.2293
      }
     },
     "2010": {
@@ -8464,6 +8875,7 @@ window.MHE_DATA = {
       "CH4": 71.4692,
       "N2O": 38.2765
      },
+     "electricity_kt_co2e": 253.6179,
      "gwp20": {
       "total_kt_co2e": 1008.1052,
       "per_capita_t_co2e": 8.7395,
@@ -8481,7 +8893,8 @@ window.MHE_DATA = {
        "CO2": 755.5657,
        "CH4": 214.4075,
        "N2O": 38.1321
-      }
+      },
+      "electricity_kt_co2e": 267.2217
      }
     },
     "2011": {
@@ -8503,6 +8916,7 @@ window.MHE_DATA = {
       "CH4": 68.2257,
       "N2O": 38.6049
      },
+     "electricity_kt_co2e": 240.1771,
      "gwp20": {
       "total_kt_co2e": 941.5135,
       "per_capita_t_co2e": 8.1158,
@@ -8520,7 +8934,8 @@ window.MHE_DATA = {
        "CO2": 698.3772,
        "CH4": 204.677,
        "N2O": 38.4593
-      }
+      },
+      "electricity_kt_co2e": 253.2419
      }
     },
     "2012": {
@@ -8542,6 +8957,7 @@ window.MHE_DATA = {
       "CH4": 66.8106,
       "N2O": 38.8382
      },
+     "electricity_kt_co2e": 256.1429,
      "gwp20": {
       "total_kt_co2e": 973.7957,
       "per_capita_t_co2e": 8.3558,
@@ -8559,7 +8975,8 @@ window.MHE_DATA = {
        "CO2": 734.6723,
        "CH4": 200.4317,
        "N2O": 38.6916
-      }
+      },
+      "electricity_kt_co2e": 267.9655
      }
     },
     "2013": {
@@ -8581,6 +8998,7 @@ window.MHE_DATA = {
       "CH4": 61.8954,
       "N2O": 37.9651
      },
+     "electricity_kt_co2e": 232.3472,
      "gwp20": {
       "total_kt_co2e": 941.9369,
       "per_capita_t_co2e": 8.0272,
@@ -8598,7 +9016,8 @@ window.MHE_DATA = {
        "CO2": 718.4289,
        "CH4": 185.6861,
        "N2O": 37.8218
-      }
+      },
+      "electricity_kt_co2e": 241.2184
      }
     },
     "2014": {
@@ -8620,6 +9039,7 @@ window.MHE_DATA = {
       "CH4": 63.557,
       "N2O": 38.8261
      },
+     "electricity_kt_co2e": 196.6098,
      "gwp20": {
       "total_kt_co2e": 882.6763,
       "per_capita_t_co2e": 7.4794,
@@ -8637,7 +9057,8 @@ window.MHE_DATA = {
        "CO2": 653.3257,
        "CH4": 190.6709,
        "N2O": 38.6796
-      }
+      },
+      "electricity_kt_co2e": 205.6498
      }
     },
     "2015": {
@@ -8659,6 +9080,7 @@ window.MHE_DATA = {
       "CH4": 69.6463,
       "N2O": 39.1952
      },
+     "electricity_kt_co2e": 165.7173,
      "gwp20": {
       "total_kt_co2e": 876.9422,
       "per_capita_t_co2e": 7.3842,
@@ -8676,7 +9098,8 @@ window.MHE_DATA = {
        "CO2": 628.9561,
        "CH4": 208.939,
        "N2O": 39.0473
-      }
+      },
+      "electricity_kt_co2e": 173.8422
      }
     },
     "2016": {
@@ -8698,6 +9121,7 @@ window.MHE_DATA = {
       "CH4": 65.5329,
       "N2O": 36.427
      },
+     "electricity_kt_co2e": 130.7512,
      "gwp20": {
       "total_kt_co2e": 847.4078,
       "per_capita_t_co2e": 7.132,
@@ -8715,7 +9139,8 @@ window.MHE_DATA = {
        "CO2": 614.5196,
        "CH4": 196.5986,
        "N2O": 36.2896
-      }
+      },
+      "electricity_kt_co2e": 137.2749
      }
     },
     "2017": {
@@ -8737,6 +9162,7 @@ window.MHE_DATA = {
       "CH4": 60.3166,
       "N2O": 37.9045
      },
+     "electricity_kt_co2e": 116.598,
      "gwp20": {
       "total_kt_co2e": 813.6672,
       "per_capita_t_co2e": 6.8117,
@@ -8754,7 +9180,8 @@ window.MHE_DATA = {
        "CO2": 594.956,
        "CH4": 180.9497,
        "N2O": 37.7615
-      }
+      },
+      "electricity_kt_co2e": 122.6719
      }
     },
     "2018": {
@@ -8776,6 +9203,7 @@ window.MHE_DATA = {
       "CH4": 56.9921,
       "N2O": 36.1992
      },
+     "electricity_kt_co2e": 106.8555,
      "gwp20": {
       "total_kt_co2e": 787.8483,
       "per_capita_t_co2e": 6.5302,
@@ -8793,7 +9221,8 @@ window.MHE_DATA = {
        "CO2": 580.8095,
        "CH4": 170.9763,
        "N2O": 36.0626
-      }
+      },
+      "electricity_kt_co2e": 112.6
      }
     },
     "2019": {
@@ -8815,6 +9244,7 @@ window.MHE_DATA = {
       "CH4": 48.7802,
       "N2O": 37.8404
      },
+     "electricity_kt_co2e": 96.0431,
      "gwp20": {
       "total_kt_co2e": 733.2706,
       "per_capita_t_co2e": 6.0028,
@@ -8832,7 +9262,8 @@ window.MHE_DATA = {
        "CO2": 549.2326,
        "CH4": 146.3405,
        "N2O": 37.6976
-      }
+      },
+      "electricity_kt_co2e": 101.8471
      }
     },
     "2020": {
@@ -8854,6 +9285,7 @@ window.MHE_DATA = {
       "CH4": 43.6066,
       "N2O": 35.381
      },
+     "electricity_kt_co2e": 85.4909,
      "gwp20": {
       "total_kt_co2e": 646.6123,
       "per_capita_t_co2e": 5.2262,
@@ -8871,7 +9303,8 @@ window.MHE_DATA = {
        "CO2": 480.545,
        "CH4": 130.8199,
        "N2O": 35.2475
-      }
+      },
+      "electricity_kt_co2e": 90.777
      }
     },
     "2021": {
@@ -8893,6 +9326,7 @@ window.MHE_DATA = {
       "CH4": 44.8255,
       "N2O": 37.6492
      },
+     "electricity_kt_co2e": 91.9757,
      "gwp20": {
       "total_kt_co2e": 679.1325,
       "per_capita_t_co2e": 5.3817,
@@ -8910,7 +9344,8 @@ window.MHE_DATA = {
        "CO2": 507.1488,
        "CH4": 134.4766,
        "N2O": 37.5071
-      }
+      },
+      "electricity_kt_co2e": 97.2448
      }
     },
     "2022": {
@@ -8932,6 +9367,7 @@ window.MHE_DATA = {
       "CH4": 47.1269,
       "N2O": 36.1344
      },
+     "electricity_kt_co2e": 86.1874,
      "gwp20": {
       "total_kt_co2e": 647.2521,
       "per_capita_t_co2e": 5.081,
@@ -8949,7 +9385,8 @@ window.MHE_DATA = {
        "CO2": 469.8735,
        "CH4": 141.3806,
        "N2O": 35.998
-      }
+      },
+      "electricity_kt_co2e": 91.0911
      }
     },
     "2023": {
@@ -8971,6 +9408,7 @@ window.MHE_DATA = {
       "CH4": 50.8391,
       "N2O": 34.6502
      },
+     "electricity_kt_co2e": 73.1749,
      "gwp20": {
       "total_kt_co2e": 638.9691,
       "per_capita_t_co2e": 4.9554,
@@ -8988,7 +9426,8 @@ window.MHE_DATA = {
        "CO2": 451.9324,
        "CH4": 152.5173,
        "N2O": 34.5195
-      }
+      },
+      "electricity_kt_co2e": 77.5294
      }
     },
     "2024": {
@@ -9010,6 +9449,7 @@ window.MHE_DATA = {
       "CH4": 49.5742,
       "N2O": 33.4622
      },
+     "electricity_kt_co2e": 61.1087,
      "gwp20": {
       "total_kt_co2e": 633.5769,
       "per_capita_t_co2e": 4.8746,
@@ -9027,7 +9467,8 @@ window.MHE_DATA = {
        "CO2": 451.5183,
        "CH4": 148.7227,
        "N2O": 33.3359
-      }
+      },
+      "electricity_kt_co2e": 65.1609
      }
     }
    }
@@ -9057,6 +9498,7 @@ window.MHE_DATA = {
       "CH4": 394.8704,
       "N2O": 53.9461
      },
+     "electricity_kt_co2e": 466.8654,
      "gwp20": {
       "total_kt_co2e": 3691.1886,
       "per_capita_t_co2e": 21.4078,
@@ -9074,7 +9516,8 @@ window.MHE_DATA = {
        "CO2": 2452.8348,
        "CH4": 1184.6112,
        "N2O": 53.7425
-      }
+      },
+      "electricity_kt_co2e": 495.3902
      }
     },
     "2006": {
@@ -9096,6 +9539,7 @@ window.MHE_DATA = {
       "CH4": 369.6576,
       "N2O": 52.1037
      },
+     "electricity_kt_co2e": 463.7598,
      "gwp20": {
       "total_kt_co2e": 3385.0333,
       "per_capita_t_co2e": 19.5363,
@@ -9113,7 +9557,8 @@ window.MHE_DATA = {
        "CO2": 2224.1532,
        "CH4": 1108.9729,
        "N2O": 51.9071
-      }
+      },
+      "electricity_kt_co2e": 488.8624
      }
     },
     "2007": {
@@ -9135,6 +9580,7 @@ window.MHE_DATA = {
       "CH4": 402.3938,
       "N2O": 52.2178
      },
+     "electricity_kt_co2e": 454.8819,
      "gwp20": {
       "total_kt_co2e": 3668.3306,
       "per_capita_t_co2e": 21.0765,
@@ -9152,7 +9598,8 @@ window.MHE_DATA = {
        "CO2": 2409.1286,
        "CH4": 1207.1814,
        "N2O": 52.0208
-      }
+      },
+      "electricity_kt_co2e": 478.4055
      }
     },
     "2008": {
@@ -9174,6 +9621,7 @@ window.MHE_DATA = {
       "CH4": 350.8997,
       "N2O": 44.1915
      },
+     "electricity_kt_co2e": 459.0419,
      "gwp20": {
       "total_kt_co2e": 3409.3298,
       "per_capita_t_co2e": 19.5323,
@@ -9191,7 +9639,8 @@ window.MHE_DATA = {
        "CO2": 2312.6058,
        "CH4": 1052.6992,
        "N2O": 44.0247
-      }
+      },
+      "electricity_kt_co2e": 483.0232
      }
     },
     "2009": {
@@ -9213,6 +9662,7 @@ window.MHE_DATA = {
       "CH4": 377.1987,
       "N2O": 43.7769
      },
+     "electricity_kt_co2e": 409.7661,
      "gwp20": {
       "total_kt_co2e": 3325.9328,
       "per_capita_t_co2e": 18.9585,
@@ -9230,7 +9680,8 @@ window.MHE_DATA = {
        "CO2": 2150.7251,
        "CH4": 1131.596,
        "N2O": 43.6117
-      }
+      },
+      "electricity_kt_co2e": 433.612
      }
     },
     "2010": {
@@ -9252,6 +9703,7 @@ window.MHE_DATA = {
       "CH4": 266.6825,
       "N2O": 41.8622
      },
+     "electricity_kt_co2e": 418.6183,
      "gwp20": {
       "total_kt_co2e": 2299.9306,
       "per_capita_t_co2e": 13.0438,
@@ -9269,7 +9721,8 @@ window.MHE_DATA = {
        "CO2": 1458.1788,
        "CH4": 800.0475,
        "N2O": 41.7042
-      }
+      },
+      "electricity_kt_co2e": 441.0727
      }
     },
     "2011": {
@@ -9291,6 +9744,7 @@ window.MHE_DATA = {
       "CH4": 251.5344,
       "N2O": 42.0657
      },
+     "electricity_kt_co2e": 401.9012,
      "gwp20": {
       "total_kt_co2e": 2030.2943,
       "per_capita_t_co2e": 11.4843,
@@ -9308,7 +9762,8 @@ window.MHE_DATA = {
        "CO2": 1233.7842,
        "CH4": 754.6031,
        "N2O": 41.9069
-      }
+      },
+      "electricity_kt_co2e": 423.7633
      }
     },
     "2012": {
@@ -9330,6 +9785,7 @@ window.MHE_DATA = {
       "CH4": 257.0681,
       "N2O": 41.7309
      },
+     "electricity_kt_co2e": 415.9823,
      "gwp20": {
       "total_kt_co2e": 2072.2906,
       "per_capita_t_co2e": 11.7059,
@@ -9347,7 +9803,8 @@ window.MHE_DATA = {
        "CO2": 1259.5131,
        "CH4": 771.2042,
        "N2O": 41.5734
-      }
+      },
+      "electricity_kt_co2e": 435.1823
      }
     },
     "2013": {
@@ -9369,6 +9826,7 @@ window.MHE_DATA = {
       "CH4": 240.3709,
       "N2O": 40.8417
      },
+     "electricity_kt_co2e": 382.6381,
      "gwp20": {
       "total_kt_co2e": 1999.6712,
       "per_capita_t_co2e": 11.2745,
@@ -9386,7 +9844,8 @@ window.MHE_DATA = {
        "CO2": 1237.8709,
        "CH4": 721.1126,
        "N2O": 40.6876
-      }
+      },
+      "electricity_kt_co2e": 397.2475
      }
     },
     "2014": {
@@ -9408,6 +9867,7 @@ window.MHE_DATA = {
       "CH4": 109.9707,
       "N2O": 37.9333
      },
+     "electricity_kt_co2e": 331.3185,
      "gwp20": {
       "total_kt_co2e": 1399.2529,
       "per_capita_t_co2e": 7.8665,
@@ -9425,7 +9885,8 @@ window.MHE_DATA = {
        "CO2": 1031.5506,
        "CH4": 329.9121,
        "N2O": 37.7901
-      }
+      },
+      "electricity_kt_co2e": 346.5523
      }
     },
     "2015": {
@@ -9447,6 +9908,7 @@ window.MHE_DATA = {
       "CH4": 111.4077,
       "N2O": 37.4039
      },
+     "electricity_kt_co2e": 279.4686,
      "gwp20": {
       "total_kt_co2e": 1321.1182,
       "per_capita_t_co2e": 7.4298,
@@ -9464,7 +9926,8 @@ window.MHE_DATA = {
        "CO2": 949.6323,
        "CH4": 334.2232,
        "N2O": 37.2627
-      }
+      },
+      "electricity_kt_co2e": 293.1706
      }
     },
     "2016": {
@@ -9486,6 +9949,7 @@ window.MHE_DATA = {
       "CH4": 95.1743,
       "N2O": 39.5592
      },
+     "electricity_kt_co2e": 222.2998,
      "gwp20": {
       "total_kt_co2e": 1238.0828,
       "per_capita_t_co2e": 6.9612,
@@ -9503,7 +9967,8 @@ window.MHE_DATA = {
        "CO2": 913.1503,
        "CH4": 285.5228,
        "N2O": 39.4099
-      }
+      },
+      "electricity_kt_co2e": 233.3913
      }
     },
     "2017": {
@@ -9525,6 +9990,7 @@ window.MHE_DATA = {
       "CH4": 100.3992,
       "N2O": 39.2062
      },
+     "electricity_kt_co2e": 197.008,
      "gwp20": {
       "total_kt_co2e": 1228.1498,
       "per_capita_t_co2e": 6.9146,
@@ -9542,7 +10008,8 @@ window.MHE_DATA = {
        "CO2": 887.8938,
        "CH4": 301.1976,
        "N2O": 39.0583
-      }
+      },
+      "electricity_kt_co2e": 207.2706
      }
     },
     "2018": {
@@ -9564,6 +10031,7 @@ window.MHE_DATA = {
       "CH4": 102.208,
       "N2O": 38.8604
      },
+     "electricity_kt_co2e": 183.0883,
      "gwp20": {
       "total_kt_co2e": 1220.3522,
       "per_capita_t_co2e": 6.8743,
@@ -9581,7 +10049,8 @@ window.MHE_DATA = {
        "CO2": 875.0144,
        "CH4": 306.6241,
        "N2O": 38.7138
-      }
+      },
+      "electricity_kt_co2e": 192.9312
      }
     },
     "2019": {
@@ -9603,6 +10072,7 @@ window.MHE_DATA = {
       "CH4": 77.9456,
       "N2O": 39.3333
      },
+     "electricity_kt_co2e": 162.8871,
      "gwp20": {
       "total_kt_co2e": 1091.3717,
       "per_capita_t_co2e": 6.1621,
@@ -9620,7 +10090,8 @@ window.MHE_DATA = {
        "CO2": 818.3502,
        "CH4": 233.8367,
        "N2O": 39.1849
-      }
+      },
+      "electricity_kt_co2e": 172.7304
      }
     },
     "2020": {
@@ -9642,6 +10113,7 @@ window.MHE_DATA = {
       "CH4": 77.1522,
       "N2O": 37.8183
      },
+     "electricity_kt_co2e": 143.6656,
      "gwp20": {
       "total_kt_co2e": 999.5799,
       "per_capita_t_co2e": 5.6815,
@@ -9659,7 +10131,8 @@ window.MHE_DATA = {
        "CO2": 730.4478,
        "CH4": 231.4565,
        "N2O": 37.6756
-      }
+      },
+      "electricity_kt_co2e": 152.5487
      }
     },
     "2021": {
@@ -9681,6 +10154,7 @@ window.MHE_DATA = {
       "CH4": 73.1815,
       "N2O": 37.5295
      },
+     "electricity_kt_co2e": 155.4464,
      "gwp20": {
       "total_kt_co2e": 1024.6262,
       "per_capita_t_co2e": 5.8146,
@@ -9698,7 +10172,8 @@ window.MHE_DATA = {
        "CO2": 767.6938,
        "CH4": 219.5445,
        "N2O": 37.3879
-      }
+      },
+      "electricity_kt_co2e": 164.3515
      }
     },
     "2022": {
@@ -9720,6 +10195,7 @@ window.MHE_DATA = {
       "CH4": 65.6213,
       "N2O": 35.0424
      },
+     "electricity_kt_co2e": 145.657,
      "gwp20": {
       "total_kt_co2e": 929.9114,
       "per_capita_t_co2e": 5.2855,
@@ -9737,7 +10213,8 @@ window.MHE_DATA = {
        "CO2": 698.1374,
        "CH4": 196.8639,
        "N2O": 34.9102
-      }
+      },
+      "electricity_kt_co2e": 153.9443
      }
     },
     "2023": {
@@ -9759,6 +10236,7 @@ window.MHE_DATA = {
       "CH4": 63.9512,
       "N2O": 33.6668
      },
+     "electricity_kt_co2e": 122.6553,
      "gwp20": {
       "total_kt_co2e": 893.2346,
       "per_capita_t_co2e": 5.0832,
@@ -9776,7 +10254,8 @@ window.MHE_DATA = {
        "CO2": 667.8411,
        "CH4": 191.8537,
        "N2O": 33.5398
-      }
+      },
+      "electricity_kt_co2e": 129.9543
      }
     },
     "2024": {
@@ -9798,6 +10277,7 @@ window.MHE_DATA = {
       "CH4": 59.1408,
       "N2O": 33.1464
      },
+     "electricity_kt_co2e": 100.1917,
      "gwp20": {
       "total_kt_co2e": 850.0751,
       "per_capita_t_co2e": 4.8268,
@@ -9815,7 +10295,8 @@ window.MHE_DATA = {
        "CO2": 639.6316,
        "CH4": 177.4223,
        "N2O": 33.0213
-      }
+      },
+      "electricity_kt_co2e": 106.8355
      }
     }
    }
@@ -9845,6 +10326,7 @@ window.MHE_DATA = {
       "CH4": 113.8001,
       "N2O": 58.1133
      },
+     "electricity_kt_co2e": 314.2529,
      "gwp20": {
       "total_kt_co2e": 1420.8995,
       "per_capita_t_co2e": 12.5954,
@@ -9862,7 +10344,8 @@ window.MHE_DATA = {
        "CO2": 1021.6053,
        "CH4": 341.4002,
        "N2O": 57.894
-      }
+      },
+      "electricity_kt_co2e": 333.4533
      }
     },
     "2006": {
@@ -9884,6 +10367,7 @@ window.MHE_DATA = {
       "CH4": 107.3838,
       "N2O": 53.628
      },
+     "electricity_kt_co2e": 329.247,
      "gwp20": {
       "total_kt_co2e": 1414.1704,
       "per_capita_t_co2e": 12.4564,
@@ -9901,7 +10385,8 @@ window.MHE_DATA = {
        "CO2": 1038.5934,
        "CH4": 322.1514,
        "N2O": 53.4256
-      }
+      },
+      "electricity_kt_co2e": 347.0686
      }
     },
     "2007": {
@@ -9923,6 +10408,7 @@ window.MHE_DATA = {
       "CH4": 102.5518,
       "N2O": 54.221
      },
+     "electricity_kt_co2e": 328.2365,
      "gwp20": {
       "total_kt_co2e": 1383.5135,
       "per_capita_t_co2e": 12.0902,
@@ -9940,7 +10426,8 @@ window.MHE_DATA = {
        "CO2": 1021.8415,
        "CH4": 307.6555,
        "N2O": 54.0164
-      }
+      },
+      "electricity_kt_co2e": 345.2108
      }
     },
     "2008": {
@@ -9962,6 +10449,7 @@ window.MHE_DATA = {
       "CH4": 99.4432,
       "N2O": 55.0687
      },
+     "electricity_kt_co2e": 318.5822,
      "gwp20": {
       "total_kt_co2e": 1339.5625,
       "per_capita_t_co2e": 11.6381,
@@ -9979,7 +10467,8 @@ window.MHE_DATA = {
        "CO2": 986.372,
        "CH4": 298.3296,
        "N2O": 54.8609
-      }
+      },
+      "electricity_kt_co2e": 335.2256
      }
     },
     "2009": {
@@ -10001,6 +10490,7 @@ window.MHE_DATA = {
       "CH4": 99.6884,
       "N2O": 54.5424
      },
+     "electricity_kt_co2e": 283.2874,
      "gwp20": {
       "total_kt_co2e": 1286.5329,
       "per_capita_t_co2e": 11.1629,
@@ -10018,7 +10508,8 @@ window.MHE_DATA = {
        "CO2": 933.1313,
        "CH4": 299.0651,
        "N2O": 54.3365
-      }
+      },
+      "electricity_kt_co2e": 299.7731
      }
     },
     "2010": {
@@ -10040,6 +10531,7 @@ window.MHE_DATA = {
       "CH4": 89.8897,
       "N2O": 52.8633
      },
+     "electricity_kt_co2e": 293.8808,
      "gwp20": {
       "total_kt_co2e": 1292.3966,
       "per_capita_t_co2e": 11.1592,
@@ -10057,7 +10549,8 @@ window.MHE_DATA = {
        "CO2": 970.0639,
        "CH4": 269.669,
        "N2O": 52.6638
-      }
+      },
+      "electricity_kt_co2e": 309.6444
      }
     },
     "2011": {
@@ -10079,6 +10572,7 @@ window.MHE_DATA = {
       "CH4": 84.5572,
       "N2O": 53.6045
      },
+     "electricity_kt_co2e": 283.1968,
      "gwp20": {
       "total_kt_co2e": 1214.2872,
       "per_capita_t_co2e": 10.4054,
@@ -10096,7 +10590,8 @@ window.MHE_DATA = {
        "CO2": 907.2134,
        "CH4": 253.6716,
        "N2O": 53.4022
-      }
+      },
+      "electricity_kt_co2e": 298.6018
      }
     },
     "2012": {
@@ -10118,6 +10613,7 @@ window.MHE_DATA = {
       "CH4": 85.567,
       "N2O": 54.0464
      },
+     "electricity_kt_co2e": 315.6233,
      "gwp20": {
       "total_kt_co2e": 1272.7173,
       "per_capita_t_co2e": 10.8351,
@@ -10135,7 +10631,8 @@ window.MHE_DATA = {
        "CO2": 962.1737,
        "CH4": 256.701,
        "N2O": 53.8425
-      }
+      },
+      "electricity_kt_co2e": 330.1912
      }
     },
     "2013": {
@@ -10157,6 +10654,7 @@ window.MHE_DATA = {
       "CH4": 85.0238,
       "N2O": 57.9579
      },
+     "electricity_kt_co2e": 291.6477,
      "gwp20": {
       "total_kt_co2e": 1253.0283,
       "per_capita_t_co2e": 10.5236,
@@ -10174,7 +10672,8 @@ window.MHE_DATA = {
        "CO2": 940.2177,
        "CH4": 255.0713,
        "N2O": 57.7392
-      }
+      },
+      "electricity_kt_co2e": 302.783
      }
     },
     "2014": {
@@ -10196,6 +10695,7 @@ window.MHE_DATA = {
       "CH4": 85.4698,
       "N2O": 54.7855
      },
+     "electricity_kt_co2e": 247.2166,
      "gwp20": {
       "total_kt_co2e": 1179.5135,
       "per_capita_t_co2e": 9.7903,
@@ -10213,7 +10713,8 @@ window.MHE_DATA = {
        "CO2": 868.5252,
        "CH4": 256.4095,
        "N2O": 54.5788
-      }
+      },
+      "electricity_kt_co2e": 258.5835
      }
     },
     "2015": {
@@ -10235,6 +10736,7 @@ window.MHE_DATA = {
       "CH4": 87.9422,
       "N2O": 54.9566
      },
+     "electricity_kt_co2e": 207.0703,
      "gwp20": {
       "total_kt_co2e": 1165.1307,
       "per_capita_t_co2e": 9.5303,
@@ -10252,7 +10754,8 @@ window.MHE_DATA = {
        "CO2": 846.5547,
        "CH4": 263.8266,
        "N2O": 54.7492
-      }
+      },
+      "electricity_kt_co2e": 217.2226
      }
     },
     "2016": {
@@ -10274,6 +10777,7 @@ window.MHE_DATA = {
       "CH4": 86.7879,
       "N2O": 52.5268
      },
+     "electricity_kt_co2e": 168.3411,
      "gwp20": {
       "total_kt_co2e": 1147.9213,
       "per_capita_t_co2e": 9.2459,
@@ -10291,7 +10795,8 @@ window.MHE_DATA = {
        "CO2": 835.2291,
        "CH4": 260.3637,
        "N2O": 52.3285
-      }
+      },
+      "electricity_kt_co2e": 176.7403
      }
     },
     "2017": {
@@ -10313,6 +10818,7 @@ window.MHE_DATA = {
       "CH4": 80.8434,
       "N2O": 54.6973
      },
+     "electricity_kt_co2e": 150.1633,
      "gwp20": {
       "total_kt_co2e": 1103.7128,
       "per_capita_t_co2e": 8.8121,
@@ -10330,7 +10836,8 @@ window.MHE_DATA = {
        "CO2": 806.6917,
        "CH4": 242.5303,
        "N2O": 54.4909
-      }
+      },
+      "electricity_kt_co2e": 157.9856
      }
     },
     "2018": {
@@ -10352,6 +10859,7 @@ window.MHE_DATA = {
       "CH4": 78.6425,
       "N2O": 54.27
      },
+     "electricity_kt_co2e": 136.2035,
      "gwp20": {
       "total_kt_co2e": 1100.7774,
       "per_capita_t_co2e": 8.7036,
@@ -10369,7 +10877,8 @@ window.MHE_DATA = {
        "CO2": 810.7846,
        "CH4": 235.9276,
        "N2O": 54.0652
-      }
+      },
+      "electricity_kt_co2e": 143.5259
      }
     },
     "2019": {
@@ -10391,6 +10900,7 @@ window.MHE_DATA = {
       "CH4": 72.3865,
       "N2O": 55.5386
      },
+     "electricity_kt_co2e": 120.6068,
      "gwp20": {
       "total_kt_co2e": 1048.4898,
       "per_capita_t_co2e": 8.2137,
@@ -10408,7 +10918,8 @@ window.MHE_DATA = {
        "CO2": 776.0011,
        "CH4": 217.1596,
        "N2O": 55.329
-      }
+      },
+      "electricity_kt_co2e": 127.895
      }
     },
     "2020": {
@@ -10430,6 +10941,7 @@ window.MHE_DATA = {
       "CH4": 65.1466,
       "N2O": 52.3777
      },
+     "electricity_kt_co2e": 106.048,
      "gwp20": {
       "total_kt_co2e": 927.5491,
       "per_capita_t_co2e": 7.1982,
@@ -10447,7 +10959,8 @@ window.MHE_DATA = {
        "CO2": 679.9294,
        "CH4": 195.4397,
        "N2O": 52.18
-      }
+      },
+      "electricity_kt_co2e": 112.6053
      }
     },
     "2021": {
@@ -10469,6 +10982,7 @@ window.MHE_DATA = {
       "CH4": 66.4467,
       "N2O": 53.7105
      },
+     "electricity_kt_co2e": 115.6475,
      "gwp20": {
       "total_kt_co2e": 972.9316,
       "per_capita_t_co2e": 7.418,
@@ -10486,7 +11000,8 @@ window.MHE_DATA = {
        "CO2": 720.0839,
        "CH4": 199.34,
        "N2O": 53.5078
-      }
+      },
+      "electricity_kt_co2e": 122.2726
      }
     },
     "2022": {
@@ -10508,6 +11023,7 @@ window.MHE_DATA = {
       "CH4": 58.5088,
       "N2O": 50.9755
      },
+     "electricity_kt_co2e": 109.8024,
      "gwp20": {
       "total_kt_co2e": 904.805,
       "per_capita_t_co2e": 6.8057,
@@ -10525,7 +11041,8 @@ window.MHE_DATA = {
        "CO2": 678.4954,
        "CH4": 175.5265,
        "N2O": 50.7832
-      }
+      },
+      "electricity_kt_co2e": 116.0498
      }
     },
     "2023": {
@@ -10547,6 +11064,7 @@ window.MHE_DATA = {
       "CH4": 65.7509,
       "N2O": 49.3697
      },
+     "electricity_kt_co2e": 93.7967,
      "gwp20": {
       "total_kt_co2e": 888.698,
       "per_capita_t_co2e": 6.6155,
@@ -10564,7 +11082,8 @@ window.MHE_DATA = {
        "CO2": 642.2619,
        "CH4": 197.2528,
        "N2O": 49.1834
-      }
+      },
+      "electricity_kt_co2e": 99.3783
      }
     },
     "2024": {
@@ -10586,6 +11105,7 @@ window.MHE_DATA = {
       "CH4": 58.2752,
       "N2O": 48.7707
      },
+     "electricity_kt_co2e": 78.62,
      "gwp20": {
       "total_kt_co2e": 863.2956,
       "per_capita_t_co2e": 6.3853,
@@ -10603,7 +11123,8 @@ window.MHE_DATA = {
        "CO2": 639.8834,
        "CH4": 174.8255,
        "N2O": 48.5867
-      }
+      },
+      "electricity_kt_co2e": 83.8334
      }
     }
    }
@@ -10633,6 +11154,7 @@ window.MHE_DATA = {
       "CH4": 139.2547,
       "N2O": 64.6057
      },
+     "electricity_kt_co2e": 481.621,
      "gwp20": {
       "total_kt_co2e": 1899.0877,
       "per_capita_t_co2e": 12.0578,
@@ -10650,7 +11172,8 @@ window.MHE_DATA = {
        "CO2": 1416.9618,
        "CH4": 417.764,
        "N2O": 64.3619
-      }
+      },
+      "electricity_kt_co2e": 511.0474
      }
     },
     "2006": {
@@ -10672,6 +11195,7 @@ window.MHE_DATA = {
       "CH4": 135.7536,
       "N2O": 60.8136
      },
+     "electricity_kt_co2e": 511.865,
      "gwp20": {
       "total_kt_co2e": 1883.866,
       "per_capita_t_co2e": 11.8658,
@@ -10689,7 +11213,8 @@ window.MHE_DATA = {
        "CO2": 1416.0211,
        "CH4": 407.2608,
        "N2O": 60.5841
-      }
+      },
+      "electricity_kt_co2e": 539.5714
      }
     },
     "2007": {
@@ -10711,6 +11236,7 @@ window.MHE_DATA = {
       "CH4": 120.0037,
       "N2O": 56.5762
      },
+     "electricity_kt_co2e": 502.9922,
      "gwp20": {
       "total_kt_co2e": 1806.9564,
       "per_capita_t_co2e": 11.2806,
@@ -10728,7 +11254,8 @@ window.MHE_DATA = {
        "CO2": 1390.5828,
        "CH4": 360.0111,
        "N2O": 56.3627
-      }
+      },
+      "electricity_kt_co2e": 529.0037
      }
     },
     "2008": {
@@ -10750,6 +11277,7 @@ window.MHE_DATA = {
       "CH4": 116.2231,
       "N2O": 53.2894
      },
+     "electricity_kt_co2e": 518.4927,
      "gwp20": {
       "total_kt_co2e": 1796.0529,
       "per_capita_t_co2e": 11.0843,
@@ -10767,7 +11295,8 @@ window.MHE_DATA = {
        "CO2": 1394.2954,
        "CH4": 348.6692,
        "N2O": 53.0883
-      }
+      },
+      "electricity_kt_co2e": 545.5799
      }
     },
     "2009": {
@@ -10789,6 +11318,7 @@ window.MHE_DATA = {
       "CH4": 112.126,
       "N2O": 50.9482
      },
+     "electricity_kt_co2e": 464.7844,
      "gwp20": {
       "total_kt_co2e": 1676.3418,
       "per_capita_t_co2e": 10.2132,
@@ -10806,7 +11336,8 @@ window.MHE_DATA = {
        "CO2": 1289.2078,
        "CH4": 336.378,
        "N2O": 50.756
-      }
+      },
+      "electricity_kt_co2e": 491.8321
      }
     },
     "2010": {
@@ -10828,6 +11359,7 @@ window.MHE_DATA = {
       "CH4": 113.0187,
       "N2O": 51.2399
      },
+     "electricity_kt_co2e": 472.1739,
      "gwp20": {
       "total_kt_co2e": 1723.9941,
       "per_capita_t_co2e": 10.3628,
@@ -10845,7 +11377,8 @@ window.MHE_DATA = {
        "CO2": 1333.8914,
        "CH4": 339.0562,
        "N2O": 51.0465
-      }
+      },
+      "electricity_kt_co2e": 497.501
      }
     },
     "2011": {
@@ -10867,6 +11400,7 @@ window.MHE_DATA = {
       "CH4": 111.0374,
       "N2O": 56.8892
      },
+     "electricity_kt_co2e": 469.6093,
      "gwp20": {
       "total_kt_co2e": 1635.5669,
       "per_capita_t_co2e": 9.7037,
@@ -10884,7 +11418,8 @@ window.MHE_DATA = {
        "CO2": 1245.7803,
        "CH4": 333.1121,
        "N2O": 56.6745
-      }
+      },
+      "electricity_kt_co2e": 495.1545
      }
     },
     "2012": {
@@ -10906,6 +11441,7 @@ window.MHE_DATA = {
       "CH4": 109.0168,
       "N2O": 62.0807
      },
+     "electricity_kt_co2e": 473.8303,
      "gwp20": {
       "total_kt_co2e": 1664.5601,
       "per_capita_t_co2e": 9.7188,
@@ -10923,7 +11459,8 @@ window.MHE_DATA = {
        "CO2": 1275.6631,
        "CH4": 327.0504,
        "N2O": 61.8465
-      }
+      },
+      "electricity_kt_co2e": 495.7004
      }
     },
     "2013": {
@@ -10945,6 +11482,7 @@ window.MHE_DATA = {
       "CH4": 108.6367,
       "N2O": 53.2496
      },
+     "electricity_kt_co2e": 425.5917,
      "gwp20": {
       "total_kt_co2e": 1610.3168,
       "per_capita_t_co2e": 9.2921,
@@ -10962,7 +11500,8 @@ window.MHE_DATA = {
        "CO2": 1231.3577,
        "CH4": 325.9102,
        "N2O": 53.0486
-      }
+      },
+      "electricity_kt_co2e": 441.8411
      }
     },
     "2014": {
@@ -10984,6 +11523,7 @@ window.MHE_DATA = {
       "CH4": 100.4857,
       "N2O": 54.336
      },
+     "electricity_kt_co2e": 362.7084,
      "gwp20": {
       "total_kt_co2e": 1491.8095,
       "per_capita_t_co2e": 8.5176,
@@ -11001,7 +11541,8 @@ window.MHE_DATA = {
        "CO2": 1136.2216,
        "CH4": 301.457,
        "N2O": 54.131
-      }
+      },
+      "electricity_kt_co2e": 379.3855
      }
     },
     "2015": {
@@ -11023,6 +11564,7 @@ window.MHE_DATA = {
       "CH4": 100.6599,
       "N2O": 54.0066
      },
+     "electricity_kt_co2e": 309.0883,
      "gwp20": {
       "total_kt_co2e": 1451.4373,
       "per_capita_t_co2e": 8.2077,
@@ -11040,7 +11582,8 @@ window.MHE_DATA = {
        "CO2": 1095.655,
        "CH4": 301.9796,
        "N2O": 53.8028
-      }
+      },
+      "electricity_kt_co2e": 324.2424
      }
     },
     "2016": {
@@ -11062,6 +11605,7 @@ window.MHE_DATA = {
       "CH4": 117.9096,
       "N2O": 55.7114
      },
+     "electricity_kt_co2e": 250.2862,
      "gwp20": {
       "total_kt_co2e": 1469.5719,
       "per_capita_t_co2e": 8.2397,
@@ -11079,7 +11623,8 @@ window.MHE_DATA = {
        "CO2": 1060.342,
        "CH4": 353.7288,
        "N2O": 55.5011
-      }
+      },
+      "electricity_kt_co2e": 262.774
      }
     },
     "2017": {
@@ -11101,6 +11646,7 @@ window.MHE_DATA = {
       "CH4": 124.2823,
       "N2O": 58.2241
      },
+     "electricity_kt_co2e": 217.2005,
      "gwp20": {
       "total_kt_co2e": 1428.9941,
       "per_capita_t_co2e": 7.9795,
@@ -11118,7 +11664,8 @@ window.MHE_DATA = {
        "CO2": 998.143,
        "CH4": 372.8468,
        "N2O": 58.0044
-      }
+      },
+      "electricity_kt_co2e": 228.515
      }
     },
     "2018": {
@@ -11140,6 +11687,7 @@ window.MHE_DATA = {
       "CH4": 122.4537,
       "N2O": 57.829
      },
+     "electricity_kt_co2e": 196.0843,
      "gwp20": {
       "total_kt_co2e": 1423.5676,
       "per_capita_t_co2e": 7.9163,
@@ -11157,7 +11705,8 @@ window.MHE_DATA = {
        "CO2": 998.5957,
        "CH4": 367.3611,
        "N2O": 57.6108
-      }
+      },
+      "electricity_kt_co2e": 206.6259
      }
     },
     "2019": {
@@ -11179,6 +11728,7 @@ window.MHE_DATA = {
       "CH4": 95.3032,
       "N2O": 61.7293
      },
+     "electricity_kt_co2e": 176.934,
      "gwp20": {
       "total_kt_co2e": 1301.9618,
       "per_capita_t_co2e": 7.1775,
@@ -11196,7 +11746,8 @@ window.MHE_DATA = {
        "CO2": 954.556,
        "CH4": 285.9095,
        "N2O": 61.4964
-      }
+      },
+      "electricity_kt_co2e": 187.6261
      }
     },
     "2020": {
@@ -11218,6 +11769,7 @@ window.MHE_DATA = {
       "CH4": 85.2298,
       "N2O": 54.6552
      },
+     "electricity_kt_co2e": 154.4963,
      "gwp20": {
       "total_kt_co2e": 1141.4892,
       "per_capita_t_co2e": 6.2334,
@@ -11235,7 +11787,8 @@ window.MHE_DATA = {
        "CO2": 831.3506,
        "CH4": 255.6895,
        "N2O": 54.4489
-      }
+      },
+      "electricity_kt_co2e": 164.0491
      }
     },
     "2021": {
@@ -11257,6 +11810,7 @@ window.MHE_DATA = {
       "CH4": 82.6929,
       "N2O": 53.3014
      },
+     "electricity_kt_co2e": 164.996,
      "gwp20": {
       "total_kt_co2e": 1186.8999,
       "per_capita_t_co2e": 6.391,
@@ -11274,7 +11828,8 @@ window.MHE_DATA = {
        "CO2": 885.7212,
        "CH4": 248.0786,
        "N2O": 53.1002
-      }
+      },
+      "electricity_kt_co2e": 174.4482
      }
     },
     "2022": {
@@ -11296,6 +11851,7 @@ window.MHE_DATA = {
       "CH4": 83.1403,
       "N2O": 49.8204
      },
+     "electricity_kt_co2e": 154.8843,
      "gwp20": {
       "total_kt_co2e": 1108.3237,
       "per_capita_t_co2e": 5.8939,
@@ -11313,7 +11869,8 @@ window.MHE_DATA = {
        "CO2": 809.2704,
        "CH4": 249.4209,
        "N2O": 49.6324
-      }
+      },
+      "electricity_kt_co2e": 163.6966
      }
     },
     "2023": {
@@ -11335,6 +11892,7 @@ window.MHE_DATA = {
       "CH4": 81.1044,
       "N2O": 50.7426
      },
+     "electricity_kt_co2e": 127.5881,
      "gwp20": {
       "total_kt_co2e": 1052.7629,
       "per_capita_t_co2e": 5.5105,
@@ -11352,7 +11910,8 @@ window.MHE_DATA = {
        "CO2": 758.8987,
        "CH4": 243.3132,
        "N2O": 50.5511
-      }
+      },
+      "electricity_kt_co2e": 135.1806
      }
     },
     "2024": {
@@ -11374,6 +11933,7 @@ window.MHE_DATA = {
       "CH4": 77.9286,
       "N2O": 49.781
      },
+     "electricity_kt_co2e": 107.0127,
      "gwp20": {
       "total_kt_co2e": 1045.7562,
       "per_capita_t_co2e": 5.4153,
@@ -11391,7 +11951,8 @@ window.MHE_DATA = {
        "CO2": 762.3773,
        "CH4": 233.7858,
        "N2O": 49.5931
-      }
+      },
+      "electricity_kt_co2e": 114.1088
      }
     }
    }
@@ -11421,6 +11982,7 @@ window.MHE_DATA = {
       "CH4": 62.0041,
       "N2O": 22.4123
      },
+     "electricity_kt_co2e": 203.4504,
      "gwp20": {
       "total_kt_co2e": 844.2571,
       "per_capita_t_co2e": 9.6466,
@@ -11438,7 +12000,8 @@ window.MHE_DATA = {
        "CO2": 635.9172,
        "CH4": 186.0122,
        "N2O": 22.3277
-      }
+      },
+      "electricity_kt_co2e": 215.8809
      }
     },
     "2006": {
@@ -11460,6 +12023,7 @@ window.MHE_DATA = {
       "CH4": 60.4215,
       "N2O": 22.2582
      },
+     "electricity_kt_co2e": 211.9814,
      "gwp20": {
       "total_kt_co2e": 842.0612,
       "per_capita_t_co2e": 9.4748,
@@ -11477,7 +12041,8 @@ window.MHE_DATA = {
        "CO2": 638.6226,
        "CH4": 181.2645,
        "N2O": 22.1742
-      }
+      },
+      "electricity_kt_co2e": 223.4556
      }
     },
     "2007": {
@@ -11499,6 +12064,7 @@ window.MHE_DATA = {
       "CH4": 53.4561,
       "N2O": 21.6959
      },
+     "electricity_kt_co2e": 206.9152,
      "gwp20": {
       "total_kt_co2e": 812.8085,
       "per_capita_t_co2e": 9.0447,
@@ -11516,7 +12082,8 @@ window.MHE_DATA = {
        "CO2": 630.8263,
        "CH4": 160.3682,
        "N2O": 21.614
-      }
+      },
+      "electricity_kt_co2e": 217.6155
      }
     },
     "2008": {
@@ -11538,6 +12105,7 @@ window.MHE_DATA = {
       "CH4": 52.7487,
       "N2O": 21.5705
      },
+     "electricity_kt_co2e": 209.8507,
      "gwp20": {
       "total_kt_co2e": 804.437,
       "per_capita_t_co2e": 8.8823,
@@ -11555,7 +12123,8 @@ window.MHE_DATA = {
        "CO2": 624.7018,
        "CH4": 158.2461,
        "N2O": 21.4891
-      }
+      },
+      "electricity_kt_co2e": 220.8138
      }
     },
     "2009": {
@@ -11577,6 +12146,7 @@ window.MHE_DATA = {
       "CH4": 41.7821,
       "N2O": 21.2159
      },
+     "electricity_kt_co2e": 189.2247,
      "gwp20": {
       "total_kt_co2e": 721.7976,
       "per_capita_t_co2e": 7.9331,
@@ -11594,7 +12164,8 @@ window.MHE_DATA = {
        "CO2": 575.3156,
        "CH4": 125.3463,
        "N2O": 21.1358
-      }
+      },
+      "electricity_kt_co2e": 200.2364
      }
     },
     "2010": {
@@ -11616,6 +12187,7 @@ window.MHE_DATA = {
       "CH4": 40.9186,
       "N2O": 21.2002
      },
+     "electricity_kt_co2e": 193.1827,
      "gwp20": {
       "total_kt_co2e": 733.1343,
       "per_capita_t_co2e": 8.0321,
@@ -11633,7 +12205,8 @@ window.MHE_DATA = {
        "CO2": 589.2581,
        "CH4": 122.7559,
        "N2O": 21.1202
-      }
+      },
+      "electricity_kt_co2e": 203.5448
      }
     },
     "2011": {
@@ -11655,6 +12228,7 @@ window.MHE_DATA = {
       "CH4": 38.2547,
       "N2O": 21.9017
      },
+     "electricity_kt_co2e": 179.4914,
      "gwp20": {
       "total_kt_co2e": 678.3889,
       "per_capita_t_co2e": 7.401,
@@ -11672,7 +12246,8 @@ window.MHE_DATA = {
        "CO2": 541.8058,
        "CH4": 114.7641,
        "N2O": 21.8191
-      }
+      },
+      "electricity_kt_co2e": 189.2552
      }
     },
     "2012": {
@@ -11694,6 +12269,7 @@ window.MHE_DATA = {
       "CH4": 38.8,
       "N2O": 22.2589
      },
+     "electricity_kt_co2e": 186.749,
      "gwp20": {
       "total_kt_co2e": 693.8082,
       "per_capita_t_co2e": 7.5125,
@@ -11711,7 +12287,8 @@ window.MHE_DATA = {
        "CO2": 555.2332,
        "CH4": 116.4001,
        "N2O": 22.1749
-      }
+      },
+      "electricity_kt_co2e": 195.3686
      }
     },
     "2013": {
@@ -11733,6 +12310,7 @@ window.MHE_DATA = {
       "CH4": 38.9307,
       "N2O": 21.5016
      },
+     "electricity_kt_co2e": 171.6161,
      "gwp20": {
       "total_kt_co2e": 680.7671,
       "per_capita_t_co2e": 7.3189,
@@ -11750,7 +12328,8 @@ window.MHE_DATA = {
        "CO2": 542.5546,
        "CH4": 116.792,
        "N2O": 21.4205
-      }
+      },
+      "electricity_kt_co2e": 178.1686
      }
     },
     "2014": {
@@ -11772,6 +12351,7 @@ window.MHE_DATA = {
       "CH4": 37.9703,
       "N2O": 22.5558
      },
+     "electricity_kt_co2e": 147.0591,
      "gwp20": {
       "total_kt_co2e": 636.6429,
       "per_capita_t_co2e": 6.7771,
@@ -11789,7 +12369,8 @@ window.MHE_DATA = {
        "CO2": 500.2613,
        "CH4": 113.9108,
        "N2O": 22.4707
-      }
+      },
+      "electricity_kt_co2e": 153.8208
      }
     },
     "2015": {
@@ -11811,6 +12392,7 @@ window.MHE_DATA = {
       "CH4": 34.6372,
       "N2O": 21.6673
      },
+     "electricity_kt_co2e": 136.5793,
      "gwp20": {
       "total_kt_co2e": 620.5061,
       "per_capita_t_co2e": 6.5478,
@@ -11828,7 +12410,8 @@ window.MHE_DATA = {
        "CO2": 495.0089,
        "CH4": 103.9116,
        "N2O": 21.5855
-      }
+      },
+      "electricity_kt_co2e": 143.2756
      }
     },
     "2016": {
@@ -11850,6 +12433,7 @@ window.MHE_DATA = {
       "CH4": 33.7475,
       "N2O": 20.4782
      },
+     "electricity_kt_co2e": 112.506,
      "gwp20": {
       "total_kt_co2e": 607.5511,
       "per_capita_t_co2e": 6.3578,
@@ -11867,7 +12451,8 @@ window.MHE_DATA = {
        "CO2": 485.9077,
        "CH4": 101.2426,
        "N2O": 20.4009
-      }
+      },
+      "electricity_kt_co2e": 118.1194
      }
     },
     "2017": {
@@ -11889,6 +12474,7 @@ window.MHE_DATA = {
       "CH4": 43.559,
       "N2O": 20.8561
      },
+     "electricity_kt_co2e": 103.8684,
      "gwp20": {
       "total_kt_co2e": 625.8538,
       "per_capita_t_co2e": 6.4975,
@@ -11906,7 +12492,8 @@ window.MHE_DATA = {
        "CO2": 474.3994,
        "CH4": 130.677,
        "N2O": 20.7774
-      }
+      },
+      "electricity_kt_co2e": 109.2791
      }
     },
     "2018": {
@@ -11928,6 +12515,7 @@ window.MHE_DATA = {
       "CH4": 40.7424,
       "N2O": 19.9496
      },
+     "electricity_kt_co2e": 99.1951,
      "gwp20": {
       "total_kt_co2e": 608.5704,
       "per_capita_t_co2e": 6.2725,
@@ -11945,7 +12533,8 @@ window.MHE_DATA = {
        "CO2": 466.4689,
        "CH4": 122.2271,
        "N2O": 19.8743
-      }
+      },
+      "electricity_kt_co2e": 104.5278
      }
     },
     "2019": {
@@ -11967,6 +12556,7 @@ window.MHE_DATA = {
       "CH4": 33.4116,
       "N2O": 20.1581
      },
+     "electricity_kt_co2e": 93.1338,
      "gwp20": {
       "total_kt_co2e": 573.0645,
       "per_capita_t_co2e": 5.8639,
@@ -11984,7 +12574,8 @@ window.MHE_DATA = {
        "CO2": 452.7477,
        "CH4": 100.2347,
        "N2O": 20.082
-      }
+      },
+      "electricity_kt_co2e": 98.7619
      }
     },
     "2020": {
@@ -12006,6 +12597,7 @@ window.MHE_DATA = {
       "CH4": 28.9874,
       "N2O": 18.9845
      },
+     "electricity_kt_co2e": 86.0752,
      "gwp20": {
       "total_kt_co2e": 509.2286,
       "per_capita_t_co2e": 5.1804,
@@ -12023,7 +12615,8 @@ window.MHE_DATA = {
        "CO2": 403.3535,
        "CH4": 86.9623,
        "N2O": 18.9128
-      }
+      },
+      "electricity_kt_co2e": 91.3975
      }
     },
     "2021": {
@@ -12045,6 +12638,7 @@ window.MHE_DATA = {
       "CH4": 30.3469,
       "N2O": 20.7519
      },
+     "electricity_kt_co2e": 96.9752,
      "gwp20": {
       "total_kt_co2e": 541.6903,
       "per_capita_t_co2e": 5.4027,
@@ -12062,7 +12656,8 @@ window.MHE_DATA = {
        "CO2": 429.9762,
        "CH4": 91.0406,
        "N2O": 20.6736
-      }
+      },
+      "electricity_kt_co2e": 102.5306
      }
     },
     "2022": {
@@ -12084,6 +12679,7 @@ window.MHE_DATA = {
       "CH4": 28.3736,
       "N2O": 20.2585
      },
+     "electricity_kt_co2e": 91.9639,
      "gwp20": {
       "total_kt_co2e": 505.1644,
       "per_capita_t_co2e": 5.0029,
@@ -12101,7 +12697,8 @@ window.MHE_DATA = {
        "CO2": 399.8613,
        "CH4": 85.1209,
        "N2O": 20.1821
-      }
+      },
+      "electricity_kt_co2e": 97.1964
      }
     },
     "2023": {
@@ -12123,6 +12720,7 @@ window.MHE_DATA = {
       "CH4": 29.1869,
       "N2O": 19.7324
      },
+     "electricity_kt_co2e": 78.891,
      "gwp20": {
       "total_kt_co2e": 484.0865,
       "per_capita_t_co2e": 4.7318,
@@ -12140,7 +12738,8 @@ window.MHE_DATA = {
        "CO2": 376.8679,
        "CH4": 87.5608,
        "N2O": 19.6579
-      }
+      },
+      "electricity_kt_co2e": 83.5856
      }
     },
     "2024": {
@@ -12162,6 +12761,7 @@ window.MHE_DATA = {
       "CH4": 26.9074,
       "N2O": 19.6266
      },
+     "electricity_kt_co2e": 68.3757,
      "gwp20": {
       "total_kt_co2e": 469.3245,
       "per_capita_t_co2e": 4.5494,
@@ -12179,7 +12779,8 @@ window.MHE_DATA = {
        "CO2": 369.0498,
        "CH4": 80.7221,
        "N2O": 19.5526
-      }
+      },
+      "electricity_kt_co2e": 72.9097
      }
     }
    }
@@ -12209,6 +12810,7 @@ window.MHE_DATA = {
       "CH4": 52.0138,
       "N2O": 6.714
      },
+     "electricity_kt_co2e": 266.0821,
      "gwp20": {
       "total_kt_co2e": 789.4805,
       "per_capita_t_co2e": 8.7681,
@@ -12226,7 +12828,8 @@ window.MHE_DATA = {
        "CO2": 626.7504,
        "CH4": 156.0414,
        "N2O": 6.6887
-      }
+      },
+      "electricity_kt_co2e": 282.3394
      }
     },
     "2006": {
@@ -12248,6 +12851,7 @@ window.MHE_DATA = {
       "CH4": 50.8505,
       "N2O": 6.8183
      },
+     "electricity_kt_co2e": 286.1529,
      "gwp20": {
       "total_kt_co2e": 798.5019,
       "per_capita_t_co2e": 8.7685,
@@ -12265,7 +12869,8 @@ window.MHE_DATA = {
        "CO2": 639.1577,
        "CH4": 152.5516,
        "N2O": 6.7926
-      }
+      },
+      "electricity_kt_co2e": 301.6419
      }
     },
     "2007": {
@@ -12287,6 +12892,7 @@ window.MHE_DATA = {
       "CH4": 42.6193,
       "N2O": 6.4267
      },
+     "electricity_kt_co2e": 275.5442,
      "gwp20": {
       "total_kt_co2e": 755.8583,
       "per_capita_t_co2e": 8.2256,
@@ -12304,7 +12910,8 @@ window.MHE_DATA = {
        "CO2": 621.5979,
        "CH4": 127.858,
        "N2O": 6.4024
-      }
+      },
+      "electricity_kt_co2e": 289.7936
      }
     },
     "2008": {
@@ -12326,6 +12933,7 @@ window.MHE_DATA = {
       "CH4": 41.5354,
       "N2O": 5.7618
      },
+     "electricity_kt_co2e": 264.0366,
      "gwp20": {
       "total_kt_co2e": 734.7224,
       "per_capita_t_co2e": 7.9353,
@@ -12343,7 +12951,8 @@ window.MHE_DATA = {
        "CO2": 604.3763,
        "CH4": 124.6061,
        "N2O": 5.7401
-      }
+      },
+      "electricity_kt_co2e": 277.8304
      }
     },
     "2009": {
@@ -12365,6 +12974,7 @@ window.MHE_DATA = {
       "CH4": 70.4342,
       "N2O": 5.6553
      },
+     "electricity_kt_co2e": 237.1586,
      "gwp20": {
       "total_kt_co2e": 763.1278,
       "per_capita_t_co2e": 8.2436,
@@ -12382,7 +12992,8 @@ window.MHE_DATA = {
        "CO2": 546.1913,
        "CH4": 211.3027,
        "N2O": 5.6339
-      }
+      },
+      "electricity_kt_co2e": 250.9598
      }
     },
     "2010": {
@@ -12404,6 +13015,7 @@ window.MHE_DATA = {
       "CH4": 46.2315,
       "N2O": 5.9192
      },
+     "electricity_kt_co2e": 233.3146,
      "gwp20": {
       "total_kt_co2e": 714.3511,
       "per_capita_t_co2e": 7.6485,
@@ -12421,7 +13033,8 @@ window.MHE_DATA = {
        "CO2": 569.7599,
        "CH4": 138.6945,
        "N2O": 5.8969
-      }
+      },
+      "electricity_kt_co2e": 245.8294
      }
     },
     "2011": {
@@ -12443,6 +13056,7 @@ window.MHE_DATA = {
       "CH4": 45.6384,
       "N2O": 5.9551
      },
+     "electricity_kt_co2e": 210.0994,
      "gwp20": {
       "total_kt_co2e": 653.6937,
       "per_capita_t_co2e": 6.9281,
@@ -12460,7 +13074,8 @@ window.MHE_DATA = {
        "CO2": 510.8459,
        "CH4": 136.9151,
        "N2O": 5.9327
-      }
+      },
+      "electricity_kt_co2e": 221.5281
      }
     },
     "2012": {
@@ -12482,6 +13097,7 @@ window.MHE_DATA = {
       "CH4": 39.967,
       "N2O": 6.4558
      },
+     "electricity_kt_co2e": 225.9335,
      "gwp20": {
       "total_kt_co2e": 658.0979,
       "per_capita_t_co2e": 6.8852,
@@ -12499,7 +13115,8 @@ window.MHE_DATA = {
        "CO2": 531.7654,
        "CH4": 119.9011,
        "N2O": 6.4314
-      }
+      },
+      "electricity_kt_co2e": 236.3617
      }
     },
     "2013": {
@@ -12521,6 +13138,7 @@ window.MHE_DATA = {
       "CH4": 34.0649,
       "N2O": 6.5539
      },
+     "electricity_kt_co2e": 199.7322,
      "gwp20": {
       "total_kt_co2e": 615.6301,
       "per_capita_t_co2e": 6.3899,
@@ -12538,7 +13156,8 @@ window.MHE_DATA = {
        "CO2": 506.9063,
        "CH4": 102.1946,
        "N2O": 6.5292
-      }
+      },
+      "electricity_kt_co2e": 207.3581
      }
     },
     "2014": {
@@ -12560,6 +13179,7 @@ window.MHE_DATA = {
       "CH4": 32.4943,
       "N2O": 6.6955
      },
+     "electricity_kt_co2e": 174.4847,
      "gwp20": {
       "total_kt_co2e": 571.0126,
       "per_capita_t_co2e": 5.8828,
@@ -12577,7 +13197,8 @@ window.MHE_DATA = {
        "CO2": 466.8594,
        "CH4": 97.483,
        "N2O": 6.6702
-      }
+      },
+      "electricity_kt_co2e": 182.5074
      }
     },
     "2015": {
@@ -12599,6 +13220,7 @@ window.MHE_DATA = {
       "CH4": 30.418,
       "N2O": 6.7416
      },
+     "electricity_kt_co2e": 147.56,
      "gwp20": {
       "total_kt_co2e": 546.7168,
       "per_capita_t_co2e": 5.5969,
@@ -12616,7 +13238,8 @@ window.MHE_DATA = {
        "CO2": 448.7465,
        "CH4": 91.2541,
        "N2O": 6.7161
-      }
+      },
+      "electricity_kt_co2e": 154.7947
      }
     },
     "2016": {
@@ -12638,6 +13261,7 @@ window.MHE_DATA = {
       "CH4": 26.2953,
       "N2O": 6.5765
      },
+     "electricity_kt_co2e": 117.3471,
      "gwp20": {
       "total_kt_co2e": 504.4515,
       "per_capita_t_co2e": 5.0757,
@@ -12655,7 +13279,8 @@ window.MHE_DATA = {
        "CO2": 419.0137,
        "CH4": 78.886,
        "N2O": 6.5516
-      }
+      },
+      "electricity_kt_co2e": 123.202
      }
     },
     "2017": {
@@ -12677,6 +13302,7 @@ window.MHE_DATA = {
       "CH4": 27.4613,
       "N2O": 6.7893
      },
+     "electricity_kt_co2e": 98.5704,
      "gwp20": {
       "total_kt_co2e": 484.412,
       "per_capita_t_co2e": 4.8641,
@@ -12694,7 +13320,8 @@ window.MHE_DATA = {
        "CO2": 395.2645,
        "CH4": 82.3839,
        "N2O": 6.7637
-      }
+      },
+      "electricity_kt_co2e": 103.7051
      }
     },
     "2018": {
@@ -12716,6 +13343,7 @@ window.MHE_DATA = {
       "CH4": 30.9421,
       "N2O": 6.993
      },
+     "electricity_kt_co2e": 93.5173,
      "gwp20": {
       "total_kt_co2e": 494.9508,
       "per_capita_t_co2e": 4.9808,
@@ -12733,7 +13361,8 @@ window.MHE_DATA = {
        "CO2": 395.1576,
        "CH4": 92.8264,
        "N2O": 6.9666
-      }
+      },
+      "electricity_kt_co2e": 98.5449
      }
     },
     "2019": {
@@ -12755,6 +13384,7 @@ window.MHE_DATA = {
       "CH4": 20.8229,
       "N2O": 7.0649
      },
+     "electricity_kt_co2e": 80.011,
      "gwp20": {
       "total_kt_co2e": 438.4496,
       "per_capita_t_co2e": 4.3952,
@@ -12772,7 +13402,8 @@ window.MHE_DATA = {
        "CO2": 368.9429,
        "CH4": 62.4686,
        "N2O": 7.0382
-      }
+      },
+      "electricity_kt_co2e": 84.8461
      }
     },
     "2020": {
@@ -12794,6 +13425,7 @@ window.MHE_DATA = {
       "CH4": 20.217,
       "N2O": 6.7789
      },
+     "electricity_kt_co2e": 70.0164,
      "gwp20": {
       "total_kt_co2e": 400.4732,
       "per_capita_t_co2e": 3.9991,
@@ -12811,7 +13443,8 @@ window.MHE_DATA = {
        "CO2": 333.0688,
        "CH4": 60.6511,
        "N2O": 6.7533
-      }
+      },
+      "electricity_kt_co2e": 74.3456
      }
     },
     "2021": {
@@ -12833,6 +13466,7 @@ window.MHE_DATA = {
       "CH4": 17.357,
       "N2O": 6.9701
      },
+     "electricity_kt_co2e": 75.3073,
      "gwp20": {
       "total_kt_co2e": 412.9489,
       "per_capita_t_co2e": 4.1255,
@@ -12850,7 +13484,8 @@ window.MHE_DATA = {
        "CO2": 353.9343,
        "CH4": 52.0709,
        "N2O": 6.9438
-      }
+      },
+      "electricity_kt_co2e": 79.6215
      }
     },
     "2022": {
@@ -12872,6 +13507,7 @@ window.MHE_DATA = {
       "CH4": 16.0855,
       "N2O": 6.7162
      },
+     "electricity_kt_co2e": 71.1497,
      "gwp20": {
       "total_kt_co2e": 377.1788,
       "per_capita_t_co2e": 3.7304,
@@ -12889,7 +13525,8 @@ window.MHE_DATA = {
        "CO2": 322.2313,
        "CH4": 48.2566,
        "N2O": 6.6908
-      }
+      },
+      "electricity_kt_co2e": 75.1979
      }
     },
     "2023": {
@@ -12911,6 +13548,7 @@ window.MHE_DATA = {
       "CH4": 19.2709,
       "N2O": 6.711
      },
+     "electricity_kt_co2e": 62.4776,
      "gwp20": {
       "total_kt_co2e": 368.8234,
       "per_capita_t_co2e": 3.5677,
@@ -12928,7 +13566,8 @@ window.MHE_DATA = {
        "CO2": 304.325,
        "CH4": 57.8126,
        "N2O": 6.6857
-      }
+      },
+      "electricity_kt_co2e": 66.1956
      }
     },
     "2024": {
@@ -12950,6 +13589,7 @@ window.MHE_DATA = {
       "CH4": 20.076,
       "N2O": 7.0731
      },
+     "electricity_kt_co2e": 54.9419,
      "gwp20": {
       "total_kt_co2e": 370.7609,
       "per_capita_t_co2e": 3.506,
@@ -12967,7 +13607,8 @@ window.MHE_DATA = {
        "CO2": 303.4866,
        "CH4": 60.228,
        "N2O": 7.0464
-      }
+      },
+      "electricity_kt_co2e": 58.5851
      }
     }
    }
@@ -12997,6 +13638,7 @@ window.MHE_DATA = {
       "CH4": 67.0453,
       "N2O": 16.6814
      },
+     "electricity_kt_co2e": 294.4971,
      "gwp20": {
       "total_kt_co2e": 980.2167,
       "per_capita_t_co2e": 9.0696,
@@ -13014,7 +13656,8 @@ window.MHE_DATA = {
        "CO2": 762.4624,
        "CH4": 201.1358,
        "N2O": 16.6184
-      }
+      },
+      "electricity_kt_co2e": 312.4905
      }
     },
     "2006": {
@@ -13036,6 +13679,7 @@ window.MHE_DATA = {
       "CH4": 66.597,
       "N2O": 16.6174
      },
+     "electricity_kt_co2e": 303.4955,
      "gwp20": {
       "total_kt_co2e": 975.9403,
       "per_capita_t_co2e": 9.0034,
@@ -13053,7 +13697,8 @@ window.MHE_DATA = {
        "CO2": 759.5946,
        "CH4": 199.791,
        "N2O": 16.5547
-      }
+      },
+      "electricity_kt_co2e": 319.9231
      }
     },
     "2007": {
@@ -13075,6 +13720,7 @@ window.MHE_DATA = {
       "CH4": 56.4306,
       "N2O": 16.3953
      },
+     "electricity_kt_co2e": 295.1759,
      "gwp20": {
       "total_kt_co2e": 923.6833,
       "per_capita_t_co2e": 8.4433,
@@ -13092,7 +13738,8 @@ window.MHE_DATA = {
        "CO2": 738.0582,
        "CH4": 169.2917,
        "N2O": 16.3335
-      }
+      },
+      "electricity_kt_co2e": 310.4405
      }
     },
     "2008": {
@@ -13114,6 +13761,7 @@ window.MHE_DATA = {
       "CH4": 55.4801,
       "N2O": 15.6418
      },
+     "electricity_kt_co2e": 301.8271,
      "gwp20": {
       "total_kt_co2e": 914.8459,
       "per_capita_t_co2e": 8.3013,
@@ -13131,7 +13779,8 @@ window.MHE_DATA = {
        "CO2": 732.8229,
        "CH4": 166.4402,
        "N2O": 15.5828
-      }
+      },
+      "electricity_kt_co2e": 317.5951
      }
     },
     "2009": {
@@ -13153,6 +13802,7 @@ window.MHE_DATA = {
       "CH4": 100.6892,
       "N2O": 15.4235
      },
+     "electricity_kt_co2e": 259.125,
      "gwp20": {
       "total_kt_co2e": 983.1559,
       "per_capita_t_co2e": 8.8707,
@@ -13170,7 +13820,8 @@ window.MHE_DATA = {
        "CO2": 665.723,
        "CH4": 302.0676,
        "N2O": 15.3653
-      }
+      },
+      "electricity_kt_co2e": 274.2044
      }
     },
     "2010": {
@@ -13192,6 +13843,7 @@ window.MHE_DATA = {
       "CH4": 91.0563,
       "N2O": 15.6859
      },
+     "electricity_kt_co2e": 270.3765,
      "gwp20": {
       "total_kt_co2e": 979.7313,
       "per_capita_t_co2e": 8.7961,
@@ -13209,7 +13861,8 @@ window.MHE_DATA = {
        "CO2": 690.9355,
        "CH4": 273.169,
        "N2O": 15.6268
-      }
+      },
+      "electricity_kt_co2e": 284.8793
      }
     },
     "2011": {
@@ -13231,6 +13884,7 @@ window.MHE_DATA = {
       "CH4": 90.1328,
       "N2O": 15.6563
      },
+     "electricity_kt_co2e": 230.2651,
      "gwp20": {
       "total_kt_co2e": 907.6204,
       "per_capita_t_co2e": 8.1087,
@@ -13248,7 +13902,8 @@ window.MHE_DATA = {
        "CO2": 621.6246,
        "CH4": 270.3985,
        "N2O": 15.5972
-      }
+      },
+      "electricity_kt_co2e": 242.7908
      }
     },
     "2012": {
@@ -13270,6 +13925,7 @@ window.MHE_DATA = {
       "CH4": 75.7664,
       "N2O": 16.1166
      },
+     "electricity_kt_co2e": 240.7601,
      "gwp20": {
       "total_kt_co2e": 887.2333,
       "per_capita_t_co2e": 7.8493,
@@ -13287,7 +13943,8 @@ window.MHE_DATA = {
        "CO2": 643.8784,
        "CH4": 227.2992,
        "N2O": 16.0558
-      }
+      },
+      "electricity_kt_co2e": 251.8725
      }
     },
     "2013": {
@@ -13309,6 +13966,7 @@ window.MHE_DATA = {
       "CH4": 96.408,
       "N2O": 16.1142
      },
+     "electricity_kt_co2e": 220.7813,
      "gwp20": {
       "total_kt_co2e": 927.6379,
       "per_capita_t_co2e": 8.1795,
@@ -13326,7 +13984,8 @@ window.MHE_DATA = {
        "CO2": 622.3605,
        "CH4": 289.2241,
        "N2O": 16.0534
-      }
+      },
+      "electricity_kt_co2e": 229.2108
      }
     },
     "2014": {
@@ -13348,6 +14007,7 @@ window.MHE_DATA = {
       "CH4": 69.1472,
       "N2O": 16.2925
      },
+     "electricity_kt_co2e": 185.3168,
      "gwp20": {
       "total_kt_co2e": 789.8516,
       "per_capita_t_co2e": 6.9191,
@@ -13365,7 +14025,8 @@ window.MHE_DATA = {
        "CO2": 566.1788,
        "CH4": 207.4417,
        "N2O": 16.2311
-      }
+      },
+      "electricity_kt_co2e": 193.8375
      }
     },
     "2015": {
@@ -13387,6 +14048,7 @@ window.MHE_DATA = {
       "CH4": 66.2113,
       "N2O": 16.6269
      },
+     "electricity_kt_co2e": 159.8301,
      "gwp20": {
       "total_kt_co2e": 763.3566,
       "per_capita_t_co2e": 6.668,
@@ -13404,7 +14066,8 @@ window.MHE_DATA = {
        "CO2": 548.1585,
        "CH4": 198.6338,
        "N2O": 16.5642
-      }
+      },
+      "electricity_kt_co2e": 167.6663
      }
     },
     "2016": {
@@ -13426,6 +14089,7 @@ window.MHE_DATA = {
       "CH4": 51.2972,
       "N2O": 16.1722
      },
+     "electricity_kt_co2e": 128.381,
      "gwp20": {
       "total_kt_co2e": 692.915,
       "per_capita_t_co2e": 6.02,
@@ -13443,7 +14107,8 @@ window.MHE_DATA = {
        "CO2": 522.9121,
        "CH4": 153.8916,
        "N2O": 16.1112
-      }
+      },
+      "electricity_kt_co2e": 134.7865
      }
     },
     "2017": {
@@ -13465,6 +14130,7 @@ window.MHE_DATA = {
       "CH4": 46.0464,
       "N2O": 17.0081
      },
+     "electricity_kt_co2e": 113.0687,
      "gwp20": {
       "total_kt_co2e": 655.5205,
       "per_capita_t_co2e": 5.6887,
@@ -13482,7 +14148,8 @@ window.MHE_DATA = {
        "CO2": 500.4373,
        "CH4": 138.1393,
        "N2O": 16.9439
-      }
+      },
+      "electricity_kt_co2e": 118.9588
      }
     },
     "2018": {
@@ -13504,6 +14171,7 @@ window.MHE_DATA = {
       "CH4": 44.7317,
       "N2O": 16.5187
      },
+     "electricity_kt_co2e": 103.5026,
      "gwp20": {
       "total_kt_co2e": 655.0904,
       "per_capita_t_co2e": 5.6907,
@@ -13521,7 +14189,8 @@ window.MHE_DATA = {
        "CO2": 504.4387,
        "CH4": 134.1952,
        "N2O": 16.4564
-      }
+      },
+      "electricity_kt_co2e": 109.067
      }
     },
     "2019": {
@@ -13543,6 +14212,7 @@ window.MHE_DATA = {
       "CH4": 28.6831,
       "N2O": 16.655
      },
+     "electricity_kt_co2e": 91.4964,
      "gwp20": {
       "total_kt_co2e": 567.1193,
       "per_capita_t_co2e": 4.9367,
@@ -13560,7 +14230,8 @@ window.MHE_DATA = {
        "CO2": 464.4779,
        "CH4": 86.0493,
        "N2O": 16.5921
-      }
+      },
+      "electricity_kt_co2e": 97.0255
      }
     },
     "2020": {
@@ -13582,6 +14253,7 @@ window.MHE_DATA = {
       "CH4": 30.9857,
       "N2O": 16.3216
      },
+     "electricity_kt_co2e": 79.4663,
      "gwp20": {
       "total_kt_co2e": 514.5589,
       "per_capita_t_co2e": 4.4831,
@@ -13599,7 +14271,8 @@ window.MHE_DATA = {
        "CO2": 405.3417,
        "CH4": 92.9572,
        "N2O": 16.26
-      }
+      },
+      "electricity_kt_co2e": 84.3799
      }
     },
     "2021": {
@@ -13621,6 +14294,7 @@ window.MHE_DATA = {
       "CH4": 36.0706,
       "N2O": 17.0249
      },
+     "electricity_kt_co2e": 85.1789,
      "gwp20": {
       "total_kt_co2e": 558.2535,
       "per_capita_t_co2e": 4.8564,
@@ -13638,7 +14312,8 @@ window.MHE_DATA = {
        "CO2": 433.0812,
        "CH4": 108.2117,
        "N2O": 16.9606
-      }
+      },
+      "electricity_kt_co2e": 90.0586
      }
     },
     "2022": {
@@ -13660,6 +14335,7 @@ window.MHE_DATA = {
       "CH4": 35.3744,
       "N2O": 16.7886
      },
+     "electricity_kt_co2e": 81.0129,
      "gwp20": {
       "total_kt_co2e": 523.239,
       "per_capita_t_co2e": 4.5647,
@@ -13677,7 +14353,8 @@ window.MHE_DATA = {
        "CO2": 400.3906,
        "CH4": 106.1231,
        "N2O": 16.7253
-      }
+      },
+      "electricity_kt_co2e": 85.6223
      }
     },
     "2023": {
@@ -13699,6 +14376,7 @@ window.MHE_DATA = {
       "CH4": 33.3371,
       "N2O": 16.7179
      },
+     "electricity_kt_co2e": 70.4537,
      "gwp20": {
       "total_kt_co2e": 499.3109,
       "per_capita_t_co2e": 4.3503,
@@ -13716,7 +14394,8 @@ window.MHE_DATA = {
        "CO2": 382.6449,
        "CH4": 100.0113,
        "N2O": 16.6549
-      }
+      },
+      "electricity_kt_co2e": 74.6462
      }
     },
     "2024": {
@@ -13738,6 +14417,7 @@ window.MHE_DATA = {
       "CH4": 28.3904,
       "N2O": 16.8167
      },
+     "electricity_kt_co2e": 59.8773,
      "gwp20": {
       "total_kt_co2e": 481.1106,
       "per_capita_t_co2e": 4.1681,
@@ -13755,7 +14435,8 @@ window.MHE_DATA = {
        "CO2": 379.186,
        "CH4": 85.1711,
        "N2O": 16.7533
-      }
+      },
+      "electricity_kt_co2e": 63.8479
      }
     }
    }
@@ -13785,6 +14466,7 @@ window.MHE_DATA = {
       "CH4": 42.3021,
       "N2O": 3.7972
      },
+     "electricity_kt_co2e": 180.4269,
      "gwp20": {
       "total_kt_co2e": 529.7216,
       "per_capita_t_co2e": 6.7355,
@@ -13802,7 +14484,8 @@ window.MHE_DATA = {
        "CO2": 399.0325,
        "CH4": 126.9063,
        "N2O": 3.7829
-      }
+      },
+      "electricity_kt_co2e": 191.4508
      }
     },
     "2006": {
@@ -13824,6 +14507,7 @@ window.MHE_DATA = {
       "CH4": 40.7588,
       "N2O": 3.7635
      },
+     "electricity_kt_co2e": 185.4058,
      "gwp20": {
       "total_kt_co2e": 526.1965,
       "per_capita_t_co2e": 6.6123,
@@ -13841,7 +14525,8 @@ window.MHE_DATA = {
        "CO2": 400.1709,
        "CH4": 122.2765,
        "N2O": 3.7493
-      }
+      },
+      "electricity_kt_co2e": 195.4416
      }
     },
     "2007": {
@@ -13863,6 +14548,7 @@ window.MHE_DATA = {
       "CH4": 34.013,
       "N2O": 3.0727
      },
+     "electricity_kt_co2e": 178.2849,
      "gwp20": {
       "total_kt_co2e": 490.75,
       "per_capita_t_co2e": 6.0867,
@@ -13880,7 +14566,8 @@ window.MHE_DATA = {
        "CO2": 385.6498,
        "CH4": 102.039,
        "N2O": 3.0611
-      }
+      },
+      "electricity_kt_co2e": 187.5047
      }
     },
     "2008": {
@@ -13902,6 +14589,7 @@ window.MHE_DATA = {
       "CH4": 33.9403,
       "N2O": 2.8774
      },
+     "electricity_kt_co2e": 177.6595,
      "gwp20": {
       "total_kt_co2e": 484.2954,
       "per_capita_t_co2e": 5.9256,
@@ -13919,7 +14607,8 @@ window.MHE_DATA = {
        "CO2": 379.6081,
        "CH4": 101.8209,
        "N2O": 2.8665
-      }
+      },
+      "electricity_kt_co2e": 186.9408
      }
     },
     "2009": {
@@ -13941,6 +14630,7 @@ window.MHE_DATA = {
       "CH4": 19.0373,
       "N2O": 2.7134
      },
+     "electricity_kt_co2e": 153.2607,
      "gwp20": {
       "total_kt_co2e": 396.403,
       "per_capita_t_co2e": 4.8365,
@@ -13958,7 +14648,8 @@ window.MHE_DATA = {
        "CO2": 336.5879,
        "CH4": 57.1119,
        "N2O": 2.7032
-      }
+      },
+      "electricity_kt_co2e": 162.1795
      }
     },
     "2010": {
@@ -13980,6 +14671,7 @@ window.MHE_DATA = {
       "CH4": 18.0017,
       "N2O": 2.7596
      },
+     "electricity_kt_co2e": 154.8391,
      "gwp20": {
       "total_kt_co2e": 404.2442,
       "per_capita_t_co2e": 4.9114,
@@ -13997,7 +14689,8 @@ window.MHE_DATA = {
        "CO2": 347.4899,
        "CH4": 54.005,
        "N2O": 2.7492
-      }
+      },
+      "electricity_kt_co2e": 163.1445
      }
     },
     "2011": {
@@ -14019,6 +14712,7 @@ window.MHE_DATA = {
       "CH4": 18.4673,
       "N2O": 2.8801
      },
+     "electricity_kt_co2e": 144.1643,
      "gwp20": {
       "total_kt_co2e": 373.6382,
       "per_capita_t_co2e": 4.5197,
@@ -14036,7 +14730,8 @@ window.MHE_DATA = {
        "CO2": 315.3671,
        "CH4": 55.402,
        "N2O": 2.8692
-      }
+      },
+      "electricity_kt_co2e": 152.0064
      }
     },
     "2012": {
@@ -14058,6 +14753,7 @@ window.MHE_DATA = {
       "CH4": 20.5062,
       "N2O": 3.2462
      },
+     "electricity_kt_co2e": 155.8994,
      "gwp20": {
       "total_kt_co2e": 398.5121,
       "per_capita_t_co2e": 4.7977,
@@ -14075,7 +14771,8 @@ window.MHE_DATA = {
        "CO2": 333.7594,
        "CH4": 61.5187,
        "N2O": 3.234
-      }
+      },
+      "electricity_kt_co2e": 163.0951
      }
     },
     "2013": {
@@ -14097,6 +14794,7 @@ window.MHE_DATA = {
       "CH4": 16.6282,
       "N2O": 3.2303
      },
+     "electricity_kt_co2e": 143.2638,
      "gwp20": {
       "total_kt_co2e": 380.223,
       "per_capita_t_co2e": 4.5802,
@@ -14114,7 +14812,8 @@ window.MHE_DATA = {
        "CO2": 327.1203,
        "CH4": 49.8847,
        "N2O": 3.2181
-      }
+      },
+      "electricity_kt_co2e": 148.7337
      }
     },
     "2014": {
@@ -14136,6 +14835,7 @@ window.MHE_DATA = {
       "CH4": 16.5842,
       "N2O": 3.2617
      },
+     "electricity_kt_co2e": 121.89,
      "gwp20": {
       "total_kt_co2e": 342.8418,
       "per_capita_t_co2e": 4.1025,
@@ -14153,7 +14853,8 @@ window.MHE_DATA = {
        "CO2": 289.8397,
        "CH4": 49.7527,
        "N2O": 3.2494
-      }
+      },
+      "electricity_kt_co2e": 127.4944
      }
     },
     "2015": {
@@ -14175,6 +14876,7 @@ window.MHE_DATA = {
       "CH4": 16.861,
       "N2O": 3.2334
      },
+     "electricity_kt_co2e": 104.8848,
      "gwp20": {
       "total_kt_co2e": 326.5524,
       "per_capita_t_co2e": 3.8952,
@@ -14192,7 +14894,8 @@ window.MHE_DATA = {
        "CO2": 272.7482,
        "CH4": 50.583,
        "N2O": 3.2212
-      }
+      },
+      "electricity_kt_co2e": 110.0272
      }
     },
     "2016": {
@@ -14214,6 +14917,7 @@ window.MHE_DATA = {
       "CH4": 13.711,
       "N2O": 3.109
      },
+     "electricity_kt_co2e": 84.2452,
      "gwp20": {
       "total_kt_co2e": 300.5865,
       "per_capita_t_co2e": 3.5582,
@@ -14231,7 +14935,8 @@ window.MHE_DATA = {
        "CO2": 256.3563,
        "CH4": 41.1331,
        "N2O": 3.0973
-      }
+      },
+      "electricity_kt_co2e": 88.4485
      }
     },
     "2017": {
@@ -14253,6 +14958,7 @@ window.MHE_DATA = {
       "CH4": 14.2528,
       "N2O": 3.1294
      },
+     "electricity_kt_co2e": 73.9745,
      "gwp20": {
       "total_kt_co2e": 288.5515,
       "per_capita_t_co2e": 3.4251,
@@ -14270,7 +14976,8 @@ window.MHE_DATA = {
        "CO2": 242.6755,
        "CH4": 42.7583,
        "N2O": 3.1176
-      }
+      },
+      "electricity_kt_co2e": 77.828
      }
     },
     "2018": {
@@ -14292,6 +14999,7 @@ window.MHE_DATA = {
       "CH4": 14.0813,
       "N2O": 3.0922
      },
+     "electricity_kt_co2e": 66.4466,
      "gwp20": {
       "total_kt_co2e": 272.5819,
       "per_capita_t_co2e": 3.2567,
@@ -14309,7 +15017,8 @@ window.MHE_DATA = {
        "CO2": 227.2574,
        "CH4": 42.244,
        "N2O": 3.0806
-      }
+      },
+      "electricity_kt_co2e": 70.0188
      }
     },
     "2019": {
@@ -14331,6 +15040,7 @@ window.MHE_DATA = {
       "CH4": 11.1402,
       "N2O": 3.0107
      },
+     "electricity_kt_co2e": 58.6337,
      "gwp20": {
       "total_kt_co2e": 250.9122,
       "per_capita_t_co2e": 3.0222,
@@ -14348,7 +15058,8 @@ window.MHE_DATA = {
        "CO2": 214.4923,
        "CH4": 33.4207,
        "N2O": 2.9993
-      }
+      },
+      "electricity_kt_co2e": 62.1769
      }
     },
     "2020": {
@@ -14370,6 +15081,7 @@ window.MHE_DATA = {
       "CH4": 9.4546,
       "N2O": 2.8169
      },
+     "electricity_kt_co2e": 50.5204,
      "gwp20": {
       "total_kt_co2e": 228.1821,
       "per_capita_t_co2e": 2.7629,
@@ -14387,7 +15099,8 @@ window.MHE_DATA = {
        "CO2": 197.012,
        "CH4": 28.3638,
        "N2O": 2.8062
-      }
+      },
+      "electricity_kt_co2e": 53.6442
      }
     },
     "2021": {
@@ -14409,6 +15122,7 @@ window.MHE_DATA = {
       "CH4": 10.1014,
       "N2O": 2.9859
      },
+     "electricity_kt_co2e": 53.7794,
      "gwp20": {
       "total_kt_co2e": 235.9502,
       "per_capita_t_co2e": 2.8715,
@@ -14426,7 +15140,8 @@ window.MHE_DATA = {
        "CO2": 202.6714,
        "CH4": 30.3042,
        "N2O": 2.9746
-      }
+      },
+      "electricity_kt_co2e": 56.8603
      }
     },
     "2022": {
@@ -14448,6 +15163,7 @@ window.MHE_DATA = {
       "CH4": 10.3842,
       "N2O": 2.8072
      },
+     "electricity_kt_co2e": 49.9181,
      "gwp20": {
       "total_kt_co2e": 218.2819,
       "per_capita_t_co2e": 2.6494,
@@ -14465,7 +15181,8 @@ window.MHE_DATA = {
        "CO2": 184.3327,
        "CH4": 31.1525,
        "N2O": 2.7966
-      }
+      },
+      "electricity_kt_co2e": 52.7582
      }
     },
     "2023": {
@@ -14487,6 +15204,7 @@ window.MHE_DATA = {
       "CH4": 10.9591,
       "N2O": 2.5565
      },
+     "electricity_kt_co2e": 42.4895,
      "gwp20": {
       "total_kt_co2e": 206.3699,
       "per_capita_t_co2e": 2.4941,
@@ -14504,7 +15222,8 @@ window.MHE_DATA = {
        "CO2": 170.9457,
        "CH4": 32.8773,
        "N2O": 2.5469
-      }
+      },
+      "electricity_kt_co2e": 45.0179
      }
     },
     "2024": {
@@ -14526,6 +15245,7 @@ window.MHE_DATA = {
       "CH4": 9.837,
       "N2O": 2.6096
      },
+     "electricity_kt_co2e": 35.1253,
      "gwp20": {
       "total_kt_co2e": 197.5995,
       "per_capita_t_co2e": 2.383,
@@ -14543,7 +15263,8 @@ window.MHE_DATA = {
        "CO2": 165.4888,
        "CH4": 29.511,
        "N2O": 2.5997
-      }
+      },
+      "electricity_kt_co2e": 37.4545
      }
     }
    }
@@ -14573,6 +15294,7 @@ window.MHE_DATA = {
       "CH4": 69.8189,
       "N2O": 19.5099
      },
+     "electricity_kt_co2e": 265.8578,
      "gwp20": {
       "total_kt_co2e": 917.6348,
       "per_capita_t_co2e": 7.8069,
@@ -14590,7 +15312,8 @@ window.MHE_DATA = {
        "CO2": 688.742,
        "CH4": 209.4566,
        "N2O": 19.4363
-      }
+      },
+      "electricity_kt_co2e": 282.1014
      }
     },
     "2006": {
@@ -14612,6 +15335,7 @@ window.MHE_DATA = {
       "CH4": 68.5942,
       "N2O": 19.6914
      },
+     "electricity_kt_co2e": 276.0784,
      "gwp20": {
       "total_kt_co2e": 912.5222,
       "per_capita_t_co2e": 7.7448,
@@ -14629,7 +15353,8 @@ window.MHE_DATA = {
        "CO2": 687.1226,
        "CH4": 205.7826,
        "N2O": 19.6171
-      }
+      },
+      "electricity_kt_co2e": 291.022
      }
     },
     "2007": {
@@ -14651,6 +15376,7 @@ window.MHE_DATA = {
       "CH4": 57.9819,
       "N2O": 19.2501
      },
+     "electricity_kt_co2e": 267.3311,
      "gwp20": {
       "total_kt_co2e": 863.0693,
       "per_capita_t_co2e": 7.2967,
@@ -14668,7 +15394,8 @@ window.MHE_DATA = {
        "CO2": 669.9462,
        "CH4": 173.9457,
        "N2O": 19.1774
-      }
+      },
+      "electricity_kt_co2e": 281.1559
      }
     },
     "2008": {
@@ -14690,6 +15417,7 @@ window.MHE_DATA = {
       "CH4": 56.2467,
       "N2O": 18.6038
      },
+     "electricity_kt_co2e": 259.5254,
      "gwp20": {
       "total_kt_co2e": 839.5791,
       "per_capita_t_co2e": 7.053,
@@ -14707,7 +15435,8 @@ window.MHE_DATA = {
        "CO2": 652.3051,
        "CH4": 168.7401,
        "N2O": 18.5336
-      }
+      },
+      "electricity_kt_co2e": 273.0835
      }
     },
     "2009": {
@@ -14729,6 +15458,7 @@ window.MHE_DATA = {
       "CH4": 34.9515,
       "N2O": 18.6455
      },
+     "electricity_kt_co2e": 223.0032,
      "gwp20": {
       "total_kt_co2e": 714.7166,
       "per_capita_t_co2e": 5.9862,
@@ -14746,7 +15476,8 @@ window.MHE_DATA = {
        "CO2": 591.2869,
        "CH4": 104.8545,
        "N2O": 18.5751
-      }
+      },
+      "electricity_kt_co2e": 235.9808
      }
     },
     "2010": {
@@ -14768,6 +15499,7 @@ window.MHE_DATA = {
       "CH4": 34.3731,
       "N2O": 19.3199
      },
+     "electricity_kt_co2e": 230.978,
      "gwp20": {
       "total_kt_co2e": 739.3077,
       "per_capita_t_co2e": 6.1555,
@@ -14785,7 +15517,8 @@ window.MHE_DATA = {
        "CO2": 616.9414,
        "CH4": 103.1192,
        "N2O": 19.247
-      }
+      },
+      "electricity_kt_co2e": 243.3674
      }
     },
     "2011": {
@@ -14807,6 +15540,7 @@ window.MHE_DATA = {
       "CH4": 34.9452,
       "N2O": 19.196
      },
+     "electricity_kt_co2e": 214.904,
      "gwp20": {
       "total_kt_co2e": 687.8957,
       "per_capita_t_co2e": 5.6953,
@@ -14824,7 +15558,8 @@ window.MHE_DATA = {
        "CO2": 563.9366,
        "CH4": 104.8356,
        "N2O": 19.1236
-      }
+      },
+      "electricity_kt_co2e": 226.5941
      }
     },
     "2012": {
@@ -14846,6 +15581,7 @@ window.MHE_DATA = {
       "CH4": 36.9341,
       "N2O": 19.4519
      },
+     "electricity_kt_co2e": 232.2831,
      "gwp20": {
       "total_kt_co2e": 724.2414,
       "per_capita_t_co2e": 5.9872,
@@ -14863,7 +15599,8 @@ window.MHE_DATA = {
        "CO2": 594.0605,
        "CH4": 110.8023,
        "N2O": 19.3785
-      }
+      },
+      "electricity_kt_co2e": 243.0045
      }
     },
     "2013": {
@@ -14885,6 +15622,7 @@ window.MHE_DATA = {
       "CH4": 30.8867,
       "N2O": 19.5043
      },
+     "electricity_kt_co2e": 212.9708,
      "gwp20": {
       "total_kt_co2e": 689.4942,
       "per_capita_t_co2e": 5.6934,
@@ -14902,7 +15640,8 @@ window.MHE_DATA = {
        "CO2": 577.4035,
        "CH4": 92.66,
        "N2O": 19.4307
-      }
+      },
+      "electricity_kt_co2e": 221.1022
      }
     },
     "2014": {
@@ -14924,6 +15663,7 @@ window.MHE_DATA = {
       "CH4": 31.2371,
       "N2O": 19.6381
      },
+     "electricity_kt_co2e": 183.5024,
      "gwp20": {
       "total_kt_co2e": 634.4978,
       "per_capita_t_co2e": 5.2216,
@@ -14941,7 +15681,8 @@ window.MHE_DATA = {
        "CO2": 521.2225,
        "CH4": 93.7114,
        "N2O": 19.564
-      }
+      },
+      "electricity_kt_co2e": 191.9396
      }
     },
     "2015": {
@@ -14963,6 +15704,7 @@ window.MHE_DATA = {
       "CH4": 31.2683,
       "N2O": 19.8311
      },
+     "electricity_kt_co2e": 155.4314,
      "gwp20": {
       "total_kt_co2e": 609.8513,
       "per_capita_t_co2e": 4.991,
@@ -14980,7 +15722,8 @@ window.MHE_DATA = {
        "CO2": 496.2902,
        "CH4": 93.8048,
        "N2O": 19.7563
-      }
+      },
+      "electricity_kt_co2e": 163.0519
      }
     },
     "2016": {
@@ -15002,6 +15745,7 @@ window.MHE_DATA = {
       "CH4": 27.8109,
       "N2O": 19.5808
      },
+     "electricity_kt_co2e": 124.9386,
      "gwp20": {
       "total_kt_co2e": 574.5242,
       "per_capita_t_co2e": 4.6693,
@@ -15019,7 +15763,8 @@ window.MHE_DATA = {
        "CO2": 471.5847,
        "CH4": 83.4326,
        "N2O": 19.5069
-      }
+      },
+      "electricity_kt_co2e": 131.1723
      }
     },
     "2017": {
@@ -15041,6 +15786,7 @@ window.MHE_DATA = {
       "CH4": 29.5351,
       "N2O": 19.9764
      },
+     "electricity_kt_co2e": 108.2346,
      "gwp20": {
       "total_kt_co2e": 564.0765,
       "per_capita_t_co2e": 4.555,
@@ -15058,7 +15804,8 @@ window.MHE_DATA = {
        "CO2": 455.5703,
        "CH4": 88.6053,
        "N2O": 19.9011
-      }
+      },
+      "electricity_kt_co2e": 113.8728
      }
     },
     "2018": {
@@ -15080,6 +15827,7 @@ window.MHE_DATA = {
       "CH4": 29.0001,
       "N2O": 19.7613
      },
+     "electricity_kt_co2e": 97.7772,
      "gwp20": {
       "total_kt_co2e": 547.0109,
       "per_capita_t_co2e": 4.4078,
@@ -15097,7 +15845,8 @@ window.MHE_DATA = {
        "CO2": 440.3238,
        "CH4": 87.0002,
        "N2O": 19.6867
-      }
+      },
+      "electricity_kt_co2e": 103.0337
      }
     },
     "2019": {
@@ -15119,6 +15868,7 @@ window.MHE_DATA = {
       "CH4": 24.894,
       "N2O": 20.103
      },
+     "electricity_kt_co2e": 85.7918,
      "gwp20": {
       "total_kt_co2e": 508.6898,
       "per_capita_t_co2e": 4.0991,
@@ -15136,7 +15886,8 @@ window.MHE_DATA = {
        "CO2": 413.9806,
        "CH4": 74.6819,
        "N2O": 20.0272
-      }
+      },
+      "electricity_kt_co2e": 90.9763
      }
     },
     "2020": {
@@ -15158,6 +15909,7 @@ window.MHE_DATA = {
       "CH4": 22.3113,
       "N2O": 19.7964
      },
+     "electricity_kt_co2e": 74.1791,
      "gwp20": {
       "total_kt_co2e": 463.4781,
       "per_capita_t_co2e": 3.7372,
@@ -15175,7 +15927,8 @@ window.MHE_DATA = {
        "CO2": 376.8225,
        "CH4": 66.9339,
        "N2O": 19.7217
-      }
+      },
+      "electricity_kt_co2e": 78.7659
      }
     },
     "2021": {
@@ -15197,6 +15950,7 @@ window.MHE_DATA = {
       "CH4": 22.8505,
       "N2O": 20.0946
      },
+     "electricity_kt_co2e": 79.509,
      "gwp20": {
       "total_kt_co2e": 477.7967,
       "per_capita_t_co2e": 3.8387,
@@ -15214,7 +15968,8 @@ window.MHE_DATA = {
        "CO2": 389.2265,
        "CH4": 68.5514,
        "N2O": 20.0187
-      }
+      },
+      "electricity_kt_co2e": 84.0638
      }
     },
     "2022": {
@@ -15236,6 +15991,7 @@ window.MHE_DATA = {
       "CH4": 23.114,
       "N2O": 19.9367
      },
+     "electricity_kt_co2e": 74.0304,
      "gwp20": {
       "total_kt_co2e": 448.2575,
       "per_capita_t_co2e": 3.5917,
@@ -15253,7 +16009,8 @@ window.MHE_DATA = {
        "CO2": 359.0539,
        "CH4": 69.342,
        "N2O": 19.8615
-      }
+      },
+      "electricity_kt_co2e": 78.2425
      }
     },
     "2023": {
@@ -15275,6 +16032,7 @@ window.MHE_DATA = {
       "CH4": 25.2901,
       "N2O": 20.3061
      },
+     "electricity_kt_co2e": 63.2872,
      "gwp20": {
       "total_kt_co2e": 436.7149,
       "per_capita_t_co2e": 3.465,
@@ -15292,7 +16050,8 @@ window.MHE_DATA = {
        "CO2": 340.6151,
        "CH4": 75.8703,
        "N2O": 20.2294
-      }
+      },
+      "electricity_kt_co2e": 67.0534
      }
     },
     "2024": {
@@ -15314,6 +16073,7 @@ window.MHE_DATA = {
       "CH4": 24.2145,
       "N2O": 20.7045
      },
+     "electricity_kt_co2e": 52.431,
      "gwp20": {
       "total_kt_co2e": 419.663,
       "per_capita_t_co2e": 3.3048,
@@ -15331,7 +16091,8 @@ window.MHE_DATA = {
        "CO2": 326.393,
        "CH4": 72.6436,
        "N2O": 20.6264
-      }
+      },
+      "electricity_kt_co2e": 55.9079
      }
     }
    }
@@ -15361,6 +16122,7 @@ window.MHE_DATA = {
       "CH4": 75.3096,
       "N2O": 13.111
      },
+     "electricity_kt_co2e": 307.5181,
      "gwp20": {
       "total_kt_co2e": 1107.3756,
       "per_capita_t_co2e": 9.3775,
@@ -15378,7 +16140,8 @@ window.MHE_DATA = {
        "CO2": 868.3851,
        "CH4": 225.9288,
        "N2O": 13.0615
-      }
+      },
+      "electricity_kt_co2e": 326.307
      }
     },
     "2006": {
@@ -15400,6 +16163,7 @@ window.MHE_DATA = {
       "CH4": 72.7049,
       "N2O": 13.0546
      },
+     "electricity_kt_co2e": 322.3171,
      "gwp20": {
       "total_kt_co2e": 1089.3569,
       "per_capita_t_co2e": 9.1208,
@@ -15417,7 +16181,8 @@ window.MHE_DATA = {
        "CO2": 858.2369,
        "CH4": 218.1147,
        "N2O": 13.0054
-      }
+      },
+      "electricity_kt_co2e": 339.7636
      }
     },
     "2007": {
@@ -15439,6 +16204,7 @@ window.MHE_DATA = {
       "CH4": 63.348,
       "N2O": 12.7311
      },
+     "electricity_kt_co2e": 311.7285,
      "gwp20": {
       "total_kt_co2e": 1043.4491,
       "per_capita_t_co2e": 8.6524,
@@ -15456,7 +16222,8 @@ window.MHE_DATA = {
        "CO2": 840.7221,
        "CH4": 190.0439,
        "N2O": 12.683
-      }
+      },
+      "electricity_kt_co2e": 327.8492
      }
     },
     "2008": {
@@ -15478,6 +16245,7 @@ window.MHE_DATA = {
       "CH4": 61.935,
       "N2O": 11.8761
      },
+     "electricity_kt_co2e": 315.5784,
      "gwp20": {
       "total_kt_co2e": 1015.854,
       "per_capita_t_co2e": 8.3739,
@@ -15495,7 +16263,8 @@ window.MHE_DATA = {
        "CO2": 818.2178,
        "CH4": 185.8049,
        "N2O": 11.8313
-      }
+      },
+      "electricity_kt_co2e": 332.0649
      }
     },
     "2009": {
@@ -15517,6 +16286,7 @@ window.MHE_DATA = {
       "CH4": 41.9732,
       "N2O": 11.8201
      },
+     "electricity_kt_co2e": 279.9963,
      "gwp20": {
       "total_kt_co2e": 896.1048,
       "per_capita_t_co2e": 7.3225,
@@ -15534,7 +16304,8 @@ window.MHE_DATA = {
        "CO2": 758.4094,
        "CH4": 125.9197,
        "N2O": 11.7755
-      }
+      },
+      "electricity_kt_co2e": 296.2904
      }
     },
     "2010": {
@@ -15556,6 +16327,7 @@ window.MHE_DATA = {
       "CH4": 38.9645,
       "N2O": 12.4553
      },
+     "electricity_kt_co2e": 285.6062,
      "gwp20": {
       "total_kt_co2e": 919.4434,
       "per_capita_t_co2e": 7.4005,
@@ -15573,7 +16345,8 @@ window.MHE_DATA = {
        "CO2": 790.1417,
        "CH4": 116.8935,
        "N2O": 12.4083
-      }
+      },
+      "electricity_kt_co2e": 300.9259
      }
     },
     "2011": {
@@ -15595,6 +16368,7 @@ window.MHE_DATA = {
       "CH4": 41.1858,
       "N2O": 12.612
      },
+     "electricity_kt_co2e": 271.5337,
      "gwp20": {
       "total_kt_co2e": 871.6085,
       "per_capita_t_co2e": 6.9257,
@@ -15612,7 +16386,8 @@ window.MHE_DATA = {
        "CO2": 735.4864,
        "CH4": 123.5575,
        "N2O": 12.5644
-      }
+      },
+      "electricity_kt_co2e": 286.3043
      }
     },
     "2012": {
@@ -15634,6 +16409,7 @@ window.MHE_DATA = {
       "CH4": 43.0742,
       "N2O": 13.23
      },
+     "electricity_kt_co2e": 288.2137,
      "gwp20": {
       "total_kt_co2e": 899.9462,
       "per_capita_t_co2e": 7.1152,
@@ -15651,7 +16427,8 @@ window.MHE_DATA = {
        "CO2": 757.5435,
        "CH4": 129.2226,
        "N2O": 13.1801
-      }
+      },
+      "electricity_kt_co2e": 301.5165
      }
     },
     "2013": {
@@ -15673,6 +16450,7 @@ window.MHE_DATA = {
       "CH4": 36.3222,
       "N2O": 13.0735
      },
+     "electricity_kt_co2e": 267.0591,
      "gwp20": {
       "total_kt_co2e": 862.6025,
       "per_capita_t_co2e": 6.7789,
@@ -15690,7 +16468,8 @@ window.MHE_DATA = {
        "CO2": 740.6117,
        "CH4": 108.9666,
        "N2O": 13.0242
-      }
+      },
+      "electricity_kt_co2e": 277.2556
      }
     },
     "2014": {
@@ -15712,6 +16491,7 @@ window.MHE_DATA = {
       "CH4": 36.1201,
       "N2O": 13.2735
      },
+     "electricity_kt_co2e": 226.41,
      "gwp20": {
       "total_kt_co2e": 801.0402,
       "per_capita_t_co2e": 6.2457,
@@ -15729,7 +16509,8 @@ window.MHE_DATA = {
        "CO2": 679.4565,
        "CH4": 108.3603,
        "N2O": 13.2234
-      }
+      },
+      "electricity_kt_co2e": 236.8202
      }
     },
     "2015": {
@@ -15751,6 +16532,7 @@ window.MHE_DATA = {
       "CH4": 36.5904,
       "N2O": 13.0142
      },
+     "electricity_kt_co2e": 190.5829,
      "gwp20": {
       "total_kt_co2e": 773.5404,
       "per_capita_t_co2e": 6.03,
@@ -15768,7 +16550,8 @@ window.MHE_DATA = {
        "CO2": 650.804,
        "CH4": 109.7713,
        "N2O": 12.9651
-      }
+      },
+      "electricity_kt_co2e": 199.927
      }
     },
     "2016": {
@@ -15790,6 +16573,7 @@ window.MHE_DATA = {
       "CH4": 32.0362,
       "N2O": 12.6501
      },
+     "electricity_kt_co2e": 154.5466,
      "gwp20": {
       "total_kt_co2e": 734.8322,
       "per_capita_t_co2e": 5.7049,
@@ -15807,7 +16591,8 @@ window.MHE_DATA = {
        "CO2": 626.1214,
        "CH4": 96.1085,
        "N2O": 12.6023
-      }
+      },
+      "electricity_kt_co2e": 162.2575
      }
     },
     "2017": {
@@ -15829,6 +16614,7 @@ window.MHE_DATA = {
       "CH4": 31.5038,
       "N2O": 12.3383
      },
+     "electricity_kt_co2e": 137.0464,
      "gwp20": {
       "total_kt_co2e": 713.9258,
       "per_capita_t_co2e": 5.5178,
@@ -15846,7 +16632,8 @@ window.MHE_DATA = {
        "CO2": 607.1226,
        "CH4": 94.5113,
        "N2O": 12.2918
-      }
+      },
+      "electricity_kt_co2e": 144.1855
      }
     },
     "2018": {
@@ -15868,6 +16655,7 @@ window.MHE_DATA = {
       "CH4": 31.7295,
       "N2O": 12.1762
      },
+     "electricity_kt_co2e": 125.6356,
      "gwp20": {
       "total_kt_co2e": 694.0446,
       "per_capita_t_co2e": 5.3177,
@@ -15885,7 +16673,8 @@ window.MHE_DATA = {
        "CO2": 586.7258,
        "CH4": 95.1885,
        "N2O": 12.1303
-      }
+      },
+      "electricity_kt_co2e": 132.3898
      }
     },
     "2019": {
@@ -15907,6 +16696,7 @@ window.MHE_DATA = {
       "CH4": 27.155,
       "N2O": 12.3128
      },
+     "electricity_kt_co2e": 113.8435,
      "gwp20": {
       "total_kt_co2e": 646.3403,
       "per_capita_t_co2e": 4.89,
@@ -15924,7 +16714,8 @@ window.MHE_DATA = {
        "CO2": 552.609,
        "CH4": 81.4649,
        "N2O": 12.2663
-      }
+      },
+      "electricity_kt_co2e": 120.723
      }
     },
     "2020": {
@@ -15946,6 +16737,7 @@ window.MHE_DATA = {
       "CH4": 23.7985,
       "N2O": 11.6889
      },
+     "electricity_kt_co2e": 96.6047,
      "gwp20": {
       "total_kt_co2e": 582.1299,
       "per_capita_t_co2e": 4.3413,
@@ -15963,7 +16755,8 @@ window.MHE_DATA = {
        "CO2": 499.0897,
        "CH4": 71.3955,
        "N2O": 11.6448
-      }
+      },
+      "electricity_kt_co2e": 102.5779
      }
     },
     "2021": {
@@ -15985,6 +16778,7 @@ window.MHE_DATA = {
       "CH4": 24.2525,
       "N2O": 11.929
      },
+     "electricity_kt_co2e": 103.4557,
      "gwp20": {
       "total_kt_co2e": 606.8831,
       "per_capita_t_co2e": 4.431,
@@ -16002,7 +16796,8 @@ window.MHE_DATA = {
        "CO2": 522.2417,
        "CH4": 72.7574,
        "N2O": 11.884
-      }
+      },
+      "electricity_kt_co2e": 109.3824
      }
     },
     "2022": {
@@ -16024,6 +16819,7 @@ window.MHE_DATA = {
       "CH4": 24.306,
       "N2O": 11.4446
      },
+     "electricity_kt_co2e": 98.1093,
      "gwp20": {
       "total_kt_co2e": 577.8196,
       "per_capita_t_co2e": 4.1533,
@@ -16041,7 +16837,8 @@ window.MHE_DATA = {
        "CO2": 493.5002,
        "CH4": 72.918,
        "N2O": 11.4014
-      }
+      },
+      "electricity_kt_co2e": 103.6913
      }
     },
     "2023": {
@@ -16063,6 +16860,7 @@ window.MHE_DATA = {
       "CH4": 26.5566,
       "N2O": 11.5463
      },
+     "electricity_kt_co2e": 83.099,
      "gwp20": {
       "total_kt_co2e": 556.2681,
       "per_capita_t_co2e": 3.9452,
@@ -16080,7 +16878,8 @@ window.MHE_DATA = {
        "CO2": 465.0955,
        "CH4": 79.6698,
        "N2O": 11.5027
-      }
+      },
+      "electricity_kt_co2e": 88.0441
      }
     },
     "2024": {
@@ -16102,6 +16901,7 @@ window.MHE_DATA = {
       "CH4": 25.2398,
       "N2O": 11.77
      },
+     "electricity_kt_co2e": 69.7075,
      "gwp20": {
       "total_kt_co2e": 544.6353,
       "per_capita_t_co2e": 3.8104,
@@ -16119,7 +16919,8 @@ window.MHE_DATA = {
        "CO2": 457.1902,
        "CH4": 75.7195,
        "N2O": 11.7256
-      }
+      },
+      "electricity_kt_co2e": 74.33
      }
     }
    }

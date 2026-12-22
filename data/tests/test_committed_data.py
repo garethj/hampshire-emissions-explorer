@@ -127,6 +127,16 @@ class TestEmissionsInvariants(unittest.TestCase):
             assertClose(self, total, yd["total_kt_co2e"], 0.05,
                         f"{key} {year} ({horizon}): gases don't sum to total")
 
+    def test_electricity_matches_latest_year_subsectors_and_is_part_of_total(self):
+        detail = EMISSIONS["subsector_detail_latest_year"]
+        for key, year, horizon, yd in self.iter_year_data():
+            self.assertGreater(yd["electricity_kt_co2e"], 0, f"{key} {year} ({horizon})")
+            self.assertLess(yd["electricity_kt_co2e"], yd["total_kt_co2e"], f"{key} {year} ({horizon})")
+            if str(year) == str(detail["year"]):
+                root = detail["gwp20"] if horizon == "gwp20" else detail
+                expected = sum(v for subs in root[key].values() for sub, v in subs.items() if "Electricity" in sub)
+                assertClose(self, yd["electricity_kt_co2e"], expected, 0.05, f"{key} {year} ({horizon})")
+
     def test_per_capita_matches_total_over_population(self):
         for key, year, horizon, yd in self.iter_year_data():
             pop = yd["population_thousands"]

@@ -1034,6 +1034,38 @@ test("hovering a derived electricity-split row ('Show all fuel types') shows the
   assert.ok(subRows.some((r) => r.includes(mix.fossilPct.toFixed(1))), `expected the DUKES fossil share (${mix.fossilPct.toFixed(1)}%) shown in the calculation, got: ${JSON.stringify(subRows)}`);
 });
 
+test("trend dialog says how much of every region's fall came from electricity, on both horizons", async () => {
+  const pct = n => Math.round(n * 100) + "%";
+  const { DATA } = getData((await loadApp({ region: "winchester" })).window);
+  const years = DATA.meta.years;
+  const y0 = years[0], y1 = years[years.length - 1];
+
+  for (const { key, name } of DATA.meta.region_index) {
+    const { window } = await loadApp({ region: key });
+    const doc = window.document;
+    for (const horizon of ["gwp100", "gwp20"]) {
+      fireClick(window, doc.querySelector(`[data-horizon="${horizon}"]`));
+      fireClick(window, doc.querySelector('[data-info="trend-chart"]'));
+      const figure = doc.querySelector("#modal-body .modal-figure");
+      assert.ok(figure, `${key} (${horizon}): no explanation of the fall`);
+
+      const at = y => { const yd = DATA.regions[key].years[y]; return horizon === "gwp20" ? yd.gwp20 : yd; };
+      const a = at(y0), b = at(y1);
+      const fall = a.total_kt_co2e - b.total_kt_co2e;
+      const elecFall = a.electricity_kt_co2e - b.electricity_kt_co2e;
+      const rest = yd => yd.total_kt_co2e - yd.electricity_kt_co2e;
+      const text = figure.textContent;
+      [
+        `In ${name}, emissions fell ${pct(fall / a.total_kt_co2e)} from ${y0} to ${y1}`,
+        `Electricity accounts for ${pct(elecFall / fall)} of that fall`,
+        `everything else fell ${pct(1 - rest(b) / rest(a))}`,
+        `Electricity is now only ${pct(b.electricity_kt_co2e / b.total_kt_co2e)}`
+      ].forEach(part => assert.ok(text.includes(part), `${key} (${horizon}): expected "${part}" in "${text}"`));
+      doc.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Escape" }));
+    }
+  }
+});
+
 test("info dialog cross-references open the dialog they name", async () => {
   // Each concept is explained once and linked from everywhere else that touches it ([[key|label]]
   // in INFO_CONTENT). Those links are built when a dialog renders, so they can only work off a
