@@ -2879,6 +2879,7 @@
         "Pick a council, a proposed unitary, or Hampshire and the Solent. You'll see how its emissions have changed since 2005 and which sectors they come from. You can also see how much renewable energy it generates and how much energy it uses.",
         "The proposed unitaries are provisional until the Government makes its final reorganisation decision. See [[region-toggle|Choosing a region]].",
         "Switch to per-person figures to compare areas of different sizes.",
+        "The page's address changes as you change the settings, so copy it to share exactly what you're looking at. \"Reset\" puts the settings back.",
         "We're still building it. Charts and figures may change, and you may spot mistakes.",
         "Tell us what you think: what's useful, what's confusing, and what's missing, using [[https://www.winacc.org.uk/contact/|WinACC's contact page]]."
       ],
@@ -3350,20 +3351,70 @@
     REGION_SCOPED_CHARTS.forEach(fn => fn());
   }
 
-  // Reflects the current region in the URL as a "?region=" param, so a link can point straight
-  // at any of the 20 regions — the point of promoting this site across every district and
-  // unitary rather than just Winchester's original three geographies. Uses replaceState, not
-  // pushState: switching regions is exploratory, like the other page controls, not something
-  // that should give every click its own back-button stop. "winchester" (the default) is kept
-  // param-free so the plain URL still works exactly as before.
-  function syncUrl(regionKey) {
+  // Every setting a link can carry, besides the region: its URL parameter, the value that stands
+  // for "not the default" (every control has two states, so one value is enough), whether it's in
+  // effect on screen, and how to set it. Used to write the URL, read it, and reset. A new control
+  // that changes what a chart shows belongs here. Links in the wild rely on these names, values and
+  // defaults, so changing one breaks or alters every link already shared (a major version, see
+  // README.md).
+  const SETTINGS = [
+    { param: "metric", value: "total", isSet: () => currentMetric === "total", set: on => { currentMetric = on ? "total" : "per_capita"; } },
+    { param: "view", value: "trend", isSet: () => currentView === "historical", set: on => { currentView = on ? "historical" : "latest"; } },
+    { param: "horizon", value: "20", isSet: () => currentHorizon === "gwp20", set: on => { currentHorizon = on ? "gwp20" : "gwp100"; } },
+    { param: "scale", value: "auto", isSet: () => currentScaleMode === "auto", set: on => { currentScaleMode = on ? "auto" : "fixed"; } },
+    { param: "compare", value: "all", isSet: () => activeCompareMode() === "constituents", set: on => { compareMode = on ? "constituents" : "context"; } },
+    { param: "change", value: "1", isSet: () => pctChangePref, set: on => { pctChangePref = on; } },
+    { param: "footprint", value: "1", isSet: () => footprintActive(), set: on => { footprintPref = on; } },
+    { param: "subsectors", value: "1", isSet: () => currentDetail, set: on => { currentDetail = on; } },
+    { param: "units", value: "ktoe", isSet: () => currentEnergyUnit === "toe", set: on => { currentEnergyUnit = on ? "toe" : "kwh"; } },
+    { param: "consumption", value: "sector", isSet: () => currentConsumptionView === "sector", set: on => { currentConsumptionView = on ? "sector" : "fuel"; } },
+    { param: "fuels", value: "all", isSet: () => currentConsumptionDetail && currentConsumptionView === "fuel", set: on => { currentConsumptionDetail = on; } }
+  ];
+
+  // Keeps the URL describing what's on screen, so it can be copied to share exactly that view.
+  // Defaults are left out, so the plain address stays plain. Uses replaceState, not pushState:
+  // trying out controls is exploratory, not something the Back button should step through.
+  // Also shows the Reset link only while there's something to reset.
+  function syncUrl() {
     const url = new URL(location.href);
-    if (regionKey === "winchester") {
-      url.searchParams.delete("region");
-    } else {
-      url.searchParams.set("region", regionKey);
-    }
-    history.replaceState(null, "", url.pathname + url.search + url.hash);
+    url.searchParams.delete("region");
+    SETTINGS.forEach(s => url.searchParams.delete(s.param));
+    if (currentRegion !== "winchester") url.searchParams.set("region", currentRegion);
+    const changed = SETTINGS.filter(s => s.isSet());
+    changed.forEach(s => url.searchParams.set(s.param, s.value));
+    if (url.href !== location.href) history.replaceState(null, "", url.pathname + url.search + url.hash);
+    document.getElementById("reset-controls").classList.toggle("is-hidden", changed.length === 0);
+  }
+
+  // Sets the region and every setting from the URL. Anything missing or unrecognised gets its
+  // default, so an old or mistyped link still opens.
+  function readUrl() {
+    const params = new URLSearchParams(location.search);
+    const region = params.get("region");
+    currentRegion = region && Object.hasOwn(REGION_BY_KEY, region) ? region : "winchester";
+    SETTINGS.forEach(s => s.set(params.get(s.param) === s.value));
+  }
+
+  // Every setting back to its default, but the same region: someone looking at Gosport wants
+  // Gosport's standard view. The site title links to the plain address, which resets that too.
+  function resetSettings() {
+    SETTINGS.forEach(s => s.set(false));
+    syncPageControls();
+    renderPageWideCharts();
+  }
+
+  // Makes the page-wide controls show the current settings. The controls belonging to one chart
+  // are kept in step by that chart's build function.
+  function syncPageControls() {
+    [["metric", currentMetric], ["view", currentView], ["horizon", currentHorizon],
+      ["scaleMode", currentScaleMode], ["energyUnit", currentEnergyUnit]].forEach(([name, value]) => {
+      const attr = "data-" + name.replace(/[A-Z]/g, c => "-" + c.toLowerCase());
+      document.querySelectorAll("[" + attr + "]").forEach(b => b.classList.toggle("is-active", b.dataset[name] === value));
+    });
+    document.getElementById("region-select").value = currentRegion;
+    document.body.classList.toggle("horizon-gwp20", currentHorizon === "gwp20");
+    document.getElementById("horizon-banner").classList.toggle("is-hidden", currentHorizon !== "gwp20");
+    syncProvisionalChip();
   }
 
   // The four proposed unitaries follow the Government's "minded-to" LGR decision of 10 December
@@ -3377,9 +3428,7 @@
   function setRegion(regionKey) {
     currentRegion = regionKey;
     compareMode = "context";
-    document.getElementById("region-select").value = regionKey;
-    syncProvisionalChip();
-    syncUrl(regionKey);
+    syncPageControls();
     renderRegionScopedCharts();
   }
 
@@ -3393,9 +3442,7 @@
 
   function setMetric(metric) {
     currentMetric = metric;
-    document.querySelectorAll("[data-metric]").forEach(b => {
-      b.classList.toggle("is-active", b.dataset.metric === metric);
-    });
+    syncPageControls();
     renderPageWideCharts();
   }
 
@@ -3404,9 +3451,7 @@
   // even though only generation/consumption actually read currentEnergyUnit.
   function setEnergyUnit(unit) {
     currentEnergyUnit = unit;
-    document.querySelectorAll("[data-energy-unit]").forEach(b => {
-      b.classList.toggle("is-active", b.dataset.energyUnit === unit);
-    });
+    syncPageControls();
     renderPageWideCharts();
   }
 
@@ -3414,17 +3459,13 @@
   // even though only generation/consumption read currentScaleMode.
   function setScaleMode(mode) {
     currentScaleMode = mode;
-    document.querySelectorAll("[data-scale-mode]").forEach(b => {
-      b.classList.toggle("is-active", b.dataset.scaleMode === mode);
-    });
+    syncPageControls();
     renderPageWideCharts();
   }
 
   function setView(view) {
     currentView = view;
-    document.querySelectorAll("[data-view]").forEach(b => {
-      b.classList.toggle("is-active", b.dataset.view === view);
-    });
+    syncPageControls();
     renderPageWideCharts();
   }
 
@@ -3433,11 +3474,7 @@
   // banner) rather than just re-rendering the two charts in isolation.
   function setHorizon(horizon) {
     currentHorizon = horizon;
-    document.querySelectorAll("[data-horizon]").forEach(b => {
-      b.classList.toggle("is-active", b.dataset.horizon === horizon);
-    });
-    document.body.classList.toggle("horizon-gwp20", horizon === "gwp20");
-    document.getElementById("horizon-banner").classList.toggle("is-hidden", horizon !== "gwp20");
+    syncPageControls();
     renderPageWideCharts();
   }
 
@@ -3521,6 +3558,18 @@
       });
     });
 
+    // On the way up from any control, after its own handler has run, so no handler has to remember
+    // to update the URL.
+    ["change", "click"].forEach(type => document.getElementById("panel-dashboard").addEventListener(type, syncUrl));
+
+    // Reset hides itself once there's nothing to reset, so move focus on rather than lose it.
+    document.getElementById("reset-controls").addEventListener("click", () => {
+      resetSettings();
+      document.querySelector("[data-metric].is-active").focus({ preventScroll: true });
+    });
+    // The page's own address without any settings, wherever it's hosted, including from disk.
+    document.getElementById("site-title").href = location.pathname;
+
     // Delegated, not bound per-button at wire-up: the cross-reference buttons inside a dialog's
     // own body ([[key|label]], see renderRichText) are created after this runs, every time a
     // dialog opens, so a static querySelectorAll would never see them.
@@ -3590,14 +3639,10 @@
     initRegions();
     populateRegionSelect();
     wireEvents();
-    // Deep link support: "?region=<key>" opens straight into that region instead of the default
-    // Winchester — the point of promoting this site across every district and unitary, not just
-    // Winchester's original three geographies. Falls back to Winchester for a missing/unknown key.
-    const regionParam = new URLSearchParams(location.search).get("region");
-    currentRegion = (regionParam && REGION_BY_KEY[regionParam]) ? regionParam : "winchester";
-    document.getElementById("region-select").value = currentRegion;
-    syncProvisionalChip();
+    readUrl();
+    syncPageControls();
     renderPageWideCharts();
+    syncUrl();
   }
 
   document.addEventListener("DOMContentLoaded", init);

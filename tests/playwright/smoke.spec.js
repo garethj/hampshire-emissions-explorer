@@ -239,6 +239,30 @@ for (const colorScheme of ["light", "dark"]) {
   });
 }
 
+test("a shared link opens the same view, Reset clears it without moving the page, and the title goes home", async ({ page }) => {
+  await page.setViewportSize({ width: 1100, height: 900 });
+  await page.goto("index.html?region=hampshire");
+  const panel = page.locator("#control-panel");
+  const height = (await panel.boundingBox()).height;
+  await expect(page.locator("#reset-controls")).toBeHidden();
+  await page.click('[data-metric="total"]');
+  await page.check("#compare-constituents-toggle");
+  await page.check("#pct-change-toggle");
+  expect(new URL(page.url()).search).toBe("?region=hampshire&metric=total&compare=all&change=1");
+  await expect(page.locator("#reset-controls")).toBeVisible();
+  expect((await panel.boundingBox()).height).toBe(height);
+
+  const title = await page.locator("#trend-chart-title").textContent();
+  await page.reload();
+  await expect(page.locator("#trend-chart-title")).toHaveText(title);
+
+  await page.click("#reset-controls");
+  expect(new URL(page.url()).search).toBe("?region=hampshire");
+  await page.click("#site-title");
+  await expect(page.locator("#region-select")).toHaveValue("winchester");
+  expect(new URL(page.url()).search).toBe("");
+});
+
 test("no toolbar squashes its buttons on a narrow screen, and each scrolls to its last control", async ({ page }) => {
   for (const width of [320, 390, 500, 700]) {
     await page.setViewportSize({ width, height: 844 });

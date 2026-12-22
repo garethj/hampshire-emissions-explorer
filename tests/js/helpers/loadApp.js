@@ -53,8 +53,9 @@ function takePageErrors() {
 // DOMContentLoaded has fired) — mirrors a real page being ready for interaction.
 // `base` sets the page's address, for tests of hostname-dependent behaviour (the dev banner shown
 // only on the GitHub Pages copy) — no request is made to it, since every script is inlined.
-async function loadApp({ region, base = "http://localhost/", patchData } = {}) {
-  const url = region ? `${base}?region=${encodeURIComponent(region)}` : base;
+// `search` is the whole query string, for links that carry more than a region.
+async function loadApp({ region, search, base = "http://localhost/", patchData } = {}) {
+  const url = search ? base + search : region ? `${base}?region=${encodeURIComponent(region)}` : base;
   const dom = new JSDOM(buildInlinedHtml({ patchData }), {
     url,
     runScripts: "dangerously",

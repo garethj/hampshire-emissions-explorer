@@ -103,6 +103,9 @@ a { color: var(--link); }
 .brand-mark img { height: 48px; width: auto; display: block; }
 .brand-text { min-width: 0; }
 .brand-text h1 { font-size: 1.4rem; color: #fff; overflow-wrap: break-word; }
+.brand-text h1 a { color: inherit; text-decoration: none; }
+.brand-text h1 a:hover { text-decoration: underline; }
+.brand-text h1 a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .title-row { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; }
 /* Opens the "about" dialog. Kept small and quiet: it flags the site's status to every visitor
    without turning into a banner competing with the charts. */
@@ -192,6 +195,10 @@ main.wrap { padding-top: 24px; padding-bottom: 40px; }
   box-shadow: 0 2px 8px rgba(0,0,0,0.06);
 }
 .control-group { display: flex; align-items: center; gap: 8px; }
+/* Pulled in towards the last group so it fits on the same line as the controls on a desktop: the
+   panel is sticky, so wrapping as it appears would push the page down. */
+.reset-btn { flex: none; margin-left: -12px; padding: 6px 0; font-size: 0.85rem; }
+.reset-btn.is-hidden { display: none; }
 /* flex: none because overflow: hidden (for the rounded corners) otherwise lets a flex row squash the
    buttons out of sight on a narrow screen, instead of the row overflowing and scrolling. */
 .seg-toggle { display: inline-flex; flex: none; border: 1px solid var(--gridline); border-radius: 8px; overflow: hidden; }

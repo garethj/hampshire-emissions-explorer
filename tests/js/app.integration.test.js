@@ -245,6 +245,116 @@ test("Hampshire's constituents are latest-year only, and come back after the tre
   assert.equal(box.disabled, false);
 });
 
+// Each setting a link can carry: the control that turns it on, and any setting it needs first.
+const LINK_SETTINGS = {
+  "metric=total": '[data-metric="total"]',
+  "view=trend": '[data-view="historical"]',
+  "horizon=20": '[data-horizon="gwp20"]',
+  "scale=auto": '[data-scale-mode="auto"]',
+  "compare=all": "#compare-constituents-toggle",
+  "change=1": "#pct-change-toggle",
+  "footprint=1": "#footprint-toggle",
+  "subsectors=1": "#sector-detail-toggle",
+  "units=ktoe": '[data-energy-unit="toe"]',
+  "consumption=sector": '[data-consumption-view="sector"]',
+  "fuels=all": "#consumption-detail-toggle",
+};
+
+function use(window, selector) {
+  const control = window.document.querySelector(selector);
+  if (control.type === "checkbox") {
+    control.checked = !control.checked;
+    fireChange(window, control);
+  } else {
+    fireClick(window, control);
+  }
+}
+
+// Everything a reader sees that a setting could change: titles, charts, tables and control states.
+function screen(window) {
+  const panel = window.document.getElementById("panel-dashboard").cloneNode(true);
+  const boxes = Array.from(window.document.querySelectorAll("#panel-dashboard input")).map((b) => `${b.id}:${b.checked}:${b.disabled}`);
+  return panel.innerHTML + boxes.join();
+}
+
+test("the URL carries every setting, and opening it shows exactly the same screen", async () => {
+  const sets = [
+    ...Object.keys(LINK_SETTINGS).filter((s) => s !== "footprint=1").map((s) => [s]),
+    ["view=trend", "footprint=1"],
+    ["metric=total", "compare=all", "change=1"],
+    ["metric=total", "view=trend", "scale=auto", "compare=all", "change=1", "footprint=1", "units=ktoe", "consumption=sector"],
+    ["horizon=20", "subsectors=1", "fuels=all"],
+  ];
+  for (const region of ["winchester", "south-west-hampshire", "hampshire-solent"]) {
+    for (const settings of sets) {
+      const { window } = await loadApp({ region });
+      settings.forEach((s) => use(window, LINK_SETTINGS[s]));
+      const expected = (region === "winchester" ? [] : [`region=${region}`]).concat(settings);
+      assert.equal(window.location.search, "?" + expected.join("&"));
+
+      const copy = await loadApp({ search: window.location.search });
+      assert.equal(copy.window.location.search, window.location.search);
+      assert.ok(screen(copy.window) === screen(window), `${window.location.search} opened a different screen`);
+    }
+  }
+});
+
+test("the plain address stays plain, and turning a setting off takes it out of the URL", async () => {
+  const { window } = await loadApp();
+  assert.equal(window.location.search, "");
+  Object.values(LINK_SETTINGS).forEach((selector) => assert.ok(window.document.querySelector(selector), selector));
+  use(window, "#pct-change-toggle");
+  assert.equal(window.location.search, "?change=1");
+  use(window, "#pct-change-toggle");
+  assert.equal(window.location.search, "");
+  assert.equal(window.history.length, 1, "settings shouldn't add Back button stops");
+});
+
+test("the URL leaves out a ticked setting that isn't in effect, and a change of region drops the comparison", async () => {
+  const { window } = await loadApp({ search: "?view=trend&footprint=1&compare=all" });
+  const doc = window.document;
+  use(window, '[data-view="latest"]');
+  assert.equal(window.location.search, "?compare=all");
+  const sel = doc.getElementById("region-select");
+  sel.value = "gosport";
+  fireChange(window, sel);
+  assert.equal(window.location.search, "?region=gosport");
+});
+
+test("a link with unrecognised settings opens on the defaults, and other parameters are left alone", async () => {
+  const plain = await loadApp();
+  const dom = await loadApp({ search: "?region=constructor&metric=nonsense&view=&change=yes&utm_source=newsletter" });
+  assert.equal(dom.window.location.search, "?utm_source=newsletter");
+  assert.ok(screen(dom.window) === screen(plain.window));
+});
+
+test("Reset shows only when a setting has changed, and restores every default but the region", async () => {
+  const plain = await loadApp({ region: "gosport" });
+  const { window } = await loadApp({ search: "?region=gosport&metric=total&view=trend&horizon=20&scale=auto&compare=all&change=1&units=ktoe&consumption=sector" });
+  const reset = window.document.getElementById("reset-controls");
+  assert.ok(plain.window.document.getElementById("reset-controls").classList.contains("is-hidden"));
+  assert.ok(!reset.classList.contains("is-hidden"));
+  fireClick(window, reset);
+  assert.equal(window.location.search, "?region=gosport");
+  assert.ok(reset.classList.contains("is-hidden"));
+  assert.ok(screen(window) === screen(plain.window), "Reset left something changed");
+  assert.equal(window.document.activeElement.dataset.metric, "per_capita");
+
+  // Including a choice that's remembered but not in effect.
+  use(window, '[data-view="historical"]');
+  use(window, "#footprint-toggle");
+  use(window, '[data-view="latest"]');
+  use(window, '[data-metric="total"]');
+  fireClick(window, reset);
+  use(window, '[data-view="historical"]');
+  assert.equal(window.document.getElementById("footprint-toggle").checked, false);
+});
+
+test("the site title links to the plain address, wherever the site is hosted", async () => {
+  const { window } = await loadApp({ base: "http://localhost/some/folder/", search: "?region=gosport&metric=total" });
+  assert.equal(window.document.getElementById("site-title").href, "http://localhost/some/folder/");
+});
+
 test("info modal opens with non-empty content and closes on Escape", async () => {
   const dom = await loadApp();
   const { window } = dom;
