@@ -31,9 +31,10 @@ The site aims to meet WCAG 2.2 AA. It hasn't been audited independently or teste
 - Charts are drawn at the width they're shown at, so their text stays full size on a phone or when zoomed in, and redrawn when that width changes (`chartWidth()` in `app.js`). On a narrow chart, labels go above the bars.
 - Each chart has a spoken description with its figures, and a table version. Trend lines are named at their ends, so telling them apart doesn't rest on colour.
 - Text has at least 4.5:1 contrast and chart colours at least 3:1, in light and dark mode.
-- Everything but the charts' pop-ups works from the keyboard, with a visible focus outline, and dialogs hold the focus until closed. The pop-ups need a pointer. The figures they show are in the tables, but some extras (population, shares of the total and what a fuel or sector is made up of) aren't.
+- Everything works from the keyboard, with a visible focus outline, and dialogs hold the focus until closed. The charts' pop-ups need a mouse or a tap, so every figure in them is in the chart's table too, including the breakdowns shown by the detail tickboxes.
+- A pop-up stays up while the pointer moves onto it, and goes on Escape or a click elsewhere.
 
-The jsdom and Playwright suites check all of this except the pop-ups.
+The jsdom and Playwright suites check all of this.
 
 ## Structure
 

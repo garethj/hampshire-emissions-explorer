@@ -117,11 +117,11 @@ function getData(window) {
 
 // Parses a rendered <table> (trend-table / sector-table / etc.) into rows of cell text, skipping
 // the header row — the simplest stable way to check what actually landed on screen without
-// depending on app.js's internal data structures.
+// depending on app.js's internal data structures. Leaves out the net-zero pathway rows.
 function tableRows(window, tableId) {
   const table = window.document.querySelector(`#${tableId} table`);
   if (!table) return [];
-  return Array.from(table.querySelectorAll("tbody tr")).map((tr) =>
+  return Array.from(table.querySelectorAll("tbody:not(.pathway) tr")).map((tr) =>
     Array.from(tr.querySelectorAll("td, th")).map((cell) => cell.textContent)
   );
 }

@@ -374,6 +374,52 @@ test("tabbing through the page always shows the focus, never under the sticky ba
   }
 });
 
+test("a pop-up can be moved onto, and goes on Escape, on leaving and on a click elsewhere", async ({ page }) => {
+  await page.setViewportSize({ width: 1100, height: 900 });
+  for (const [query, chart] of [["?region=winchester", "sector"], ["?region=winchester&view=trend", "trend"], ["?region=winchester&view=trend", "sector"]]) {
+    await page.goto("index.html" + query);
+    const tip = page.locator(".viz-tooltip");
+    const target = page.locator(`#${chart}-chart rect[style*="pointer"]`).first();
+    await target.scrollIntoViewIfNeeded();
+    const box = await target.boundingBox();
+    const x = box.x + box.width / 2, y = box.y + Math.min(20, box.height / 2);
+    await page.mouse.move(x, y);
+    await expect(tip).toBeVisible();
+    const text = await tip.textContent();
+    const t = await tip.boundingBox();
+    expect(t.y, "off the top").toBeGreaterThanOrEqual(0);
+    expect(t.y + t.height, "off the bottom").toBeLessThanOrEqual(900);
+    await page.mouse.move(Math.max(x, t.x + 10), t.y > y ? t.y + 10 : t.y + t.height - 10, { steps: 8 });
+    await page.waitForTimeout(400);
+    await expect(tip, "gone when moved onto").toBeVisible();
+    expect(await tip.textContent()).toBe(text);
+    await page.mouse.move(2, 2);
+    await expect(tip).toBeHidden();
+    await page.mouse.move(x, y);
+    await expect(tip).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(tip).toBeHidden();
+  }
+});
+
+test("tapping a chart on a phone shows its pop-up, on screen, until a tap elsewhere", async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 360, height: 740 }, hasTouch: true, isMobile: true });
+  const page = await context.newPage();
+  for (const query of ["", "?view=trend"]) {
+    await page.goto(require("url").pathToFileURL(require("path").join(__dirname, "..", "..", "index.html")) + query);
+    await page.locator('#sector-chart rect[style*="pointer"]').first().tap();
+    const tip = page.locator(".viz-tooltip");
+    await page.waitForTimeout(400);
+    await expect(tip).toBeVisible();
+    const b = await tip.boundingBox();
+    expect(b.x).toBeGreaterThanOrEqual(0);
+    expect(b.x + b.width).toBeLessThanOrEqual(360);
+    await page.locator("#sector-chart-title").tap();
+    await expect(tip).toBeHidden();
+  }
+  await context.close();
+});
+
 test("Tab stays inside an open dialog", async ({ page }) => {
   await page.goto("index.html");
   await page.focus('[data-info="metric-toggle"]');

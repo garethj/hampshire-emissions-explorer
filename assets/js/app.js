@@ -584,25 +584,68 @@
     while (node.firstChild) node.removeChild(node.firstChild);
   }
 
+  // Pop-ups stay up while the pointer moves onto them, so they can be read when magnified, and go on
+  // Escape or a click elsewhere. Everything in them is in the chart's table too, as they need a pointer.
+  let tooltipOnHide = null, tooltipHideTimer = 0;
+
   function ensureTooltip() {
     if (tooltipEl) return tooltipEl;
     tooltipEl = document.createElement("div");
     tooltipEl.className = "viz-tooltip";
+    tooltipEl.addEventListener("pointerenter", () => clearTimeout(tooltipHideTimer));
+    tooltipEl.addEventListener("pointerleave", hideTooltipSoon);
     document.body.appendChild(tooltipEl);
     return tooltipEl;
   }
 
-  function showTooltip(x, y, buildFn) {
+  // Stays where it is until its contents change, rather than following the pointer out of reach.
+  function showTooltip(ev, buildFn, dx, onHide) {
+    clearTimeout(tooltipHideTimer);
+    if (tooltipOnHide && tooltipOnHide !== onHide) tooltipOnHide();
+    tooltipOnHide = onHide;
     const tt = ensureTooltip();
+    const before = tt.classList.contains("is-visible") ? tt.textContent : null;
     clearNode(tt);
     buildFn(tt);
-    tt.style.left = (x + window.scrollX + 14) + "px";
-    tt.style.top = (y + window.scrollY + 14) + "px";
+    if (tt.textContent === before) return;
+    tt.style.left = "0px";
+    const maxLeft = document.documentElement.clientWidth - tt.offsetWidth - 8;
+    tt.style.left = (Math.max(8, Math.min(ev.clientX + dx, maxLeft)) + window.scrollX) + "px";
+    // Above the pointer where there's no room below it.
+    const above = ev.clientY - tt.offsetHeight - 14;
+    const fitsBelow = ev.clientY + 14 + tt.offsetHeight <= document.documentElement.clientHeight;
+    tt.style.top = ((fitsBelow || above < 0 ? ev.clientY + 14 : above) + window.scrollY) + "px";
     tt.classList.add("is-visible");
   }
 
   function hideTooltip() {
+    clearTimeout(tooltipHideTimer);
     if (tooltipEl) tooltipEl.classList.remove("is-visible");
+    if (tooltipOnHide) tooltipOnHide();
+    tooltipOnHide = null;
+  }
+
+  function hideTooltipSoon() {
+    clearTimeout(tooltipHideTimer);
+    tooltipHideTimer = setTimeout(hideTooltip, 250);
+  }
+
+  // Shows a pop-up while a mouse is over `target`, or after a tap, which has no movement to go by.
+  // `show(ev)` does the showing.
+  function onHover(target, show) {
+    target.style.cursor = "pointer";
+    target.addEventListener("pointermove", (ev) => { if (ev.pointerType !== "touch") show(ev); });
+    target.addEventListener("click", show);
+    target.addEventListener("pointerleave", (ev) => { if (ev.pointerType !== "touch") hideTooltipSoon(); });
+  }
+
+  // A bar's pop-up opens to the right of the pointer, leaving the way clear to the bars below it.
+  function onBarHover(target, bar, buildFn) {
+    const reset = () => bar.removeAttribute("opacity");
+    onHover(target, (ev) => {
+      showTooltip(ev, buildFn, 14, reset);
+      bar.setAttribute("opacity", "0.82");
+    });
   }
 
   function ttRow(parent, colorHex, label, value) {
@@ -772,10 +815,7 @@
       value.textContent = r.valueText;
 
       const target = o.wholeRow ? el("rect", { x: 0, y: box.y, width: W, height: box.h, fill: "transparent" }, svg) : bar;
-      target.style.cursor = "pointer";
-      target.addEventListener("pointerenter", () => bar.setAttribute("opacity", "0.82"));
-      target.addEventListener("pointerleave", () => { bar.removeAttribute("opacity"); hideTooltip(); });
-      target.addEventListener("pointermove", (ev) => showTooltip(ev.clientX, ev.clientY, r.tooltip));
+      onBarHover(target, bar, r.tooltip);
     });
     // On a narrow chart the labels sit above the bars, so the zero line is drawn beside each bar only.
     if (o.lo < 0 || o.wholeRow) {
@@ -842,15 +882,16 @@
 
     const crosshair = el("line", { x1: 0, x2: 0, y1: M.top, y2: M.top + plotH, stroke: cssVar("--text-muted"), "stroke-width": "1", opacity: "0" }, svg);
     const hitRect = el("rect", { x: M.left, y: M.top, width: plotW, height: plotH, fill: "transparent" }, svg);
-    hitRect.addEventListener("pointermove", (ev) => {
+    // Opens straight below the pointer, so moving down onto it doesn't change the year.
+    const hideCrosshair = () => crosshair.setAttribute("opacity", "0");
+    onHover(hitRect, (ev) => {
       const rect = svg.getBoundingClientRect();
       const localX = (ev.clientX - rect.left) * (W / rect.width);
       const idx = Math.max(0, Math.min(last, Math.round(((localX - M.left) / plotW) * last)));
       const x = xScale(idx);
+      showTooltip(ev, (tt) => o.tooltip(tt, idx), -20, hideCrosshair);
       crosshair.setAttribute("x1", x); crosshair.setAttribute("x2", x); crosshair.setAttribute("opacity", "1");
-      showTooltip(ev.clientX, ev.clientY, (tt) => o.tooltip(tt, idx));
     });
-    hitRect.addEventListener("pointerleave", () => { crosshair.setAttribute("opacity", "0"); hideTooltip(); });
 
     const legendWrap = document.createElement("div");
     legendWrap.className = "legend";
@@ -870,6 +911,65 @@
       });
       ttPopulationRow(tt, regionKey, years[idx], metric, true);
     };
+  }
+
+  // ---------------- shared tables ----------------
+  // Each chart's table holds every figure its pop-ups do, as those need a pointer (checked by a
+  // test in app.integration.test.js). `note` is a line under the table for anything that applies to
+  // all of it. `pathway` rows are the net-zero pace beyond the latest actual year.
+  function renderTable(id, headers, rows, note, pathway) {
+    const wrap = document.getElementById(id);
+    if (!wrap) return;
+    clearNode(wrap);
+    const table = document.createElement("table");
+    table.className = "data-table";
+    const addRow = (parent, tag, cells) => {
+      const tr = document.createElement("tr");
+      cells.forEach((v, i) => {
+        const c = document.createElement(i === 0 ? "th" : tag);
+        if (i === 0 && tag === "td") c.scope = "row";
+        c.textContent = v;
+        tr.appendChild(c);
+      });
+      parent.appendChild(tr);
+    };
+    if (note) {
+      const caption = document.createElement("caption");
+      caption.textContent = note;
+      table.appendChild(caption);
+    }
+    const thead = document.createElement("thead");
+    addRow(thead, "th", headers);
+    table.appendChild(thead);
+    [[rows, ""], [pathway || [], "pathway"]].forEach(([body, cls]) => {
+      if (!body.length) return;
+      const tbody = document.createElement("tbody");
+      if (cls) tbody.className = cls;
+      body.forEach(cells => addRow(tbody, "td", cells));
+      table.appendChild(tbody);
+    });
+    wrap.appendChild(table);
+  }
+
+  function populationNote(regionKey, year, metric) {
+    return metric === "per_capita" ? "Population of " + REGION_LABEL[regionKey] + " in " + year + ": " + fmtPopulation(regionPopulation(regionKey, year)) + ". " : "";
+  }
+
+  // The sector, gas and energy charts' latest-year table. `names(r)` gives a row's name cells.
+  function renderShareTable(id, nameHeaders, names, rows, total, valueText, unit, year, note) {
+    renderTable(id, nameHeaders.concat(unit + " (" + year + ")", "% of total"),
+      rows.map(r => names(r).concat(valueText(r.value), fmtRatioPct(r.value / total * 100))), note);
+  }
+
+  // Their historical table: each cell a figure and its share of that year's total. `extra` adds
+  // columns: [header, cell(yearIndex)].
+  function renderSeriesTable(id, years, series, valueText, unit, regionKey, metric, extra) {
+    const more = (extra || []).concat(metric === "per_capita" ? [["Population", i => fmtPopulation(regionPopulation(regionKey, years[i]))]] : []);
+    renderTable(id, ["Year"].concat(series.map(s => s.name + " (" + unit + ", % of total)"), more.map(m => m[0])),
+      years.map((y, i) => {
+        const total = series.reduce((a, s) => a + s.values[i], 0) || 1;
+        return [y].concat(series.map(s => valueText(s.values[i]) + " (" + fmtRatioPct(s.values[i] / total * 100) + ")"), more.map(m => m[1](i)));
+      }));
   }
 
   // Ties a chart's table, and the button that shows it, to the chart's title, so that neither is just
@@ -1395,15 +1495,23 @@
   // the row's own value (total electricity consumed × that year's DUKES share) — the four
   // directly-measured DESNZ categories don't need this, since their tooltip value already *is*
   // the published figure, not something calculated from another number on screen.
-  function ttElectricitySplitCalc(tt, regionKey, year, categoryKey, metric, unit) {
-    if (categoryKey !== "Fossil fuel electricity" && categoryKey !== "Renewable electricity") return;
+  // How a year's electricity was split by source: the total, and each source's share nationally.
+  function electricitySplit(regionKey, year, metric) {
     const c = energyConsumption(regionKey, year);
     const mix = dukesElectricityMix()[year];
-    if (!c || !mix) return;
-    const electricityRaw = metric === "total" ? c.fuels_ktoe.Electricity : c.fuels_ktoe.Electricity / regionPopulation(regionKey, year);
-    const pct = categoryKey === "Fossil fuel electricity" ? mix.fossilPct : mix.greenPct;
-    ttSubRow(tt, "Total electricity", fmtConsumptionMetric(metric, unit, electricityRaw) + " " + consumptionUnitLabel(metric, unit), true);
-    ttSubRow(tt, "× DUKES " + year + " share", fmtRatioPct(pct), false, true);
+    if (!c || !mix) return null;
+    return {
+      total: metric === "total" ? c.fuels_ktoe.Electricity : c.fuels_ktoe.Electricity / regionPopulation(regionKey, year),
+      fossilPct: mix.fossilPct, greenPct: mix.greenPct
+    };
+  }
+
+  function ttElectricitySplitCalc(tt, regionKey, year, categoryKey, metric, unit) {
+    if (categoryKey !== "Fossil fuel electricity" && categoryKey !== "Renewable electricity") return;
+    const split = electricitySplit(regionKey, year, metric);
+    if (!split) return;
+    ttSubRow(tt, "Total electricity", fmtConsumptionMetric(metric, unit, split.total) + " " + consumptionUnitLabel(metric, unit), true);
+    ttSubRow(tt, "× DUKES " + year + " share", fmtRatioPct(categoryKey === "Fossil fuel electricity" ? split.fossilPct : split.greenPct), false, true);
   }
 
   // Constituent fuel breakdown for a "simple" group (e.g. "Fossil fuels" -> Coal, Manufactured
@@ -1808,7 +1916,9 @@
     const crosshair = el("line", { x1: 0, x2: 0, y1: M.top, y2: M.top + plotH, stroke: cssVar("--text-muted"), "stroke-width": "1", opacity: "0" }, svg);
     const hitRect = el("rect", { x: M.left, y: M.top, width: plotW, height: plotH, fill: "transparent" }, svg);
 
-    hitRect.addEventListener("pointermove", (ev) => {
+    // Opens straight below the pointer, so moving down onto it doesn't change the year.
+    const hideCrosshair = () => crosshair.setAttribute("opacity", "0");
+    onHover(hitRect, (ev) => {
       const rect = svg.getBoundingClientRect();
       const scaleX = W / rect.width;
       const localX = (ev.clientX - rect.left) * scaleX;
@@ -1816,9 +1926,9 @@
       const year = Math.round(Math.max(chartMinYear, Math.min(chartMaxYear, yearFloat)));
       const xx = xScale(year);
       const isFuture = year > lastActualYear;
-      crosshair.setAttribute("x1", xx); crosshair.setAttribute("x2", xx); crosshair.setAttribute("opacity", "1");
+      crosshair.setAttribute("x1", xx); crosshair.setAttribute("x2", xx);
       const idx = years.indexOf(year);
-      showTooltip(ev.clientX, ev.clientY, (tt) => {
+      showTooltip(ev, (tt) => {
         ttTitle(tt, String(year) + (isFuture ? " — required pathway" : ""));
         series.forEach(s => {
           const val = valueAtYear(s, year);
@@ -1843,9 +1953,9 @@
           }
           if (!s.isReference) ttPopulationRow(tt, s.key, year, metric, false, true);
         });
-      });
+      }, -20, hideCrosshair);
+      crosshair.setAttribute("opacity", "1");
     });
-    hitRect.addEventListener("pointerleave", () => { crosshair.setAttribute("opacity", "0"); hideTooltip(); });
 
     // legend
     const legendWrap = document.createElement("div");
@@ -1858,7 +1968,7 @@
     if (showFootprint) legendWrap.appendChild(legendItemDashed("Estimated consumption footprint, to " + footprintLatestYear()));
     container.appendChild(legendWrap);
 
-    buildTrendTableHistorical(years, series, metric);
+    buildTrendTableHistorical(years, series, metric, valueAtYear);
   }
 
   function buildTrendChartLatest(container, ly, metric) {
@@ -1910,8 +2020,6 @@
       const barH = (M.top + plotH) - barY;
 
       const rect = el("rect", { x: cx - barW / 2, y: barY, width: barW, height: barH, rx: "6", fill: r.color }, svg);
-      rect.style.cursor = "pointer";
-
       const valText = el("text", { x: cx, y: barY - 10, "text-anchor": "middle", "font-size": "13", "font-weight": "700", fill: cssVar("--text-primary") }, svg);
       valText.textContent = fmtAxisValue(metric, value) + " " + unitShort(metric);
       valueLabels.push(valText);
@@ -1919,16 +2027,12 @@
       const label = el("text", { x: cx, y: M.top + plotH + 24, "text-anchor": "middle", "font-size": "12.5", fill: cssVar("--text-secondary") }, svg);
       label.textContent = r.label;
 
-      rect.addEventListener("pointerenter", () => rect.setAttribute("opacity", "0.82"));
-      rect.addEventListener("pointerleave", () => { rect.setAttribute("opacity", "1"); hideTooltip(); });
-      rect.addEventListener("pointermove", (ev) => {
-        showTooltip(ev.clientX, ev.clientY, (tt) => {
-          ttTitle(tt, r.label + " — " + ly);
-          const prev = prevValues[i];
-          const deltaText = " (" + fmtPct((value - prev) / prev * 100) + " vs " + py + ")";
-          ttRow(tt, r.color, unitLabel(metric), fmtValue(metric, value) + deltaText);
-          ttPopulationRow(tt, r.key, ly, metric, true);
-        });
+      onBarHover(rect, rect, (tt) => {
+        ttTitle(tt, r.label + " — " + ly);
+        const prev = prevValues[i];
+        const deltaText = " (" + fmtPct((value - prev) / prev * 100) + " vs " + py + ")";
+        ttRow(tt, r.color, unitLabel(metric), fmtValue(metric, value) + deltaText);
+        ttPopulationRow(tt, r.key, ly, metric, true);
       });
     });
 
@@ -2002,23 +2106,15 @@
   }
 
   function buildTrendTableLatestChange(py, ly, rows, metric) {
-    const wrap = document.getElementById("trend-table");
-    clearNode(wrap);
-    const table = document.createElement("table");
-    table.className = "data-table";
-    const addRow = (parent, tag, cells) => {
-      const tr = document.createElement("tr");
-      cells.forEach(v => { const c = document.createElement(tag); c.textContent = v; tr.appendChild(c); });
-      parent.appendChild(tr);
-    };
-    const thead = document.createElement("thead"), tbody = document.createElement("tbody");
-    const unit = unitLabel(metric);
-    addRow(thead, "th", ["Region", unit + " (" + py + ")", unit + " (" + ly + ")", "% change since " + py]);
-    rows.forEach(r => addRow(tbody, "td", [r.label, fmtValue(metric, regionMetricValue(r.key, py, metric)),
-      fmtValue(metric, regionMetricValue(r.key, ly, metric)), r.valueText]));
-    table.appendChild(thead);
-    table.appendChild(tbody);
-    wrap.appendChild(table);
+    const unit = unitLabel(metric), perPerson = metric === "per_capita";
+    renderTable("trend-table",
+      ["Region", unit + " (" + py + ")", unit + " (" + ly + ")", "% change since " + py].concat(perPerson ? "Population" : []),
+      rows.map(r => [r.label, fmtValue(metric, regionMetricValue(r.key, py, metric)), fmtValue(metric, regionMetricValue(r.key, ly, metric)), r.valueText]
+        .concat(perPerson ? tablePopulation(r.key, ly) : [])));
+  }
+
+  function tablePopulation(regionKey, year) {
+    return regionKey === UK_KEY ? "–" : fmtPopulation(regionPopulation(regionKey, year));
   }
 
   // The trend chart as a bar per row, for sets of regions too long for the upright bars, or a chart too
@@ -2077,54 +2173,49 @@
     return item;
   }
 
-  function buildTrendTableHistorical(years, series, metric) {
-    const wrap = document.getElementById("trend-table");
-    clearNode(wrap);
-    const table = document.createElement("table");
-    table.className = "data-table";
-    const thead = document.createElement("thead");
-    const htr = document.createElement("tr");
+  // `valueAtYear(s, year)` gives a region's place on its straight line to net zero in a later year.
+  function buildTrendTableHistorical(years, series, metric, valueAtYear) {
+    const pctChange = pctChangePref, perPerson = metric === "per_capita";
+    const unit = unitLabel(metric);
+    const heading = pctChange ? "% change since " + years[0] + ", " + unit : unit;
     const fpSeries = series.filter(s => s.footprint);
-    const pctChange = pctChangePref;
-    const unit = pctChange ? "% change since " + years[0] + (metric === "total" ? "" : ", per person") : unitLabel(metric);
-    ["Year"].concat(series.map(s => s.label + " (" + unit + ")"))
-      .concat(fpSeries.map(s => s.label + " consumption footprint, est. (" + unit + ")")).forEach(h => {
-        const th = document.createElement("th"); th.textContent = h; htr.appendChild(th);
-      });
-    thead.appendChild(htr);
-    table.appendChild(thead);
-    const tbody = document.createElement("tbody");
-    years.forEach((y, i) => {
-      const tr = document.createElement("tr");
-      const cells = [y].concat(series.map(s => (pctChange ? fmtPct(s.values[i]) : fmtValue(metric, s.values[i]))))
-        .concat(fpSeries.map(s => (s.footprint[i] === null ? "–" : pctChange ? fmtPct(s.footprint[i]) : fmtValue(metric, s.footprint[i]))));
-      cells.forEach(v => { const td = document.createElement("td"); td.textContent = v; tr.appendChild(td); });
-      tbody.appendChild(tr);
-    });
-    table.appendChild(tbody);
-    wrap.appendChild(table);
+    const people = perPerson ? series.filter(s => !s.isReference) : [];
+    const pctCell = (s, v) => fmtPct(v) + " (" + fmtValue(metric, s.actual[0] * (1 + v / 100)) + ")";
+    const cell = (s, i) => {
+      if (pctChange) return pctCell(s, s.values[i]);
+      return fmtValue(metric, s.values[i]) + (i ? " (" + fmtPct((s.values[i] - s.values[i - 1]) / s.values[i - 1] * 100) + ")" : "");
+    };
+    const footprintCell = (s, i) => {
+      if (s.footprint[i] === null) return "–";
+      return pctChange ? fmtPct(s.footprint[i]) + " (" + fmtValue(metric, s.footprintActual[i]) + ")"
+        : fmtValue(metric, s.footprint[i]) + " (× " + ukFootprintRatio(years[i]).toFixed(2) + ")";
+    };
+    const pathway = [];
+    for (let y = years[years.length - 1] + 1; y <= TARGET_NET_ZERO_YEAR; y++) {
+      pathway.push([y + " (needed)"].concat(series.map(s => {
+        const v = valueAtYear(s, y);
+        return v === null ? "–" : pctChange ? pctCell(s, v) : fmtValue(metric, v);
+      }), fpSeries.concat(people).map(() => "–")));
+    }
+    renderTable("trend-table",
+      ["Year"].concat(series.map(s => s.label + " (" + heading + ")"),
+        fpSeries.map(s => s.label + " consumption footprint, est. (" + heading + ")"),
+        people.map(s => s.label + " population")),
+      years.map((y, i) => [y].concat(series.map(s => cell(s, i)), fpSeries.map(s => footprintCell(s, i)), people.map(s => tablePopulation(s.key, y)))),
+      (pctChange ? "" : "In brackets: change from the year before" + (fpSeries.length ? ", or what the area's emissions are multiplied by to estimate its footprint" : "") + ". ") +
+        "Rows marked \"needed\" show the steady pace that would reach net zero, not a forecast.", pathway);
   }
 
   function buildTrendTableLatest(ly, regions, values, metric, ukValue) {
-    const wrap = document.getElementById("trend-table");
-    clearNode(wrap);
-    const table = document.createElement("table");
-    table.className = "data-table";
-    const thead = document.createElement("thead");
-    const htr = document.createElement("tr");
-    ["Region", unitLabel(metric) + " (" + ly + ")"].forEach(h => { const th = document.createElement("th"); th.textContent = h; htr.appendChild(th); });
-    thead.appendChild(htr);
-    table.appendChild(thead);
-    const tbody = document.createElement("tbody");
-    const rows = regions.map((r, i) => [r.label, values[i]]);
-    if (ukValue !== null) rows.push(["UK average", ukValue]);
-    rows.forEach(([label, value]) => {
-      const tr = document.createElement("tr");
-      [label, fmtValue(metric, value)].forEach(v => { const td = document.createElement("td"); td.textContent = v; tr.appendChild(td); });
-      tbody.appendChild(tr);
-    });
-    table.appendChild(tbody);
-    wrap.appendChild(table);
+    const py = DATA.meta.years[DATA.meta.years.length - 2], perPerson = metric === "per_capita";
+    const rows = regions.map((r, i) => [r.key, r.label, values[i]]);
+    if (ukValue !== null) rows.push([UK_KEY, "UK average", ukValue]);
+    renderTable("trend-table",
+      ["Region", unitLabel(metric) + " (" + ly + ")", "% change since " + py].concat(perPerson ? "Population" : []),
+      rows.map(([key, label, value]) => {
+        const prev = regionMetricValue(key, py, metric);
+        return [label, fmtValue(metric, value), fmtPct((value - prev) / prev * 100)].concat(perPerson ? tablePopulation(key, ly) : []);
+      }));
   }
 
   // ---------------- sector chart (latest bars / historical lines) ----------------
@@ -2237,50 +2328,13 @@
   }
 
   function buildSectorTableLatest(regionKey, ly, rows, metric, detail) {
-    const wrap = document.getElementById("sector-table");
-    clearNode(wrap);
-    const table = document.createElement("table");
-    table.className = "data-table";
-    const thead = document.createElement("thead");
-    const htr = document.createElement("tr");
-    const headers = detail
-      ? ["Sector", "Sub-sector", unitLabel(metric) + " (" + ly + ")"]
-      : ["Sector", unitLabel(metric) + " (" + ly + ")"];
-    headers.forEach(h => { const th = document.createElement("th"); th.textContent = h; htr.appendChild(th); });
-    thead.appendChild(htr);
-    table.appendChild(thead);
-    const tbody = document.createElement("tbody");
-    rows.forEach(r => {
-      const tr = document.createElement("tr");
-      const cells = detail ? [r.sector, r.name, fmtValue(metric, r.value)] : [r.name, fmtValue(metric, r.value)];
-      cells.forEach(v => { const td = document.createElement("td"); td.textContent = v; tr.appendChild(td); });
-      tbody.appendChild(tr);
-    });
-    table.appendChild(tbody);
-    wrap.appendChild(table);
+    renderShareTable("sector-table", detail ? ["Sector", "Sub-sector"] : ["Sector"], r => (detail ? [r.sector, r.name] : [r.name]),
+      rows, regionMetricValue(regionKey, ly, metric), v => fmtValue(metric, v), unitLabel(metric), ly,
+      populationNote(regionKey, ly, metric) + (detail ? "" : "Tick \"Show sub-sector detail\" to see what each sector is made up of."));
   }
 
   function buildSectorTableHistorical(regionKey, years, series, metric) {
-    const wrap = document.getElementById("sector-table");
-    clearNode(wrap);
-    const table = document.createElement("table");
-    table.className = "data-table";
-    const thead = document.createElement("thead");
-    const htr = document.createElement("tr");
-    ["Year"].concat(series.map(s => s.name + " (" + unitLabel(metric) + ")")).forEach(h => {
-      const th = document.createElement("th"); th.textContent = h; htr.appendChild(th);
-    });
-    thead.appendChild(htr);
-    table.appendChild(thead);
-    const tbody = document.createElement("tbody");
-    years.forEach((y, i) => {
-      const tr = document.createElement("tr");
-      const cells = [y].concat(series.map(s => fmtValue(metric, s.values[i])));
-      cells.forEach(v => { const td = document.createElement("td"); td.textContent = v; tr.appendChild(td); });
-      tbody.appendChild(tr);
-    });
-    table.appendChild(tbody);
-    wrap.appendChild(table);
+    renderSeriesTable("sector-table", years, series, v => fmtValue(metric, v), unitLabel(metric), regionKey, metric);
   }
 
   // ---------------- gas chart (latest bars / historical lines) ----------------
@@ -2332,7 +2386,7 @@
       rowH: 40, gap: 14, barH: 26, fontSize: 12.5, left: 150, right: 80
     });
 
-    buildGasTableLatest(ly, rows, metric);
+    buildGasTableLatest(regionKey, ly, rows, regionTotal, metric);
   }
 
   function buildGasChartHistorical(container, regionKey, metric) {
@@ -2352,50 +2406,15 @@
       tooltip: seriesTooltip(years, series, valueText, regionKey, metric)
     });
 
-    buildGasTableHistorical(years, series, metric);
+    buildGasTableHistorical(regionKey, years, series, metric);
   }
 
-  function buildGasTableLatest(ly, rows, metric) {
-    const wrap = document.getElementById("gas-table");
-    clearNode(wrap);
-    const table = document.createElement("table");
-    table.className = "data-table";
-    const thead = document.createElement("thead");
-    const htr = document.createElement("tr");
-    ["Gas", unitLabel(metric) + " (" + ly + ")"].forEach(h => { const th = document.createElement("th"); th.textContent = h; htr.appendChild(th); });
-    thead.appendChild(htr);
-    table.appendChild(thead);
-    const tbody = document.createElement("tbody");
-    rows.forEach(r => {
-      const tr = document.createElement("tr");
-      [r.name, fmtValue(metric, r.value)].forEach(v => { const td = document.createElement("td"); td.textContent = v; tr.appendChild(td); });
-      tbody.appendChild(tr);
-    });
-    table.appendChild(tbody);
-    wrap.appendChild(table);
+  function buildGasTableLatest(regionKey, ly, rows, total, metric) {
+    renderShareTable("gas-table", ["Gas"], r => [r.name], rows, total, v => fmtValue(metric, v), unitLabel(metric), ly, populationNote(regionKey, ly, metric));
   }
 
-  function buildGasTableHistorical(years, series, metric) {
-    const wrap = document.getElementById("gas-table");
-    clearNode(wrap);
-    const table = document.createElement("table");
-    table.className = "data-table";
-    const thead = document.createElement("thead");
-    const htr = document.createElement("tr");
-    ["Year"].concat(series.map(s => s.name + " (" + unitLabel(metric) + ")")).forEach(h => {
-      const th = document.createElement("th"); th.textContent = h; htr.appendChild(th);
-    });
-    thead.appendChild(htr);
-    table.appendChild(thead);
-    const tbody = document.createElement("tbody");
-    years.forEach((y, i) => {
-      const tr = document.createElement("tr");
-      const cells = [y].concat(series.map(s => fmtValue(metric, s.values[i])));
-      cells.forEach(v => { const td = document.createElement("td"); td.textContent = v; tr.appendChild(td); });
-      tbody.appendChild(tr);
-    });
-    table.appendChild(tbody);
-    wrap.appendChild(table);
+  function buildGasTableHistorical(regionKey, years, series, metric) {
+    renderSeriesTable("gas-table", years, series, v => fmtValue(metric, v), unitLabel(metric), regionKey, metric);
   }
 
   // ---------------- generation chart (latest bars / historical lines) ----------------
@@ -2478,7 +2497,7 @@
       rowH: 40, gap: 14, barH: 26, fontSize: 12.5, left: 150, right: latestBarRightMargin(rows, formatGenerationLabel, tierMax)
     });
 
-    buildGenerationTableLatest(gy, rows, metric, unit);
+    buildGenerationTableLatest(regionKey, gy, rows, total, metric, unit);
   }
 
   function buildGenerationChartHistorical(container, regionKey, years, metric, unit) {
@@ -2496,52 +2515,16 @@
       tooltip: seriesTooltip(years, series, valueText, regionKey, metric)
     });
 
-    buildGenerationTableHistorical(years, series, metric, unit);
+    buildGenerationTableHistorical(regionKey, years, series, metric, unit);
   }
 
-  function buildGenerationTableLatest(gy, rows, metric, unit) {
-    const wrap = document.getElementById("generation-table");
-    if (!wrap) return;
-    clearNode(wrap);
-    const table = document.createElement("table");
-    table.className = "data-table";
-    const thead = document.createElement("thead");
-    const htr = document.createElement("tr");
-    ["Technology", generationUnitLabel(metric, unit) + " (" + gy + ")"].forEach(h => { const th = document.createElement("th"); th.textContent = h; htr.appendChild(th); });
-    thead.appendChild(htr);
-    table.appendChild(thead);
-    const tbody = document.createElement("tbody");
-    rows.forEach(r => {
-      const tr = document.createElement("tr");
-      [r.name, fmtGenerationMetric(metric, unit, r.value)].forEach(v => { const td = document.createElement("td"); td.textContent = v; tr.appendChild(td); });
-      tbody.appendChild(tr);
-    });
-    table.appendChild(tbody);
-    wrap.appendChild(table);
+  function buildGenerationTableLatest(regionKey, gy, rows, total, metric, unit) {
+    renderShareTable("generation-table", ["Technology"], r => [r.name], rows, total, v => fmtGenerationMetric(metric, unit, v),
+      generationUnitLabel(metric, unit), gy, populationNote(regionKey, gy, metric));
   }
 
-  function buildGenerationTableHistorical(years, series, metric, unit) {
-    const wrap = document.getElementById("generation-table");
-    if (!wrap) return;
-    clearNode(wrap);
-    const table = document.createElement("table");
-    table.className = "data-table";
-    const thead = document.createElement("thead");
-    const htr = document.createElement("tr");
-    ["Year"].concat(series.map(s => s.name + " (" + generationUnitLabel(metric, unit) + ")")).forEach(h => {
-      const th = document.createElement("th"); th.textContent = h; htr.appendChild(th);
-    });
-    thead.appendChild(htr);
-    table.appendChild(thead);
-    const tbody = document.createElement("tbody");
-    years.forEach((y, i) => {
-      const tr = document.createElement("tr");
-      const cells = [y].concat(series.map(s => fmtGenerationMetric(metric, unit, s.values[i])));
-      cells.forEach(v => { const td = document.createElement("td"); td.textContent = v; tr.appendChild(td); });
-      tbody.appendChild(tr);
-    });
-    table.appendChild(tbody);
-    wrap.appendChild(table);
+  function buildGenerationTableHistorical(regionKey, years, series, metric, unit) {
+    renderSeriesTable("generation-table", years, series, v => fmtGenerationMetric(metric, unit, v), generationUnitLabel(metric, unit), regionKey, metric);
   }
 
   // ---------------- consumption chart (latest bars / historical lines) ----------------
@@ -2632,7 +2615,7 @@
       left: axis === "sector" ? 230 : 150, right: latestBarRightMargin(rows, formatConsumptionLabel, tierMax)
     });
 
-    buildConsumptionTableLatest(cy, rows, metric, unit);
+    buildConsumptionTableLatest(regionKey, cy, rows, allFuels, metric, unit, detail, axis);
   }
 
   function buildConsumptionChartHistorical(container, regionKey, years, detail, metric, unit, axis) {
@@ -2653,52 +2636,27 @@
         (tt, s, idx) => ttFuelBreakdown(tt, regionKey, years[idx], s.key, detail, metric, unit, axis))
     });
 
-    buildConsumptionTableHistorical(years, series, metric, unit);
+    buildConsumptionTableHistorical(regionKey, years, series, metric, unit, detail, axis);
   }
 
-  function buildConsumptionTableLatest(cy, rows, metric, unit) {
-    const wrap = document.getElementById("consumption-table");
-    if (!wrap) return;
-    clearNode(wrap);
-    const table = document.createElement("table");
-    table.className = "data-table";
-    const thead = document.createElement("thead");
-    const htr = document.createElement("tr");
-    ["Source", consumptionUnitLabel(metric, unit) + " (" + cy + ")"].forEach(h => { const th = document.createElement("th"); th.textContent = h; htr.appendChild(th); });
-    thead.appendChild(htr);
-    table.appendChild(thead);
-    const tbody = document.createElement("tbody");
-    rows.forEach(r => {
-      const tr = document.createElement("tr");
-      [r.name, fmtConsumptionMetric(metric, unit, r.value)].forEach(v => { const td = document.createElement("td"); td.textContent = v; tr.appendChild(td); });
-      tbody.appendChild(tr);
-    });
-    table.appendChild(tbody);
-    wrap.appendChild(table);
+  function buildConsumptionTableLatest(regionKey, cy, rows, total, metric, unit, detail, axis) {
+    const split = axis !== "sector" && detail ? electricitySplit(regionKey, cy, metric) : null;
+    const note = axis === "sector" ? "" : !detail ? "Tick \"Show all fuel types\" to see what each group is made up of."
+      : split ? "Total electricity of " + fmtConsumptionMetric(metric, unit, split.total) + " " + consumptionUnitLabel(metric, unit) + " is split by the national mix in DUKES " + cy +
+        ": " + fmtRatioPct(split.fossilPct) + " fossil fuel, " + fmtRatioPct(split.greenPct) + " renewable." : "";
+    renderShareTable("consumption-table", ["Source"], r => [r.name], rows, total, v => fmtConsumptionMetric(metric, unit, v),
+      consumptionUnitLabel(metric, unit), cy, populationNote(regionKey, cy, metric) + note);
   }
 
-  function buildConsumptionTableHistorical(years, series, metric, unit) {
-    const wrap = document.getElementById("consumption-table");
-    if (!wrap) return;
-    clearNode(wrap);
-    const table = document.createElement("table");
-    table.className = "data-table";
-    const thead = document.createElement("thead");
-    const htr = document.createElement("tr");
-    ["Year"].concat(series.map(s => s.name + " (" + consumptionUnitLabel(metric, unit) + ")")).forEach(h => {
-      const th = document.createElement("th"); th.textContent = h; htr.appendChild(th);
-    });
-    thead.appendChild(htr);
-    table.appendChild(thead);
-    const tbody = document.createElement("tbody");
-    years.forEach((y, i) => {
-      const tr = document.createElement("tr");
-      const cells = [y].concat(series.map(s => fmtConsumptionMetric(metric, unit, s.values[i])));
-      cells.forEach(v => { const td = document.createElement("td"); td.textContent = v; tr.appendChild(td); });
-      tbody.appendChild(tr);
-    });
-    table.appendChild(tbody);
-    wrap.appendChild(table);
+  function buildConsumptionTableHistorical(regionKey, years, series, metric, unit, detail, axis) {
+    const splitCell = f => i => { const split = electricitySplit(regionKey, years[i], metric); return split ? f(split) : "–"; };
+    const unitText = consumptionUnitLabel(metric, unit);
+    renderSeriesTable("consumption-table", years, series, v => fmtConsumptionMetric(metric, unit, v), unitText, regionKey, metric,
+      axis === "sector" || !detail ? [] : [
+        ["Total electricity (" + unitText + ")", splitCell(x => fmtConsumptionMetric(metric, unit, x.total))],
+        ["Fossil fuel share of electricity (DUKES)", splitCell(x => fmtRatioPct(x.fossilPct))],
+        ["Renewable share of electricity (DUKES)", splitCell(x => fmtRatioPct(x.greenPct))]
+      ]);
   }
 
   // ---------------- info modal ----------------
@@ -2889,7 +2847,7 @@
         ["Calculated here", () => {
           const ly = footprintLatestYear();
           return "No consumption-based data is published below UK level. For each year, this site divides UK consumption-based emissions by the total territorial emissions of every UK local authority in DESNZ's local data (" +
-            ukFootprintRatio(ly).toFixed(2) + " in " + ly + ") and multiplies each area's territorial figure by that ratio. Hover the chart to see the ratio for any year.";
+            ukFootprintRatio(ly).toFixed(2) + " in " + ly + ") and multiplies each area's territorial figure by that ratio. Hover over the chart, or show its table, to see the ratio for any year.";
         }],
         ["Denominator", () => {
           const ly = footprintLatestYear();
@@ -3483,6 +3441,8 @@
       if (ev.target.id === "modal-overlay") closeModal();
     });
     document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") { hideTooltip(); closeModal(); } });
+    // Before the chart's own click handler, which may show another.
+    document.addEventListener("pointerdown", (ev) => { if (tooltipEl && !tooltipEl.contains(ev.target)) hideTooltip(); }, true);
 
     document.querySelectorAll(".table-toggle").forEach(btn => {
       btn.addEventListener("click", () => {

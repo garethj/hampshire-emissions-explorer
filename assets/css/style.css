@@ -290,6 +290,10 @@ body.horizon-gwp20 .card { border-top: 3px solid var(--series-2); }
 table.data-table { border-collapse: collapse; width: 100%; font-size: 0.85rem; }
 table.data-table th, table.data-table td { text-align: right; padding: 5px 10px; border-bottom: 1px solid var(--gridline); font-variant-numeric: tabular-nums; }
 table.data-table th:first-child, table.data-table td:first-child { text-align: left; font-variant-numeric: proportional-nums; }
+table.data-table caption { caption-side: bottom; text-align: left; padding: 8px 10px 0; color: var(--text-secondary); }
+table.data-table tbody th { font-weight: 400; }
+table.data-table tbody td, table.data-table .pathway th { white-space: nowrap; }
+table.data-table .pathway :is(th, td) { color: var(--text-muted); font-style: italic; }
 table.data-table thead th { color: var(--text-secondary); font-weight: 700; border-bottom: 2px solid var(--baseline); }
 
 /* ---------- Legend ---------- */
@@ -306,12 +310,12 @@ table.data-table thead th { color: var(--text-secondary); font-weight: 700; bord
 
 /* ---------- Tooltip ---------- */
 .viz-tooltip {
-  position: absolute; pointer-events: none; background: var(--surface-1);
+  position: absolute; background: var(--surface-1);
   border: 1px solid var(--gridline); border-radius: 8px; padding: 8px 10px;
   font-size: 0.8rem; box-shadow: 0 4px 16px rgba(0,0,0,0.12); z-index: 20;
-  opacity: 0; transition: opacity 0.1s; max-width: 360px;
+  opacity: 0; visibility: hidden; transition: opacity 0.1s; max-width: min(360px, calc(100vw - 16px));
 }
-.viz-tooltip.is-visible { opacity: 1; }
+.viz-tooltip.is-visible { opacity: 1; visibility: visible; }
 .viz-tooltip .tt-title { font-weight: 700; margin-bottom: 4px; color: var(--text-primary); }
 /* flex-wrap is the real regression fix here: a row whose label + value can't both fit on one
    line used to rely on the label wrapping internally to free up space (see the .tt-key comment

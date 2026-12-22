@@ -17,8 +17,9 @@ test.afterEach(() => {
   assert.deepEqual(takePageErrors(), [], "the page threw an uncaught error during this test");
 });
 
+// The number in a table cell, ignoring anything after it in brackets.
 function num(text) {
-  return Number(String(text).replace(/[^0-9.-]/g, ""));
+  return Number(String(text).replace(/\(.*/, "").replace(/[^0-9.-]/g, ""));
 }
 
 // "constituents" ticks the trend chart's "Compare all constituents" box, "context" unticks it.
@@ -387,12 +388,53 @@ test("every chart has a description with its figures, and its table and button a
       assert.equal(btn.getAttribute("aria-expanded"), "true");
       assert.equal(doc.getElementById(`${name}-table`).getAttribute("aria-label"), title + ", as a table");
       doc.querySelectorAll(`#${name}-table thead th`).forEach((th) => assert.equal(th.scope, "col"));
+      doc.querySelectorAll(`#${name}-table tbody tr`).forEach((tr) => assert.equal(tr.firstChild.scope, "row"));
       // The latest figure in the first data row is one the description gives too.
       const rows = tableRows(window, `${name}-table`);
-      const figure = view === "latest" ? rows[0][rows[0].length - 1] : rows[rows.length - 1][1];
+      const figure = view === "latest" ? rows[0][1] : rows[rows.length - 1][1].replace(/ \(.*/, "");
       assert.ok(label.includes(figure), `${name} ${view}: ${figure} not in "${label}"`);
     }
   }
+});
+
+test("every figure in every chart's pop-ups is in its table, so nothing needs a mouse", async () => {
+  // A pop-up's breakdown of a sector or fuel group is in the table with the detail box ticked.
+  const settings = ["", "&metric=total", "&view=trend", "&view=trend&metric=total", "&view=trend&footprint=1", "&view=trend&change=1&footprint=1", "&change=1",
+    "&units=ktoe&consumption=sector", "&view=trend&units=ktoe&consumption=sector", "&view=trend&metric=total&compare=all&horizon=20"];
+  const detail = "&subsectors=1&fuels=all";
+  const figures = (text) => text.replace(/CO2e?|DUKES \d{4}|(vs|since) \d{4}/g, "").match(/\d[\d,]*(\.\d+)?/g) || [];
+  let checked = 0;
+  for (const region of ["winchester", "hampshire"]) {
+    for (const setting of region === "hampshire" ? ["", "&change=1&compare=all"] : settings.concat(settings.filter((s) => !/consumption/.test(s)).map((s) => s + detail))) {
+      const search = `?region=${region}${setting}`;
+      const { window } = await loadApp({ search });
+      const detailed = (await loadApp({ search: search.replace(detail, "") + detail })).window;
+      const doc = window.document;
+      window.Element.prototype.getBoundingClientRect = () => ({ left: 0, top: 0, width: 860, height: 340 });
+      for (const name of ["trend", "sector", "gas", "generation", "consumption"]) {
+        const lines = !!doc.querySelector(`#${name}-chart .legend`);
+        // On a line chart, only the row for the pop-up's year will do.
+        const tableText = (year) => [window, detailed].flatMap((w) => Array.from(w.document.querySelectorAll(`#${name}-table ${lines ? "tbody tr" : "table"}`)))
+          .filter((e) => !lines || e.firstChild.textContent.startsWith(year)).map((e) => Array.from(e.querySelectorAll("caption, th, td")).map((c) => c.textContent).join(" | ")).join(" | ");
+        const targets = Array.from(doc.querySelectorAll(`#${name}-chart rect`)).filter((e) => e.style.cursor === "pointer");
+        assert.ok(targets.length);
+        for (const target of targets) {
+          for (let x = lines ? 60 : 0; x <= (lines ? 840 : 0); x += 12) {
+            const ev = new window.Event("pointermove");
+            Object.assign(ev, { clientX: x, clientY: 0 });
+            target.dispatchEvent(ev);
+            const tip = doc.querySelector(".viz-tooltip");
+            const inTable = new Set(figures(tableText(tip.querySelector(".tt-title").textContent.slice(0, 4))));
+            tip.querySelectorAll(".tt-val").forEach((v) => figures(v.textContent).forEach((f) => {
+              checked++;
+              assert.ok(inTable.has(f), `${search} ${name}: ${f} (from "${v.parentElement.textContent}" in "${tip.firstChild.textContent}") isn't in the table`);
+            }));
+          }
+        }
+      }
+    }
+  }
+  assert.ok(checked > 5000, `only ${checked} figures checked`);
 });
 
 test("each trend line is named at its end, not only in the colour legend", async () => {
@@ -1690,9 +1732,9 @@ test("% change view compares each region with its own 2005 figure, on both metri
           const yd = (key === "uk" ? DATA.uk : DATA.regions[key]).years[y];
           return (horizon === "gwp20" ? yd.gwp20 : yd)[field];
         };
-        const rows = Array.from(doc.querySelectorAll("#trend-table tr")).map(tr => Array.from(tr.children).map(c => c.textContent));
+        const rows = Array.from(doc.querySelectorAll("#trend-table tr:not(.pathway tr)")).map(tr => Array.from(tr.children).map(c => c.textContent));
         assert.ok(rows[0].length > 2, "expected several regions to compare");
-        rows[0].slice(1).forEach((head, i) => {
+        rows[0].slice(1).filter(head => !/ population$/.test(head)).forEach((head, i) => {
           const key = head.startsWith("UK") ? "uk"
             : DATA.meta.region_index.find(r => head.startsWith(r.name + " (% change since 2005")).key;
           rows.slice(1).forEach(row => {
@@ -1757,7 +1799,7 @@ test("footprint and % change can be ticked together, each compared with its own 
     }
     assert.equal(doc.querySelectorAll("#trend-chart path.footprint-line").length, 3);
 
-    const header = Array.from(doc.querySelectorAll("#trend-table th")).map((th) => th.textContent);
+    const header = Array.from(doc.querySelectorAll("#trend-table thead th")).map((th) => th.textContent);
     const col = header.findIndex((h) => /^Winchester consumption footprint.*% change since 2005/.test(h));
     assert.ok(col > 0, `expected a % footprint column, got ${JSON.stringify(header)}`);
     const ratios = DATA.meta.uk_footprint.years;
