@@ -190,7 +190,7 @@
   "note_suppression": "DESNZ suppresses some small per-technology generation cells (marked \"[X]\" in the source workbook) to avoid revealing individual plants' output. This site treats suppressed cells as 0 for their own technology group and adds the (small) gap between the visible columns and DESNZ's own published Total into the \"Other\" group, so technology totals always sum exactly to DESNZ's published local authority total. The consumption-by-fuel dataset has no equivalent suppression.",
   "note_ktoe_conversion": "Energy consumption is published in ktoe (kilotonnes of oil equivalent); electricity_consumption_mwh converts the Electricity fuel category to MWh using the standard DUKES/IEA factor of 1 toe = 11.63 MWh, for comparison against renewable generation (also in MWh). The consumption-by-fuel chart displays all fuels in ktoe, DESNZ's native unit.",
   "note_industrial_consumption": "DESNZ's energy consumption dataset counts every unit of fuel burned within a local authority's boundary, including fuel used by large industrial sites (e.g. oil refining) to make products that are then consumed elsewhere \u2014 it measures fuel burned on-site, not fuel used by local residents and businesses. DESNZ's emissions statistics attribute CO2 by point-source location under separate rules, and don't necessarily scale with this consumption total in the same way. So a local authority with a large single industrial site (New Forest's oil refining is the clearest example in this dataset) can show a consumption total that looks disproportionately high next to its emissions total, without either figure being wrong \u2014 they're measuring different things. The consumption chart's \"by sector\" view (Domestic / Transport / Industrial, Commercial and other) exists to make this visible: a high \"Industrial, Commercial and other\" share relative to Domestic and Transport is the signal that a large non-household energy user, rather than local demand, is driving the area's total.",
-  "generated": "2026-09-10"
+  "generated": "2026-12-22"
  },
  "regions": {
   "hampshire-solent": {
@@ -1111,456 +1111,456 @@
    "name": "Mid-Hampshire",
    "generation": {
     "2014": {
-     "total_mwh": 128723.237,
+     "total_mwh": 160303.94,
      "by_technology_mwh": {
-      "Solar": 89479.382,
-      "Wind": 1122.79,
+      "Solar": 101229.118,
+      "Wind": 1127.933,
       "Hydro": 36.114,
-      "Bioenergy & waste": 38084.95,
+      "Bioenergy & waste": 57910.774,
       "Other": 0.001
      }
     },
     "2015": {
-     "total_mwh": 241243.017,
+     "total_mwh": 301305.311,
      "by_technology_mwh": {
-      "Solar": 160093.268,
-      "Wind": 168.549,
+      "Solar": 173505.686,
+      "Wind": 174.413,
       "Hydro": 40.013,
-      "Bioenergy & waste": 80941.184,
+      "Bioenergy & waste": 127585.197,
       "Other": 0.002
      }
     },
     "2016": {
-     "total_mwh": 298727.903,
+     "total_mwh": 328715.694,
      "by_technology_mwh": {
-      "Solar": 265792.944,
-      "Wind": 133.931,
+      "Solar": 279973.8,
+      "Wind": 138.591,
       "Hydro": 83.53,
-      "Bioenergy & waste": 32717.498,
+      "Bioenergy & waste": 48519.774,
       "Other": 0.0
      }
     },
     "2017": {
-     "total_mwh": 323526.245,
+     "total_mwh": 351333.801,
      "by_technology_mwh": {
-      "Solar": 294098.117,
-      "Wind": 149.697,
+      "Solar": 308434.224,
+      "Wind": 154.906,
       "Hydro": 114.843,
-      "Bioenergy & waste": 29163.587,
+      "Bioenergy & waste": 42629.828,
       "Other": 0.001
      }
     },
     "2018": {
-     "total_mwh": 356891.423,
+     "total_mwh": 388888.175,
      "by_technology_mwh": {
-      "Solar": 322943.06,
-      "Wind": 140.576,
+      "Solar": 339046.121,
+      "Wind": 145.467,
       "Hydro": 121.792,
-      "Bioenergy & waste": 33685.996,
+      "Bioenergy & waste": 49574.795,
       "Other": 0.001
      }
     },
     "2019": {
-     "total_mwh": 338322.567,
+     "total_mwh": 367544.006,
      "by_technology_mwh": {
-      "Solar": 316928.289,
+      "Solar": 332561.296,
       "Wind": 42.475,
       "Hydro": 132.042,
-      "Bioenergy & waste": 21219.76,
+      "Bioenergy & waste": 34808.193,
       "Other": 0.0
      }
     },
     "2020": {
-     "total_mwh": 347207.061,
+     "total_mwh": 376397.094,
      "by_technology_mwh": {
-      "Solar": 325790.7,
+      "Solar": 341390.69,
       "Wind": 50.304,
       "Hydro": 143.781,
-      "Bioenergy & waste": 21222.277,
+      "Bioenergy & waste": 34812.321,
       "Other": 0.0
      }
     },
     "2021": {
-     "total_mwh": 318177.942,
+     "total_mwh": 345744.104,
      "by_technology_mwh": {
-      "Solar": 297864.443,
+      "Solar": 312521.404,
       "Wind": 38.342,
       "Hydro": 116.089,
-      "Bioenergy & waste": 20159.069,
+      "Bioenergy & waste": 33068.27,
       "Other": 0.0
      }
     },
     "2022": {
-     "total_mwh": 341147.789,
+     "total_mwh": 369010.147,
      "by_technology_mwh": {
-      "Solar": 323559.22,
+      "Solar": 340230.614,
       "Wind": 29.402,
       "Hydro": 83.306,
-      "Bioenergy & waste": 17475.861,
+      "Bioenergy & waste": 28666.824,
       "Other": 0.0
      }
     },
     "2023": {
-     "total_mwh": 335736.123,
+     "total_mwh": 363782.734,
      "by_technology_mwh": {
-      "Solar": 317985.055,
+      "Solar": 334754.411,
       "Wind": 31.634,
       "Hydro": 108.817,
-      "Bioenergy & waste": 17610.616,
+      "Bioenergy & waste": 28887.873,
       "Other": 0.0
      }
     },
     "2024": {
-     "total_mwh": 350924.164,
+     "total_mwh": 384019.387,
      "by_technology_mwh": {
-      "Solar": 335193.255,
+      "Solar": 358318.677,
       "Wind": 30.779,
-      "Hydro": 131.242,
-      "Bioenergy & waste": 15568.888,
+      "Hydro": 131.241,
+      "Bioenergy & waste": 25538.689,
       "Other": 0.0
      }
     }
    },
    "consumption": {
     "2005": {
-     "electricity_consumption_mwh": 2095489.603,
+     "electricity_consumption_mwh": 2432403.037,
      "fuels_ktoe": {
-      "Coal": 7.5799,
-      "Manufactured fuels": 128.3163,
-      "Petroleum": 1306.4716,
-      "Gas": 323.7354,
-      "Electricity": 180.1797,
-      "Bioenergy and wastes": 8.5442
+      "Coal": 8.5921,
+      "Manufactured fuels": 208.7253,
+      "Petroleum": 1854.8031,
+      "Gas": 386.1591,
+      "Electricity": 209.149,
+      "Bioenergy and wastes": 10.048
      },
      "sector_ktoe": {
-      "Domestic": 348.5582,
-      "Transport": 468.897,
-      "Industrial, Commercial and other": 1137.3718
+      "Domestic": 407.8615,
+      "Transport": 532.6222,
+      "Industrial, Commercial and other": 1736.9928
      },
-     "all_fuels_ktoe": 1954.827
+     "all_fuels_ktoe": 2677.4766
     },
     "2006": {
-     "electricity_consumption_mwh": 2041739.948,
+     "electricity_consumption_mwh": 2359530.385,
      "fuels_ktoe": {
-      "Coal": 7.1037,
-      "Manufactured fuels": 121.1903,
-      "Petroleum": 1220.2816,
-      "Gas": 296.3962,
-      "Electricity": 175.558,
-      "Bioenergy and wastes": 11.0997
+      "Coal": 8.0073,
+      "Manufactured fuels": 197.1551,
+      "Petroleum": 1712.3886,
+      "Gas": 348.5479,
+      "Electricity": 202.8831,
+      "Bioenergy and wastes": 12.9003
      },
      "sector_ktoe": {
-      "Domestic": 346.1247,
-      "Transport": 475.9581,
-      "Industrial, Commercial and other": 1009.5461
+      "Domestic": 404.0204,
+      "Transport": 541.5896,
+      "Industrial, Commercial and other": 1536.2713
      },
-     "all_fuels_ktoe": 1831.629
+     "all_fuels_ktoe": 2481.8814
     },
     "2007": {
-     "electricity_consumption_mwh": 2018206.514,
+     "electricity_consumption_mwh": 2329981.289,
      "fuels_ktoe": {
-      "Coal": 6.9735,
-      "Manufactured fuels": 127.1093,
-      "Petroleum": 1204.6396,
-      "Gas": 286.4799,
-      "Electricity": 173.5345,
-      "Bioenergy and wastes": 11.6592
+      "Coal": 7.9061,
+      "Manufactured fuels": 206.8779,
+      "Petroleum": 1685.4339,
+      "Gas": 337.9824,
+      "Electricity": 200.3423,
+      "Bioenergy and wastes": 13.5138
      },
      "sector_ktoe": {
-      "Domestic": 335.6295,
-      "Transport": 482.3871,
-      "Industrial, Commercial and other": 992.3786
+      "Domestic": 391.887,
+      "Transport": 548.0709,
+      "Industrial, Commercial and other": 1512.0978
      },
-     "all_fuels_ktoe": 1810.3952
+     "all_fuels_ktoe": 2452.0557
     },
     "2008": {
-     "electricity_consumption_mwh": 2021237.61,
+     "electricity_consumption_mwh": 2335409.569,
      "fuels_ktoe": {
-      "Coal": 7.7243,
-      "Manufactured fuels": 134.3063,
-      "Petroleum": 1076.7582,
-      "Gas": 271.2702,
-      "Electricity": 173.7952,
-      "Bioenergy and wastes": 16.82
+      "Coal": 8.6924,
+      "Manufactured fuels": 218.4787,
+      "Petroleum": 1483.8043,
+      "Gas": 318.0456,
+      "Electricity": 200.8091,
+      "Bioenergy and wastes": 19.304
      },
      "sector_ktoe": {
-      "Domestic": 328.0282,
-      "Transport": 476.6309,
-      "Industrial, Commercial and other": 876.0137
+      "Domestic": 382.6035,
+      "Transport": 542.6233,
+      "Industrial, Commercial and other": 1323.9054
      },
-     "all_fuels_ktoe": 1680.6728
+     "all_fuels_ktoe": 2249.1323
     },
     "2009": {
-     "electricity_consumption_mwh": 2012985.608,
+     "electricity_consumption_mwh": 2322183.308,
      "fuels_ktoe": {
-      "Coal": 8.4379,
-      "Manufactured fuels": 122.5006,
-      "Petroleum": 1170.992,
-      "Gas": 250.4369,
-      "Electricity": 173.0856,
-      "Bioenergy and wastes": 18.5799
+      "Coal": 9.4589,
+      "Manufactured fuels": 199.6824,
+      "Petroleum": 1646.7432,
+      "Gas": 291.8084,
+      "Electricity": 199.6718,
+      "Bioenergy and wastes": 21.3151
      },
      "sector_ktoe": {
-      "Domestic": 309.6985,
-      "Transport": 464.9341,
-      "Industrial, Commercial and other": 969.3991
+      "Domestic": 360.8154,
+      "Transport": 528.5821,
+      "Industrial, Commercial and other": 1479.2815
      },
-     "all_fuels_ktoe": 1744.0316
+     "all_fuels_ktoe": 2368.679
     },
     "2010": {
-     "electricity_consumption_mwh": 2014748.504,
+     "electricity_consumption_mwh": 2323008.508,
      "fuels_ktoe": {
-      "Coal": 9.1068,
-      "Manufactured fuels": 128.2742,
-      "Petroleum": 1144.7666,
-      "Gas": 249.5563,
-      "Electricity": 173.2372,
-      "Bioenergy and wastes": 21.733
+      "Coal": 10.1657,
+      "Manufactured fuels": 209.021,
+      "Petroleum": 1602.1406,
+      "Gas": 290.9088,
+      "Electricity": 199.7428,
+      "Bioenergy and wastes": 24.9377
      },
      "sector_ktoe": {
-      "Domestic": 315.6903,
-      "Transport": 460.7082,
-      "Industrial, Commercial and other": 950.2755
+      "Domestic": 367.1165,
+      "Transport": 524.0683,
+      "Industrial, Commercial and other": 1445.7316
      },
-     "all_fuels_ktoe": 1726.6741
+     "all_fuels_ktoe": 2336.9165
     },
     "2011": {
-     "electricity_consumption_mwh": 1991237.648,
+     "electricity_consumption_mwh": 2298234.382,
      "fuels_ktoe": {
-      "Coal": 9.081,
-      "Manufactured fuels": 190.6685,
-      "Petroleum": 1022.673,
-      "Gas": 237.2705,
-      "Electricity": 171.2156,
-      "Bioenergy and wastes": 20.8767
+      "Coal": 10.1576,
+      "Manufactured fuels": 311.5058,
+      "Petroleum": 1410.7572,
+      "Gas": 276.2058,
+      "Electricity": 197.6126,
+      "Bioenergy and wastes": 23.958
      },
      "sector_ktoe": {
-      "Domestic": 296.9511,
-      "Transport": 456.0581,
-      "Industrial, Commercial and other": 898.7762
+      "Domestic": 345.2579,
+      "Transport": 518.7148,
+      "Industrial, Commercial and other": 1366.2242
      },
-     "all_fuels_ktoe": 1651.7853
+     "all_fuels_ktoe": 2230.1969
     },
     "2012": {
-     "electricity_consumption_mwh": 1994808.373,
+     "electricity_consumption_mwh": 2292204.377,
      "fuels_ktoe": {
-      "Coal": 8.9053,
-      "Manufactured fuels": 157.6498,
-      "Petroleum": 1024.4401,
-      "Gas": 239.7387,
-      "Electricity": 171.5226,
-      "Bioenergy and wastes": 20.4236
+      "Coal": 9.9159,
+      "Manufactured fuels": 257.1861,
+      "Petroleum": 1410.885,
+      "Gas": 278.8009,
+      "Electricity": 197.0941,
+      "Bioenergy and wastes": 23.4267
      },
      "sector_ktoe": {
-      "Domestic": 298.453,
-      "Transport": 453.4127,
-      "Industrial, Commercial and other": 870.8144
+      "Domestic": 346.9944,
+      "Transport": 513.8621,
+      "Industrial, Commercial and other": 1316.4521
      },
-     "all_fuels_ktoe": 1622.6801
+     "all_fuels_ktoe": 2177.3086
     },
     "2013": {
-     "electricity_consumption_mwh": 1984468.426,
+     "electricity_consumption_mwh": 2281831.672,
      "fuels_ktoe": {
-      "Coal": 9.3815,
-      "Manufactured fuels": 138.5249,
-      "Petroleum": 1087.781,
-      "Gas": 237.9391,
-      "Electricity": 170.6336,
-      "Bioenergy and wastes": 22.621
+      "Coal": 10.3799,
+      "Manufactured fuels": 225.5713,
+      "Petroleum": 1513.7971,
+      "Gas": 277.801,
+      "Electricity": 196.2022,
+      "Bioenergy and wastes": 25.9177
      },
      "sector_ktoe": {
-      "Domestic": 296.1515,
-      "Transport": 455.3035,
-      "Industrial, Commercial and other": 915.426
+      "Domestic": 343.8601,
+      "Transport": 515.3717,
+      "Industrial, Commercial and other": 1390.4374
      },
-     "all_fuels_ktoe": 1666.881
+     "all_fuels_ktoe": 2249.6692
     },
     "2014": {
-     "electricity_consumption_mwh": 1995127.439,
+     "electricity_consumption_mwh": 2300067.193,
      "fuels_ktoe": {
-      "Coal": 8.0184,
-      "Manufactured fuels": 134.0668,
-      "Petroleum": 1058.2449,
-      "Gas": 236.8621,
-      "Electricity": 171.5501,
-      "Bioenergy and wastes": 24.6712
+      "Coal": 8.8769,
+      "Manufactured fuels": 218.4765,
+      "Petroleum": 1464.8906,
+      "Gas": 276.4045,
+      "Electricity": 197.7702,
+      "Bioenergy and wastes": 28.2554
      },
      "sector_ktoe": {
-      "Domestic": 293.1791,
-      "Transport": 467.622,
-      "Industrial, Commercial and other": 872.6123
+      "Domestic": 340.5184,
+      "Transport": 530.7059,
+      "Industrial, Commercial and other": 1323.4497
      },
-     "all_fuels_ktoe": 1633.4134
+     "all_fuels_ktoe": 2194.674
     },
     "2015": {
-     "electricity_consumption_mwh": 1949730.509,
+     "electricity_consumption_mwh": 2249454.796,
      "fuels_ktoe": {
-      "Coal": 6.4096,
-      "Manufactured fuels": 129.3097,
-      "Petroleum": 1083.5196,
-      "Gas": 232.5618,
-      "Electricity": 167.6466,
-      "Bioenergy and wastes": 22.8506
+      "Coal": 7.1251,
+      "Manufactured fuels": 210.833,
+      "Petroleum": 1496.0321,
+      "Gas": 272.0139,
+      "Electricity": 193.4183,
+      "Bioenergy and wastes": 26.2304
      },
      "sector_ktoe": {
-      "Domestic": 292.0906,
-      "Transport": 478.333,
-      "Industrial, Commercial and other": 871.8743
+      "Domestic": 338.9221,
+      "Transport": 542.7366,
+      "Industrial, Commercial and other": 1323.9942
      },
-     "all_fuels_ktoe": 1642.298
+     "all_fuels_ktoe": 2205.6529
     },
     "2016": {
-     "electricity_consumption_mwh": 1884209.483,
+     "electricity_consumption_mwh": 2172713.458,
      "fuels_ktoe": {
-      "Coal": 6.2169,
-      "Manufactured fuels": 126.0334,
-      "Petroleum": 1072.706,
-      "Gas": 233.1407,
-      "Electricity": 162.0129,
-      "Bioenergy and wastes": 24.7339
+      "Coal": 6.9331,
+      "Manufactured fuels": 205.4746,
+      "Petroleum": 1475.4424,
+      "Gas": 271.4419,
+      "Electricity": 186.8197,
+      "Bioenergy and wastes": 28.3604
      },
      "sector_ktoe": {
-      "Domestic": 293.3437,
-      "Transport": 487.009,
-      "Industrial, Commercial and other": 844.4909
+      "Domestic": 340.1145,
+      "Transport": 552.5699,
+      "Industrial, Commercial and other": 1281.7878
      },
-     "all_fuels_ktoe": 1624.8437
+     "all_fuels_ktoe": 2174.4722
     },
     "2017": {
-     "electricity_consumption_mwh": 1913845.892,
+     "electricity_consumption_mwh": 2206822.157,
      "fuels_ktoe": {
-      "Coal": 5.3465,
-      "Manufactured fuels": 125.2394,
-      "Petroleum": 1071.5729,
-      "Gas": 232.4126,
-      "Electricity": 164.5611,
-      "Bioenergy and wastes": 25.3715
+      "Coal": 6.0001,
+      "Manufactured fuels": 203.9866,
+      "Petroleum": 1471.7087,
+      "Gas": 271.164,
+      "Electricity": 189.7526,
+      "Bioenergy and wastes": 29.0024
      },
      "sector_ktoe": {
-      "Domestic": 295.3106,
-      "Transport": 490.9836,
-      "Industrial, Commercial and other": 838.2099
+      "Domestic": 342.3897,
+      "Transport": 556.5683,
+      "Industrial, Commercial and other": 1272.6565
      },
-     "all_fuels_ktoe": 1624.5041
+     "all_fuels_ktoe": 2171.6144
     },
     "2018": {
-     "electricity_consumption_mwh": 1904055.136,
+     "electricity_consumption_mwh": 2199292.099,
      "fuels_ktoe": {
-      "Coal": 5.3085,
-      "Manufactured fuels": 100.9797,
-      "Petroleum": 1077.4299,
-      "Gas": 247.0134,
-      "Electricity": 163.7193,
-      "Bioenergy and wastes": 31.8546
+      "Coal": 5.9543,
+      "Manufactured fuels": 164.4084,
+      "Petroleum": 1486.5188,
+      "Gas": 286.1019,
+      "Electricity": 189.1051,
+      "Bioenergy and wastes": 36.2787
      },
      "sector_ktoe": {
-      "Domestic": 297.2502,
-      "Transport": 486.5519,
-      "Industrial, Commercial and other": 842.5033
+      "Domestic": 344.3504,
+      "Transport": 551.4931,
+      "Industrial, Commercial and other": 1272.5237
      },
-     "all_fuels_ktoe": 1626.3055
+     "all_fuels_ktoe": 2168.3672
     },
     "2019": {
-     "electricity_consumption_mwh": 1875684.049,
+     "electricity_consumption_mwh": 2166697.428,
      "fuels_ktoe": {
-      "Coal": 4.9048,
-      "Manufactured fuels": 134.8133,
-      "Petroleum": 1043.1131,
-      "Gas": 240.2332,
-      "Electricity": 161.2798,
-      "Bioenergy and wastes": 37.7292
+      "Coal": 5.5056,
+      "Manufactured fuels": 219.9369,
+      "Petroleum": 1433.4087,
+      "Gas": 278.9125,
+      "Electricity": 186.3024,
+      "Bioenergy and wastes": 42.8574
      },
      "sector_ktoe": {
-      "Domestic": 298.6459,
-      "Transport": 483.7868,
-      "Industrial, Commercial and other": 839.6406
+      "Domestic": 345.8138,
+      "Transport": 547.2708,
+      "Industrial, Commercial and other": 1273.8389
      },
-     "all_fuels_ktoe": 1622.0733
+     "all_fuels_ktoe": 2166.9235
     },
     "2020": {
-     "electricity_consumption_mwh": 1817222.778,
+     "electricity_consumption_mwh": 2100972.114,
      "fuels_ktoe": {
-      "Coal": 4.6157,
-      "Manufactured fuels": 113.4117,
-      "Petroleum": 865.6487,
-      "Gas": 244.6124,
-      "Electricity": 156.253,
-      "Bioenergy and wastes": 37.3275
+      "Coal": 5.1901,
+      "Manufactured fuels": 184.9496,
+      "Petroleum": 1194.8802,
+      "Gas": 284.1615,
+      "Electricity": 180.6511,
+      "Bioenergy and wastes": 42.3749
      },
      "sector_ktoe": {
-      "Domestic": 308.0381,
-      "Transport": 380.493,
-      "Industrial, Commercial and other": 733.338
+      "Domestic": 356.4004,
+      "Transport": 431.783,
+      "Industrial, Commercial and other": 1104.024
      },
-     "all_fuels_ktoe": 1421.869
+     "all_fuels_ktoe": 1892.2074
     },
     "2021": {
-     "electricity_consumption_mwh": 1812714.164,
+     "electricity_consumption_mwh": 2094257.509,
      "fuels_ktoe": {
-      "Coal": 4.9152,
-      "Manufactured fuels": 112.1208,
-      "Petroleum": 960.1782,
-      "Gas": 236.0219,
-      "Electricity": 155.8654,
-      "Bioenergy and wastes": 37.8704
+      "Coal": 5.5232,
+      "Manufactured fuels": 182.8605,
+      "Petroleum": 1327.989,
+      "Gas": 273.745,
+      "Electricity": 180.0737,
+      "Bioenergy and wastes": 42.939
      },
      "sector_ktoe": {
-      "Domestic": 295.2083,
-      "Transport": 421.4478,
-      "Industrial, Commercial and other": 790.3157
+      "Domestic": 341.0365,
+      "Transport": 477.6947,
+      "Industrial, Commercial and other": 1194.3992
      },
-     "all_fuels_ktoe": 1506.9718
+     "all_fuels_ktoe": 2013.1304
     },
     "2022": {
-     "electricity_consumption_mwh": 1742975.835,
+     "electricity_consumption_mwh": 2009870.507,
      "fuels_ktoe": {
-      "Coal": 4.5392,
-      "Manufactured fuels": 119.1447,
-      "Petroleum": 1024.8909,
-      "Gas": 210.7164,
-      "Electricity": 149.8689,
-      "Bioenergy and wastes": 44.2313
+      "Coal": 5.0959,
+      "Manufactured fuels": 194.2231,
+      "Petroleum": 1432.6818,
+      "Gas": 243.9334,
+      "Electricity": 172.8178,
+      "Bioenergy and wastes": 49.9753
      },
      "sector_ktoe": {
-      "Domestic": 262.5052,
-      "Transport": 444.3088,
-      "Industrial, Commercial and other": 846.5774
+      "Domestic": 303.1265,
+      "Transport": 502.3874,
+      "Industrial, Commercial and other": 1293.2133
      },
-     "all_fuels_ktoe": 1553.3914
+     "all_fuels_ktoe": 2098.7272
     },
     "2023": {
-     "electricity_consumption_mwh": 1740820.142,
+     "electricity_consumption_mwh": 2003876.94,
      "fuels_ktoe": {
-      "Coal": 3.4105,
-      "Manufactured fuels": 115.6259,
-      "Petroleum": 1000.7179,
-      "Gas": 208.2572,
-      "Electricity": 149.6836,
-      "Bioenergy and wastes": 48.079
+      "Coal": 3.7588,
+      "Manufactured fuels": 188.449,
+      "Petroleum": 1392.0736,
+      "Gas": 241.797,
+      "Electricity": 172.3024,
+      "Bioenergy and wastes": 54.2674
      },
      "sector_ktoe": {
-      "Domestic": 267.1008,
-      "Transport": 443.1172,
-      "Industrial, Commercial and other": 815.5562
+      "Domestic": 308.3085,
+      "Transport": 500.821,
+      "Industrial, Commercial and other": 1243.5186
      },
-     "all_fuels_ktoe": 1525.7742
+     "all_fuels_ktoe": 2052.6482
     },
     "2024": {
-     "electricity_consumption_mwh": 1729274.043,
+     "electricity_consumption_mwh": 1984680.684,
      "fuels_ktoe": {
-      "Coal": 1.6122,
-      "Manufactured fuels": 105.2795,
-      "Petroleum": 1022.5214,
-      "Gas": 208.6508,
-      "Electricity": 148.6908,
-      "Bioenergy and wastes": 45.3695
+      "Coal": 1.7769,
+      "Manufactured fuels": 171.4739,
+      "Petroleum": 1423.253,
+      "Gas": 241.2093,
+      "Electricity": 170.6518,
+      "Bioenergy and wastes": 51.1688
      },
      "sector_ktoe": {
-      "Domestic": 271.2042,
-      "Transport": 441.1811,
-      "Industrial, Commercial and other": 819.7388
+      "Domestic": 312.3217,
+      "Transport": 498.6499,
+      "Industrial, Commercial and other": 1248.562
      },
-     "all_fuels_ktoe": 1532.1242
+     "all_fuels_ktoe": 2059.5336
     }
    }
   },
@@ -2025,456 +2025,456 @@
    "name": "South West Hampshire",
    "generation": {
     "2014": {
-     "total_mwh": 81913.959,
+     "total_mwh": 50333.255,
      "by_technology_mwh": {
-      "Solar": 32535.569,
-      "Wind": 147.188,
+      "Solar": 20785.834,
+      "Wind": 142.044,
       "Hydro": 1.148,
-      "Bioenergy & waste": 49230.053,
+      "Bioenergy & waste": 29404.229,
       "Other": 0.0
      }
     },
     "2015": {
-     "total_mwh": 112889.334,
+     "total_mwh": 52827.039,
      "by_technology_mwh": {
-      "Solar": 39048.174,
-      "Wind": 28.416,
+      "Solar": 25635.756,
+      "Wind": 22.551,
       "Hydro": 1.091,
-      "Bioenergy & waste": 73811.653,
+      "Bioenergy & waste": 27167.64,
       "Other": 0.001
      }
     },
     "2016": {
-     "total_mwh": 94613.766,
+     "total_mwh": 64625.974,
      "by_technology_mwh": {
-      "Solar": 51967.241,
-      "Wind": 9.338,
+      "Solar": 37786.386,
+      "Wind": 4.678,
       "Hydro": 1.088,
-      "Bioenergy & waste": 42636.098,
+      "Bioenergy & waste": 26833.822,
       "Other": 0.001
      }
     },
     "2017": {
-     "total_mwh": 92333.543,
+     "total_mwh": 64525.987,
      "by_technology_mwh": {
-      "Solar": 54712.19,
-      "Wind": 10.437,
+      "Solar": 40376.083,
+      "Wind": 5.229,
       "Hydro": 1.29,
-      "Bioenergy & waste": 37609.627,
+      "Bioenergy & waste": 24143.386,
       "Other": 0.0
      }
     },
     "2018": {
-     "total_mwh": 103606.344,
+     "total_mwh": 71609.593,
      "by_technology_mwh": {
-      "Solar": 66382.917,
-      "Wind": 20.455,
+      "Solar": 50279.856,
+      "Wind": 15.564,
       "Hydro": 1.191,
-      "Bioenergy & waste": 37201.78,
+      "Bioenergy & waste": 21312.981,
       "Other": 0.0
      }
     },
     "2019": {
-     "total_mwh": 93762.114,
+     "total_mwh": 64540.675,
      "by_technology_mwh": {
-      "Solar": 66919.49,
+      "Solar": 51286.483,
       "Wind": 5.356,
       "Hydro": 0.0,
-      "Bioenergy & waste": 26837.269,
+      "Bioenergy & waste": 13248.836,
       "Other": 0.0
      }
     },
     "2020": {
-     "total_mwh": 95550.36,
+     "total_mwh": 66360.327,
      "by_technology_mwh": {
-      "Solar": 69796.212,
+      "Solar": 54196.222,
       "Wind": 6.343,
       "Hydro": 0.0,
-      "Bioenergy & waste": 25747.806,
+      "Bioenergy & waste": 12157.762,
       "Other": 0.0
      }
     },
     "2021": {
-     "total_mwh": 90226.245,
+     "total_mwh": 62660.084,
      "by_technology_mwh": {
-      "Solar": 65196.376,
+      "Solar": 50539.415,
       "Wind": 4.835,
       "Hydro": 0.0,
-      "Bioenergy & waste": 25025.035,
+      "Bioenergy & waste": 12115.834,
       "Other": 0.0
      }
     },
     "2022": {
-     "total_mwh": 94516.272,
+     "total_mwh": 66653.915,
      "by_technology_mwh": {
-      "Solar": 73269.235,
-      "Wind": 3.707,
+      "Solar": 56597.841,
+      "Wind": 3.708,
       "Hydro": 0.0,
-      "Bioenergy & waste": 21243.329,
+      "Bioenergy & waste": 10052.366,
       "Other": 0.0
      }
     },
     "2023": {
-     "total_mwh": 96322.862,
+     "total_mwh": 68276.25,
      "by_technology_mwh": {
-      "Solar": 75671.546,
+      "Solar": 58902.19,
       "Wind": 3.989,
       "Hydro": 0.0,
-      "Bioenergy & waste": 20647.327,
+      "Bioenergy & waste": 9370.071,
       "Other": 0.0
      }
     },
     "2024": {
-     "total_mwh": 97194.771,
+     "total_mwh": 64099.548,
      "by_technology_mwh": {
-      "Solar": 78073.417,
+      "Solar": 54947.993,
       "Wind": 3.881,
       "Hydro": 0.0,
-      "Bioenergy & waste": 19117.473,
+      "Bioenergy & waste": 9147.672,
       "Other": 0.0
      }
     }
    },
    "consumption": {
     "2005": {
-     "electricity_consumption_mwh": 2222662.248,
+     "electricity_consumption_mwh": 1885748.814,
      "fuels_ktoe": {
-      "Coal": 4.7649,
-      "Manufactured fuels": 82.3459,
-      "Petroleum": 808.8312,
-      "Gas": 341.6948,
-      "Electricity": 191.1146,
-      "Bioenergy and wastes": 6.6586
+      "Coal": 3.7527,
+      "Manufactured fuels": 1.9369,
+      "Petroleum": 260.4997,
+      "Gas": 279.2711,
+      "Electricity": 162.1452,
+      "Bioenergy and wastes": 5.1548
      },
      "sector_ktoe": {
-      "Domestic": 316.6636,
-      "Transport": 276.0733,
-      "Industrial, Commercial and other": 842.6731
+      "Domestic": 257.3603,
+      "Transport": 212.348,
+      "Industrial, Commercial and other": 243.052
      },
-     "all_fuels_ktoe": 1435.4099
+     "all_fuels_ktoe": 712.7603
     },
     "2006": {
-     "electricity_consumption_mwh": 2149334.404,
+     "electricity_consumption_mwh": 1831543.967,
      "fuels_ktoe": {
-      "Coal": 4.2257,
-      "Manufactured fuels": 77.9075,
-      "Petroleum": 757.4646,
-      "Gas": 311.1711,
-      "Electricity": 184.8095,
-      "Bioenergy and wastes": 8.0793
+      "Coal": 3.322,
+      "Manufactured fuels": 1.9426,
+      "Petroleum": 265.3577,
+      "Gas": 259.0195,
+      "Electricity": 157.4844,
+      "Bioenergy and wastes": 6.2787
      },
      "sector_ktoe": {
-      "Domestic": 308.0264,
-      "Transport": 277.9742,
-      "Industrial, Commercial and other": 757.6548
+      "Domestic": 250.1308,
+      "Transport": 212.3427,
+      "Industrial, Commercial and other": 230.9296
      },
-     "all_fuels_ktoe": 1343.6554
+     "all_fuels_ktoe": 693.403
     },
     "2007": {
-     "electricity_consumption_mwh": 2048094.759,
+     "electricity_consumption_mwh": 1736319.985,
      "fuels_ktoe": {
-      "Coal": 4.2508,
-      "Manufactured fuels": 81.6144,
-      "Petroleum": 742.0527,
-      "Gas": 305.1184,
-      "Electricity": 176.1045,
-      "Bioenergy and wastes": 7.8983
+      "Coal": 3.3182,
+      "Manufactured fuels": 1.8459,
+      "Petroleum": 261.2584,
+      "Gas": 253.6159,
+      "Electricity": 149.2966,
+      "Bioenergy and wastes": 6.0436
      },
      "sector_ktoe": {
-      "Domestic": 299.9788,
-      "Transport": 280.1927,
-      "Industrial, Commercial and other": 736.8675
+      "Domestic": 243.7214,
+      "Transport": 214.5088,
+      "Industrial, Commercial and other": 217.1484
      },
-     "all_fuels_ktoe": 1317.039
+     "all_fuels_ktoe": 675.3786
     },
     "2008": {
-     "electricity_consumption_mwh": 2073984.687,
+     "electricity_consumption_mwh": 1759812.728,
      "fuels_ktoe": {
-      "Coal": 4.7029,
-      "Manufactured fuels": 86.2879,
-      "Petroleum": 648.6138,
-      "Gas": 284.0607,
-      "Electricity": 178.3306,
-      "Bioenergy and wastes": 10.3571
+      "Coal": 3.7348,
+      "Manufactured fuels": 2.1155,
+      "Petroleum": 241.5678,
+      "Gas": 237.2854,
+      "Electricity": 151.3167,
+      "Bioenergy and wastes": 7.8731
      },
      "sector_ktoe": {
-      "Domestic": 290.2087,
-      "Transport": 272.2761,
-      "Industrial, Commercial and other": 649.8668
+      "Domestic": 235.6334,
+      "Transport": 206.2836,
+      "Industrial, Commercial and other": 201.975
      },
-     "all_fuels_ktoe": 1212.3515
+     "all_fuels_ktoe": 643.892
     },
     "2009": {
-     "electricity_consumption_mwh": 1995489.327,
+     "electricity_consumption_mwh": 1686291.626,
      "fuels_ktoe": {
-      "Coal": 5.0493,
-      "Manufactured fuels": 78.6243,
-      "Petroleum": 713.0382,
-      "Gas": 264.7244,
-      "Electricity": 171.5812,
-      "Bioenergy and wastes": 11.3608
+      "Coal": 4.0283,
+      "Manufactured fuels": 1.4425,
+      "Petroleum": 237.287,
+      "Gas": 223.3529,
+      "Electricity": 144.995,
+      "Bioenergy and wastes": 8.6256
      },
      "sector_ktoe": {
-      "Domestic": 270.6729,
-      "Transport": 267.9061,
-      "Industrial, Commercial and other": 705.7996
+      "Domestic": 219.5559,
+      "Transport": 204.2581,
+      "Industrial, Commercial and other": 195.9171
      },
-     "all_fuels_ktoe": 1244.3785
+     "all_fuels_ktoe": 619.7311
     },
     "2010": {
-     "electricity_consumption_mwh": 1954264.238,
+     "electricity_consumption_mwh": 1646004.235,
      "fuels_ktoe": {
-      "Coal": 5.3611,
-      "Manufactured fuels": 82.3897,
-      "Petroleum": 694.9457,
-      "Gas": 260.8494,
-      "Electricity": 168.0365,
-      "Bioenergy and wastes": 13.3494
+      "Coal": 4.3022,
+      "Manufactured fuels": 1.6429,
+      "Petroleum": 237.5717,
+      "Gas": 219.4969,
+      "Electricity": 141.5309,
+      "Bioenergy and wastes": 10.1448
      },
      "sector_ktoe": {
-      "Domestic": 269.8303,
-      "Transport": 266.6772,
-      "Industrial, Commercial and other": 688.4243
+      "Domestic": 218.4041,
+      "Transport": 203.3171,
+      "Industrial, Commercial and other": 192.9682
      },
-     "all_fuels_ktoe": 1224.9318
+     "all_fuels_ktoe": 614.6894
     },
     "2011": {
-     "electricity_consumption_mwh": 1914724.279,
+     "electricity_consumption_mwh": 1607727.544,
      "fuels_ktoe": {
-      "Coal": 5.2137,
-      "Manufactured fuels": 122.3303,
-      "Petroleum": 622.2501,
-      "Gas": 243.8029,
-      "Electricity": 164.6367,
-      "Bioenergy and wastes": 12.769
+      "Coal": 4.1371,
+      "Manufactured fuels": 1.4931,
+      "Petroleum": 234.1659,
+      "Gas": 204.8676,
+      "Electricity": 138.2397,
+      "Bioenergy and wastes": 9.6878
      },
      "sector_ktoe": {
-      "Domestic": 254.3584,
-      "Transport": 264.4419,
-      "Industrial, Commercial and other": 652.2025
+      "Domestic": 206.0515,
+      "Transport": 201.7852,
+      "Industrial, Commercial and other": 184.7545
      },
-     "all_fuels_ktoe": 1171.0028
+     "all_fuels_ktoe": 592.5912
     },
     "2012": {
-     "electricity_consumption_mwh": 1912214.025,
+     "electricity_consumption_mwh": 1614818.021,
      "fuels_ktoe": {
-      "Coal": 5.0904,
-      "Manufactured fuels": 101.0543,
-      "Petroleum": 618.1587,
-      "Gas": 245.8383,
-      "Electricity": 164.4208,
-      "Bioenergy and wastes": 12.5843
+      "Coal": 4.0798,
+      "Manufactured fuels": 1.518,
+      "Petroleum": 231.7138,
+      "Gas": 206.7761,
+      "Electricity": 138.8494,
+      "Bioenergy and wastes": 9.5812
      },
      "sector_ktoe": {
-      "Domestic": 254.2652,
-      "Transport": 262.2357,
-      "Industrial, Commercial and other": 630.6458
+      "Domestic": 205.7239,
+      "Transport": 201.7863,
+      "Industrial, Commercial and other": 185.0081
      },
-     "all_fuels_ktoe": 1147.1468
+     "all_fuels_ktoe": 592.5183
     },
     "2013": {
-     "electricity_consumption_mwh": 1873270.024,
+     "electricity_consumption_mwh": 1575906.779,
      "fuels_ktoe": {
-      "Coal": 5.423,
-      "Manufactured fuels": 88.7681,
-      "Petroleum": 653.9703,
-      "Gas": 233.6818,
-      "Electricity": 161.0722,
-      "Bioenergy and wastes": 13.7853
+      "Coal": 4.4245,
+      "Manufactured fuels": 1.7217,
+      "Petroleum": 227.9542,
+      "Gas": 193.82,
+      "Electricity": 135.5036,
+      "Bioenergy and wastes": 10.4887
      },
      "sector_ktoe": {
-      "Domestic": 248.7462,
-      "Transport": 259.9509,
-      "Industrial, Commercial and other": 648.0036
+      "Domestic": 201.0375,
+      "Transport": 199.8828,
+      "Industrial, Commercial and other": 172.9923
      },
-     "all_fuels_ktoe": 1156.7007
+     "all_fuels_ktoe": 573.9126
     },
     "2014": {
-     "electricity_consumption_mwh": 1882955.677,
+     "electricity_consumption_mwh": 1578015.923,
      "fuels_ktoe": {
-      "Coal": 4.8711,
-      "Manufactured fuels": 85.9655,
-      "Petroleum": 640.0459,
-      "Gas": 234.7313,
-      "Electricity": 161.905,
-      "Bioenergy and wastes": 14.7961
+      "Coal": 4.0126,
+      "Manufactured fuels": 1.5558,
+      "Petroleum": 233.4003,
+      "Gas": 195.1889,
+      "Electricity": 135.6849,
+      "Bioenergy and wastes": 11.2119
      },
      "sector_ktoe": {
-      "Domestic": 247.7323,
-      "Transport": 264.5944,
-      "Industrial, Commercial and other": 629.9882
+      "Domestic": 200.393,
+      "Transport": 201.5105,
+      "Industrial, Commercial and other": 179.1509
      },
-     "all_fuels_ktoe": 1142.315
+     "all_fuels_ktoe": 581.0544
     },
     "2015": {
-     "electricity_consumption_mwh": 1839202.258,
+     "electricity_consumption_mwh": 1539477.97,
      "fuels_ktoe": {
-      "Coal": 4.0188,
-      "Manufactured fuels": 82.9134,
-      "Petroleum": 649.3255,
-      "Gas": 234.6352,
-      "Electricity": 158.1429,
-      "Bioenergy and wastes": 13.9076
+      "Coal": 3.3033,
+      "Manufactured fuels": 1.3901,
+      "Petroleum": 236.8131,
+      "Gas": 195.1831,
+      "Electricity": 132.3713,
+      "Bioenergy and wastes": 10.5278
      },
      "sector_ktoe": {
-      "Domestic": 244.5708,
-      "Transport": 269.2055,
-      "Industrial, Commercial and other": 629.1671
+      "Domestic": 197.7393,
+      "Transport": 204.802,
+      "Industrial, Commercial and other": 177.0473
      },
-     "all_fuels_ktoe": 1142.9434
+     "all_fuels_ktoe": 579.5885
     },
     "2016": {
-     "electricity_consumption_mwh": 1772961.368,
+     "electricity_consumption_mwh": 1484457.392,
      "fuels_ktoe": {
-      "Coal": 4.0477,
-      "Manufactured fuels": 80.7971,
-      "Petroleum": 637.8968,
-      "Gas": 231.0597,
-      "Electricity": 152.4472,
-      "Bioenergy and wastes": 15.0086
+      "Coal": 3.3315,
+      "Manufactured fuels": 1.3559,
+      "Petroleum": 235.1603,
+      "Gas": 192.7585,
+      "Electricity": 127.6404,
+      "Bioenergy and wastes": 11.3821
      },
      "sector_ktoe": {
-      "Domestic": 244.5647,
-      "Transport": 272.315,
-      "Industrial, Commercial and other": 604.3775
+      "Domestic": 197.7939,
+      "Transport": 206.7542,
+      "Industrial, Commercial and other": 167.0806
      },
-     "all_fuels_ktoe": 1121.2572
+     "all_fuels_ktoe": 571.6287
     },
     "2017": {
-     "electricity_consumption_mwh": 1798606.335,
+     "electricity_consumption_mwh": 1505630.07,
      "fuels_ktoe": {
-      "Coal": 3.6782,
-      "Manufactured fuels": 80.2679,
-      "Petroleum": 632.8642,
-      "Gas": 234.3702,
-      "Electricity": 154.6523,
-      "Bioenergy and wastes": 15.1506
+      "Coal": 3.0246,
+      "Manufactured fuels": 1.5207,
+      "Petroleum": 232.7283,
+      "Gas": 195.6189,
+      "Electricity": 129.4609,
+      "Bioenergy and wastes": 11.5197
      },
      "sector_ktoe": {
-      "Domestic": 247.4444,
-      "Transport": 272.1119,
-      "Industrial, Commercial and other": 601.4271
+      "Domestic": 200.3653,
+      "Transport": 206.5272,
+      "Industrial, Commercial and other": 166.9805
      },
-     "all_fuels_ktoe": 1120.9834
+     "all_fuels_ktoe": 573.8731
     },
     "2018": {
-     "electricity_consumption_mwh": 1804439.862,
+     "electricity_consumption_mwh": 1509202.898,
      "fuels_ktoe": {
-      "Coal": 3.4499,
-      "Manufactured fuels": 64.8568,
-      "Petroleum": 635.4247,
-      "Gas": 237.3959,
-      "Electricity": 155.1539,
-      "Bioenergy and wastes": 18.488
+      "Coal": 2.8042,
+      "Manufactured fuels": 1.4281,
+      "Petroleum": 226.3359,
+      "Gas": 198.3074,
+      "Electricity": 129.7681,
+      "Bioenergy and wastes": 14.0639
      },
      "sector_ktoe": {
-      "Domestic": 247.9823,
-      "Transport": 265.3036,
-      "Industrial, Commercial and other": 601.4833
+      "Domestic": 200.8821,
+      "Transport": 200.3625,
+      "Industrial, Commercial and other": 171.4629
      },
-     "all_fuels_ktoe": 1114.7692
+     "all_fuels_ktoe": 572.7075
     },
     "2019": {
-     "electricity_consumption_mwh": 1761115.456,
+     "electricity_consumption_mwh": 1470102.077,
      "fuels_ktoe": {
-      "Coal": 3.1814,
-      "Manufactured fuels": 86.427,
-      "Petroleum": 608.6614,
-      "Gas": 238.9729,
-      "Electricity": 151.4287,
-      "Bioenergy and wastes": 21.3695
+      "Coal": 2.5806,
+      "Manufactured fuels": 1.3034,
+      "Petroleum": 218.3658,
+      "Gas": 200.2936,
+      "Electricity": 126.406,
+      "Bioenergy and wastes": 16.2413
      },
      "sector_ktoe": {
-      "Domestic": 249.2323,
-      "Transport": 261.0867,
-      "Industrial, Commercial and other": 599.7218
+      "Domestic": 202.0645,
+      "Transport": 197.6027,
+      "Industrial, Commercial and other": 165.5235
      },
-     "all_fuels_ktoe": 1110.0409
+     "all_fuels_ktoe": 565.1907
     },
     "2020": {
-     "electricity_consumption_mwh": 1656363.856,
+     "electricity_consumption_mwh": 1372614.519,
      "fuels_ktoe": {
-      "Coal": 3.0183,
-      "Manufactured fuels": 72.723,
-      "Petroleum": 502.4755,
-      "Gas": 246.797,
-      "Electricity": 142.4217,
-      "Bioenergy and wastes": 21.051
+      "Coal": 2.4439,
+      "Manufactured fuels": 1.1851,
+      "Petroleum": 173.244,
+      "Gas": 207.2479,
+      "Electricity": 118.0236,
+      "Bioenergy and wastes": 16.0036
      },
      "sector_ktoe": {
-      "Domestic": 257.0644,
-      "Transport": 206.9431,
-      "Industrial, Commercial and other": 524.479
+      "Domestic": 208.7021,
+      "Transport": 155.653,
+      "Industrial, Commercial and other": 153.793
      },
-     "all_fuels_ktoe": 988.4865
+     "all_fuels_ktoe": 518.1482
     },
     "2021": {
-     "electricity_consumption_mwh": 1649885.937,
+     "electricity_consumption_mwh": 1368342.592,
      "fuels_ktoe": {
-      "Coal": 3.5035,
-      "Manufactured fuels": 71.8897,
-      "Petroleum": 549.6704,
-      "Gas": 236.7424,
-      "Electricity": 141.8647,
-      "Bioenergy and wastes": 22.5758
+      "Coal": 2.8955,
+      "Manufactured fuels": 1.1501,
+      "Petroleum": 181.8595,
+      "Gas": 199.0193,
+      "Electricity": 117.6563,
+      "Bioenergy and wastes": 17.5072
      },
      "sector_ktoe": {
-      "Domestic": 245.0027,
-      "Transport": 218.0564,
-      "Industrial, Commercial and other": 563.1874
+      "Domestic": 199.1746,
+      "Transport": 161.8095,
+      "Industrial, Commercial and other": 159.1039
      },
-     "all_fuels_ktoe": 1026.2465
+     "all_fuels_ktoe": 520.0879
     },
     "2022": {
-     "electricity_consumption_mwh": 1590291.922,
+     "electricity_consumption_mwh": 1323397.25,
      "fuels_ktoe": {
-      "Coal": 3.0286,
-      "Manufactured fuels": 76.4536,
-      "Petroleum": 593.8975,
-      "Gas": 215.9094,
-      "Electricity": 136.7405,
-      "Bioenergy and wastes": 25.3942
+      "Coal": 2.4719,
+      "Manufactured fuels": 1.3752,
+      "Petroleum": 186.1066,
+      "Gas": 182.6924,
+      "Electricity": 113.7917,
+      "Bioenergy and wastes": 19.6503
      },
      "sector_ktoe": {
-      "Domestic": 220.791,
-      "Transport": 230.5036,
-      "Industrial, Commercial and other": 600.1292
+      "Domestic": 180.1696,
+      "Transport": 172.425,
+      "Industrial, Commercial and other": 153.4934
      },
-     "all_fuels_ktoe": 1051.4238
+     "all_fuels_ktoe": 506.088
     },
     "2023": {
-     "electricity_consumption_mwh": 1597759.828,
+     "electricity_consumption_mwh": 1334703.029,
      "fuels_ktoe": {
-      "Coal": 2.1717,
-      "Manufactured fuels": 74.1539,
-      "Petroleum": 576.6688,
-      "Gas": 213.1385,
-      "Electricity": 137.3826,
-      "Bioenergy and wastes": 28.0561
+      "Coal": 1.8234,
+      "Manufactured fuels": 1.3308,
+      "Petroleum": 185.3132,
+      "Gas": 179.5987,
+      "Electricity": 114.7638,
+      "Bioenergy and wastes": 21.8677
      },
      "sector_ktoe": {
-      "Domestic": 223.5939,
-      "Transport": 229.3819,
-      "Industrial, Commercial and other": 578.5958
+      "Domestic": 182.3862,
+      "Transport": 171.678,
+      "Industrial, Commercial and other": 150.6334
      },
-     "all_fuels_ktoe": 1031.5716
+     "all_fuels_ktoe": 504.6976
     },
     "2024": {
-     "electricity_consumption_mwh": 1600140.975,
+     "electricity_consumption_mwh": 1344734.334,
      "fuels_ktoe": {
-      "Coal": 1.0417,
-      "Manufactured fuels": 67.5389,
-      "Petroleum": 586.6695,
-      "Gas": 205.8512,
-      "Electricity": 137.5874,
-      "Bioenergy and wastes": 28.588
+      "Coal": 0.877,
+      "Manufactured fuels": 1.3445,
+      "Petroleum": 185.938,
+      "Gas": 173.2927,
+      "Electricity": 115.6263,
+      "Bioenergy and wastes": 22.7887
      },
      "sector_ktoe": {
-      "Domestic": 223.0277,
-      "Transport": 226.7956,
-      "Industrial, Commercial and other": 577.4533
+      "Domestic": 181.9102,
+      "Transport": 169.3269,
+      "Industrial, Commercial and other": 148.6302
      },
-     "all_fuels_ktoe": 1027.2767
+     "all_fuels_ktoe": 499.8673
     }
    }
   },

@@ -66,8 +66,6 @@ class TestParishNames(unittest.TestCase):
         named = set()
         for label in ("South East Hampshire boundary", "South West Hampshire boundary"):
             for group in re.findall(r"\(([^)]*)\)", method_row(label)):
-                if "refinery" in group or "power station" in group:
-                    continue  # the Fawley/Marchwood aside, not a parish list
                 named.update(part.strip() for part in group.split(","))
         self.assertEqual(named, all_parishes(),
                          "the methodology boundary rows and MOVING_PARISHES disagree")
@@ -81,10 +79,9 @@ class TestParishNames(unittest.TestCase):
 
 class TestQuotedPercentages(unittest.TestCase):
     def test_mid_hampshire_retained_shares_match_the_computed_fractions(self):
-        # "… East Hampshire to 82.0%, Winchester to 97.7%, New Forest to 61.0%, Test Valley to
-        # 88.8%" — the numbers every Mid-Hampshire figure on the site is actually scaled by.
+        # "… East Hampshire to 82.0%, Winchester to 97.7%, Test Valley to 88.8%" — the numbers every Mid-Hampshire figure on the site is actually scaled by.
         quoted = dict(re.findall(r"(%s) to (\d+\.\d)%%" % DISTRICT_RE, method_row("Mid-Hampshire boundary")))
-        self.assertEqual(set(quoted), set(lc.MID_HAMPSHIRE_RETAINED_FRACTION),
+        self.assertEqual(set(quoted), set(lc.MOVING_PARISHES),
                          "the Mid-Hampshire boundary row doesn't quote a share for every split district")
         for district, share in quoted.items():
             self.assertAlmostEqual(

@@ -24,9 +24,14 @@ HAMPSHIRE_LAS = [
 ]
 
 # 2021 Census parish population (ONS/Nomis "Parish data, England and Wales: Census 2021",
-# dataset NM_2352_1, boundaries as at December 2022), for the 11 parishes moving from these
-# four districts to South-West/South-East Hampshire under the Government's March 2026 LGR decision
-# (withdrawn 7 September 2026 pending a fresh decision expected early 2027 — update these then).
+# dataset NM_2352_1, boundaries as at December 2022), for the 7 parishes moving from these
+# three districts to South-West/South-East Hampshire under the Government's "minded-to" LGR
+# decision of 10 December 2026 (written statement HCWS568). That decision is provisional:
+# representations close on 12 January 2027 and a final decision follows — update these if it
+# differs. It keeps New Forest whole within Mid-Hampshire, unlike the March 2026 decision
+# (withdrawn 7 September 2026), which moved four Waterside parishes to South-West Hampshire.
+# Hampshire County Council's news page lists "Nursling, Rownhams" separately, but they are one
+# civil parish, which is why the written statement counts seven boundary changes.
 # Sourced/cross-checked directly from the Nomis API (https://www.nomisweb.co.uk), not scraped.
 # Households are the finest-grained alternative ONS publishes at parish level (true dwelling
 # counts only go down to district level) and land within 0.1 percentage points of the
@@ -34,49 +39,46 @@ HAMPSHIRE_LAS = [
 MOVING_PARISHES = {
     "East Hampshire": {"Clanfield": 6015, "Horndean": 13488, "Rowlands Castle": 3190},  # -> South-East Hampshire
     "Winchester": {"Newlands": 2899},  # -> South-East Hampshire
-    "New Forest": {"Totton and Eling": 28653, "Marchwood": 5775, "Hythe and Dibden": 20182, "Fawley": 14013},  # -> South-West Hampshire
     "Test Valley": {"Chilworth": 1278, "Nursling and Rownhams": 5968, "Valley Park": 7366},  # -> South-West Hampshire
 }
-DISTRICT_POPULATION_2021 = {"East Hampshire": 125744, "Winchester": 127444, "New Forest": 175785, "Test Valley": 130492}
+DISTRICT_POPULATION_2021 = {"East Hampshire": 125744, "Winchester": 127444, "Test Valley": 130492}
 # Fraction of each district's 2021 population that stays within Mid-Hampshire's true post-LGR
-# boundary. No official sub-district data exists for any dataset used across this repo, so each
+# boundary: 1.0 for a district with no moving parishes (New Forest). No official sub-district data exists for any dataset used across this repo, so each
 # district's contribution to Mid-Hampshire is scaled down by this fraction as the best available
 # proxy — applied uniformly across all years, since only a single Census snapshot is available,
 # not a time series.
 MID_HAMPSHIRE_RETAINED_FRACTION = {
-    la: 1 - sum(parishes.values()) / DISTRICT_POPULATION_2021[la]
-    for la, parishes in MOVING_PARISHES.items()
+    la: 1 - sum(MOVING_PARISHES[la].values()) / DISTRICT_POPULATION_2021[la] if la in MOVING_PARISHES else 1.0
+    for la in MID_HAMPSHIRE_LAS
 }
 # Complement of the retained fraction above: the population share of each split district that
 # moves to South-East/South-West Hampshire (see MOVING_PARISHES) rather than staying in
 # Mid-Hampshire — same proxy, used to weight that district's contribution into whichever new
 # unitary its moving parishes join.
-MOVED_FRACTION = {la: 1 - frac for la, frac in MID_HAMPSHIRE_RETAINED_FRACTION.items()}
+MOVED_FRACTION = {la: 1 - MID_HAMPSHIRE_RETAINED_FRACTION[la] for la in MOVING_PARISHES}
 
-# The other three new unitaries in the same March 2026 decision (since withdrawn, see above), alongside
-# Mid-Hampshire above. Isle of Wight is unaffected by this decision and stays a standalone
-# unitary. Portsmouth and Southampton, notably, do NOT remain standalone — they're absorbed into
-# South-East and South-West Hampshire respectively. Sourced/cross-checked against two independent
-# accounts of the decision (Winchester Action on the Climate Crisis and Hart District Council), both
-# consistent with each other and with the moving-parish destinations already recorded above:
-# https://www.winacc.org.uk/new-unitary-councils-in-hampshire-and-the-solent/
-# https://www.hart.gov.uk/local-government-reorganisation/what-happening-across-hampshire
+# The other three new unitaries in the same minded-to decision, alongside Mid-Hampshire above.
+# Isle of Wight is unaffected by this decision and stays a standalone unitary. Portsmouth and
+# Southampton, notably, do NOT remain standalone — they're absorbed into South-East and
+# South-West Hampshire respectively. Sources, consistent with each other:
+# https://questions-statements.parliament.uk/written-statements/detail/2026-12-10/hcws568
+# https://www.hants.gov.uk/News/20261210LGR_minded_to_decision
 # No parish-level boundary changes affect these three districts, so North Hampshire needs no
 # population weighting at all.
 NORTH_HAMPSHIRE_LAS = ["Basingstoke and Deane", "Hart", "Rushmoor"]
 
 # South-East and South-West Hampshire each combine whole districts (Fareham/Gosport/Havant/
 # Portsmouth; Eastleigh/Southampton) with the moving-parish fraction of a Mid-Hampshire district
-# (East Hampshire/Winchester; New Forest/Test Valley) — see MOVING_PARISHES for which parishes.
+# (East Hampshire/Winchester; Test Valley) — see MOVING_PARISHES for which parishes.
 SOUTH_EAST_HAMPSHIRE_LAS = ["Fareham", "Gosport", "Havant", "Portsmouth", "East Hampshire", "Winchester"]
 SOUTH_EAST_HAMPSHIRE_WEIGHT = {
     "Fareham": 1.0, "Gosport": 1.0, "Havant": 1.0, "Portsmouth": 1.0,
     "East Hampshire": MOVED_FRACTION["East Hampshire"], "Winchester": MOVED_FRACTION["Winchester"],
 }
-SOUTH_WEST_HAMPSHIRE_LAS = ["Eastleigh", "Southampton", "New Forest", "Test Valley"]
+SOUTH_WEST_HAMPSHIRE_LAS = ["Eastleigh", "Southampton", "Test Valley"]
 SOUTH_WEST_HAMPSHIRE_WEIGHT = {
     "Eastleigh": 1.0, "Southampton": 1.0,
-    "New Forest": MOVED_FRACTION["New Forest"], "Test Valley": MOVED_FRACTION["Test Valley"],
+    "Test Valley": MOVED_FRACTION["Test Valley"],
 }
 
 # Single source of truth for every region this site builds — both process.py and
