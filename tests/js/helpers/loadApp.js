@@ -54,8 +54,10 @@ function takePageErrors() {
 // `base` sets the page's address, for tests of hostname-dependent behaviour (the dev banner shown
 // only on the GitHub Pages copy) — no request is made to it, since every script is inlined.
 // `search` is the whole query string, for links that carry more than a region.
-async function loadApp({ region, search, base = "http://localhost/", patchData } = {}) {
-  const url = search ? base + search : region ? `${base}?region=${encodeURIComponent(region)}` : base;
+// `scale` is "fixed" to start on the fixed axis scale instead of the default auto.
+async function loadApp({ region, search, scale, base = "http://localhost/", patchData } = {}) {
+  const query = new URLSearchParams(Object.entries({ region, scale }).filter(([, v]) => v)).toString();
+  const url = search ? base + search : query ? `${base}?${query}` : base;
   const dom = new JSDOM(buildInlinedHtml({ patchData }), {
     url,
     runScripts: "dangerously",

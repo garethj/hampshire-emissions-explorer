@@ -26,17 +26,14 @@
   // generation and consumption charts, which otherwise show each dataset's own native unit (see
   // KTOE_TO_MWH below).
   let currentEnergyUnit = "kwh";
-  // "fixed" (default) or "auto" — governs the y/x-axis scale of the generation and consumption
-  // charts. "fixed" uses one shared axis max per region tier (historic districts / current
-  // unitaries / proposed unitaries / Hampshire and the Solent) so switching between regions in
-  // the same tier doesn't rescale the chart and hide a real difference in volume — e.g. Gosport's
-  // renewable generation is genuinely ~30x smaller than Test Valley's, not just differently
-  // proportioned. Defaults to "fixed" (not a toggle defaulting to "auto") because a chart that
-  // sometimes rescales and sometimes doesn't, depending on a control elsewhere on the page, reads
-  // as more confusing than one that's always comparable — "auto" stays available as an escape
-  // hatch for the (rarer) case where a small region's own internal composition needs the full
-  // width to read clearly. See generationTierMax/consumptionTierMax below.
-  let currentScaleMode = "fixed";
+  // "auto" (default) or "fixed" — governs every chart's axis scale. "auto" sizes each chart to what
+  // it's showing. "fixed" shares one axis max across the regions being compared (see the "Auto vs
+  // fixed scale" dialog), so switching region doesn't rescale the chart and hide a real difference
+  // in volume — e.g. Gosport's solar generation per person is about a twelfth of Winchester's.
+  // Auto is the default because fixed flattens a small area's trend lines until they can't be
+  // read, and a first-time visitor can't tell why. Fixed is there for comparing areas in turn.
+  // See generationTierMax/consumptionTierMax below.
+  let currentScaleMode = "auto";
   // "context" (self + ancestors up to Hampshire and the Solent, the default) or "constituents"
   // (see constituentKeys() below) — drives the top trend chart's region set. Reset to "context" on
   // every region change, since carrying "constituents" across a region switch would land on a
@@ -879,7 +876,7 @@
   // every year, so its line doesn't rescale as you scrub through years within one view. The two
   // views' axes are deliberately allowed to differ from each other now (a bar chart and a line
   // chart aren't being compared side by side, so there's no need for them to share one scale) —
-  // see the "Fixed vs auto scale" info dialog. Cheap enough (20 regions x up to ~20 years x a
+  // see the "Auto vs fixed scale" info dialog. Cheap enough (20 regions x up to ~20 years x a
   // handful of categories) to recompute on demand rather than precompute at load, so it's just
   // memoized per distinct (tier, metric, onlyYear, ...) combination actually asked for.
   const generationTierMaxCache = {};
@@ -2952,19 +2949,19 @@
       ]
     },
     "scale-mode-toggle": {
-      title: "Fixed vs auto scale",
-      summary: "Fixed scale holds one shared axis maximum across the regions being compared, so a real difference in volume stays visible as a difference in bar height.",
+      title: "Auto vs fixed scale",
+      summary: "Auto scale sizes each chart to the area you're looking at. Fixed scale keeps the same axis as you switch areas.",
       readIt: [
-        "Switching region no longer rescales the axis: a bigger area's bar is genuinely bigger, not just a larger number you'd have to read closely to notice.",
-        "The trade-off is that a small area's bar can end up short, which makes its own internal split — which sector, which technology, which fuel — harder to read.",
-        "\"Auto scale\" sizes each chart to its own region instead, trading comparability for a clearer read of one area alone."
+        "On \"Auto scale\", each chart fills the space, so it's easier to see trends and how an area's emissions split. But bars and lines aren't the same size from one area to the next, so compare the figures, not the lengths.",
+        "Choose \"Fixed scale\" to compare areas by switching between them: a bigger area's bar is then genuinely bigger.",
+        "The trade-off is that a small area's bars and lines can end up tiny on a fixed scale."
       ],
       method: [
-        ["Totals: one scale per tier", "The sector, gas, generation and consumption charts share one scale within each tier. Historic districts share one, current unitaries another, proposed unitaries another. Tiers differ hugely in population and area, so one scale spanning all of them would flatten the smaller ones. Hampshire and the Solent has no tier-mates, so it's unaffected either way."],
-        ["Per person: one scale for all", "Per-person values divide out exactly the population difference that tiers exist to separate, so all 20 regions share one scale — a district's and a unitary's figures are directly comparable."],
-        ["The trend chart", "Always one scale across all 20 regions, on either metric, because a single trend chart can show more than one tier at once: a district alongside its own unitary and Hampshire and the Solent."],
+        ["Totals: one fixed scale per tier", "The sector, gas, generation and consumption charts share one scale within each tier. Historic districts share one, current unitaries another, proposed unitaries another. Tiers differ hugely in population and area, so one scale spanning all of them would flatten the smaller ones. Hampshire and the Solent has no tier-mates, so it's unaffected either way."],
+        ["Per person: one fixed scale for all", "Per-person values divide out exactly the population difference that tiers exist to separate, so all 20 regions share one scale — a district's and a unitary's figures are directly comparable."],
+        ["The trend chart", "On fixed scale, always one maximum across all 20 regions, on either metric, because a single trend chart can show more than one tier at once: a district alongside its own unitary and Hampshire and the Solent."],
         ["Latest year vs historical", "The two views deliberately use different fixed maxima. \"Latest year\" scales to the highest value across the comparison set in that one year, so a genuine decline since 2005 doesn't leave every current bar looking artificially small against a much higher historical peak. \"Historical trend\" scales to the highest value across the set's entire published history, so its line doesn't rescale as you scan across years. The two are never on screen together, so expect the axis to change when you switch — that's by design, not a bug."],
-        ["Both GWP horizons at once", "The sector, gas and trend charts' fixed scale spans both time horizons. Sharing one range means flipping that toggle for a single region doesn't rescale the axis either, so a genuine change in the picture — methane-heavy sectors growing under the 20-year weighting — stays visible as a change in bar or line size rather than a moving axis. If that leaves the 100-year view looking compressed, switch to auto scale. See [[horizon-toggle|100-year vs 20-year time horizon]]."],
+        ["Both GWP horizons at once", "The sector, gas and trend charts' fixed scale spans both time horizons. Sharing one range means flipping that toggle for a single region doesn't rescale the axis either, so a genuine change in the picture — methane-heavy sectors growing under the 20-year weighting — stays visible as a change in bar or line size rather than a moving axis. If that leaves the 100-year view looking compressed, use auto scale. See [[horizon-toggle|100-year vs 20-year time horizon]]."],
         ["Sector chart exceptions", "Its latest-year bars use a symmetric axis either side of zero, set by the largest magnitude in either direction, since a diverging bar's left and right lengths need one consistent scale to stay comparable. Its historical trend line instead uses the comparison set's actual highest and lowest values independently, because a line's vertical position isn't a length comparison in the same way. And its sub-sector detail view only ever scans the latest year for a shared maximum, whichever view is selected, because sub-sector figures are published for that year alone."]
       ]
     },
@@ -3015,7 +3012,7 @@
         ["Further reading", "WinACC's reports explain the trends in more detail: [[https://www.winacc.org.uk/winchester-district-the-desnz-data-on-greenhouse-gas-emissions-from-2005-to-2023-published-4-july-2025/|Winchester District, 2005–2023]], [[https://www.winacc.org.uk/hampshire-and-the-solent-the-desnz-data-on-greenhouse-gas-emissions-from-2005-to-2023-published-4-july-2025/|Hampshire and the Solent, 2005–2023]] and the earlier [[https://www.winacc.org.uk/wp-content/uploads/2021/10/greenhouse-gas-emissions-in-winchester-district-2021-web-version.pdf|Winchester District, 2005–2019 (PDF)]]. DESNZ revises past years, so their figures may differ from those here."],
         ["Target pathways", "Winchester's dashed line targets 2030, its district-wide carbon-neutral target from its Carbon Neutrality Action Plan. Every other region has no target of its own yet, so its line targets 2050: the Hampshire County Council area target, aligned to the UK Government's legally-binding 2050 target."],
         ["Caveat", "A target pathway is the simplest honest read of the numbers, not a modelled decarbonisation forecast — real pathways are rarely a straight line."],
-        ["Fixed scale", "This chart uses one site-wide maximum, across all 20 regions and both GWP horizons, rather than a per-tier or per-horizon one. See [[scale-mode-toggle|Fixed vs auto scale]]."]
+        ["Fixed scale", "On fixed scale, this chart uses one site-wide maximum, across all 20 regions and both GWP horizons, rather than a per-tier or per-horizon one. See [[scale-mode-toggle|Auto vs fixed scale]]."]
       ],
       link: { href: "https://assets.publishing.service.gov.uk/media/6a3bacc9d52550a19950f2f5/2005-24-local-authority-ghg-emissions-csv-dataset.csv", label: "Download the source CSV" }
     },
@@ -3364,7 +3361,7 @@
     { param: "metric", value: "total", isSet: () => currentMetric === "total", set: on => { currentMetric = on ? "total" : "per_capita"; } },
     { param: "view", value: "trend", isSet: () => currentView === "historical", set: on => { currentView = on ? "historical" : "latest"; } },
     { param: "horizon", value: "20", isSet: () => currentHorizon === "gwp20", set: on => { currentHorizon = on ? "gwp20" : "gwp100"; } },
-    { param: "scale", value: "auto", isSet: () => currentScaleMode === "auto", set: on => { currentScaleMode = on ? "auto" : "fixed"; } },
+    { param: "scale", value: "fixed", isSet: () => currentScaleMode === "fixed", set: on => { currentScaleMode = on ? "fixed" : "auto"; } },
     { param: "compare", value: "all", isSet: () => activeCompareMode() === "constituents", set: on => { compareMode = on ? "constituents" : "context"; } },
     { param: "change", value: "1", isSet: () => pctChangePref, set: on => { pctChangePref = on; } },
     { param: "footprint", value: "1", isSet: () => footprintActive(), set: on => { footprintPref = on; } },

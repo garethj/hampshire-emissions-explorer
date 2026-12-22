@@ -262,7 +262,7 @@ const LINK_SETTINGS = {
   "metric=total": '[data-metric="total"]',
   "view=trend": '[data-view="historical"]',
   "horizon=20": '[data-horizon="gwp20"]',
-  "scale=auto": '[data-scale-mode="auto"]',
+  "scale=fixed": '[data-scale-mode="fixed"]',
   "compare=all": "#compare-constituents-toggle",
   "change=1": "#pct-change-toggle",
   "footprint=1": "#footprint-toggle",
@@ -294,7 +294,7 @@ test("the URL carries every setting, and opening it shows exactly the same scree
     ...Object.keys(LINK_SETTINGS).filter((s) => s !== "footprint=1").map((s) => [s]),
     ["view=trend", "footprint=1"],
     ["metric=total", "compare=all", "change=1"],
-    ["metric=total", "view=trend", "scale=auto", "compare=all", "change=1", "footprint=1", "units=ktoe", "consumption=sector"],
+    ["metric=total", "view=trend", "scale=fixed", "compare=all", "change=1", "footprint=1", "units=ktoe", "consumption=sector"],
     ["horizon=20", "subsectors=1", "fuels=all"],
   ];
   for (const region of ["winchester", "south-west-hampshire", "hampshire-solent"]) {
@@ -342,7 +342,7 @@ test("a link with unrecognised settings opens on the defaults, and other paramet
 
 test("Reset shows only when a setting has changed, and restores every default but the region", async () => {
   const plain = await loadApp({ region: "gosport" });
-  const { window } = await loadApp({ search: "?region=gosport&metric=total&view=trend&horizon=20&scale=auto&compare=all&change=1&units=ktoe&consumption=sector" });
+  const { window } = await loadApp({ search: "?region=gosport&metric=total&view=trend&horizon=20&scale=fixed&compare=all&change=1&units=ktoe&consumption=sector" });
   const reset = window.document.getElementById("reset-controls");
   assert.ok(plain.window.document.getElementById("reset-controls").classList.contains("is-hidden"));
   assert.ok(!reset.classList.contains("is-hidden"));
@@ -668,14 +668,24 @@ function barWidthsByLabel(window, chartId) {
   return out;
 }
 
-test("fixed scale mode is the default, and gives regions in the same tier the same px-per-unit axis (generation chart)", async () => {
-  const dom = await loadApp({ region: "gosport" });
+test("auto scale is the default and comes first, and fills a small area's charts", async () => {
+  const auto = (await loadApp({ region: "gosport" })).window;
+  const buttons = Array.from(auto.document.querySelectorAll("[data-scale-mode]"));
+  assert.equal(buttons.map((b) => b.dataset.scaleMode).join(), "auto,fixed");
+  assert.ok(buttons[0].classList.contains("is-active") && !buttons[1].classList.contains("is-active"));
+
+  const fixed = (await loadApp({ region: "gosport", scale: "fixed" })).window;
+  const longest = (window) => Math.max(...Array.from(window.document.querySelectorAll("#sector-chart .sector-bar")).map((b) => Number(b.getAttribute("width"))));
+  assert.ok(longest(auto) > 2 * longest(fixed));
+});
+
+test("fixed scale mode gives regions in the same tier the same px-per-unit axis (generation chart)", async () => {
+  const dom = await loadApp({ region: "gosport", scale: "fixed" });
   const { window } = dom;
   const { DATA, ENERGY_DATA } = getData(window);
   const doc = window.document;
 
-  assert.ok(doc.querySelector('[data-scale-mode="fixed"]').classList.contains("is-active"),
-    "fixed scale should be the default, not auto");
+  assert.ok(doc.querySelector('[data-scale-mode="fixed"]').classList.contains("is-active"));
 
   const gy = latestShownGenerationYear(DATA, ENERGY_DATA);
   const perCapita = (regionKey) => ENERGY_DATA.regions[regionKey].generation[gy].by_technology_mwh.Solar
@@ -713,7 +723,7 @@ test("fixed scale mode is the default, and gives regions in the same tier the sa
 });
 
 test("fixed scale mode also applies to the historical trend line (consumption chart, 'By sector' axis)", async () => {
-  const dom = await loadApp({ region: "new-forest" });
+  const dom = await loadApp({ region: "new-forest", scale: "fixed" });
   const { window } = dom;
   const { DATA, ENERGY_DATA } = getData(window);
   const doc = window.document;
@@ -754,7 +764,7 @@ test("fixed scale mode also applies to the historical trend line (consumption ch
 });
 
 test("fixed scale mode also gives regions in the same tier the same px-per-unit axis on the gas chart", async () => {
-  const dom = await loadApp({ region: "gosport" });
+  const dom = await loadApp({ region: "gosport", scale: "fixed" });
   const { window } = dom;
   const { DATA } = getData(window);
   const doc = window.document;
@@ -795,7 +805,7 @@ test("per-capita fixed scale gives regions in *different* tiers the same px-per-
   // figures keep separate scales for them (population/area differ hugely), but per-capita figures
   // now share one scale across every region regardless of tier (see tierScopeKey in app.js), since
   // per-capita values already divide out exactly the difference tiers exist to separate.
-  const dom = await loadApp({ region: "gosport" });
+  const dom = await loadApp({ region: "gosport", scale: "fixed" });
   const { window } = dom;
   const { DATA } = getData(window);
   const doc = window.document;
@@ -825,7 +835,7 @@ test("fixed scale holds the axis steady across the 100-year/20-year GWP horizon 
   // once (see withHorizon in app.js), so a region's own gas and sector bars/lines shouldn't resize
   // just from flipping that toggle. CO2's own value is unaffected by the horizon (GWP20/GWP100 both
   // weight it 1x), so its bar width is a direct read of whether the underlying axis moved.
-  const dom = await loadApp({ region: "new-forest" });
+  const dom = await loadApp({ region: "new-forest", scale: "fixed" });
   const { window } = dom;
   const doc = window.document;
 
@@ -856,7 +866,7 @@ test("gas chart's fixed-scale latest view scans only the latest year, not full h
   // max used to come from scanning *its own* history back to 2005 — a genuine regression: local
   // (and UK-wide) CO2 has fallen a lot since then, so the latest year's CO2 bar only reached a
   // fraction of the chart width, comparing today's figure against a peak nobody currently has.
-  const dom = await loadApp({ region: "hampshire-solent" });
+  const dom = await loadApp({ region: "hampshire-solent", scale: "fixed" });
   const { window } = dom;
   const { DATA } = getData(window);
   const doc = window.document;
@@ -886,7 +896,7 @@ test("gas chart's fixed-scale latest view scans only the latest year, not full h
 });
 
 test("fixed scale mode's sector chart latest-year bars use a symmetric shared-scale magnitude (diverging LULUCF-aware)", async () => {
-  const dom = await loadApp({ region: "new-forest" });
+  const dom = await loadApp({ region: "new-forest", scale: "fixed" });
   const { window } = dom;
   const { DATA } = getData(window);
   const doc = window.document;
@@ -927,7 +937,7 @@ test("fixed scale mode's sector chart latest-year bars use a symmetric shared-sc
 });
 
 test("fixed scale mode's sector chart historical trend uses the shared range's actual positive/negative extents independently, not a symmetric magnitude", async () => {
-  const dom = await loadApp({ region: "new-forest" });
+  const dom = await loadApp({ region: "new-forest", scale: "fixed" });
   const { window } = dom;
   const { DATA } = getData(window);
   const doc = window.document;
@@ -980,7 +990,7 @@ test("each fixed-scale chart's info dialog states which control combination curr
   // combination) — see sectorTierRange in app.js. The info dialog should say so explicitly, not
   // just render a passing axis: this is the exact confusion a user hit when the axis was higher
   // than New Forest's own 100-year peak while looking at the default 100-year view.
-  const dom = await loadApp({ region: "new-forest" });
+  const dom = await loadApp({ region: "new-forest", scale: "fixed" });
   const { window } = dom;
   const doc = window.document;
 
@@ -1025,7 +1035,7 @@ test("each fixed-scale chart's info dialog states which control combination curr
 });
 
 test("sector chart's sub-sector detail view scales fixed axis to the shared latest-year sub-sector max, not full history", async () => {
-  const dom = await loadApp({ region: "winchester" });
+  const dom = await loadApp({ region: "winchester", scale: "fixed" });
   const { window } = dom;
   const { DATA } = getData(window);
   const doc = window.document;
@@ -1069,7 +1079,7 @@ test("trend chart's fixed scale is one site-wide maximum: Hampshire and the Sole
   // their "context" views both show [self, Mid-Hampshire, Hampshire and the Solent] — the exact
   // regression this test guards: those two shared lines shouldn't change size just because the
   // *third* line (each region's own) differs between the two views.
-  const dom = await loadApp({ region: "new-forest" });
+  const dom = await loadApp({ region: "new-forest", scale: "fixed" });
   const { window } = dom;
   const { DATA } = getData(window);
   const doc = window.document;
@@ -1116,7 +1126,7 @@ test("trend chart's fixed scale is one site-wide maximum: Hampshire and the Sole
 });
 
 test("trend chart's fixed scale also applies to the latest-year bar view", async () => {
-  const dom = await loadApp({ region: "new-forest" });
+  const dom = await loadApp({ region: "new-forest", scale: "fixed" });
   const { window } = dom;
   const { DATA } = getData(window);
   const doc = window.document;
@@ -1794,7 +1804,7 @@ test("footprint table columns are territorial × that year's UK ratio, and blank
 });
 
 test("one footprint line per plotted region, and the fixed axis rises to fit them", async () => {
-  const dom = await loadApp({ region: "hampshire-solent" });
+  const dom = await loadApp({ region: "hampshire-solent", scale: "fixed" });
   const { window } = dom;
   const doc = window.document;
   fireClick(window, doc.querySelector('[data-view="historical"]'));
