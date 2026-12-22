@@ -46,6 +46,7 @@ GASES = ["CO2", "CH4", "N2O"]
 # A local authority outside Hampshire: process.py must ignore it for every region but still count
 # it in the UK local-authority total that the footprint ratio divides by.
 OTHER_LAS = ["Hartlepool"]
+UNALLOCATED_KT = 28.0
 
 
 def la_base_value(la, year, sector, gas):
@@ -79,6 +80,14 @@ def write_fixture_csv(path):
                                 "Mid-year Population (thousands)": pop,
                                 "Area (km2)": 50.0,
                             })
+        # DESNZ's rows for emissions it can't place have a blank population.
+        for year in YEARS:
+            writer.writerow({
+                "Local Authority": "Unallocated consumption", "Calendar Year": year,
+                "LA GHG Sector": "Domestic", "LA GHG Sub-sector": "Domestic Gas",
+                "Greenhouse gas": "CH4", "Territorial emissions (kt CO2e)": UNALLOCATED_KT,
+                "Mid-year Population (thousands)": "", "Area (km2)": "",
+            })
 
 
 def expected_region_total(la_list, weight, year):
@@ -146,6 +155,18 @@ class TestProcessPipelineFixture(unittest.TestCase):
             actual = self.out["regions"]["mid-hampshire"]["years"][str(year)]["gwp20"]["total_kt_co2e"]
             self.assertAlmostEqual(actual, expected, places=2)
 
+    def test_uk_average_covers_every_local_authority_and_unallocated_emissions(self):
+        all_las = lc.ALL_LAS + OTHER_LAS
+        pop = sum(100.0 + i for i in range(len(all_las)))
+        for year in YEARS:
+            uk = self.out["uk"]["years"][str(year)]
+            total = expected_region_total(all_las, None, year) + UNALLOCATED_KT
+            total_gwp20 = expected_region_total_gwp20(all_las, None, year) + UNALLOCATED_KT * 3
+            self.assertAlmostEqual(uk["population_thousands"], pop, places=2)
+            self.assertAlmostEqual(uk["total_kt_co2e"], total, places=2)
+            self.assertAlmostEqual(uk["per_capita_t_co2e"], total / pop, places=3)
+            self.assertAlmostEqual(uk["gwp20"]["per_capita_t_co2e"], total_gwp20 / pop, places=3)
+
     def test_electricity_sums_only_electricity_subsectors_across_sectors(self):
         # Domestic and Commercial each have one electricity sub-sector in the fixture; Domestic Gas
         # and the other sectors must stay out of it.
@@ -182,12 +203,12 @@ class TestProcessPipelineFixture(unittest.TestCase):
 
     def test_uk_footprint_ratio_divides_by_every_local_authority_not_the_national_total(self):
         # The ratio is applied to local-authority figures, so its denominator is the sum of every
-        # local authority in the CSV (including ones no region here uses), not DEFRA's national
-        # territorial total (400 in the fixture), which counts emissions no local authority has.
+        # row in the CSV (local authorities no region here uses, and DESNZ's own unallocated rows),
+        # not DEFRA's national territorial total (400 in the fixture), which counts more.
         fp = self.out["meta"]["uk_footprint"]
         self.assertEqual(fp["edition"], FOOTPRINT_TITLE)
         entry = fp["years"]["2020"]
-        la_sum_mt = expected_region_total(lc.ALL_LAS + OTHER_LAS, None, 2020) / 1000
+        la_sum_mt = (expected_region_total(lc.ALL_LAS + OTHER_LAS, None, 2020) + UNALLOCATED_KT) / 1000
         self.assertAlmostEqual(entry["la_territorial_mt_co2e"], la_sum_mt, places=3)
         self.assertAlmostEqual(entry["ratio"], 700.0 / la_sum_mt, delta=0.01 * 700.0 / la_sum_mt)
         self.assertEqual(entry["consumption_mt_co2e"], 700.0)

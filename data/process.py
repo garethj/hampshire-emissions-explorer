@@ -32,13 +32,22 @@ area = {}
 # Territorial emissions summed over every local authority in the CSV, not just the ones this site
 # shows: the denominator of the estimated-footprint ratio (see uk_footprint below).
 uk_la_total_kt = defaultdict(float)
+uk_la_total_kt_gwp20 = defaultdict(float)
+# Every local authority's population, for the UK per-person average.
+uk_population = defaultdict(dict)
 
 with open(SRC, newline="", encoding="utf-8") as f:
     reader = csv.DictReader(f)
     for row in reader:
         la = row["Local Authority"]
         year = int(row["Calendar Year"])
-        uk_la_total_kt[year] += float(row["Territorial emissions (kt CO2e)"])
+        uk_val = float(row["Territorial emissions (kt CO2e)"])
+        uk_la_total_kt[year] += uk_val
+        uk_la_total_kt_gwp20[year] += uk_val * GWP20_OVER_GWP100.get(row["Greenhouse gas"], 1.0)
+        # Blank on the few rows DESNZ can't assign to a local authority ("Unallocated
+        # consumption" and similar): their emissions still count towards the UK, nobody lives there.
+        if row["Mid-year Population (thousands)"]:
+            uk_population[year][la] = float(row["Mid-year Population (thousands)"])
         if la not in ALL_LAS:
             continue
         sector = row["LA GHG Sector"]
@@ -105,6 +114,7 @@ out = {
         "note_electricity": "electricity_kt_co2e is the sum of DESNZ's '<sector> Electricity' sub-sectors: emissions from power stations, which DESNZ allocates to where the electricity is used. It is part of total_kt_co2e, not additional to it.",
         "gwp100_factors": {"CO2": GWP100["CO2"], "CH4": GWP100["CH4"], "N2O": GWP100["N2O"]},
         "gwp20_factors": {"CO2": GWP20["CO2"], "CH4": GWP20["CH4"], "N2O": GWP20["N2O"]},
+        "note_uk": "'uk' is the reference line on the trend chart: every row in the DESNZ local dataset, including the small amount it can't assign to a local authority, divided by the summed population of every UK local authority.",
         "uk_footprint": uk_footprint,
         "generated": date.today().isoformat()
     },
@@ -162,6 +172,20 @@ def build_region(name, la_list, la_weight=None):
             }
         }
     return r
+
+# The trend chart's UK reference line. Kept out of "regions" because it isn't one: it can't be
+# selected, and it mustn't join the region set that fixed-scale maxima are taken over.
+def uk_year(y):
+    pop = sum(uk_population[y].values())
+    total, total_gwp20 = uk_la_total_kt[y], uk_la_total_kt_gwp20[y]
+    return {
+        "total_kt_co2e": round(total, 4),
+        "population_thousands": round(pop, 3),
+        "per_capita_t_co2e": round(total / pop, 4),
+        "gwp20": {"total_kt_co2e": round(total_gwp20, 4), "per_capita_t_co2e": round(total_gwp20 / pop, 4)},
+    }
+
+out["uk"] = {"years": {y: uk_year(y) for y in years}}
 
 for r in REGION_DEFS:
     out["regions"][r["key"]] = build_region(r["name"], r["las"], r["weight"])

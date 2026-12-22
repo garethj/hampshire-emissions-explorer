@@ -172,12 +172,12 @@ test("'Compare all constituents' shows the right sibling count for a leaf region
   toggle.checked = true;
   fireChange(window, toggle);
   // south-west-hampshire's children: eastleigh, southampton
-  assert.equal(doc.querySelectorAll("#trend-chart .legend-item").length, 2);
+  assert.equal(doc.querySelectorAll("#trend-chart .legend-item:not(.is-reference)").length, 2);
 
   // context mode (self + ancestors up to Hampshire and the Solent): eastleigh -> south-west-hampshire -> hampshire-solent
   toggle.checked = false;
   fireChange(window, toggle);
-  assert.equal(doc.querySelectorAll("#trend-chart .legend-item").length, 3);
+  assert.equal(doc.querySelectorAll("#trend-chart .legend-item:not(.is-reference)").length, 3);
 });
 
 test("info modal opens with non-empty content and closes on Escape", async () => {
@@ -1309,6 +1309,52 @@ test("footprint checkbox is only available in the historical view on the 100-yea
   assert.ok(doc.querySelectorAll("#trend-chart path.footprint-line").length > 0);
 });
 
+test("UK average shows per person and in % change, never on plain totals", async () => {
+  // Basingstoke's bar ends just below the average, where its value label would meet the line.
+  for (const region of ["winchester", "gosport", "basingstoke-and-deane"]) {
+    const { window } = await loadApp({ region });
+    const { DATA } = getData(window);
+    const doc = window.document;
+    const refs = () => doc.querySelectorAll("#trend-chart .uk-reference").length;
+    const inTable = () => /UK/.test(doc.getElementById("trend-table").textContent);
+    const click = (attr, v) => fireClick(window, doc.querySelector(`[data-${attr}="${v}"]`));
+
+    for (const mode of ["auto", "fixed"]) {
+      click("scale-mode", mode);
+      for (const view of ["latest", "historical"]) {
+        click("view", view);
+        for (const horizon of ["gwp100", "gwp20"]) {
+          click("horizon", horizon);
+          click("metric", "total");
+          assert.equal(refs(), 0, `${region} ${view}: UK line on totals`);
+          assert.ok(!inTable());
+          click("metric", "per_capita");
+          assert.equal(refs(), 1, `${region} ${view}: no UK line per person`);
+          const uk = DATA.uk.years[2024];
+          const value = (horizon === "gwp20" ? uk.gwp20 : uk).per_capita_t_co2e;
+          assert.ok(doc.getElementById("trend-table").textContent.includes(value.toFixed(2)));
+          assert.match(doc.getElementById("trend-chart").textContent, new RegExp("UK average\\s*" + value.toFixed(1)));
+          const line = doc.querySelector("#trend-chart line.uk-reference");
+          if (line) {
+            const y = Number(line.getAttribute("y1"));
+            assert.ok(y >= 20, `${region} ${mode}: UK line above the plot`);
+            doc.querySelectorAll('#trend-chart text[font-size="13"]').forEach(t => {
+              const ty = Number(t.getAttribute("y"));
+              assert.ok(ty < y || ty - 11 > y, `${region} ${mode} ${horizon}: UK line runs through "${t.textContent}"`);
+            });
+          }
+        }
+        click("horizon", "gwp100");
+      }
+    }
+    const box = doc.getElementById("pct-change-toggle");
+    box.checked = true;
+    fireChange(window, box);
+    click("metric", "total");
+    assert.equal(refs(), 1, "UK should show in % change on totals");
+  }
+});
+
 test("% change view compares each region with its own 2005 figure, on both metrics and horizons", async () => {
   for (const region of ["winchester", "new-forest", "hampshire-solent"]) {
     const { window } = await loadApp({ region });
@@ -1340,13 +1386,14 @@ test("% change view compares each region with its own 2005 figure, on both metri
 
         const field = metric === "total" ? "total_kt_co2e" : "per_capita_t_co2e";
         const at = (key, y) => {
-          const yd = DATA.regions[key].years[y];
+          const yd = (key === "uk" ? DATA.uk : DATA.regions[key]).years[y];
           return (horizon === "gwp20" ? yd.gwp20 : yd)[field];
         };
         const rows = Array.from(doc.querySelectorAll("#trend-table tr")).map(tr => Array.from(tr.children).map(c => c.textContent));
         assert.ok(rows[0].length > 2, "expected several regions to compare");
         rows[0].slice(1).forEach((head, i) => {
-          const { key } = DATA.meta.region_index.find(r => head.startsWith(r.name + " (% change since 2005"));
+          const key = head.startsWith("UK") ? "uk"
+            : DATA.meta.region_index.find(r => head.startsWith(r.name + " (% change since 2005")).key;
           rows.slice(1).forEach(row => {
             const expected = (at(key, row[0]) / at(key, 2005) - 1) * 100;
             assert.ok(Math.abs(parseFloat(row[i + 1]) - expected) < 0.051,
@@ -1447,7 +1494,7 @@ test("one footprint line per plotted region, and the fixed axis rises to fit the
   fireClick(window, doc.querySelector('[data-metric="total"]'));
   setFootprint(window, true);
 
-  const regionLines = doc.querySelectorAll("#trend-chart .legend .legend-swatch.line").length;
+  const regionLines = doc.querySelectorAll("#trend-chart .legend-item:not(.is-reference) .legend-swatch.line").length;
   const fpLines = doc.querySelectorAll("#trend-chart path.footprint-line");
   assert.equal(fpLines.length, regionLines);
   assert.ok(doc.querySelector("#trend-chart .legend .legend-swatch.dashed"), "expected a dashed legend entry");

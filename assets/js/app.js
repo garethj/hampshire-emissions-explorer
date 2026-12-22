@@ -676,11 +676,15 @@
     return DATA.meta.years;
   }
 
+  // The UK reference line's pseudo-region key, accepted by yearData() and so by
+  // regionMetricValue(). Not in REGION_BY_KEY: it can't be selected or compared as a region.
+  const UK_KEY = "uk";
+
   // Horizon-aware view of a region's year data: under GWP20, total_kt_co2e, per_capita_t_co2e
   // and sectors_kt_co2e are swapped for their .gwp20 counterparts (see process.py) — everything
   // else (population_thousands) is unaffected by the horizon, so it passes through unchanged.
   function yearData(regionKey, year) {
-    const yd = DATA.regions[regionKey].years[year];
+    const yd = (regionKey === UK_KEY ? DATA.uk : DATA.regions[regionKey]).years[year];
     return currentHorizon === "gwp20" ? Object.assign({}, yd, yd.gwp20) : yd;
   }
 
@@ -1360,6 +1364,21 @@
         footprint: showFootprint ? years.map(y => footprintValue(r.key, y, metric)) : null
       };
     });
+    // The UK as a grey reference line. Not on plain totals, where it would flatten every region;
+    // % change is comparable whatever the size, so it shows there on either metric. No net-zero
+    // pathway or footprint: it's a benchmark, not another region to track.
+    if (pctChange || metric === "per_capita") {
+      const actual = years.map(y => regionMetricValue(UK_KEY, y, metric));
+      series.push({
+        key: UK_KEY,
+        isReference: true,
+        label: metric === "per_capita" ? "UK average" : "UK",
+        color: cssVar("--text-muted"),
+        actual: actual,
+        values: pctChange ? actual.map(v => (v / actual[0] - 1) * 100) : actual,
+        footprint: null
+      });
+    }
 
     const lastActualYear = years[years.length - 1];
     const chartMinYear = years[0];
@@ -1375,6 +1394,7 @@
         const idx = years.indexOf(year);
         return idx >= 0 ? s.values[idx] : null;
       }
+      if (s.isReference) return null;
       if (year >= s.targetYear) return floorVal;
       const lastVal = s.values[s.values.length - 1];
       const t = (year - lastActualYear) / (s.targetYear - lastActualYear);
@@ -1438,9 +1458,11 @@
     series.forEach(s => {
       let d = "";
       years.forEach((y, i) => { d += (i === 0 ? "M" : "L") + xScale(y).toFixed(1) + "," + yScale(s.values[i]).toFixed(1) + " "; });
-      el("path", { d: d, fill: "none", stroke: s.color, "stroke-width": "2", "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
+      const path = el("path", { d: d, fill: "none", stroke: s.color, "stroke-width": "2", "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
+      if (s.isReference) path.setAttribute("class", "uk-reference");
       const lastX = xScale(lastActualYear), lastY = yScale(s.values[s.values.length - 1]);
       el("circle", { cx: lastX, cy: lastY, r: "5", fill: s.color, stroke: cssVar("--surface-1"), "stroke-width": "2" }, svg);
+      if (s.isReference) return;
 
       // dashed "required pathway" continuation, to this region's own target year — kept light
       // (low opacity, thin, tight dashes) so it reads as a background guide, not a fourth data
@@ -1535,6 +1557,7 @@
         ttTitle(tt, String(year) + (isFuture ? " — required pathway" : ""));
         series.forEach(s => {
           const val = valueAtYear(s, year);
+          if (val === null) return;
           let text;
           if (pctChange) {
             const actual = s.actual[0] * (1 + val / 100);
@@ -1550,7 +1573,7 @@
           if (fv !== null) {
             ttSubRow(tt, "Consumption footprint (est.)", fmtValue(metric, fv) + " " + unitShort(metric) + " (× " + ukFootprintRatio(year).toFixed(2) + ")", false, metric !== "per_capita");
           }
-          ttPopulationRow(tt, s.key, year, metric, false, true);
+          if (!s.isReference) ttPopulationRow(tt, s.key, year, metric, false, true);
         });
       });
     });
@@ -1559,7 +1582,11 @@
     // legend
     const legendWrap = document.createElement("div");
     legendWrap.className = "legend";
-    series.forEach(s => legendWrap.appendChild(legendItemLine(s.color, s.label)));
+    series.forEach(s => {
+      const item = legendItemLine(s.color, s.label);
+      if (s.isReference) item.classList.add("is-reference");
+      legendWrap.appendChild(item);
+    });
     if (showFootprint) legendWrap.appendChild(legendItemDashed("Estimated consumption footprint, to " + footprintLatestYear()));
     container.appendChild(legendWrap);
 
@@ -1573,7 +1600,9 @@
     const prevValues = regions.map(r => regionMetricValue(r.key, py, metric));
 
     const W = 860, H = 320;
-    const M = { top: 20, right: 40, bottom: 40, left: 64 };
+    // The UK average, as a line across the bars. Per person only: on totals it would flatten them.
+    const ukValue = metric === "per_capita" ? regionMetricValue(UK_KEY, ly, metric) : null;
+    const M = { top: 20, right: ukValue === null ? 40 : 84, bottom: 40, left: 64 };
     const plotW = W - M.left - M.right;
     const plotH = H - M.top - M.bottom;
 
@@ -1581,7 +1610,7 @@
     svg.setAttribute("viewBox", "0 0 " + W + " " + H);
     container.appendChild(svg);
 
-    const maxVal = (currentScaleMode === "fixed" ? trendGlobalMax(metric, ly) : Math.max(...values)) * 1.2;
+    const maxVal = (currentScaleMode === "fixed" ? trendGlobalMax(metric, ly) : Math.max(...values, ukValue || 0)) * 1.2;
     const yScale = v => M.top + plotH - (v / maxVal) * plotH;
 
     const yTicks = 5;
@@ -1596,6 +1625,7 @@
 
     const slotW = plotW / regions.length;
     const barW = Math.min(140, slotW * 0.5);
+    const valueLabels = [];
 
     regions.forEach((r, i) => {
       const value = values[i];
@@ -1608,6 +1638,7 @@
 
       const valText = el("text", { x: cx, y: barY - 10, "text-anchor": "middle", "font-size": "13", "font-weight": "700", fill: cssVar("--text-primary") }, svg);
       valText.textContent = fmtAxisValue(metric, value) + " " + unitShort(metric);
+      valueLabels.push(valText);
 
       const label = el("text", { x: cx, y: M.top + plotH + 24, "text-anchor": "middle", "font-size": "12.5", fill: cssVar("--text-secondary") }, svg);
       label.textContent = r.label;
@@ -1625,7 +1656,24 @@
       });
     });
 
-    buildTrendTableLatest(ly, regions, values, metric);
+    if (ukValue !== null) {
+      const y = yScale(ukValue), x2 = M.left + plotW;
+      // Surface-coloured edge under the grey, so the line shows on any bar colour.
+      el("line", { x1: M.left, x2: x2, y1: y, y2: y, stroke: cssVar("--surface-1"), "stroke-width": "4", "pointer-events": "none" }, svg);
+      el("line", { class: "uk-reference", x1: M.left, x2: x2, y1: y, y2: y, stroke: cssVar("--text-secondary"), "stroke-width": "2", "pointer-events": "none" }, svg);
+      [["UK average", -2, "700"], [fmtAxisValue(metric, ukValue) + " " + unitShort(metric), 12, "500"]].forEach(([text, dy, weight]) => {
+        const t = el("text", { x: x2 + 8, y: y + dy, "font-size": "12", "font-weight": weight, fill: cssVar("--text-secondary") }, svg);
+        t.textContent = text;
+      });
+      // A bar just below the average has its value label right where the line runs, so move that
+      // label to sit just above the line.
+      valueLabels.forEach(t => {
+        const labelY = Number(t.getAttribute("y"));
+        if (labelY + 2 > y - 4 && labelY - 11 < y + 4) t.setAttribute("y", y - 6);
+      });
+    }
+
+    buildTrendTableLatest(ly, regions, values, metric, ukValue);
   }
 
   function legendItemLine(color, label) {
@@ -1694,7 +1742,7 @@
     wrap.appendChild(table);
   }
 
-  function buildTrendTableLatest(ly, regions, values, metric) {
+  function buildTrendTableLatest(ly, regions, values, metric, ukValue) {
     const wrap = document.getElementById("trend-table");
     clearNode(wrap);
     const table = document.createElement("table");
@@ -1705,9 +1753,11 @@
     thead.appendChild(htr);
     table.appendChild(thead);
     const tbody = document.createElement("tbody");
-    regions.forEach((r, i) => {
+    const rows = regions.map((r, i) => [r.label, values[i]]);
+    if (ukValue !== null) rows.push(["UK average", ukValue]);
+    rows.forEach(([label, value]) => {
       const tr = document.createElement("tr");
-      [r.label, fmtValue(metric, values[i])].forEach(v => { const td = document.createElement("td"); td.textContent = v; tr.appendChild(td); });
+      [label, fmtValue(metric, value)].forEach(v => { const td = document.createElement("td"); td.textContent = v; tr.appendChild(td); });
       tbody.appendChild(tr);
     });
     table.appendChild(tbody);
@@ -2757,6 +2807,7 @@
       readIt: [
         "The chart shows the selected region in context: itself, the proposed unitary it rolls up to, and Hampshire and the Solent. Picking Eastleigh shows Eastleigh, South West Hampshire and Hampshire and the Solent.",
         "Tick \"Compare all constituents\" to see every sibling instead — all historic districts within the selected unitary, or all unitaries within Hampshire and the Solent.",
+        "The grey line is the UK average per person. It's hidden for totals, where the UK would dwarf every area here, but shown in the % change view.",
         "In the historical view, faint dashed lines are a straight-line pathway from each region's latest figure to zero at its own net-zero target.",
         "Tick \"Show % change since 2005\" there to compare how fast areas have cut emissions, whatever their size or starting level. A bigger fall doesn't mean lower emissions today.",
         "Also in the historical view, tick \"Add estimated consumption footprint\" to add each region's emissions from what its residents buy, including imports. See [[footprint-toggle|Estimated consumption footprint]]."
@@ -2775,6 +2826,12 @@
         }],
         ["Cleaner power or less use?", () => trendElectricityUseText],
         ["Calculated here", "Electricity's share of the fall adds up DESNZ's electricity sub-sectors (domestic, commercial, industrial, public sector and agricultural) in the first and latest years. DESNZ counts power station emissions where the electricity is used, not where it's generated. Shares use total emissions, even when the chart shows per-person figures."],
+        ["UK average", () => {
+          const ly = latestYear();
+          const industry = key => { const yd = DATA.regions[key].years[ly]; return yd.sectors_kt_co2e.Industry / yd.population_thousands; };
+          return "Calculated here from the same DESNZ dataset: the UK total divided by the population of every UK local authority. It includes the small amount DESNZ can't assign to any authority. Being below it doesn't necessarily mean greener living. Hampshire and the Solent has little heavy industry (" +
+            fmtAxisValue("per_capita", industry("hampshire-solent")) + " t per person in " + ly + "), and these figures leave out emissions from making the imported goods people buy.";
+        }],
         ["% change since 2005", "Calculated here: each year's figure compared with the same region's 2005 figure, the first year DESNZ publishes. It follows the \"Per person\" or \"Totals\" setting, which matters where population has grown. Areas that started with unusually high emissions can show large falls from a single cause, as New Forest does. The estimated consumption footprint isn't available in this view."],
         ["New Forest", "Most of New Forest's fall came from large industrial installations, not electricity: DESNZ's figures for them drop from about 1,400 kt CO2e in 2005 to about 100 kt in 2014. That also affects every larger region that includes New Forest."],
         ["Further reading", "WinACC's reports explain the trends in more detail: [[https://www.winacc.org.uk/winchester-district-the-desnz-data-on-greenhouse-gas-emissions-from-2005-to-2023-published-4-july-2025/|Winchester District, 2005–2023]], [[https://www.winacc.org.uk/hampshire-and-the-solent-the-desnz-data-on-greenhouse-gas-emissions-from-2005-to-2023-published-4-july-2025/|Hampshire and the Solent, 2005–2023]] and the earlier [[https://www.winacc.org.uk/wp-content/uploads/2021/10/greenhouse-gas-emissions-in-winchester-district-2021-web-version.pdf|Winchester District, 2005–2019 (PDF)]]. DESNZ revises past years, so their figures may differ from those here."],

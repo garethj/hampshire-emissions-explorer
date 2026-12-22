@@ -40,6 +40,29 @@ def assertClose(test, a, b, tol, msg):
     test.assertLessEqual(abs(a - b), tol, msg + f" (got {a}, expected ~{b}, diff {abs(a - b)})")
 
 
+class TestUkAverage(unittest.TestCase):
+    """The trend chart's grey reference line."""
+
+    def test_covers_every_year_and_is_consistent(self):
+        self.assertEqual(sorted(EMISSIONS["uk"]["years"]), YEARS)
+        for year, yd in EMISSIONS["uk"]["years"].items():
+            self.assertTrue(55000 < yd["population_thousands"] < 80000, f"{year}: not the UK's population")
+            for h in (yd, yd["gwp20"]):
+                assertClose(self, h["per_capita_t_co2e"], h["total_kt_co2e"] / yd["population_thousands"], 0.001, year)
+            fp = EMISSIONS["meta"]["uk_footprint"]["years"].get(year)
+            if fp:
+                assertClose(self, yd["total_kt_co2e"] / 1000, fp["la_territorial_mt_co2e"], 0.01, year)
+
+    def test_never_exceeds_the_fixed_scale(self):
+        # The fixed axis is the highest regional figure; the UK line has to fit under it.
+        for years in (YEARS, YEARS[-1:]):
+            region_max = max(h["per_capita_t_co2e"] for k in REGION_KEYS for y in years
+                             for yd in [EMISSIONS["regions"][k]["years"][y]] for h in (yd, yd["gwp20"]))
+            uk_max = max(h["per_capita_t_co2e"] for y in years
+                         for yd in [EMISSIONS["uk"]["years"][y]] for h in (yd, yd["gwp20"]))
+            self.assertLess(uk_max, region_max)
+
+
 class TestUkFootprint(unittest.TestCase):
     """The trend chart's estimated-footprint line multiplies DESNZ local-authority territorial
     figures by these ratios, so they must be UK consumption ÷ the sum of every local authority's

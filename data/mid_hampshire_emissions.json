@@ -189,6 +189,7 @@
    "CH4": 84.0,
    "N2O": 264.0
   },
+  "note_uk": "'uk' is the reference line on the trend chart: every row in the DESNZ local dataset, including the small amount it can't assign to a local authority, divided by the summed population of every UK local authority.",
   "uk_footprint": {
    "source": "University of Leeds for DEFRA, \u201cCarbon footprint for the UK and England\u201d",
    "source_url": "https://www.gov.uk/government/statistics/uks-carbon-footprint",
@@ -16922,6 +16923,190 @@
       },
       "electricity_kt_co2e": 74.33
      }
+    }
+   }
+  }
+ },
+ "uk": {
+  "years": {
+   "2005": {
+    "total_kt_co2e": 655801.6473,
+    "population_thousands": 60413.276,
+    "per_capita_t_co2e": 10.8553,
+    "gwp20": {
+     "total_kt_co2e": 849900.3121,
+     "per_capita_t_co2e": 14.0681
+    }
+   },
+   "2006": {
+    "total_kt_co2e": 650666.0586,
+    "population_thousands": 60826.967,
+    "per_capita_t_co2e": 10.697,
+    "gwp20": {
+     "total_kt_co2e": 839072.9989,
+     "per_capita_t_co2e": 13.7944
+    }
+   },
+   "2007": {
+    "total_kt_co2e": 636308.1219,
+    "population_thousands": 61319.075,
+    "per_capita_t_co2e": 10.377,
+    "gwp20": {
+     "total_kt_co2e": 817044.5942,
+     "per_capita_t_co2e": 13.3245
+    }
+   },
+   "2008": {
+    "total_kt_co2e": 616531.5809,
+    "population_thousands": 61823.772,
+    "per_capita_t_co2e": 9.9724,
+    "gwp20": {
+     "total_kt_co2e": 785726.2441,
+     "per_capita_t_co2e": 12.7091
+    }
+   },
+   "2009": {
+    "total_kt_co2e": 561324.1504,
+    "population_thousands": 62260.486,
+    "per_capita_t_co2e": 9.0157,
+    "gwp20": {
+     "total_kt_co2e": 722100.3262,
+     "per_capita_t_co2e": 11.5981
+    }
+   },
+   "2010": {
+    "total_kt_co2e": 575131.832,
+    "population_thousands": 62759.456,
+    "per_capita_t_co2e": 9.1641,
+    "gwp20": {
+     "total_kt_co2e": 726313.3388,
+     "per_capita_t_co2e": 11.573
+    }
+   },
+   "2011": {
+    "total_kt_co2e": 531443.4476,
+    "population_thousands": 63285.145,
+    "per_capita_t_co2e": 8.3976,
+    "gwp20": {
+     "total_kt_co2e": 677253.3773,
+     "per_capita_t_co2e": 10.7016
+    }
+   },
+   "2012": {
+    "total_kt_co2e": 550346.281,
+    "population_thousands": 63710.543,
+    "per_capita_t_co2e": 8.6382,
+    "gwp20": {
+     "total_kt_co2e": 692997.3467,
+     "per_capita_t_co2e": 10.8773
+    }
+   },
+   "2013": {
+    "total_kt_co2e": 539216.6346,
+    "population_thousands": 64138.221,
+    "per_capita_t_co2e": 8.4071,
+    "gwp20": {
+     "total_kt_co2e": 672698.4032,
+     "per_capita_t_co2e": 10.4883
+    }
+   },
+   "2014": {
+    "total_kt_co2e": 498472.0549,
+    "population_thousands": 64618.693,
+    "per_capita_t_co2e": 7.7141,
+    "gwp20": {
+     "total_kt_co2e": 628397.0341,
+     "per_capita_t_co2e": 9.7247
+    }
+   },
+   "2015": {
+    "total_kt_co2e": 479917.9518,
+    "population_thousands": 65086.958,
+    "per_capita_t_co2e": 7.3735,
+    "gwp20": {
+     "total_kt_co2e": 607588.9585,
+     "per_capita_t_co2e": 9.335
+    }
+   },
+   "2016": {
+    "total_kt_co2e": 451880.2751,
+    "population_thousands": 65605.841,
+    "per_capita_t_co2e": 6.8878,
+    "gwp20": {
+     "total_kt_co2e": 575123.5155,
+     "per_capita_t_co2e": 8.7663
+    }
+   },
+   "2017": {
+    "total_kt_co2e": 441121.6196,
+    "population_thousands": 65964.292,
+    "per_capita_t_co2e": 6.6873,
+    "gwp20": {
+     "total_kt_co2e": 565113.6001,
+     "per_capita_t_co2e": 8.567
+    }
+   },
+   "2018": {
+    "total_kt_co2e": 434671.4965,
+    "population_thousands": 66286.727,
+    "per_capita_t_co2e": 6.5574,
+    "gwp20": {
+     "total_kt_co2e": 557612.296,
+     "per_capita_t_co2e": 8.4121
+    }
+   },
+   "2019": {
+    "total_kt_co2e": 419145.964,
+    "population_thousands": 66627.507,
+    "per_capita_t_co2e": 6.2909,
+    "gwp20": {
+     "total_kt_co2e": 541782.7034,
+     "per_capita_t_co2e": 8.1315
+    }
+   },
+   "2020": {
+    "total_kt_co2e": 383630.7159,
+    "population_thousands": 66739.867,
+    "per_capita_t_co2e": 5.7481,
+    "gwp20": {
+     "total_kt_co2e": 501952.9165,
+     "per_capita_t_co2e": 7.521
+    }
+   },
+   "2021": {
+    "total_kt_co2e": 399853.3836,
+    "population_thousands": 66977.988,
+    "per_capita_t_co2e": 5.9699,
+    "gwp20": {
+     "total_kt_co2e": 515763.151,
+     "per_capita_t_co2e": 7.7005
+    }
+   },
+   "2022": {
+    "total_kt_co2e": 375811.5279,
+    "population_thousands": 67636.134,
+    "per_capita_t_co2e": 5.5564,
+    "gwp20": {
+     "total_kt_co2e": 490502.6115,
+     "per_capita_t_co2e": 7.2521
+    }
+   },
+   "2023": {
+    "total_kt_co2e": 359972.9719,
+    "population_thousands": 68526.183,
+    "per_capita_t_co2e": 5.2531,
+    "gwp20": {
+     "total_kt_co2e": 472872.3671,
+     "per_capita_t_co2e": 6.9006
+    }
+   },
+   "2024": {
+    "total_kt_co2e": 351272.7559,
+    "population_thousands": 69281.437,
+    "per_capita_t_co2e": 5.0702,
+    "gwp20": {
+     "total_kt_co2e": 461365.7976,
+     "per_capita_t_co2e": 6.6593
     }
    }
   }
