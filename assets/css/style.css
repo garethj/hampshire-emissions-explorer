@@ -252,9 +252,9 @@ body.horizon-gwp20 .card { border-top: 3px solid var(--series-2); }
 .detail-toggle input { accent-color: var(--brand); cursor: pointer; }
 .sector-detail-row.is-disabled .detail-toggle { opacity: 0.45; cursor: not-allowed; }
 .sector-detail-row.is-disabled .detail-toggle input { cursor: not-allowed; }
-/* A toggle that shares its row with another and can be unavailable on its own (the trend chart's
-   % change and footprint checkboxes), so it's dimmed per group rather than via the row's
-   .is-disabled. The footprint's (i) button stays at full strength, since that dialog is what explains why it's unavailable. */
+/* A toggle that shares its row with others and can be unavailable on its own (the trend chart's
+   footprint checkbox), so it's dimmed per group rather than via the row's .is-disabled. The
+   footprint's (i) button stays at full strength, since that dialog explains why it's unavailable. */
 .detail-toggle-group { display: inline-flex; align-items: center; gap: 6px; }
 .detail-toggle-group.is-disabled .detail-toggle { opacity: 0.45; cursor: not-allowed; }
 .detail-toggle-group.is-disabled .detail-toggle input { cursor: not-allowed; }

@@ -1463,13 +1463,10 @@ test("% change view compares each region with its own 2005 figure, on both metri
     const box = doc.getElementById("pct-change-toggle");
     const label = doc.getElementById("pct-change-toggle-label");
 
-    // Historical view only, greyed out with a reason otherwise, and off by default.
-    assert.equal(box.disabled, true);
-    assert.ok(doc.getElementById("pct-change-toggle-group").classList.contains("is-disabled"));
-    assert.match(label.title, /historical/);
+    // Off by default, and labelled with the year it compares with in each view.
+    assert.match(label.textContent, /since 2023/);
     fireClick(window, doc.querySelector('[data-view="historical"]'));
-    assert.equal(box.disabled, false);
-    assert.equal(label.title, "");
+    assert.match(label.textContent, /since 2005/);
     assert.equal(box.checked, false);
 
     box.checked = true;
@@ -1568,7 +1565,71 @@ test("footprint and % change can be ticked together, each compared with its own 
   }
 });
 
-test("latest-year view ignores both tickboxes, and going back restores them", async () => {
+test("latest-year % change ranks every plotted area against the year before, in every combination", async () => {
+  const { DATA } = getData((await loadApp()).window);
+  const years = DATA.meta.years, ly = years[years.length - 1], py = years[years.length - 2];
+  for (const { key: region } of DATA.meta.region_index) {
+    const dom = await loadApp({ region });
+    const { window } = dom;
+    const doc = window.document;
+    const box = doc.getElementById("pct-change-toggle");
+    box.checked = true;
+    fireChange(window, box);
+    for (const compare of ["context", "constituents", "councils"]) {
+      fireClick(window, doc.querySelector(`[data-compare="${compare}"]`));
+      for (const metric of ["total", "per_capita"]) {
+        for (const horizon of ["gwp100", "gwp20"]) {
+          fireClick(window, doc.querySelector(`[data-metric="${metric}"]`));
+          fireClick(window, doc.querySelector(`[data-horizon="${horizon}"]`));
+          const combo = `${region} ${compare} ${metric} ${horizon}`;
+          const field = metric === "total" ? "total_kt_co2e" : "per_capita_t_co2e";
+          const at = (k, y) => { const yd = (k === "uk" ? DATA.uk : DATA.regions[k]).years[y]; return (horizon === "gwp20" ? yd.gwp20 : yd)[field]; };
+          const title = doc.getElementById("trend-chart-title").textContent;
+          assert.ok(title.startsWith(`% change in ${metric === "total" ? "total emissions" : "emissions per person"}, ${py}–${ly}`), `${combo}: ${title}`);
+
+          const rows = tableRows(window, "trend-table");
+          if (compare === "councils") assert.equal(rows.length, 15, combo); // 14 councils and the UK
+          const expected = rows.map((r) => {
+            const k = r[0].startsWith("UK") ? "uk" : DATA.meta.region_index.find((x) => x.name === r[0]).key;
+            return (at(k, ly) / at(k, py) - 1) * 100;
+          });
+          rows.forEach((r, i) => assert.ok(Math.abs(parseFloat(r[3]) - expected[i]) < 0.051, `${combo}: ${r}`));
+          expected.forEach((v, i) => assert.ok(i === 0 || v <= expected[i - 1], `${combo}: not ranked at ${rows[i][0]}`));
+
+          // A rise is drawn to the right of zero and a fall to its left, inside the plot.
+          const zero = Number(doc.querySelector("#trend-chart svg > line").getAttribute("x1"));
+          const bars = Array.from(doc.querySelectorAll("#trend-chart .trend-row-bar"));
+          assert.equal(bars.length, rows.length, combo);
+          bars.forEach((bar, i) => {
+            const x = Number(bar.getAttribute("x")), w = Number(bar.getAttribute("width"));
+            assert.ok(x >= 0 && x + w <= 860, combo);
+            assert.ok(Math.abs((expected[i] < 0 ? x + w : x) - zero) <= 1, `${combo}: ${rows[i][0]} doesn't start at zero`);
+          });
+        }
+      }
+    }
+    assert.deepEqual(dom.errors, [], region);
+  }
+});
+
+test("Winchester's 2024 total rose while its emissions per person fell, and the dialog says so", async () => {
+  const { window } = await loadApp({ region: "winchester" });
+  const doc = window.document;
+  const box = doc.getElementById("pct-change-toggle");
+  box.checked = true;
+  fireChange(window, box);
+  fireClick(window, doc.querySelector('[data-compare="councils"]'));
+  const winchester = () => tableRows(window, "trend-table").find((r) => r[0] === "Winchester")[3];
+  assert.equal(winchester(), "-0.6%");
+  fireClick(window, doc.querySelector('[data-metric="total"]'));
+  assert.equal(winchester(), "+1.2%");
+  assert.equal(tableRows(window, "trend-table")[0][0], "Winchester");
+  fireClick(window, doc.querySelector('[data-info="trend-chart"]'));
+  const text = doc.getElementById("modal-body").textContent;
+  for (const figure of ["+1.2%", "-0.6%", "-12.0%", "+5.2%"]) assert.ok(text.includes(figure), figure);
+});
+
+test("latest-year view ignores the footprint tickbox and keeps % change, and going back restores both", async () => {
   const { window } = await loadApp({ region: "winchester" });
   const doc = window.document;
   const boxes = ["pct-change-toggle", "footprint-toggle"].map((id) => doc.getElementById(id));
@@ -1576,8 +1637,9 @@ test("latest-year view ignores both tickboxes, and going back restores them", as
   boxes.forEach((box) => { box.checked = true; fireChange(window, box); });
 
   fireClick(window, doc.querySelector('[data-view="latest"]'));
-  assert.doesNotMatch(doc.getElementById("trend-chart-title").textContent, /% change/);
-  boxes.forEach((box) => assert.ok(box.disabled && !box.checked, box.id));
+  assert.match(doc.getElementById("trend-chart-title").textContent, /% change.*2023–2024/);
+  assert.ok(!boxes[0].disabled && boxes[0].checked);
+  assert.ok(boxes[1].disabled && !boxes[1].checked);
 
   fireClick(window, doc.querySelector('[data-view="historical"]'));
   assert.match(doc.getElementById("trend-chart-title").textContent, /% change/);

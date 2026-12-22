@@ -11,7 +11,7 @@ This dashboard deliberately starts small — a few headline figures, built on da
 - **Compare against a net-zero pathway** — Add a target trajectory line — e.g. the Tyndall Centre's local carbon budget, or a locally agreed net-zero target — so the trend can be read against what's actually needed.
 - **Trend projection** — Extend each area's past trend forward to show when it would reach zero at the current rate, as WinACC's emissions reports for [Winchester District](https://www.winacc.org.uk/winchester-district-the-desnz-data-on-greenhouse-gas-emissions-from-2005-to-2023-published-4-july-2025/) and [Hampshire and the Solent](https://www.winacc.org.uk/hampshire-and-the-solent-the-desnz-data-on-greenhouse-gas-emissions-from-2005-to-2023-published-4-july-2025/) do (Winchester District's territorial emissions reach zero in about 2049 on a straight-line projection). Most useful next to the pathway line above, since the gap between the two is the point. Say plainly that it's a straight-line extrapolation, not a forecast.
 - **When each sub-sector reaches zero** — The same projection per sub-sector shows which emissions are "persistent": at current rates Winchester's transport reaches zero in 2113 and livestock in 2101 (figures from WinACC's Winchester District report). Needs the sub-sector history below.
-- **Year-on-year change and average rate** — Show the latest year's change and the average annual reduction for the selected area. Winchester's 1.2% rise in 2024, when every other area fell or held flat, is easy to miss on a line chart.
+- **Average rate of reduction** — Show the average annual reduction for the selected area, next to the latest year's change that the trend chart's % change view already shows.
 
 ## More detail from the emissions data
 

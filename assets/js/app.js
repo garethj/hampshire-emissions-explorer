@@ -16,8 +16,8 @@
   // separate from whether the line actually shows (footprintActive()), so switching to a view or
   // horizon where it's unavailable and back again restores their choice rather than clearing it.
   let footprintPref = false;
-  // Whether the reader has ticked the trend chart's "Show % change since 2005" box. Like
-  // footprintPref, kept separate from whether it applies right now (pctChangeActive()).
+  // Whether the trend chart shows % change instead of emissions: since the first year in the
+  // historical view, since the year before in the latest-year view (see pctChangeBaseYear()).
   let pctChangePref = false;
   // "kwh" (GWh / kWh per person) | "toe" (ktoe / toe per person) — shared display unit for the
   // generation and consumption charts, which otherwise show each dataset's own native unit (see
@@ -1152,13 +1152,11 @@
     return null;
   }
 
-  // Historical view only: the latest-year view has no time axis to show a change along.
-  function pctChangeUnavailableReason() {
-    return currentView === "historical" ? null : "Switch to the historical trend view to show this";
-  }
-
-  function pctChangeActive() {
-    return pctChangePref && pctChangeUnavailableReason() === null;
+  // The year the % change view compares with: the first year for the historical lines, the year
+  // before for the latest-year bars.
+  function pctChangeBaseYear() {
+    const years = DATA.meta.years;
+    return currentView === "historical" ? years[0] : years[years.length - 2];
   }
 
   // A trend chart checkbox that doesn't apply right now is greyed out with the reason on hover,
@@ -1346,7 +1344,7 @@
     const years = DATA.meta.years;
     const ly = latestYear();
 
-    const pctChange = pctChangeActive();
+    const pctChange = pctChangePref;
     const metricLabel = pctChange
       ? "% change in " + (metric === "total" ? "total emissions" : "emissions per person")
       : (metric === "total" ? "Total emissions" : "Emissions per person");
@@ -1354,16 +1352,19 @@
     const modeSuffix = compare === "constituents" ? " — constituents of " + REGION_LABEL[nearestHub(currentRegion)]
       : compare === "councils" ? " — all current councils" : "";
     document.getElementById("trend-chart-title").textContent =
-      metricLabel + ", " + (view === "historical" ? (years[0] + "–" + ly) : ly) + horizonTitleSuffix() + modeSuffix;
+      metricLabel + ", " + (view === "historical" ? (years[0] + "–" + ly) : pctChange ? (pctChangeBaseYear() + "–" + ly) : ly) + horizonTitleSuffix() + modeSuffix;
 
     syncCompareButtons();
-    syncTrendToggle("pct-change-toggle", pctChangePref, pctChangeUnavailableReason());
+    document.getElementById("pct-change-toggle").checked = pctChangePref;
+    document.getElementById("pct-change-toggle-text").textContent = "Show % change since " + pctChangeBaseYear();
     syncTrendToggle("footprint-toggle", footprintPref, footprintUnavailableReason());
     updateTrendFallNote(currentRegion);
 
     const trendValueFmt = v => fmtValue(metric, v) + " " + unitLabel(metric);
     const trendSetter = view === "historical" ? trendGlobalMaxSetter(metric, null, footprintActive()) : trendGlobalMaxSetter(metric, ly);
-    trendScaleNoteText = pctChange
+    trendScaleNoteText = pctChange && view === "latest"
+      ? "In the % change view, the fixed axis fits the biggest rise and fall among all 20 regions on either time horizon, and auto fits only the areas shown."
+      : pctChange
       ? "The % change view always runs down to −100%, under either scale setting, so regions are directly comparable."
       : compare === "councils"
       ? "With all current councils shown, the axis fits the largest of them under either scale setting, since the same councils are shown whichever region is selected."
@@ -1373,6 +1374,8 @@
 
     if (view === "historical") {
       buildTrendChartHistorical(container, years, metric);
+    } else if (pctChange) {
+      buildTrendChartLatestChange(container, ly, metric);
     } else if (compare === "councils") {
       buildTrendChartCouncils(container, ly, metric);
     } else {
@@ -1396,7 +1399,7 @@
     // so every line starts at 0 and net zero is -100. `actual` always keeps the emissions
     // themselves, for the tooltip. The footprint works the same way, from its own first-year
     // figure: `footprint` is what's plotted, `footprintActual` the emissions.
-    const pctChange = pctChangeActive();
+    const pctChange = pctChangePref;
     const floorVal = pctChange ? -100 : 0;
     const pctFromFirst = arr => arr.map(v => (v === null ? null : (v / arr[0] - 1) * 100));
     const series = contextRegions().map(r => {
@@ -1752,6 +1755,51 @@
     buildTrendTableLatest(ly, ranked, ranked.map(r => regionMetricValue(r.key, ly, metric)), metric, ukValue);
   }
 
+  // Each plotted region's change from the year before, biggest rise first, with the UK ranked among
+  // them. The bars run either side of zero.
+  function buildTrendChartLatestChange(container, ly, metric) {
+    const py = pctChangeBaseYear();
+    const change = key => (regionMetricValue(key, ly, metric) / regionMetricValue(key, py, metric) - 1) * 100;
+    const rows = contextRegions().map(r => ({ key: r.key, label: r.label, color: r.color }))
+      .concat({ key: UK_KEY, label: metric === "per_capita" ? "UK average" : "UK", color: cssVar("--text-muted"), isReference: true })
+      .map(r => {
+        const value = change(r.key);
+        return {
+          ...r, value: value, valueText: fmtPct(value),
+          tooltipText: fmtPct(value) + " vs " + py + " (" + fmtValue(metric, regionMetricValue(r.key, py, metric)) +
+            " to " + fmtValue(metric, regionMetricValue(r.key, ly, metric)) + " " + unitShort(metric) + ")"
+        };
+      })
+      .sort((a, b) => b.value - a.value);
+
+    const spanned = rows.map(r => r.value);
+    if (currentScaleMode === "fixed") {
+      ["gwp100", "gwp20"].forEach(h => withHorizon(h, () => REGIONS.forEach(r => spanned.push(change(r.key)))));
+    }
+    buildTrendRows(container, rows, Math.min(0, ...spanned), Math.max(0, ...spanned), ly, metric);
+    buildTrendTableLatestChange(py, ly, rows, metric);
+  }
+
+  function buildTrendTableLatestChange(py, ly, rows, metric) {
+    const wrap = document.getElementById("trend-table");
+    clearNode(wrap);
+    const table = document.createElement("table");
+    table.className = "data-table";
+    const addRow = (parent, tag, cells) => {
+      const tr = document.createElement("tr");
+      cells.forEach(v => { const c = document.createElement(tag); c.textContent = v; tr.appendChild(c); });
+      parent.appendChild(tr);
+    };
+    const thead = document.createElement("thead"), tbody = document.createElement("tbody");
+    const unit = unitLabel(metric);
+    addRow(thead, "th", ["Region", unit + " (" + py + ")", unit + " (" + ly + ")", "% change since " + py]);
+    rows.forEach(r => addRow(tbody, "td", [r.label, fmtValue(metric, regionMetricValue(r.key, py, metric)),
+      fmtValue(metric, regionMetricValue(r.key, ly, metric)), r.valueText]));
+    table.appendChild(thead);
+    table.appendChild(tbody);
+    wrap.appendChild(table);
+  }
+
   // One labelled horizontal bar per row, drawn from zero, for sets of regions too long for the
   // upright bars. Its viewBox is narrower on a phone, so 14 names stay readable there instead of
   // shrinking with the chart. `minVal` is 0 or negative and `maxVal` 0 or positive.
@@ -1759,8 +1807,8 @@
     const narrow = isNarrowScreen();
     const W = narrow ? 330 : 860;
     const rowH = 28, barH = 19;
-    const labelW = narrow ? 152 : 190, valueW = narrow ? 56 : 66;
-    const M = { top: 6, right: valueW, bottom: 6, left: labelW + (minVal < 0 ? valueW : 0) };
+    const labelW = narrow ? 142 : 190, valueW = narrow ? 56 : 66;
+    const M = { top: 6, right: maxVal > 0 ? valueW : 6, bottom: 6, left: labelW + (minVal < 0 ? valueW : 0) };
     const plotW = W - M.left - M.right;
     const H = M.top + M.bottom + rows.length * rowH;
     const svg = document.createElementNS(SVG_NS, "svg");
@@ -1849,7 +1897,7 @@
     const thead = document.createElement("thead");
     const htr = document.createElement("tr");
     const fpSeries = series.filter(s => s.footprint);
-    const pctChange = pctChangeActive();
+    const pctChange = pctChangePref;
     const unit = pctChange ? "% change since " + years[0] + (metric === "total" ? "" : ", per person") : unitLabel(metric);
     ["Year"].concat(series.map(s => s.label + " (" + unit + ")"))
       .concat(fpSeries.map(s => s.label + " consumption footprint, est. (" + unit + ")")).forEach(h => {
@@ -2937,7 +2985,8 @@
         "Choose \"All current councils\" to rank today's 11 districts and 3 unitaries, with the selected one highlighted. It's in the latest year view only, as 14 lines would be unreadable.",
         "The grey line is the UK average per person. It's hidden for totals, where the UK would dwarf every area here, but shown in the % change view.",
         "In the historical view, faint dashed lines are a straight-line pathway from each region's latest figure to zero at its own net-zero target.",
-        "Tick \"Show % change since 2005\" there to compare how fast areas have cut emissions, whatever their size or starting level. A bigger fall doesn't mean lower emissions today.",
+        "In the latest year view, the \"Show % change\" tickbox ranks areas by how much their emissions rose or fell from the year before. One year can be a blip.",
+        "Tick \"Show % change since 2005\" in the historical view to compare how fast areas have cut emissions, whatever their size or starting level. A bigger fall doesn't mean lower emissions today.",
         "Also in the historical view, tick \"Add estimated consumption footprint\" to add each region's emissions from what its residents buy, including imports. See [[footprint-toggle|Estimated consumption footprint]]."
       ],
       axisNote: () => trendScaleNoteText,
@@ -2959,6 +3008,15 @@
           const industry = key => { const yd = DATA.regions[key].years[ly]; return yd.sectors_kt_co2e.Industry / yd.population_thousands; };
           return "Calculated here from the same DESNZ dataset: the UK total divided by the population of every UK local authority. It includes the small amount DESNZ can't assign to any authority. Being below it doesn't necessarily mean greener living. Hampshire and the Solent has little heavy industry (" +
             fmtAxisValue("per_capita", industry("hampshire-solent")) + " t per person in " + ly + "), and these figures leave out emissions from making the imported goods people buy.";
+        }],
+        ["% change in the latest year", () => {
+          const years = DATA.meta.years, ly = years[years.length - 1], py = years[years.length - 2];
+          const change = (key, field) => fmtPct((DATA.regions[key].years[ly][field] / DATA.regions[key].years[py][field] - 1) * 100);
+          const yearChange = y => fmtPct((DATA.regions.winchester.years[y].total_kt_co2e / DATA.regions.winchester.years[y - 1].total_kt_co2e - 1) * 100);
+          return "Calculated here: " + ly + " compared with " + py + ". \"Totals\" and \"Per person\" can point in different directions where the population is growing. Winchester's total changed by " +
+            change("winchester", "total_kt_co2e") + ", but its emissions per person by " + change("winchester", "per_capita_t_co2e") +
+            ". Weather, one large site or an unusual year can move a single year's figure: Winchester's total changed by " +
+            yearChange(2020) + " in 2020, during the pandemic, and " + yearChange(2021) + " in 2021.";
         }],
         ["% change since 2005", "Calculated here: each year's figure compared with the same region's 2005 figure, the first year DESNZ publishes. It follows the \"Per person\" or \"Totals\" setting, which matters where population has grown. Areas that started with unusually high emissions can show large falls from a single cause, as New Forest does. The estimated consumption footprint is compared with its own 2005 figure in the same way."],
         ["New Forest", "Most of New Forest's fall came from large industrial installations, not electricity: DESNZ's figures for them drop from about 1,400 kt CO2e in 2005 to about 100 kt in 2014. That also affects every larger region that includes New Forest."],
