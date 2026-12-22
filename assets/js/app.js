@@ -6,6 +6,9 @@
   let DATA = null;
   let ENERGY_DATA = null;
   let currentRegion = "winchester";
+  // Whether the reader, or the link they followed, picked the region, rather than it being the
+  // default. A chosen region is always named in the URL, Winchester included.
+  let regionChosen = false;
   let currentMetric = "per_capita"; // "total" | "per_capita"
   let currentView = "latest"; // "latest" | "historical"
   let currentDetail = false; // show sector chart as sub-sectors (latest view only)
@@ -3372,14 +3375,15 @@
   ];
 
   // Keeps the URL describing what's on screen, so it can be copied to share exactly that view.
-  // Defaults are left out, so the plain address stays plain. Uses replaceState, not pushState:
+  // Default settings are left out, and so is the region until one is chosen, so the plain address
+  // stays plain. Uses replaceState, not pushState:
   // trying out controls is exploratory, not something the Back button should step through.
   // Also shows the Reset link only while there's something to reset.
   function syncUrl() {
     const url = new URL(location.href);
     url.searchParams.delete("region");
     SETTINGS.forEach(s => url.searchParams.delete(s.param));
-    if (currentRegion !== "winchester") url.searchParams.set("region", currentRegion);
+    if (regionChosen) url.searchParams.set("region", currentRegion);
     const changed = SETTINGS.filter(s => s.isSet());
     changed.forEach(s => url.searchParams.set(s.param, s.value));
     if (url.href !== location.href) history.replaceState(null, "", url.pathname + url.search + url.hash);
@@ -3391,7 +3395,8 @@
   function readUrl() {
     const params = new URLSearchParams(location.search);
     const region = params.get("region");
-    currentRegion = region && Object.hasOwn(REGION_BY_KEY, region) ? region : "winchester";
+    regionChosen = region !== null && Object.hasOwn(REGION_BY_KEY, region);
+    currentRegion = regionChosen ? region : "winchester";
     SETTINGS.forEach(s => s.set(params.get(s.param) === s.value));
   }
 
@@ -3427,6 +3432,7 @@
 
   function setRegion(regionKey) {
     currentRegion = regionKey;
+    regionChosen = true;
     compareMode = "context";
     syncPageControls();
     renderRegionScopedCharts();

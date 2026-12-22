@@ -80,7 +80,7 @@ test("every region in region_index can be selected, in every metric/view/horizon
   assert.deepEqual(dom.errors, [], `unexpected error(s) while cycling every region x control combination: ${dom.errors.map(String)}`);
 });
 
-test("switching region updates the URL's ?region= param, and clears it for Winchester", async () => {
+test("choosing a region puts it in the URL, Winchester included, but the default doesn't", async () => {
   const dom = await loadApp();
   const { window } = dom;
   const doc = window.document;
@@ -92,7 +92,19 @@ test("switching region updates the URL's ?region= param, and clears it for Winch
 
   sel.value = "winchester";
   fireChange(window, sel);
-  assert.equal(new window.URL(window.location.href).searchParams.get("region"), null);
+  assert.equal(window.location.search, "?region=winchester");
+
+  // A link that names Winchester keeps saying so, including after a reset.
+  const linked = (await loadApp({ search: "?region=winchester&metric=total" })).window;
+  assert.equal(linked.location.search, "?region=winchester&metric=total");
+  fireClick(linked, linked.document.getElementById("reset-controls"));
+  assert.equal(linked.location.search, "?region=winchester");
+
+  // Nobody has chosen a region here, so there's none to name.
+  const plain = (await loadApp()).window;
+  assert.equal(plain.location.search, "");
+  fireClick(plain, plain.document.querySelector('[data-metric="total"]'));
+  assert.equal(plain.location.search, "?metric=total");
 });
 
 test("historical trend table's per-capita values match DATA for the selected region", async () => {
@@ -289,7 +301,7 @@ test("the URL carries every setting, and opening it shows exactly the same scree
     for (const settings of sets) {
       const { window } = await loadApp({ region });
       settings.forEach((s) => use(window, LINK_SETTINGS[s]));
-      const expected = (region === "winchester" ? [] : [`region=${region}`]).concat(settings);
+      const expected = [`region=${region}`].concat(settings);
       assert.equal(window.location.search, "?" + expected.join("&"));
 
       const copy = await loadApp({ search: window.location.search });
