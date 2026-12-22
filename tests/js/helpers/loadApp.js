@@ -19,11 +19,18 @@ function readFile(relPath) {
 // Builds a single HTML document with every <script src="..."> in index.html inlined, in the same
 // order, so jsdom's parser executes them synchronously exactly like a browser loading the real
 // page would — no fetch/network involved.
-function buildInlinedHtml({ region } = {}) {
+// `patchData`, if given, is a function (data, energyData) run in the page after the data scripts and
+// before app.js, so a test can put the app in front of data the committed files don't contain. It
+// is passed as source text, so it can't close over test variables.
+function buildInlinedHtml({ patchData } = {}) {
   let html = readFile("index.html");
   html = html.replace(
     /<script src="([^"]+)"><\/script>/g,
-    (match, src) => `<script>${readFile(src)}</script>`
+    (match, src) => {
+      const patch = patchData && src.includes("app.js")
+        ? `<script>(${patchData})(window.MHE_DATA, window.MHE_ENERGY_DATA);</script>` : "";
+      return `${patch}<script>${readFile(src)}</script>`;
+    }
   );
   // The stylesheet <link> isn't needed (jsdom doesn't apply CSS layout) and pulling in Google
   // Fonts would attempt a real network request — strip both <link> tags.
@@ -35,9 +42,9 @@ function buildInlinedHtml({ region } = {}) {
 // DOMContentLoaded has fired) — mirrors a real page being ready for interaction.
 // `base` sets the page's address, for tests of hostname-dependent behaviour (the dev banner shown
 // only on the GitHub Pages copy) — no request is made to it, since every script is inlined.
-async function loadApp({ region, base = "http://localhost/" } = {}) {
+async function loadApp({ region, base = "http://localhost/", patchData } = {}) {
   const url = region ? `${base}?region=${encodeURIComponent(region)}` : base;
-  const dom = new JSDOM(buildInlinedHtml(), {
+  const dom = new JSDOM(buildInlinedHtml({ patchData }), {
     url,
     runScripts: "dangerously",
     pretendToBeVisual: true,

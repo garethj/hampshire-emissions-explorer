@@ -16,6 +16,11 @@ function num(text) {
   return Number(String(text).replace(/[^0-9.-]/g, ""));
 }
 
+// "Per person" (the default metric) can only show generation years that have a population figure.
+function latestPerPersonGenerationYear(DATA, ENERGY_DATA) {
+  return Math.max(...ENERGY_DATA.meta.generation_years.filter((y) => DATA.meta.years.includes(y)));
+}
+
 test("loads with the default region (Winchester) and no console errors", async () => {
   const dom = await loadApp();
   const { window } = dom;
@@ -219,7 +224,7 @@ test("energy unit toggle converts generation and consumption tables between MWh-
   fireClick(window, doc.querySelector('.table-toggle[data-target="generation-table"]'));
   fireClick(window, doc.querySelector('.table-toggle[data-target="consumption-table"]'));
 
-  const gy = ENERGY_DATA.meta.generation_years[ENERGY_DATA.meta.generation_years.length - 1];
+  const gy = latestPerPersonGenerationYear(DATA, ENERGY_DATA);
   const cy = ENERGY_DATA.meta.consumption_years[ENERGY_DATA.meta.consumption_years.length - 1];
   const gen = ENERGY_DATA.regions.winchester.generation[gy];
   const con = ENERGY_DATA.regions.winchester.consumption[cy];
@@ -282,12 +287,107 @@ test("generation chart's info modal shows a % of demand figure consistent with t
   const match = bodyText.match(/equivalent to ([\d.]+)% of estimated local electricity demand/);
   assert.ok(match, `modal body didn't contain the expected sentence: ${bodyText}`);
 
-  const gy = ENERGY_DATA.meta.generation_years[ENERGY_DATA.meta.generation_years.length - 1];
+  const gy = latestPerPersonGenerationYear(DATA, ENERGY_DATA);
   const gen = ENERGY_DATA.regions.winchester.generation[gy];
   const con = ENERGY_DATA.regions.winchester.consumption[gy];
   const expectedShare = (gen.total_mwh / con.electricity_consumption_mwh) * 100;
   assert.ok(Math.abs(Number(match[1]) - expectedShare) < 0.1,
     `modal shows ${match[1]}%, expected ~${expectedShare.toFixed(1)}%`);
+});
+
+// Both patches run in the page (see loadApp's patchData) and pin the generation years relative to
+// the emissions years, so these tests hold whichever release the committed data is on.
+function generationOneYearAhead(data, energy) {
+  const shared = data.meta.years[data.meta.years.length - 1];
+  energy.meta.generation_years = energy.meta.generation_years.filter((y) => y <= shared).concat(shared + 1);
+  energy.meta.consumption_years = energy.meta.consumption_years.filter((y) => y <= shared);
+  for (const r of Object.values(energy.regions)) {
+    delete r.consumption[shared + 1];
+    const g = r.generation[shared];
+    const tech = {};
+    for (const t of Object.keys(g.by_technology_mwh)) tech[t] = g.by_technology_mwh[t] * 2;
+    r.generation[shared + 1] = { total_mwh: g.total_mwh * 2, by_technology_mwh: tech };
+  }
+}
+
+function generationSameYears(data, energy) {
+  const shared = data.meta.years[data.meta.years.length - 1];
+  energy.meta.generation_years = energy.meta.generation_years.filter((y) => y <= shared);
+}
+
+test("a generation year with no population or consumption shows in totals only, with the demand comparison on its own year", async () => {
+  const dom = await loadApp({ region: "winchester", patchData: generationOneYearAhead });
+  const { window } = dom;
+  const { DATA, ENERGY_DATA } = getData(window);
+  const doc = window.document;
+  const shared = DATA.meta.years[DATA.meta.years.length - 1];
+  const newest = shared + 1;
+  const { generation, consumption } = ENERGY_DATA.regions.winchester;
+  const title = () => doc.getElementById("generation-chart-title").textContent;
+  const sum = () => tableRows(window, "generation-table").reduce((acc, row) => acc + num(row[1]), 0);
+  const lastRowYear = () => Number(tableRows(window, "generation-table").at(-1)[0]);
+  const dialog = () => {
+    fireClick(window, doc.querySelector('[data-info="generation-chart"]'));
+    return doc.getElementById("modal-body").textContent;
+  };
+  const share = (generation[shared].total_mwh / consumption[shared].electricity_consumption_mwh * 100).toFixed(1);
+
+  // Per person: the newest year is left out, not divided by an earlier year's population.
+  assert.ok(title().endsWith(`, ${shared}`), title());
+  assert.ok(Math.abs(sum() - generation[shared].total_mwh / DATA.regions.winchester.years[shared].population_thousands) < 0.5);
+  let text = dialog();
+  assert.ok(text.includes(`Renewable generation per person, ${shared}:`), text);
+  assert.ok(text.includes(`equivalent to ${share}% of estimated`), text);
+  assert.ok(text.includes(`"Per person" stops at ${shared}`), text);
+  fireClick(window, doc.querySelector('[data-view="historical"]'));
+  assert.ok(title().endsWith(`–${shared}`), title());
+  assert.equal(lastRowYear(), shared);
+
+  // Totals: runs to the newest year.
+  fireClick(window, doc.querySelector('[data-metric="total"]'));
+  assert.ok(title().endsWith(`–${newest}`), title());
+  assert.equal(lastRowYear(), newest);
+  fireClick(window, doc.querySelector('[data-view="latest"]'));
+  assert.ok(title().endsWith(`, ${newest}`), title());
+  assert.ok(Math.abs(sum() - generation[newest].total_mwh / 1000) < 0.5);
+  text = dialog();
+  assert.ok(text.includes(`Total renewable generation, ${newest}:`), text);
+  assert.match(text, new RegExp(`In ${shared}, the latest year with demand data, it was [\\d.,]+ GWh — equivalent to ${share.replace(".", "\\.")}% of estimated`));
+  assert.deepEqual(dom.errors, []);
+});
+
+test("a generation year with no population or consumption doesn't break any region or control combination", async () => {
+  const dom = await loadApp({ patchData: generationOneYearAhead });
+  const { window } = dom;
+  const doc = window.document;
+  const sel = doc.getElementById("region-select");
+  for (const r of getData(window).DATA.meta.region_index) {
+    sel.value = r.key;
+    fireChange(window, sel);
+    for (const view of ["latest", "historical"]) {
+      fireClick(window, doc.querySelector(`[data-view="${view}"]`));
+      for (const metric of ["per_capita", "total"]) {
+        fireClick(window, doc.querySelector(`[data-metric="${metric}"]`));
+        const rendered = doc.getElementById("generation-chart").innerHTML + doc.getElementById("generation-table").innerHTML;
+        assert.doesNotMatch(rendered, /NaN|undefined|Infinity/, `${r.key} ${view} ${metric}`);
+      }
+    }
+  }
+  assert.deepEqual(dom.errors, [], dom.errors.map(String).join());
+});
+
+test("when every dataset ends in the same year, generation shows it under both metrics and the dialog mentions no gap", async () => {
+  const dom = await loadApp({ region: "winchester", patchData: generationSameYears });
+  const { window } = dom;
+  const doc = window.document;
+  const shared = getData(window).DATA.meta.years.at(-1);
+  for (const metric of ["per_capita", "total"]) {
+    fireClick(window, doc.querySelector(`[data-metric="${metric}"]`));
+    assert.ok(doc.getElementById("generation-chart-title").textContent.endsWith(`, ${shared}`));
+    fireClick(window, doc.querySelector('[data-info="generation-chart"]'));
+    assert.doesNotMatch(doc.getElementById("modal-body").textContent, /latest year with demand data|stops at|no consumption figure/);
+  }
+  assert.deepEqual(dom.errors, []);
 });
 
 test("consumption chart's 'By sector' view sums to the same all_fuels_ktoe total as 'By fuel type', and disables the fuel-detail checkbox", async () => {
@@ -390,7 +490,7 @@ test("fixed scale mode is the default, and gives regions in the same tier the sa
   assert.ok(doc.querySelector('[data-scale-mode="fixed"]').classList.contains("is-active"),
     "fixed scale should be the default, not auto");
 
-  const gy = ENERGY_DATA.meta.generation_years[ENERGY_DATA.meta.generation_years.length - 1];
+  const gy = latestPerPersonGenerationYear(DATA, ENERGY_DATA);
   const perCapita = (regionKey) => ENERGY_DATA.regions[regionKey].generation[gy].by_technology_mwh.Solar
     / DATA.regions[regionKey].years[gy].population_thousands;
 
