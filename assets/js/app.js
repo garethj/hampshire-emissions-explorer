@@ -1148,13 +1148,23 @@
   }
 
   // Historical view only: the latest-year view has no time axis to show a change along.
-  function pctChangeActive() {
-    return pctChangePref && currentView === "historical";
+  function pctChangeUnavailableReason() {
+    return currentView === "historical" ? null : "Switch to the historical trend view to show this";
   }
 
-  function syncPctChangeToggle() {
-    document.getElementById("pct-change-toggle").checked = pctChangePref;
-    document.getElementById("pct-change-toggle-label").classList.toggle("is-hidden", currentView !== "historical");
+  function pctChangeActive() {
+    return pctChangePref && pctChangeUnavailableReason() === null;
+  }
+
+  // A trend chart checkbox that doesn't apply right now is greyed out with the reason on hover,
+  // not hidden: the reader can still see the option exists, and the row doesn't move about.
+  function syncTrendToggle(id, pref, reason) {
+    const toggle = document.getElementById(id);
+    toggle.checked = pref && reason === null;
+    toggle.disabled = reason !== null;
+    document.getElementById(id + "-group").classList.toggle("is-disabled", reason !== null);
+    const label = document.getElementById(id + "-label");
+    if (reason) label.title = reason; else label.removeAttribute("title");
   }
 
   function footprintActive() {
@@ -1164,16 +1174,6 @@
   function footprintValue(regionKey, year, metric) {
     const ratio = ukFootprintRatio(year);
     return ratio === null ? null : regionMetricValue(regionKey, year, metric) * ratio;
-  }
-
-  function syncFootprintToggle() {
-    const reason = footprintUnavailableReason();
-    const toggle = document.getElementById("footprint-toggle");
-    toggle.checked = footprintPref && reason === null;
-    toggle.disabled = reason !== null;
-    document.getElementById("footprint-toggle-group").classList.toggle("is-disabled", reason !== null);
-    const label = document.getElementById("footprint-toggle-label");
-    if (reason) label.title = reason; else label.removeAttribute("title");
   }
 
   // For the two derived electricity-split categories only, shows the actual calculation behind
@@ -1312,8 +1312,8 @@
     document.getElementById("trend-chart-title").textContent =
       metricLabel + ", " + (view === "historical" ? (years[0] + "–" + ly) : ly) + horizonTitleSuffix() + modeSuffix;
 
-    syncPctChangeToggle();
-    syncFootprintToggle();
+    syncTrendToggle("pct-change-toggle", pctChangePref, pctChangeUnavailableReason());
+    syncTrendToggle("footprint-toggle", footprintPref, footprintUnavailableReason());
     updateTrendFallNote(currentRegion);
 
     const trendValueFmt = v => fmtValue(metric, v) + " " + unitLabel(metric);

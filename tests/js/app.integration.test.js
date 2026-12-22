@@ -1317,10 +1317,13 @@ test("% change view compares each region with its own 2005 figure, on both metri
     const box = doc.getElementById("pct-change-toggle");
     const label = doc.getElementById("pct-change-toggle-label");
 
-    // Historical view only, and off by default.
-    assert.ok(label.classList.contains("is-hidden"));
+    // Historical view only, greyed out with a reason otherwise, and off by default.
+    assert.equal(box.disabled, true);
+    assert.ok(doc.getElementById("pct-change-toggle-group").classList.contains("is-disabled"));
+    assert.match(label.title, /historical/);
     fireClick(window, doc.querySelector('[data-view="historical"]'));
-    assert.ok(!label.classList.contains("is-hidden"));
+    assert.equal(box.disabled, false);
+    assert.equal(label.title, "");
     assert.equal(box.checked, false);
 
     box.checked = true;
@@ -1397,8 +1400,10 @@ test("% change view switches the footprint off and gives it back afterwards", as
   // The latest-year view ignores the choice, and going back restores it.
   fireClick(window, doc.querySelector('[data-view="latest"]'));
   assert.doesNotMatch(doc.getElementById("trend-chart-title").textContent, /% change/);
+  assert.equal(pct.checked, false);
   fireClick(window, doc.querySelector('[data-view="historical"]'));
   assert.match(doc.getElementById("trend-chart-title").textContent, /% change/);
+  assert.equal(pct.checked, true);
 
   pct.checked = false;
   fireChange(window, pct);

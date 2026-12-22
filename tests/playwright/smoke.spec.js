@@ -239,10 +239,10 @@ for (const colorScheme of ["light", "dark"]) {
   });
 }
 
-test("'Show % change since 2005' appears only in the historical view, and its tooltip stays on screen on a phone", async ({ page }) => {
+test("'Show % change since 2005' is only available in the historical view, and its tooltip stays on screen on a phone", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("index.html?region=winchester");
-  await expect(page.locator("#pct-change-toggle-label")).toBeHidden();
+  await expect(page.locator("#pct-change-toggle")).toBeDisabled();
   await page.click('[data-view="historical"]');
   await page.check("#pct-change-toggle");
   await expect(page.locator("#trend-chart-title")).toContainText("% change");
