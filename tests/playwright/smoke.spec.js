@@ -238,3 +238,20 @@ for (const colorScheme of ["light", "dark"]) {
     await expect(page.locator("#dev-banner")).toBeHidden();
   });
 }
+
+test("'Show % change since 2005' appears only in the historical view, and its tooltip stays on screen on a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("index.html?region=winchester");
+  await expect(page.locator("#pct-change-toggle-label")).toBeHidden();
+  await page.click('[data-view="historical"]');
+  await page.check("#pct-change-toggle");
+  await expect(page.locator("#trend-chart-title")).toContainText("% change");
+
+  const chart = page.locator("#trend-chart svg");
+  await chart.scrollIntoViewIfNeeded();
+  const box = await chart.boundingBox();
+  await page.mouse.move(box.x + box.width * 0.35, box.y + box.height * 0.5);
+  const tip = await page.locator(".viz-tooltip").boundingBox();
+  expect(tip.x).toBeGreaterThanOrEqual(0);
+  expect(tip.x + tip.width).toBeLessThanOrEqual(390);
+});

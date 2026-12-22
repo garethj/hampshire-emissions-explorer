@@ -16,6 +16,9 @@
   // separate from whether the line actually shows (footprintActive()), so switching to a view or
   // horizon where it's unavailable and back again restores their choice rather than clearing it.
   let footprintPref = false;
+  // Whether the reader has ticked the trend chart's "Show % change since 2005" box. Like
+  // footprintPref, kept separate from whether it applies right now (pctChangeActive()).
+  let pctChangePref = false;
   // "kwh" (GWh / kWh per person) | "toe" (ktoe / toe per person) — shared display unit for the
   // generation and consumption charts, which otherwise show each dataset's own native unit (see
   // KTOE_TO_MWH below).
@@ -1140,7 +1143,18 @@
     if (!DATA.meta.uk_footprint) return "No UK footprint data loaded";
     if (currentView !== "historical") return "Switch to the historical trend view to show this";
     if (currentHorizon !== "gwp100") return "Only available on the 100-year time horizon";
+    if (pctChangeActive()) return "Not available while showing % change";
     return null;
+  }
+
+  // Historical view only: the latest-year view has no time axis to show a change along.
+  function pctChangeActive() {
+    return pctChangePref && currentView === "historical";
+  }
+
+  function syncPctChangeToggle() {
+    document.getElementById("pct-change-toggle").checked = pctChangePref;
+    document.getElementById("pct-change-toggle-label").classList.toggle("is-hidden", currentView !== "historical");
   }
 
   function footprintActive() {
@@ -1290,17 +1304,23 @@
     const years = DATA.meta.years;
     const ly = latestYear();
 
-    const metricLabel = metric === "total" ? "Total emissions" : "Emissions per person";
+    const pctChange = pctChangeActive();
+    const metricLabel = pctChange
+      ? "% change in " + (metric === "total" ? "total emissions" : "emissions per person")
+      : (metric === "total" ? "Total emissions" : "Emissions per person");
     const modeSuffix = compareMode === "constituents" ? " — constituents of " + REGION_LABEL[nearestHub(currentRegion)] : "";
     document.getElementById("trend-chart-title").textContent =
       metricLabel + ", " + (view === "historical" ? (years[0] + "–" + ly) : ly) + horizonTitleSuffix() + modeSuffix;
 
+    syncPctChangeToggle();
     syncFootprintToggle();
     updateTrendFallNote(currentRegion);
 
     const trendValueFmt = v => fmtValue(metric, v) + " " + unitLabel(metric);
     const trendSetter = view === "historical" ? trendGlobalMaxSetter(metric, null, footprintActive()) : trendGlobalMaxSetter(metric, ly);
-    trendScaleNoteText = trendSetter
+    trendScaleNoteText = pctChange
+      ? "The % change view always runs down to −100%, under either scale setting, so regions are directly comparable."
+      : trendSetter
       ? "Currently set by " + describeSetter(trendSetter, trendValueFmt) + "."
       : "";
 
@@ -1323,14 +1343,23 @@
 
   function buildTrendChartHistorical(container, years, metric) {
     const showFootprint = footprintActive();
-    const series = contextRegions().map(r => ({
-      key: r.key,
-      label: r.label,
-      color: r.color,
-      targetYear: REGION_TARGET_YEAR[r.key] || TARGET_NET_ZERO_YEAR,
-      values: years.map(y => regionMetricValue(r.key, y, metric)),
-      footprint: showFootprint ? years.map(y => footprintValue(r.key, y, metric)) : null
-    }));
+    // In % change mode `values` holds each year's change from the region's own first-year figure,
+    // so every line starts at 0 and net zero is -100. `actual` always keeps the emissions
+    // themselves, for the tooltip.
+    const pctChange = pctChangeActive();
+    const floorVal = pctChange ? -100 : 0;
+    const series = contextRegions().map(r => {
+      const actual = years.map(y => regionMetricValue(r.key, y, metric));
+      return {
+        key: r.key,
+        label: r.label,
+        color: r.color,
+        targetYear: REGION_TARGET_YEAR[r.key] || TARGET_NET_ZERO_YEAR,
+        actual: actual,
+        values: pctChange ? actual.map(v => (v / actual[0] - 1) * 100) : actual,
+        footprint: showFootprint ? years.map(y => footprintValue(r.key, y, metric)) : null
+      };
+    });
 
     const lastActualYear = years[years.length - 1];
     const chartMinYear = years[0];
@@ -1346,10 +1375,10 @@
         const idx = years.indexOf(year);
         return idx >= 0 ? s.values[idx] : null;
       }
-      if (year >= s.targetYear) return 0;
+      if (year >= s.targetYear) return floorVal;
       const lastVal = s.values[s.values.length - 1];
       const t = (year - lastActualYear) / (s.targetYear - lastActualYear);
-      return Math.max(0, lastVal * (1 - t));
+      return Math.max(floorVal, lastVal + (floorVal - lastVal) * t);
     }
 
     const W = 860, H = 320;
@@ -1362,18 +1391,21 @@
     container.appendChild(svg);
 
     const autoMax = Math.max(...series.flatMap(s => s.values.concat((s.footprint || []).filter(v => v !== null))));
-    const maxVal = (currentScaleMode === "fixed" ? trendGlobalMax(metric, null, showFootprint) : autoMax) * 1.08;
+    // The % axis has a little headroom above 0, as some regions rose slightly before falling.
+    const maxVal = pctChange
+      ? Math.max(5, autoMax * 1.08)
+      : (currentScaleMode === "fixed" ? trendGlobalMax(metric, null, showFootprint) : autoMax) * 1.08;
     const xScale = year => M.left + ((year - chartMinYear) / (chartMaxYear - chartMinYear)) * plotW;
-    const yScale = v => M.top + plotH - (v / maxVal) * plotH;
+    const yScale = v => M.top + plotH - ((v - floorVal) / (maxVal - floorVal)) * plotH;
 
     // gridlines + y ticks
     const yTicks = 5;
     for (let t = 0; t <= yTicks; t++) {
-      const val = (maxVal / yTicks) * t;
+      const val = pctChange ? -100 + 20 * t : (maxVal / yTicks) * t;
       const yy = yScale(val);
       el("line", { x1: M.left, x2: M.left + plotW, y1: yy, y2: yy, stroke: cssVar("--gridline"), "stroke-width": "1" }, svg);
       const txt = el("text", { x: M.left - 8, y: yy + 4, "text-anchor": "end", fill: cssVar("--text-muted"), "font-size": "11" }, svg);
-      txt.textContent = fmtAxisValue(metric, val);
+      txt.textContent = pctChange ? val + "%" : fmtAxisValue(metric, val);
     }
 
     // x ticks
@@ -1414,7 +1446,7 @@
       // (low opacity, thin, tight dashes) so it reads as a background guide, not a fourth data
       // line competing with the actual (solid, full-weight) trend lines above it.
       el("line", {
-        x1: lastX, y1: lastY, x2: xScale(s.targetYear), y2: yScale(0),
+        x1: lastX, y1: lastY, x2: xScale(s.targetYear), y2: yScale(floorVal),
         stroke: s.color, "stroke-width": "1.5", "stroke-dasharray": "3,3", opacity: "0.3"
       }, svg);
     });
@@ -1427,7 +1459,7 @@
       { year: TARGET_NET_ZERO_YEAR, label: "2050: Net zero — HCC & UK Gov" }
     ];
     const nzLabelEls = NET_ZERO_MARKERS.map(m => {
-      const nzX = xScale(m.year), nzY = yScale(0);
+      const nzX = xScale(m.year), nzY = yScale(floorVal);
       el("circle", { cx: nzX, cy: nzY, r: "4", fill: cssVar("--text-muted") }, svg);
       const nzLabel = el("text", { x: nzX - 8, y: nzY - 10, "text-anchor": "end", "font-size": "10.5", "font-weight": "700", fill: cssVar("--text-secondary") }, svg);
       nzLabel.textContent = m.label;
@@ -1451,7 +1483,8 @@
       const nameText = el("text", { x: labelX + 10, y: item.y + 4, "font-size": "12", "font-weight": "700", fill: item.color }, svg);
       nameText.textContent = item.label;
       const valText = el("tspan", { fill: cssVar("--text-secondary"), "font-weight": "500" });
-      valText.textContent = "  " + fmtAxisValue(metric, item.values[item.values.length - 1]) + unitShort(metric);
+      const lastVal = item.values[item.values.length - 1];
+      valText.textContent = "  " + (pctChange ? fmtPct(lastVal) : fmtAxisValue(metric, lastVal) + unitShort(metric));
       nameText.appendChild(valText);
       return nameText;
     });
@@ -1502,8 +1535,14 @@
         ttTitle(tt, String(year) + (isFuture ? " — required pathway" : ""));
         series.forEach(s => {
           const val = valueAtYear(s, year);
-          let text = fmtValue(metric, val) + " " + unitShort(metric);
-          if (!isFuture && idx > 0) {
+          let text;
+          if (pctChange) {
+            const actual = s.actual[0] * (1 + val / 100);
+            text = fmtPct(val) + " since " + chartMinYear + " (" + fmtValue(metric, actual) + " " + unitShort(metric) + ")";
+          } else {
+            text = fmtValue(metric, val) + " " + unitShort(metric);
+          }
+          if (!pctChange && !isFuture && idx > 0) {
             text += " (" + fmtPct((val - s.values[idx - 1]) / s.values[idx - 1] * 100) + " vs " + years[idx - 1] + ")";
           }
           ttRow(tt, s.color, s.label, text);
@@ -1635,7 +1674,9 @@
     const thead = document.createElement("thead");
     const htr = document.createElement("tr");
     const fpSeries = series.filter(s => s.footprint);
-    ["Year"].concat(series.map(s => s.label + " (" + unitLabel(metric) + ")"))
+    const pctChange = pctChangeActive();
+    const unit = pctChange ? "% change since " + years[0] + (metric === "total" ? "" : ", per person") : unitLabel(metric);
+    ["Year"].concat(series.map(s => s.label + " (" + unit + ")"))
       .concat(fpSeries.map(s => s.label + " consumption footprint, est. (" + unitLabel(metric) + ")")).forEach(h => {
         const th = document.createElement("th"); th.textContent = h; htr.appendChild(th);
       });
@@ -1644,7 +1685,7 @@
     const tbody = document.createElement("tbody");
     years.forEach((y, i) => {
       const tr = document.createElement("tr");
-      const cells = [y].concat(series.map(s => fmtValue(metric, s.values[i])))
+      const cells = [y].concat(series.map(s => (pctChange ? fmtPct(s.values[i]) : fmtValue(metric, s.values[i]))))
         .concat(fpSeries.map(s => (s.footprint[i] === null ? "–" : fmtValue(metric, s.footprint[i]))));
       cells.forEach(v => { const td = document.createElement("td"); td.textContent = v; tr.appendChild(td); });
       tbody.appendChild(tr);
@@ -2717,6 +2758,7 @@
         "The chart shows the selected region in context: itself, the proposed unitary it rolls up to, and Hampshire and the Solent. Picking Eastleigh shows Eastleigh, South West Hampshire and Hampshire and the Solent.",
         "Tick \"Compare all constituents\" to see every sibling instead — all historic districts within the selected unitary, or all unitaries within Hampshire and the Solent.",
         "In the historical view, faint dashed lines are a straight-line pathway from each region's latest figure to zero at its own net-zero target.",
+        "Tick \"Show % change since 2005\" there to compare how fast areas have cut emissions, whatever their size or starting level. A bigger fall doesn't mean lower emissions today.",
         "Also in the historical view, tick \"Add estimated consumption footprint\" to add each region's emissions from what its residents buy, including imports. See [[footprint-toggle|Estimated consumption footprint]]."
       ],
       axisNote: () => trendScaleNoteText,
@@ -2733,6 +2775,7 @@
         }],
         ["Cleaner power or less use?", () => trendElectricityUseText],
         ["Calculated here", "Electricity's share of the fall adds up DESNZ's electricity sub-sectors (domestic, commercial, industrial, public sector and agricultural) in the first and latest years. DESNZ counts power station emissions where the electricity is used, not where it's generated. Shares use total emissions, even when the chart shows per-person figures."],
+        ["% change since 2005", "Calculated here: each year's figure compared with the same region's 2005 figure, the first year DESNZ publishes. It follows the \"Per person\" or \"Totals\" setting, which matters where population has grown. Areas that started with unusually high emissions can show large falls from a single cause, as New Forest does. The estimated consumption footprint isn't available in this view."],
         ["New Forest", "Most of New Forest's fall came from large industrial installations, not electricity: DESNZ's figures for them drop from about 1,400 kt CO2e in 2005 to about 100 kt in 2014. That also affects every larger region that includes New Forest."],
         ["Further reading", "WinACC's reports explain the trends in more detail: [[https://www.winacc.org.uk/winchester-district-the-desnz-data-on-greenhouse-gas-emissions-from-2005-to-2023-published-4-july-2025/|Winchester District, 2005–2023]], [[https://www.winacc.org.uk/hampshire-and-the-solent-the-desnz-data-on-greenhouse-gas-emissions-from-2005-to-2023-published-4-july-2025/|Hampshire and the Solent, 2005–2023]] and the earlier [[https://www.winacc.org.uk/wp-content/uploads/2021/10/greenhouse-gas-emissions-in-winchester-district-2021-web-version.pdf|Winchester District, 2005–2019 (PDF)]]. DESNZ revises past years, so their figures may differ from those here."],
         ["Target pathways", "Winchester's dashed line targets 2030, its district-wide carbon-neutral target from its Carbon Neutrality Action Plan. Every other region has no target of its own yet, so its line targets 2050: the Hampshire County Council area target, aligned to the UK Government's legally-binding 2050 target."],
@@ -3203,6 +3246,11 @@
 
     document.getElementById("compare-constituents-toggle").addEventListener("change", (ev) => {
       setCompareMode(ev.target.checked ? "constituents" : "context");
+    });
+
+    document.getElementById("pct-change-toggle").addEventListener("change", (ev) => {
+      pctChangePref = ev.target.checked;
+      buildTrendChart();
     });
 
     document.getElementById("footprint-toggle").addEventListener("change", (ev) => {

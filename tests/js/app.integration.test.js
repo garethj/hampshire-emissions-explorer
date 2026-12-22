@@ -1309,6 +1309,103 @@ test("footprint checkbox is only available in the historical view on the 100-yea
   assert.ok(doc.querySelectorAll("#trend-chart path.footprint-line").length > 0);
 });
 
+test("% change view compares each region with its own 2005 figure, on both metrics and horizons", async () => {
+  for (const region of ["winchester", "new-forest", "hampshire-solent"]) {
+    const { window } = await loadApp({ region });
+    const { DATA } = getData(window);
+    const doc = window.document;
+    const box = doc.getElementById("pct-change-toggle");
+    const label = doc.getElementById("pct-change-toggle-label");
+
+    // Historical view only, and off by default.
+    assert.ok(label.classList.contains("is-hidden"));
+    fireClick(window, doc.querySelector('[data-view="historical"]'));
+    assert.ok(!label.classList.contains("is-hidden"));
+    assert.equal(box.checked, false);
+
+    box.checked = true;
+    fireChange(window, box);
+    const compare = doc.getElementById("compare-constituents-toggle");
+    compare.checked = true;
+    fireChange(window, compare);
+
+    for (const metric of ["total", "per_capita"]) {
+      for (const horizon of ["gwp100", "gwp20"]) {
+        fireClick(window, doc.querySelector(`[data-metric="${metric}"]`));
+        fireClick(window, doc.querySelector(`[data-horizon="${horizon}"]`));
+        assert.match(doc.getElementById("trend-chart-title").textContent, /^% change in /);
+
+        const field = metric === "total" ? "total_kt_co2e" : "per_capita_t_co2e";
+        const at = (key, y) => {
+          const yd = DATA.regions[key].years[y];
+          return (horizon === "gwp20" ? yd.gwp20 : yd)[field];
+        };
+        const rows = Array.from(doc.querySelectorAll("#trend-table tr")).map(tr => Array.from(tr.children).map(c => c.textContent));
+        assert.ok(rows[0].length > 2, "expected several regions to compare");
+        rows[0].slice(1).forEach((head, i) => {
+          const { key } = DATA.meta.region_index.find(r => head.startsWith(r.name + " (% change since 2005"));
+          rows.slice(1).forEach(row => {
+            const expected = (at(key, row[0]) / at(key, 2005) - 1) * 100;
+            assert.ok(Math.abs(parseFloat(row[i + 1]) - expected) < 0.051,
+              `${key} ${row[0]} ${metric} ${horizon}: got ${row[i + 1]}, expected ${expected}`);
+          });
+        });
+      }
+    }
+  }
+});
+
+test("% change axis is the same for every region and scale mode, and its lines stay on the plot", async () => {
+  const { DATA } = getData((await loadApp({ region: "winchester" })).window);
+  let axis = null;
+  for (const { key } of DATA.meta.region_index) {
+    const { window } = await loadApp({ region: key });
+    const doc = window.document;
+    fireClick(window, doc.querySelector('[data-view="historical"]'));
+    const box = doc.getElementById("pct-change-toggle");
+    box.checked = true;
+    fireChange(window, box);
+    for (const mode of ["auto", "fixed"]) {
+      fireClick(window, doc.querySelector(`[data-scale-mode="${mode}"]`));
+      const ticks = Array.from(doc.querySelectorAll('#trend-chart text[text-anchor="end"]'))
+        .filter(t => /^-?\d+%$/.test(t.textContent)).map(t => t.textContent + "@" + t.getAttribute("y")).join();
+      assert.match(ticks, /^-100%@.*,0%@/);
+      axis = axis || ticks;
+      assert.equal(ticks, axis, `${key} (${mode}) has a different % axis`);
+      doc.querySelectorAll("#trend-chart path").forEach(p => {
+        const ys = p.getAttribute("d").match(/,(-?[\d.]+)/g).map(m => parseFloat(m.slice(1)));
+        assert.ok(Math.min(...ys) >= 20 && Math.max(...ys) <= 288, `${key}: line leaves the plot area`);
+      });
+    }
+  }
+});
+
+test("% change view switches the footprint off and gives it back afterwards", async () => {
+  const { window } = await loadApp({ region: "winchester" });
+  const doc = window.document;
+  const pct = doc.getElementById("pct-change-toggle");
+  const fp = doc.getElementById("footprint-toggle");
+  fireClick(window, doc.querySelector('[data-view="historical"]'));
+  setFootprint(window, true);
+
+  pct.checked = true;
+  fireChange(window, pct);
+  assert.equal(fp.disabled, true);
+  assert.match(doc.getElementById("footprint-toggle-label").title, /% change/);
+  assert.equal(doc.querySelectorAll("#trend-chart path.footprint-line").length, 0);
+
+  // The latest-year view ignores the choice, and going back restores it.
+  fireClick(window, doc.querySelector('[data-view="latest"]'));
+  assert.doesNotMatch(doc.getElementById("trend-chart-title").textContent, /% change/);
+  fireClick(window, doc.querySelector('[data-view="historical"]'));
+  assert.match(doc.getElementById("trend-chart-title").textContent, /% change/);
+
+  pct.checked = false;
+  fireChange(window, pct);
+  assert.equal(fp.checked, true);
+  assert.ok(doc.querySelectorAll("#trend-chart path.footprint-line").length > 0);
+});
+
 test("footprint table columns are territorial × that year's UK ratio, and blank where DEFRA has no figure yet", async () => {
   const dom = await loadApp({ region: "test-valley" });
   const { window } = dom;
