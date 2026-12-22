@@ -1147,7 +1147,6 @@
     if (!DATA.meta.uk_footprint) return "No UK footprint data loaded";
     if (currentView !== "historical") return "Switch to the historical trend view to show this";
     if (currentHorizon !== "gwp100") return "Only available on the 100-year time horizon";
-    if (pctChangeActive()) return "Not available while showing % change";
     return null;
   }
 
@@ -1349,19 +1348,23 @@
     const showFootprint = footprintActive();
     // In % change mode `values` holds each year's change from the region's own first-year figure,
     // so every line starts at 0 and net zero is -100. `actual` always keeps the emissions
-    // themselves, for the tooltip.
+    // themselves, for the tooltip. The footprint works the same way, from its own first-year
+    // figure: `footprint` is what's plotted, `footprintActual` the emissions.
     const pctChange = pctChangeActive();
     const floorVal = pctChange ? -100 : 0;
+    const pctFromFirst = arr => arr.map(v => (v === null ? null : (v / arr[0] - 1) * 100));
     const series = contextRegions().map(r => {
       const actual = years.map(y => regionMetricValue(r.key, y, metric));
+      const footprintActual = showFootprint ? years.map(y => footprintValue(r.key, y, metric)) : null;
       return {
         key: r.key,
         label: r.label,
         color: r.color,
         targetYear: REGION_TARGET_YEAR[r.key] || TARGET_NET_ZERO_YEAR,
         actual: actual,
-        values: pctChange ? actual.map(v => (v / actual[0] - 1) * 100) : actual,
-        footprint: showFootprint ? years.map(y => footprintValue(r.key, y, metric)) : null
+        values: pctChange ? pctFromFirst(actual) : actual,
+        footprintActual: footprintActual,
+        footprint: footprintActual && pctChange ? pctFromFirst(footprintActual) : footprintActual
       };
     });
     // The UK as a grey reference line. Not on plain totals, where it would flatten every region;
@@ -1375,7 +1378,7 @@
         label: metric === "per_capita" ? "UK average" : "UK",
         color: cssVar("--text-muted"),
         actual: actual,
-        values: pctChange ? actual.map(v => (v / actual[0] - 1) * 100) : actual,
+        values: pctChange ? pctFromFirst(actual) : actual,
         footprint: null
       });
     }
@@ -1411,9 +1414,10 @@
     container.appendChild(svg);
 
     const autoMax = Math.max(...series.flatMap(s => s.values.concat((s.footprint || []).filter(v => v !== null))));
-    // The % axis has a little headroom above 0, as some regions rose slightly before falling.
+    // The % axis has a little headroom above 0, as some regions rose slightly before falling. It's
+    // the same for every region, with more room when the footprint is on, as that rose further.
     const maxVal = pctChange
-      ? Math.max(5, autoMax * 1.08)
+      ? Math.max(showFootprint ? 10 : 5, autoMax * 1.08)
       : (currentScaleMode === "fixed" ? trendGlobalMax(metric, null, showFootprint) : autoMax) * 1.08;
     const xScale = year => M.left + ((year - chartMinYear) / (chartMaxYear - chartMinYear)) * plotW;
     const yScale = v => M.top + plotH - ((v - floorVal) / (maxVal - floorVal)) * plotH;
@@ -1571,7 +1575,10 @@
           ttRow(tt, s.color, s.label, text);
           const fv = s.footprint && idx >= 0 ? s.footprint[idx] : null;
           if (fv !== null) {
-            ttSubRow(tt, "Consumption footprint (est.)", fmtValue(metric, fv) + " " + unitShort(metric) + " (× " + ukFootprintRatio(year).toFixed(2) + ")", false, metric !== "per_capita");
+            const emissions = fmtValue(metric, s.footprintActual[idx]) + " " + unitShort(metric);
+            ttSubRow(tt, "Consumption footprint (est.)", pctChange
+              ? fmtPct(fv) + " (" + emissions + ")"
+              : emissions + " (× " + ukFootprintRatio(year).toFixed(2) + ")", false, metric !== "per_capita");
           }
           if (!s.isReference) ttPopulationRow(tt, s.key, year, metric, false, true);
         });
@@ -1725,7 +1732,7 @@
     const pctChange = pctChangeActive();
     const unit = pctChange ? "% change since " + years[0] + (metric === "total" ? "" : ", per person") : unitLabel(metric);
     ["Year"].concat(series.map(s => s.label + " (" + unit + ")"))
-      .concat(fpSeries.map(s => s.label + " consumption footprint, est. (" + unitLabel(metric) + ")")).forEach(h => {
+      .concat(fpSeries.map(s => s.label + " consumption footprint, est. (" + unit + ")")).forEach(h => {
         const th = document.createElement("th"); th.textContent = h; htr.appendChild(th);
       });
     thead.appendChild(htr);
@@ -1734,7 +1741,7 @@
     years.forEach((y, i) => {
       const tr = document.createElement("tr");
       const cells = [y].concat(series.map(s => (pctChange ? fmtPct(s.values[i]) : fmtValue(metric, s.values[i]))))
-        .concat(fpSeries.map(s => (s.footprint[i] === null ? "–" : fmtValue(metric, s.footprint[i]))));
+        .concat(fpSeries.map(s => (s.footprint[i] === null ? "–" : pctChange ? fmtPct(s.footprint[i]) : fmtValue(metric, s.footprint[i]))));
       cells.forEach(v => { const td = document.createElement("td"); td.textContent = v; tr.appendChild(td); });
       tbody.appendChild(tr);
     });
@@ -2832,7 +2839,7 @@
           return "Calculated here from the same DESNZ dataset: the UK total divided by the population of every UK local authority. It includes the small amount DESNZ can't assign to any authority. Being below it doesn't necessarily mean greener living. Hampshire and the Solent has little heavy industry (" +
             fmtAxisValue("per_capita", industry("hampshire-solent")) + " t per person in " + ly + "), and these figures leave out emissions from making the imported goods people buy.";
         }],
-        ["% change since 2005", "Calculated here: each year's figure compared with the same region's 2005 figure, the first year DESNZ publishes. It follows the \"Per person\" or \"Totals\" setting, which matters where population has grown. Areas that started with unusually high emissions can show large falls from a single cause, as New Forest does. The estimated consumption footprint isn't available in this view."],
+        ["% change since 2005", "Calculated here: each year's figure compared with the same region's 2005 figure, the first year DESNZ publishes. It follows the \"Per person\" or \"Totals\" setting, which matters where population has grown. Areas that started with unusually high emissions can show large falls from a single cause, as New Forest does. The estimated consumption footprint is compared with its own 2005 figure in the same way."],
         ["New Forest", "Most of New Forest's fall came from large industrial installations, not electricity: DESNZ's figures for them drop from about 1,400 kt CO2e in 2005 to about 100 kt in 2014. That also affects every larger region that includes New Forest."],
         ["Further reading", "WinACC's reports explain the trends in more detail: [[https://www.winacc.org.uk/winchester-district-the-desnz-data-on-greenhouse-gas-emissions-from-2005-to-2023-published-4-july-2025/|Winchester District, 2005–2023]], [[https://www.winacc.org.uk/hampshire-and-the-solent-the-desnz-data-on-greenhouse-gas-emissions-from-2005-to-2023-published-4-july-2025/|Hampshire and the Solent, 2005–2023]] and the earlier [[https://www.winacc.org.uk/wp-content/uploads/2021/10/greenhouse-gas-emissions-in-winchester-district-2021-web-version.pdf|Winchester District, 2005–2019 (PDF)]]. DESNZ revises past years, so their figures may differ from those here."],
         ["Target pathways", "Winchester's dashed line targets 2030, its district-wide carbon-neutral target from its Carbon Neutrality Action Plan. Every other region has no target of its own yet, so its line targets 2050: the Hampshire County Council area target, aligned to the UK Government's legally-binding 2050 target."],
@@ -2848,6 +2855,7 @@
         "Each solid line is the official territorial figure: emissions released within the area's boundary. The bolder dashed line in the same colour is the estimated footprint.",
         "The gap between them is emissions embedded in imports, such as manufactured goods, food grown abroad and overseas services, less those from making UK exports, which count towards the buyers' footprints instead.",
         "Across the UK, the footprint has fallen much more slowly than territorial emissions, so territorial figures alone overstate progress.",
+        "Tick \"Show % change since 2005\" as well to compare how fast each has fallen. The gap between a region's two lines comes from UK-wide trends in trade, not local differences.",
         "Available in the historical trend view on the 100-year time horizon. The dashed line stops at the latest year the UK-wide figures cover."
       ],
       method: [
