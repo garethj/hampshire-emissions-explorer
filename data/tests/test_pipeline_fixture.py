@@ -209,7 +209,9 @@ class TestProcessPipelineFixture(unittest.TestCase):
         self.assertEqual(fp["edition"], FOOTPRINT_TITLE)
         entry = fp["years"]["2020"]
         la_sum_mt = (expected_region_total(lc.ALL_LAS + OTHER_LAS, None, 2020) + UNALLOCATED_KT) / 1000
-        self.assertAlmostEqual(entry["la_territorial_mt_co2e"], la_sum_mt, places=3)
+        # process.py rounds this to 3 decimals, so it can be out by a full 0.0005. places=3 fails on
+        # exactly that, which the fixture's per-run random values occasionally hit.
+        self.assertAlmostEqual(entry["la_territorial_mt_co2e"], la_sum_mt, delta=0.00051)
         self.assertAlmostEqual(entry["ratio"], 700.0 / la_sum_mt, delta=0.01 * 700.0 / la_sum_mt)
         self.assertEqual(entry["consumption_mt_co2e"], 700.0)
         self.assertEqual(entry["territorial_mt_co2e"], 400.0)
