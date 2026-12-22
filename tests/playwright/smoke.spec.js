@@ -210,6 +210,48 @@ test("More options stays in reach while open, and closing it doesn't move the ch
   }
 });
 
+// Regression test for a real bug: at the bottom of the page, a setting that made the page shorter, or a
+// chart above taller, moved the chart being looked at.
+test("changing a setting never moves the chart being looked at, anywhere on the page", async ({ page }) => {
+  const problems = [];
+  for (const [width, height] of [[1100, 800], [375, 667]]) {
+    await page.setViewportSize({ width, height });
+    for (const where of [500, 1100, 1e6]) {
+      await page.goto("index.html?region=isle-of-wight");
+      await page.click("#more-options-toggle");
+      problems.push(...await page.evaluate(async (where) => {
+        const out = [], frame = () => new Promise((f) => requestAnimationFrame(() => setTimeout(f, 0)));
+        const area = (key) => () => { const s = document.getElementById("region-select"); s.value = key; s.dispatchEvent(new Event("change", { bubbles: true })); };
+        const press = (selector) => () => document.querySelector(selector).click();
+        const steps = [
+          ['fixed scale', press('[data-scale-mode="fixed"]')], ["toe", press('[data-energy-unit="toe"]')], ["Winchester", area("winchester")],
+          ["trend", press('[data-view="historical"]')], ["20-year", press('[data-horizon="gwp20"]')], ["totals", press('[data-metric="total"]')],
+          ["Gosport", area("gosport")], ["latest", press('[data-view="latest"]')], ["Hampshire", area("hampshire")], ["close options", press("#more-options-toggle")], ["reset", press("#reset-controls")]];
+        window.scrollTo(0, where);
+        await frame();
+        for (const [name, step] of steps) {
+          const pinned = document.querySelector("#more.is-open") || document.getElementById("control-panel");
+          const top = pinned.getBoundingClientRect().bottom;
+          const seen = (e) => { const r = e.getBoundingClientRect(); return Math.min(r.bottom, innerHeight) - Math.max(r.top, top); };
+          const card = Array.from(document.querySelectorAll(".card")).sort((a, b) => seen(b) - seen(a))[0];
+          const before = card.getBoundingClientRect().top;
+          step();
+          await frame();
+          const moved = card.getBoundingClientRect().top - before;
+          if (Math.abs(moved) > 1.5) out.push(`${innerWidth}px from ${where}, ${name}: ${card.querySelector("h3").textContent} moved ${Math.round(moved)}px`);
+        }
+        // Scrolling back up drops any gap left above the footer.
+        window.scrollTo(0, 0);
+        await frame();
+        await frame();
+        if (document.querySelector("main").style.minHeight) out.push("gap left behind");
+        return out;
+      }, where));
+    }
+  }
+  expect(problems).toEqual([]);
+});
+
 // Regression test for a real bug: a jump to a card (in-page search, a fragment link) could leave its
 // heading behind the pinned control panel.
 test("a heading clears the pinned control panel when jumped to", async ({ page }) => {

@@ -88,7 +88,8 @@
 /* overflow-x lives on html only, not body — setting it on both establishes body as its own
    scroll container that never actually scrolls (the viewport/html does), which silently
    breaks position: sticky for every descendant (the control panel). */
-html { margin: 0; padding: 0; overflow-x: hidden; max-width: 100%; }
+/* No overflow-anchor: holdPage() in app.js keeps the page still, in browsers without it too. */
+html { overflow-anchor: none; margin: 0; padding: 0; overflow-x: hidden; max-width: 100%; }
 body {
   margin: 0; padding: 0; max-width: 100%;
   font-family: "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;

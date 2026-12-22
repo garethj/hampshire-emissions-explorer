@@ -2480,8 +2480,10 @@
     labelTable("generation");
   }
 
-  function roundsToZero(v, metric, unit) {
-    return fmtGenerationMetric(metric, unit, v) === fmtGenerationMetric(metric, unit, 0);
+  // Under a thousandth of the area's generation: too little to see, so left to the table. A share, not
+  // an amount, so that the same rows show whatever the units.
+  function isNegligible(value, total) {
+    return value < total * 0.001;
   }
 
   function buildGenerationChartLatest(container, regionKey, gy, metric, unit) {
@@ -2489,8 +2491,7 @@
     const total = generationMetricValue(regionKey, gy, gen.total_mwh, metric);
     const rows = ENERGY_TECH_ORDER.map(t => ({ name: t, value: generationMetricValue(regionKey, gy, gen.by_technology_mwh[t], metric) }))
       .sort((a, b) => b.value - a.value);
-    // Rows that round to nothing are left to the table.
-    const shown = rows.filter(r => !roundsToZero(r.value, metric, unit));
+    const shown = rows.filter(r => !isNegligible(r.value, total));
     const formatGenerationLabel = v => fmtGenerationMetric(metric, unit, v) + " " + generationUnitLabel(metric, unit);
     const tierMax = generationTierMax(regionKey, metric, gy);
     drawBars(container, (shown.length ? shown : rows).map(r => ({
@@ -2516,7 +2517,7 @@
     }));
 
     const valueText = v => fmtGenerationMetric(metric, unit, v) + " " + generationUnitLabel(metric, unit);
-    const shown = series.filter(s => s.values.some(v => !roundsToZero(v, metric, unit)));
+    const shown = series.filter(s => s.values.some((v, i) => v > 0 && !isNegligible(v, series.reduce((sum, x) => sum + x.values[i], 0))));
     drawLines(container, years, shown.length ? shown : series, {
       minVal: 0,
       maxVal: (currentScaleMode === "fixed" ? generationTierMax(regionKey, metric) : Math.max(...series.flatMap(s => s.values), 0)) * 1.08 || 1,
@@ -2909,7 +2910,7 @@
       summary: "Renewable electricity physically produced within the area, split by technology.",
       dynamicIntro: () => generationNoteText,
       readIt: [
-        "The technologies are Solar (photovoltaics), Wind (onshore and offshore), Hydro, Bioenergy & waste, and Other (wave and tidal, plus a small residual). Any that generate next to nothing in an area are left off its chart, but are in its table.",
+        "The technologies are Solar (photovoltaics), Wind (onshore and offshore), Hydro, Bioenergy & waste, and Other (wave and tidal, plus a small residual). Any that make up less than 0.1% of an area's generation are left off its chart, but are in its table.",
         "This is generation, not consumption: how much is produced here, regardless of where it's ultimately used.",
         "The demand comparison is not self-sufficiency. Great Britain runs one shared grid, so local generation is exported and pooled rather than routed to local homes."
       ],
@@ -3358,15 +3359,47 @@
   }
 
   function setMoreOptions(open) {
-    const more = document.getElementById("more"), content = document.querySelector(".section-title");
-    const top = () => content.getBoundingClientRect().top;
-    const before = top(), scrolled = before < more.getBoundingClientRect().bottom;
-    more.classList.toggle("is-open", open);
+    document.getElementById("more").classList.toggle("is-open", open);
     document.getElementById("more-options").classList.toggle("is-hidden", !open);
     document.getElementById("more-options-toggle").setAttribute("aria-expanded", String(open));
     updatePinnedHeights();
-    // Closed from further down the page, it gives up its space at the top: keep the charts still.
-    if (scrolled) window.scrollBy(0, top() - before);
+  }
+
+  // Changing a setting can change the height of any chart, which would move the one being looked at, or
+  // shorten the page so that the browser scrolls up to its new end. So holdPage() notes where that
+  // chart is before a control's handler runs, and releasePage() puts it back afterwards.
+  let held = null, naturalHeight = 0;
+
+  function holdPage(ev) {
+    const pinned = document.getElementById(document.getElementById("more").classList.contains("is-open") ? "more" : "control-panel");
+    const top = pinned.getBoundingClientRect().bottom;
+    held = null;
+    // At the top of the page, let things move as usual.
+    if (document.querySelector(".section-title").getBoundingClientRect().top >= top) return;
+    const visible = e => { const r = e.getBoundingClientRect(); return Math.min(r.bottom, window.innerHeight) - Math.max(r.top, top); };
+    // The chart the control belongs to, or for a page-wide one, whichever fills most of the screen.
+    const card = ev.target.closest(".card") || Array.from(document.querySelectorAll(".card")).reduce((a, b) => (visible(b) > visible(a) ? b : a));
+    const main = document.querySelector("main");
+    held = { card: card, top: card.getBoundingClientRect().top };
+    main.style.minHeight = main.offsetHeight + "px";
+  }
+
+  function releasePage() {
+    if (!held) return;
+    const main = document.querySelector("main"), root = document.documentElement;
+    const target = window.scrollY + held.card.getBoundingClientRect().top - held.top;
+    held = null;
+    main.style.minHeight = "";
+    naturalHeight = root.scrollHeight;
+    // If the page is now too short to stay put, leave a gap above the footer until it's scrolled away.
+    const gap = target + root.clientHeight - naturalHeight;
+    if (gap > 0) main.style.minHeight = main.offsetHeight + gap + "px";
+    window.scrollTo(0, target);
+  }
+
+  function dropGap() {
+    const main = document.querySelector("main"), root = document.documentElement;
+    if (!held && main.style.minHeight && window.scrollY + root.clientHeight <= naturalHeight) main.style.minHeight = "";
   }
 
   function wireEvents() {
@@ -3426,7 +3459,13 @@
 
     // On the way up from any control, after its own handler has run, so no handler has to remember
     // to update the URL.
-    ["change", "click"].forEach(type => document.getElementById("panel-dashboard").addEventListener(type, syncUrl));
+    // holdPage runs on the way down, before that handler.
+    ["change", "click"].forEach(type => {
+      const dashboard = document.getElementById("panel-dashboard");
+      dashboard.addEventListener(type, holdPage, true);
+      dashboard.addEventListener(type, () => { syncUrl(); releasePage(); });
+    });
+    window.addEventListener("scroll", dropGap, { passive: true });
 
     // Reset hides itself once there's nothing to reset, so move focus on rather than lose it.
     document.getElementById("reset-controls").addEventListener("click", () => {

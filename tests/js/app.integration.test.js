@@ -549,18 +549,21 @@ test("an option that can't be used is hidden, never greyed out", async () => {
   }
 });
 
-test("technologies that generate next to nothing are left off the chart but not its table", async () => {
-  for (const search of ["?region=winchester", "?region=winchester&view=trend", "?region=isle-of-wight&metric=total"]) {
-    const { window } = await loadApp({ search });
-    const doc = window.document;
-    const spoken = doc.querySelector("#generation-chart svg").getAttribute("aria-label");
-    const heads = Array.from(doc.querySelectorAll("#generation-table thead th")).map((th) => th.textContent);
-    const rows = tableRows(window, "generation-table");
-    const techs = search.includes("trend")
-      ? heads.slice(1, 6).map((h, i) => [h.replace(/ \(.*/, ""), rows.some((r) => num(r[i + 1]) !== 0)])
-      : rows.map((r) => [r[0], num(r[1]) !== 0]);
-    assert.equal(techs.length, 5);
-    techs.forEach(([name, some]) => assert.equal(spoken.includes(name), some, `${search} ${name}`));
+test("technologies under 0.1% of generation are left off the chart in any units, but not its table", async () => {
+  for (const region of ["winchester", "isle-of-wight", "hampshire-solent"]) {
+    for (const settings of ["", "&units=ktoe", "&metric=total", "&view=trend", "&view=trend&units=ktoe"]) {
+      const { window } = await loadApp({ search: `?region=${region}${settings}` });
+      const doc = window.document, { DATA, ENERGY_DATA } = getData(window);
+      const latest = latestShownGenerationYear(DATA, ENERGY_DATA);
+      const years = Object.entries(ENERGY_DATA.regions[region].generation).filter(([y]) => (settings.includes("trend") ? y <= latest : +y === latest)).map(([, g]) => g);
+      const spoken = doc.querySelector("#generation-chart svg").getAttribute("aria-label");
+      const table = doc.getElementById("generation-table").textContent;
+      Object.keys(years[0].by_technology_mwh).forEach((tech) => {
+        const some = years.some((g) => g.by_technology_mwh[tech] > 0 && g.by_technology_mwh[tech] >= g.total_mwh * 0.001);
+        assert.equal(spoken.includes(tech), some, `${region}${settings} ${tech}`);
+        assert.ok(table.includes(tech), tech);
+      });
+    }
   }
 });
 
