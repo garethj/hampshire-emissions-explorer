@@ -43,7 +43,8 @@ SECTOR_CATEGORIES = ["Domestic", "Transport", "Industrial, Commercial and other"
 # the sum of the visible columns and the workbook's own "Total" column, which is where DESNZ's
 # small-plant disclosure suppression (cells marked "[X]") ends up — see note_suppression below.
 TECH_GROUPS = {
-    "Solar": ["Photovoltaics"],
+    # Same column under two names: DESNZ renamed it in the release covering 2014-2025.
+    "Solar": ["Photovoltaics", "Solar PV"],
     "Wind": ["Onshore Wind", "Offshore Wind"],
     "Hydro": ["Hydro"],
     "Bioenergy & waste": [
@@ -53,6 +54,29 @@ TECH_GROUPS = {
     "Other": ["Wave/Tidal"],
 }
 TECH_GROUP_NAMES = list(TECH_GROUPS.keys())
+
+
+# Columns the workbook carries alongside the technologies, not used here.
+IGNORED_GENERATION_COLUMNS = {"Estimated number of households"}
+
+
+def check_generation_header(cols, sheet_name):
+    """Stop if DESNZ has renamed, added or dropped a technology column.
+
+    An unmatched column would otherwise fail silently: read_generation_year folds any gap against
+    the published Total into "Other", so every total would still add up with, say, all solar
+    relabelled as "Other".
+    """
+    known = {c for raw_cols in TECH_GROUPS.values() for c in raw_cols}
+    unknown = sorted(set(cols) - known - IGNORED_GENERATION_COLUMNS - {"Total"})
+    missing = [c for raw_cols in TECH_GROUPS.values() for c in raw_cols if c not in cols]
+    if "Solar PV" in cols or "Photovoltaics" in cols:
+        missing = [c for c in missing if c not in TECH_GROUPS["Solar"]]
+    if "Total" not in cols:
+        missing.append("Total")
+    if unknown or missing:
+        sys.exit(f"{sheet_name}: unexpected technology columns (unrecognised: {unknown}, missing: {missing}) "
+                 "- has the workbook layout changed? Update TECH_GROUPS in process_energy.py.")
 
 
 def numeric(v):
@@ -69,7 +93,8 @@ def read_generation_year(wb, year):
     for row in ws.iter_rows(values_only=True):
         if header is None:
             if row and row[0] == "Local Authority Code [note 1]":
-                header = row
+                header = [normalize_header(h) for h in row]
+                check_generation_header([h for h in header[4:] if h], sheet_name)
             continue
         la = row[1]
         if la not in ALL_LAS:

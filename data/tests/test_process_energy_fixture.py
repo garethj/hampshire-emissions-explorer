@@ -37,11 +37,11 @@ TFEC_HEADER = [
 ]
 
 
-def build_generation_workbook(path):
+def build_generation_workbook(path, header=GENERATION_HEADER):
     wb = openpyxl.Workbook()
     wb.remove(wb.active)
     ws = wb.create_sheet(f"LA - Generation, {YEAR}")
-    ws.append(GENERATION_HEADER)
+    ws.append(header)
     # Winchester: fully disclosed, no suppression. Solar=100, OnshoreWind=50, everything else 0,
     # Total = exactly the visible sum (200 = 100+50+... wait keep simple: Total=150).
     ws.append(["E1", "Winchester", "R1", "South East", 100, 50, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 150])
@@ -124,6 +124,36 @@ class TestProcessEnergyFixture(unittest.TestCase):
         self.assertAlmostEqual(gen["by_technology_mwh"]["Solar"], 100.0, places=3)
         self.assertAlmostEqual(gen["by_technology_mwh"]["Wind"], 50.0, places=3)
         self.assertAlmostEqual(gen["by_technology_mwh"]["Other"], 0.0, places=3)
+
+    def run_with_solar_header(self, name):
+        header = [name if h == "Photovoltaics" else h for h in GENERATION_HEADER]
+        with TemporaryDirectory() as tmp:
+            gen_path = os.path.join(tmp, "gen.xlsx")
+            build_generation_workbook(gen_path, header)
+            result = subprocess.run(
+                [sys.executable, os.path.join(DATA_DIR, "process_energy.py"), gen_path,
+                 os.path.join(self.tmpdir.name, "tfec.xlsx"), os.path.join(self.tmpdir.name, "dukes.xlsx")],
+                cwd=tmp, env=dict(os.environ, PYTHONPATH=DATA_DIR), capture_output=True, text=True,
+            )
+            out_path = os.path.join(tmp, "mid_hampshire_energy.json")
+            if not os.path.exists(out_path):
+                return result, None
+            with open(out_path) as f:
+                return result, json.load(f)
+
+    def test_renamed_solar_column_is_still_read_as_solar(self):
+        result, out = self.run_with_solar_header("Solar PV")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        gen = out["regions"]["winchester"]["generation"][str(YEAR)]["by_technology_mwh"]
+        self.assertAlmostEqual(gen["Solar"], 100.0, places=3)
+        self.assertAlmostEqual(gen["Other"], 0.0, places=3)
+
+    def test_unrecognised_technology_column_stops_the_run(self):
+        # Otherwise its output would silently land in "Other", with every total still adding up.
+        result, out = self.run_with_solar_header("Sunshine")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Sunshine", result.stderr)
+        self.assertIsNone(out)
 
     def test_weighted_region_generation_scales_by_retained_fraction(self):
         year = str(YEAR)

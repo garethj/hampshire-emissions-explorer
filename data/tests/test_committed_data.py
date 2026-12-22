@@ -234,6 +234,13 @@ class TestEnergyInvariants(unittest.TestCase):
                 assertClose(self, total, g["total_mwh"], 0.5,
                             f"{key} {year}: technology groups don't sum to total_mwh")
 
+    def test_solar_is_not_mislabelled_as_other(self):
+        # "Other" absorbs any gap against DESNZ's Total, so an unmatched solar column still passes
+        # the sum check above. Solar has dominated this area in every published year.
+        for year, g in ENERGY["regions"]["hampshire-solent"]["generation"].items():
+            tech = g["by_technology_mwh"]
+            self.assertGreater(tech["Solar"], tech["Other"], f"{year}: solar looks mislabelled as Other")
+
     def test_fuel_categories_approx_sum_to_all_fuels(self):
         # Not exact (DESNZ's own "All fuels: Total" column doesn't tie perfectly to the sum of
         # the six published fuel categories, off by a few hundredths of a ktoe even in the source
