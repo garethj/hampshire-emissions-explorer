@@ -14,7 +14,7 @@ This dashboard deliberately starts small — a few headline figures, built on da
 
 ## More detail from the emissions data
 
-- **Sub-sector trends over time** — DESNZ publishes sub-sector figures (motorways, livestock, domestic gas and so on) for every year from 2005, but the site only bakes in the latest year, so sub-sector detail is missing from the historical trend view. `data/process.py` already aggregates every year; it would need to export them all and the sector chart's trend view would need a sub-sector mode. The latest year's sub-sector detail is about 48 KB of JSON, so all 20 years would add roughly 1 MB to a data file that's 340 KB today. Worth checking load time on a phone.
+- **Sub-sector trends over time** — DESNZ publishes sub-sector figures (motorways, livestock, domestic gas and so on) for every year from 2005, but the site only bakes in the latest year, so sub-sector detail is missing from the historical trend view. `data/process.py` already aggregates every year; it would need to export them all and the sector chart's trend view would need a sub-sector mode. The latest year's sub-sector detail is about 48 KB of JSON, so all 20 years would add roughly 1 MB to a data file that's about 640 KB today. Worth checking load time on a phone.
 - **UK sector shares as a reference** — The trend chart already has a UK average line; the sector chart could show national shares too (transport is about 32% nationally against about 50% in Winchester). UK totals can be summed from the same DESNZ CSV, which covers every local authority in the UK.
 
 ## Other data
