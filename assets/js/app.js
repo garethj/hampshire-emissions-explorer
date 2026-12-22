@@ -756,25 +756,18 @@
 
   // ---------------- energy data access ----------------
 
-  // The generation years the chart can show under a given metric. DESNZ can publish generation a
-  // year ahead of the emissions dataset, which is where population comes from, so "Per person"
-  // stops at the latest year that has a population figure while "Totals" runs to the newest year.
-  // Dividing by an earlier year's population instead would be an unlabelled estimate.
-  function energyGenerationYears(metric) {
-    const years = ENERGY_DATA.meta.generation_years;
-    return metric === "total" ? years : years.filter(y => DATA.meta.years.includes(y));
+  // Generation is shown only up to the latest year the consumption and emissions datasets also
+  // cover, so every chart on the page is on the same year. DESNZ publishes generation first (2025
+  // came out about nine months before the matching emissions and consumption were due), so the data
+  // file can hold a later year than this returns. That year appears by itself once the others catch up.
+  function energyGenerationYears() {
+    const consumptionYears = energyConsumptionYears();
+    return ENERGY_DATA.meta.generation_years.filter(y => consumptionYears.includes(y));
   }
 
-  function energyLatestGenerationYear(metric) {
-    const years = energyGenerationYears(metric);
+  function energyLatestGenerationYear() {
+    const years = energyGenerationYears();
     return years[years.length - 1];
-  }
-
-  // Latest of the metric's generation years that also has consumption data to compare against —
-  // consumption, like population, can lag a year behind generation. Null if there is none.
-  function energyLatestDemandComparisonYear(regionKey, metric) {
-    const years = energyGenerationYears(metric).filter(y => energyGenerationShareOfDemand(regionKey, y) !== null);
-    return years.length ? years[years.length - 1] : null;
   }
 
   function energyGeneration(regionKey, year) {
@@ -785,14 +778,15 @@
     return ENERGY_DATA.regions[regionKey].consumption[year];
   }
 
+  // Limited to years with emissions data, which is where population comes from (see below).
   function energyConsumptionYears() {
-    return ENERGY_DATA.meta.consumption_years;
+    return ENERGY_DATA.meta.consumption_years.filter(y => DATA.meta.years.includes(y));
   }
 
   // Population isn't part of ENERGY_DATA — it's the same DESNZ mid-year estimates already
   // loaded for the emissions dataset, for the same regions, so energy per-capita figures reuse it
-  // rather than duplicating it. It only covers DATA.meta.years: generation can run a year later,
-  // so callers must take their years from energyGenerationYears("per_capita").
+  // rather than duplicating it. It only covers DATA.meta.years, so take years from
+  // energyGenerationYears/energyConsumptionYears, never straight from ENERGY_DATA.meta.
   function regionPopulation(regionKey, year) {
     return DATA.regions[regionKey].years[year].population_thousands;
   }
@@ -881,7 +875,7 @@
   function generationTierMax(regionKey, metric, onlyYear) {
     const cacheKey = generationTierMaxKey(regionKey, metric, onlyYear);
     if (generationTierMaxCache[cacheKey] !== undefined) return generationTierMaxCache[cacheKey];
-    const years = onlyYear ? [onlyYear] : energyGenerationYears(metric);
+    const years = onlyYear ? [onlyYear] : energyGenerationYears();
     const t = newExtentTracker();
     for (const r of tierScopeRegions(regionKey, metric)) {
       for (const year of years) {
@@ -2086,20 +2080,10 @@
   function updateGenerationNote(regionKey, gy, metric, unit) {
     const gen = energyGeneration(regionKey, gy);
     const total = generationMetricValue(regionKey, gy, gen.total_mwh, metric);
-    const demandYear = energyLatestDemandComparisonYear(regionKey, metric);
-    const withUnit = v => fmtGenerationMetric(metric, unit, v) + " " + generationUnitLabel(metric, unit);
+    const share = energyGenerationShareOfDemand(regionKey, gy);
     const label = metric === "total" ? "Total renewable generation, " : "Renewable generation per person, ";
-    generationNoteText = label + gy + ": " + withUnit(total);
-    if (demandYear === null) {
-      generationNoteText += ".";
-      return;
-    }
-    if (demandYear !== gy) {
-      const demandYearTotal = generationMetricValue(regionKey, demandYear, energyGeneration(regionKey, demandYear).total_mwh, metric);
-      generationNoteText += ". In " + demandYear + ", the latest year with demand data, it was " + withUnit(demandYearTotal);
-    }
-    generationNoteText += " — equivalent to " + fmtRatioPct(energyGenerationShareOfDemand(regionKey, demandYear)) +
-      " of estimated local electricity demand (generation and demand aren't directly connected via the shared national grid).";
+    generationNoteText = label + gy + ": " + fmtGenerationMetric(metric, unit, total) + " " + generationUnitLabel(metric, unit) +
+      (share === null ? "." : " — equivalent to " + fmtRatioPct(share) + " of estimated local electricity demand (generation and demand aren't directly connected via the shared national grid).");
   }
 
   function yearSpan(years) {
@@ -2107,21 +2091,13 @@
   }
 
   // The generation dialog's "Coverage" row, built from the data so it stays right whether or not
-  // generation is currently a year ahead of the other two datasets.
+  // DESNZ is currently a year ahead on generation.
   function generationCoverageText() {
-    const newest = energyLatestGenerationYear("total");
-    const latestPerPerson = energyLatestGenerationYear("per_capita");
-    const consumptionYears = energyConsumptionYears();
-    const latestDemand = consumptionYears[consumptionYears.length - 1];
-    let text = "Generation data runs " + yearSpan(energyGenerationYears("total")) + "; 2014 is the first year DESNZ publishes it at local authority level. " +
-      "Consumption data runs " + yearSpan(consumptionYears) + ", and the demand comparison uses the latest year both cover.";
-    if (latestPerPerson < newest) {
-      text += " DESNZ has published generation for " + newest + " but population only to " + latestPerPerson +
-        ", so \"Totals\" runs to " + newest + " while \"Per person\" stops at " + latestPerPerson +
-        " rather than dividing by an out-of-date population.";
-    }
-    if (latestDemand < newest) {
-      text += " There is no consumption figure for " + newest + " yet, so the demand comparison stays at " + latestDemand + ".";
+    const shown = energyLatestGenerationYear();
+    const published = ENERGY_DATA.meta.generation_years[ENERGY_DATA.meta.generation_years.length - 1];
+    let text = "Shown for " + yearSpan(energyGenerationYears()) + ". 2014 is the first year DESNZ publishes it at local authority level.";
+    if (published > shown) {
+      text += " DESNZ has also published " + published + ", which is left out until its emissions and consumption figures for that year are available, so that every chart here covers the same year.";
     }
     return text;
   }
@@ -2132,8 +2108,8 @@
     clearNode(container);
     const view = currentView;
     const metric = currentMetric;
-    const years = energyGenerationYears(metric);
-    const gy = energyLatestGenerationYear(metric);
+    const years = energyGenerationYears();
+    const gy = energyLatestGenerationYear();
     const unit = currentEnergyUnit;
 
     const metricLabel = metric === "total"
@@ -2648,7 +2624,6 @@
       ],
       method: [
         ["Source", "DESNZ's own mid-year population estimate, published in the same dataset as the emissions figures — not a separate Census or ONS source."],
-        ["Latest year", "Renewable generation can be published before that year's population estimate. When it is, \"Totals\" shows a later year than \"Per person\" — see [[generation-chart|Renewable electricity generation by technology]]."],
         ["Composite regions", "For a proposed unitary, or Hampshire and the Solent, population is summed across the constituent local authorities exactly as emissions are, including the same population-weighted scaling for the three districts split by the LGR boundary change. See [[region-toggle|Choosing a region]] and [[general-methodology|Full methodology & sources]]."]
       ]
     },
@@ -2851,7 +2826,7 @@
         ["Population / per-person", "DESNZ mid-year population estimates, included in the same dataset, summed the same way as emissions for each region — and scaled down per district for Mid-Hampshire, South East and South West Hampshire, as above."],
         ["Update cycle", () => "DESNZ typically publishes new figures each summer, roughly 18–24 months behind the current year. This site's data was last refreshed " + formatIsoDate(DATA.meta.generated) + ", and is updated manually when a new release lands."],
         ["Comparing to other published figures", "DESNZ revises prior years' figures on every release, not just the newest year, so a district's total for a given year can shift slightly between releases. A figure quoted elsewhere — a council webpage, a climate action plan — may be citing an earlier DESNZ release than this site uses. Check the release date before assuming a discrepancy is an error in either source."],
-        ["Energy data", () => "Renewable electricity generation by technology (" + yearSpan(energyGenerationYears("total")) + ") and energy consumption by fuel (" + yearSpan(energyConsumptionYears()) + "), both from DESNZ at local authority level, aggregated to every region here the same way as the emissions figures. See [[generation-chart|Renewable electricity generation by technology]] and [[consumption-chart|Energy consumption by fuel]] for category grouping and unit conversions."],
+        ["Energy data", () => "Renewable electricity generation by technology (" + yearSpan(energyGenerationYears()) + ") and energy consumption by fuel (" + yearSpan(energyConsumptionYears()) + "), both from DESNZ at local authority level, aggregated to every region here the same way as the emissions figures. See [[generation-chart|Renewable electricity generation by technology]] and [[consumption-chart|Energy consumption by fuel]] for category grouping and unit conversions."],
         ["Estimated footprint", "The trend chart's optional footprint line is the one figure not built from DESNZ local data alone. It scales each area's territorial figure by a UK-wide ratio: UK consumption-based emissions, from DEFRA's carbon footprint statistics, divided by the total of every UK local authority's territorial emissions. See [[footprint-toggle|Estimated consumption footprint]]."],
         ["Data & code", "Every emissions figure traces back to the single published DESNZ CSV linked below, with the affected districts' contributions scaled using 2021 Census parish population shares. Apart from the optional footprint estimate above, nothing else here is estimated or modelled."],
         ["Licence", "Contains public sector information licensed under the Open Government Licence v3.0."]
