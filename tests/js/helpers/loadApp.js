@@ -38,6 +38,17 @@ function buildInlinedHtml({ patchData } = {}) {
   return html;
 }
 
+// Every page loaded since takePageErrors() last ran. An error thrown inside an event handler doesn't
+// reach the test that fired the event, so without a check after each test a chart can die halfway
+// through drawing while everything drawn before the error still satisfies the assertions.
+let loadedDoms = [];
+
+function takePageErrors() {
+  const errors = loadedDoms.flatMap((dom) => dom.errors.map((e) => (e && e.stack) || String(e)));
+  loadedDoms = [];
+  return errors;
+}
+
 // Loads the app in a fresh jsdom window and resolves once app.js's init() has run (i.e. after
 // DOMContentLoaded has fired) — mirrors a real page being ready for interaction.
 // `base` sets the page's address, for tests of hostname-dependent behaviour (the dev banner shown
@@ -56,6 +67,7 @@ async function loadApp({ region, base = "http://localhost/", patchData } = {}) {
   // dispatched event handler) — surfaced on dom.errors so a test driving many control
   // combinations can assert none of them crashed the app, without needing to predict which one.
   dom.errors = [];
+  loadedDoms.push(dom);
   window.addEventListener("error", (ev) => dom.errors.push(ev.error || ev.message));
 
   // jsdom doesn't implement SVG layout, so getBBox() throws "not implemented" — the historical
@@ -111,4 +123,4 @@ function tableRows(window, tableId) {
   );
 }
 
-module.exports = { loadApp, fireChange, fireClick, getData, tableRows };
+module.exports = { loadApp, takePageErrors, fireChange, fireClick, getData, tableRows };

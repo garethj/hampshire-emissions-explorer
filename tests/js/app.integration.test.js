@@ -10,7 +10,12 @@
 
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { loadApp, fireChange, fireClick, getData, tableRows } = require("./helpers/loadApp");
+const { loadApp, takePageErrors, fireChange, fireClick, getData, tableRows } = require("./helpers/loadApp");
+
+// No test may leave an uncaught page error behind, whatever it set out to check.
+test.afterEach(() => {
+  assert.deepEqual(takePageErrors(), [], "the page threw an uncaught error during this test");
+});
 
 function num(text) {
   return Number(String(text).replace(/[^0-9.-]/g, ""));
@@ -1307,6 +1312,38 @@ test("footprint checkbox is only available in the historical view on the 100-yea
   fireClick(window, doc.querySelector('[data-horizon="gwp100"]'));
   assert.equal(box.checked, true);
   assert.ok(doc.querySelectorAll("#trend-chart path.footprint-line").length > 0);
+});
+
+test("the trend chart's tickboxes work in every combination, for every region", async () => {
+  const { DATA } = getData((await loadApp()).window);
+  const set = (window, id, on) => {
+    const box = window.document.getElementById(id);
+    if (box.disabled || box.checked === on) return;
+    box.checked = on;
+    fireChange(window, box);
+  };
+  for (const { key } of DATA.meta.region_index) {
+    const dom = await loadApp({ region: key });
+    const { window } = dom;
+    const doc = window.document;
+    fireClick(window, doc.querySelector('[data-view="historical"]'));
+    for (const metric of ["total", "per_capita"]) {
+      fireClick(window, doc.querySelector(`[data-metric="${metric}"]`));
+      for (const compare of [false, true]) {
+        for (const pct of [false, true]) {
+          for (const footprint of [false, true]) {
+            set(window, "compare-constituents-toggle", compare);
+            set(window, "pct-change-toggle", pct);
+            set(window, "footprint-toggle", footprint);
+            const combo = `${key} ${metric} compare=${compare} pct=${pct} footprint=${footprint}`;
+            assert.deepEqual(dom.errors, [], combo);
+            // The legend is drawn last, so it's only there if the whole chart was.
+            assert.ok(doc.querySelector("#trend-chart .legend-item"), `${combo}: chart stopped partway`);
+          }
+        }
+      }
+    }
+  }
 });
 
 test("UK average shows per person and in % change, never on plain totals", async () => {

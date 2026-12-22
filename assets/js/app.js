@@ -1442,7 +1442,7 @@
     // net-zero pathway (3,3 at 0.3 opacity) and much stronger, so the two dashed styles can't be
     // confused. Drawn first so every solid territorial line sits on top of it.
     if (showFootprint) {
-      series.forEach(s => {
+      series.filter(s => s.footprint).forEach(s => {
         let d = "";
         let pen = "M";
         years.forEach((y, i) => {
