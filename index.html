@@ -82,14 +82,15 @@
         <button class="info-btn" data-info="trend-chart" aria-label="About this chart">i</button>
       </div>
       <div class="sector-detail-row" id="trend-options-row">
-        <div class="seg-toggle seg-toggle-small" role="group" aria-label="Choose which areas to compare">
-          <button class="seg-btn is-active" data-compare="context" aria-pressed="true">In context</button>
-          <button class="seg-btn" data-compare="constituents" aria-pressed="false">Constituents</button>
-          <button class="seg-btn" data-compare="councils" aria-pressed="false">All current councils</button>
-        </div>
+        <span class="detail-toggle-group" id="compare-constituents-toggle-group">
+          <label class="detail-toggle" id="compare-constituents-toggle-label">
+            <input type="checkbox" id="compare-constituents-toggle" autocomplete="off">
+            <span>Compare all constituents</span>
+          </label>
+        </span>
         <label class="detail-toggle" id="pct-change-toggle-label">
           <input type="checkbox" id="pct-change-toggle" autocomplete="off">
-          <span id="pct-change-toggle-text">Show % change since 2023</span>
+          <span id="pct-change-toggle-text">% change since 2023</span>
         </label>
         <span class="detail-toggle-group" id="footprint-toggle-group">
           <label class="detail-toggle" id="footprint-toggle-label">

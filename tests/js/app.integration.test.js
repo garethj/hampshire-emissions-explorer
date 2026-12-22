@@ -21,6 +21,15 @@ function num(text) {
   return Number(String(text).replace(/[^0-9.-]/g, ""));
 }
 
+// "constituents" ticks the trend chart's "Compare all constituents" box, "context" unticks it.
+// Does nothing while the box is unavailable, as for a reader.
+function setCompare(window, mode) {
+  const box = window.document.getElementById("compare-constituents-toggle");
+  if (box.disabled) return;
+  box.checked = mode === "constituents";
+  fireChange(window, box);
+}
+
 // Generation is shown only up to the latest year emissions and consumption also cover.
 function latestShownGenerationYear(DATA, ENERGY_DATA) {
   return Math.max(...ENERGY_DATA.meta.generation_years.filter((y) =>
@@ -165,11 +174,11 @@ test("sector table rows sum to the same total shown in the trend chart, for tota
   }
 });
 
-test("'Constituents' shows the right sibling count for a leaf region vs a hub region", async () => {
+test("'Compare all constituents' shows the right sibling count for a leaf region vs a hub region", async () => {
   const dom = await loadApp({ region: "eastleigh" }); // leaf: historic district under south-west-hampshire
   const { window } = dom;
   const doc = window.document;
-  const compare = (mode) => fireClick(window, doc.querySelector(`[data-compare="${mode}"]`));
+  const compare = (mode) => setCompare(window, mode);
 
   // The legend (and its .legend-item nodes) only exist in the historical view.
   fireClick(window, doc.querySelector('[data-view="historical"]'));
@@ -183,69 +192,57 @@ test("'Constituents' shows the right sibling count for a leaf region vs a hub re
   assert.equal(doc.querySelectorAll("#trend-chart .legend-item:not(.is-reference)").length, 3);
 });
 
-const COUNCIL_GROUPS = ["historic-district", "current-unitary"];
+test("Hampshire's constituents are its 11 districts, ranked, on every metric and horizon", async () => {
+  const dom = await loadApp({ region: "hampshire" });
+  const { window } = dom;
+  const { DATA } = getData(window);
+  const doc = window.document;
+  const districts = DATA.meta.region_index.filter((r) => r.group === "historic-district");
+  assert.equal(districts.length, 11);
+  const ly = DATA.meta.years[DATA.meta.years.length - 1];
+  setCompare(window, "constituents");
+  for (const metric of ["total", "per_capita"]) {
+    for (const horizon of ["gwp100", "gwp20"]) {
+      fireClick(window, doc.querySelector(`[data-metric="${metric}"]`));
+      fireClick(window, doc.querySelector(`[data-horizon="${horizon}"]`));
+      const combo = `${metric} ${horizon}`;
+      const field = metric === "total" ? "total_kt_co2e" : "per_capita_t_co2e";
+      const at = (k) => { const yd = DATA.regions[k].years[ly]; return (horizon === "gwp20" ? yd.gwp20 : yd)[field]; };
+      const ranked = districts.slice().sort((a, b) => at(b.key) - at(a.key));
 
-test("'All current councils' ranks all 14 councils for every region, metric and horizon", async () => {
-  const { DATA } = getData((await loadApp()).window);
-  const councils = DATA.meta.region_index.filter((r) => COUNCIL_GROUPS.includes(r.group));
-  assert.equal(councils.length, 14);
-  for (const { key } of DATA.meta.region_index) {
-    const dom = await loadApp({ region: key });
-    const { window } = dom;
-    const doc = window.document;
-    fireClick(window, doc.querySelector('[data-compare="councils"]'));
-    for (const metric of ["total", "per_capita"]) {
-      for (const horizon of ["gwp100", "gwp20"]) {
-        fireClick(window, doc.querySelector(`[data-metric="${metric}"]`));
-        fireClick(window, doc.querySelector(`[data-horizon="${horizon}"]`));
-        const combo = `${key} ${metric} ${horizon}`;
-        const field = metric === "total" ? "total_kt_co2e" : "per_capita_t_co2e";
-        const ly = DATA.meta.years[DATA.meta.years.length - 1];
-        const at = (k) => { const yd = DATA.regions[k].years[ly]; return (horizon === "gwp20" ? yd.gwp20 : yd)[field]; };
-        const ranked = councils.slice().sort((a, b) => at(b.key) - at(a.key));
-
-        assert.match(doc.getElementById("trend-chart-title").textContent, /all current councils$/, combo);
-        const rows = tableRows(window, "trend-table").filter((r) => !/^UK/.test(r[0]));
-        assert.equal(rows.map((r) => r[0]).join(), ranked.map((r) => r.name).join(), combo);
-        rows.forEach((r, i) => assert.ok(Math.abs(num(r[1]) - at(ranked[i].key)) < 0.06, `${combo}: ${r}`));
-
-        // One bar per council, plus the UK average per person only.
-        assert.equal(doc.querySelectorAll("#trend-chart .trend-row-bar:not(.uk-reference)").length, 14, combo);
-        assert.equal(doc.querySelectorAll("#trend-chart .uk-reference").length, metric === "total" ? 0 : 1, combo);
-        const isCouncil = councils.some((c) => c.key === key);
-        assert.equal(doc.querySelectorAll("#trend-chart .is-selected").length, isCouncil ? 1 : 0, combo);
-      }
+      assert.match(doc.getElementById("trend-chart-title").textContent, /constituents of Hampshire$/, combo);
+      const rows = tableRows(window, "trend-table").filter((r) => !/^UK/.test(r[0]));
+      assert.equal(rows.map((r) => r[0]).join(), ranked.map((r) => r.name).join(), combo);
+      rows.forEach((r, i) => assert.ok(Math.abs(num(r[1]) - at(ranked[i].key)) < 0.06, `${combo}: ${r}`));
+      // One bar per district, plus the UK average per person only.
+      assert.equal(doc.querySelectorAll("#trend-chart .trend-row-bar:not(.uk-reference)").length, 11, combo);
+      assert.equal(doc.querySelectorAll("#trend-chart .uk-reference").length, metric === "total" ? 0 : 1, combo);
     }
-    assert.deepEqual(dom.errors, [], key);
   }
+  assert.deepEqual(dom.errors, []);
 });
 
-test("'All current councils' is latest-year only, survives a region change, and comes back after the trend view", async () => {
-  const { window } = await loadApp({ region: "winchester" });
+test("Hampshire's constituents are latest-year only, and come back after the trend view", async () => {
+  const { window } = await loadApp({ region: "hampshire" });
   const doc = window.document;
-  const button = (mode) => doc.querySelector(`[data-compare="${mode}"]`);
-  const active = () => doc.querySelector("[data-compare].is-active").dataset.compare;
-  assert.equal(active(), "context");
-
-  fireClick(window, button("councils"));
-  const sel = doc.getElementById("region-select");
-  sel.value = "gosport";
-  fireChange(window, sel);
-  assert.equal(active(), "councils");
-
+  const box = doc.getElementById("compare-constituents-toggle");
+  const label = doc.getElementById("compare-constituents-toggle-label");
+  setCompare(window, "constituents");
   fireClick(window, doc.querySelector('[data-view="historical"]'));
-  assert.equal(button("councils").disabled, true);
-  assert.match(button("councils").title, /latest year/);
-  assert.equal(active(), "context");
+  assert.ok(box.disabled && !box.checked);
+  assert.match(label.title, /latest year/);
+  assert.equal(doc.querySelectorAll("#trend-chart .legend-item:not(.is-reference)").length, 2); // itself and the region
   fireClick(window, doc.querySelector('[data-view="latest"]'));
-  assert.equal(button("councils").disabled, false);
-  assert.equal(active(), "councils");
+  assert.ok(!box.disabled && box.checked);
+  assert.equal(label.title, "");
 
-  // "Constituents" depends on the region, so that one does reset.
-  fireClick(window, button("constituents"));
-  sel.value = "winchester";
+  // Any other region can be compared in both views, and changing region unticks the box.
+  const sel = doc.getElementById("region-select");
+  sel.value = "hampshire-solent";
   fireChange(window, sel);
-  assert.equal(active(), "context");
+  assert.equal(box.checked, false);
+  fireClick(window, doc.querySelector('[data-view="historical"]'));
+  assert.equal(box.disabled, false);
 });
 
 test("info modal opens with non-empty content and closes on Escape", async () => {
@@ -1395,7 +1392,7 @@ test("the trend chart's tickboxes work in every combination, for every region", 
       for (const compare of [false, true]) {
         for (const pct of [false, true]) {
           for (const footprint of [false, true]) {
-            fireClick(window, doc.querySelector(`[data-compare="${compare ? "constituents" : "context"}"]`));
+            setCompare(window, compare ? "constituents" : "context");
             set(window, "pct-change-toggle", pct);
             set(window, "footprint-toggle", footprint);
             const combo = `${key} ${metric} compare=${compare} pct=${pct} footprint=${footprint}`;
@@ -1471,7 +1468,7 @@ test("% change view compares each region with its own 2005 figure, on both metri
 
     box.checked = true;
     fireChange(window, box);
-    fireClick(window, doc.querySelector('[data-compare="constituents"]'));
+    setCompare(window, "constituents");
 
     for (const metric of ["total", "per_capita"]) {
       for (const horizon of ["gwp100", "gwp20"]) {
@@ -1575,8 +1572,8 @@ test("latest-year % change ranks every plotted area against the year before, in 
     const box = doc.getElementById("pct-change-toggle");
     box.checked = true;
     fireChange(window, box);
-    for (const compare of ["context", "constituents", "councils"]) {
-      fireClick(window, doc.querySelector(`[data-compare="${compare}"]`));
+    for (const compare of ["context", "constituents"]) {
+      setCompare(window, compare);
       for (const metric of ["total", "per_capita"]) {
         for (const horizon of ["gwp100", "gwp20"]) {
           fireClick(window, doc.querySelector(`[data-metric="${metric}"]`));
@@ -1588,7 +1585,7 @@ test("latest-year % change ranks every plotted area against the year before, in 
           assert.ok(title.startsWith(`% change in ${metric === "total" ? "total emissions" : "emissions per person"}, ${py}–${ly}`), `${combo}: ${title}`);
 
           const rows = tableRows(window, "trend-table");
-          if (compare === "councils") assert.equal(rows.length, 15, combo); // 14 councils and the UK
+          if (region === "hampshire" && compare === "constituents") assert.equal(rows.length, 12, combo); // 11 districts and the UK
           const expected = rows.map((r) => {
             const k = r[0].startsWith("UK") ? "uk" : DATA.meta.region_index.find((x) => x.name === r[0]).key;
             return (at(k, ly) / at(k, py) - 1) * 100;
@@ -1613,12 +1610,12 @@ test("latest-year % change ranks every plotted area against the year before, in 
 });
 
 test("Winchester's 2024 total rose while its emissions per person fell, and the dialog says so", async () => {
-  const { window } = await loadApp({ region: "winchester" });
+  const { window } = await loadApp({ region: "hampshire" });
   const doc = window.document;
   const box = doc.getElementById("pct-change-toggle");
   box.checked = true;
   fireChange(window, box);
-  fireClick(window, doc.querySelector('[data-compare="councils"]'));
+  setCompare(window, "constituents");
   const winchester = () => tableRows(window, "trend-table").find((r) => r[0] === "Winchester")[3];
   assert.equal(winchester(), "-0.6%");
   fireClick(window, doc.querySelector('[data-metric="total"]'));

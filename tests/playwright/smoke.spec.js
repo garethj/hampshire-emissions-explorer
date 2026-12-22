@@ -112,11 +112,11 @@ test("energy unit toggle sits above the generation/consumption charts, not the t
   await expect(page.locator("#generation-table thead th").nth(1)).toContainText("toe/person");
 });
 
-test("'Constituents' button changes the number of chart bars/lines shown", async ({ page }) => {
+test("'Compare all constituents' checkbox changes the number of chart bars/lines shown", async ({ page }) => {
   await page.goto("index.html?region=eastleigh");
   await page.click('[data-view="historical"]');
   const before = await page.locator("#trend-chart .legend-item").count();
-  await page.click('[data-compare="constituents"]');
+  await page.check("#compare-constituents-toggle");
   const after = await page.locator("#trend-chart .legend-item").count();
   expect(after).not.toBe(before);
 });
@@ -239,11 +239,19 @@ for (const colorScheme of ["light", "dark"]) {
   });
 }
 
+test("the trend chart's options stay on one line on a desktop", async ({ page }) => {
+  await page.setViewportSize({ width: 1100, height: 900 });
+  await page.goto("index.html");
+  const tops = await page.locator("#trend-options-row label").evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
+  expect(tops.length).toBe(3);
+  expect(Math.max(...tops) - Math.min(...tops)).toBeLessThan(6);
+});
+
 for (const pct of [false, true]) {
-test(`all 14 council names and values fit on a phone, at a readable size (% change ${pct ? "on" : "off"})`, async ({ page }) => {
+test(`all 11 district names and values fit on a phone, at a readable size (% change ${pct ? "on" : "off"})`, async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("index.html?region=winchester");
-  await page.click('[data-compare="councils"]');
+  await page.goto("index.html?region=hampshire");
+  await page.check("#compare-constituents-toggle");
   if (pct) await page.check("#pct-change-toggle");
   expect(await overflowingValueLabels(page, "#trend-chart svg")).toEqual([]);
   const smallest = await page.locator("#trend-chart svg").evaluate((svg) =>
@@ -253,7 +261,7 @@ test(`all 14 council names and values fit on a phone, at a readable size (% chan
 });
 }
 
-test("'Show % change' names the year it compares with, and its tooltip stays on screen on a phone", async ({ page }) => {
+test("'% change' names the year it compares with, and its tooltip stays on screen on a phone", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("index.html?region=winchester");
   await expect(page.locator("#pct-change-toggle-label")).toContainText("since 2023");
