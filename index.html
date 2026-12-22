@@ -81,11 +81,12 @@
         <h2 id="trend-chart-title">Emissions per person, 2023</h2>
         <button class="info-btn" data-info="trend-chart" aria-label="About this chart">i</button>
       </div>
-      <div class="sector-detail-row" id="compare-constituents-row">
-        <label class="detail-toggle">
-          <input type="checkbox" id="compare-constituents-toggle" autocomplete="off">
-          <span>Compare all constituents</span>
-        </label>
+      <div class="sector-detail-row" id="trend-options-row">
+        <div class="seg-toggle seg-toggle-small" role="group" aria-label="Choose which areas to compare">
+          <button class="seg-btn is-active" data-compare="context" aria-pressed="true">In context</button>
+          <button class="seg-btn" data-compare="constituents" aria-pressed="false">Constituents</button>
+          <button class="seg-btn" data-compare="councils" aria-pressed="false">All current councils</button>
+        </div>
         <span class="detail-toggle-group" id="pct-change-toggle-group">
           <label class="detail-toggle" id="pct-change-toggle-label">
             <input type="checkbox" id="pct-change-toggle" autocomplete="off">

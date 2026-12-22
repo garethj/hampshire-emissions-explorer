@@ -112,11 +112,11 @@ test("energy unit toggle sits above the generation/consumption charts, not the t
   await expect(page.locator("#generation-table thead th").nth(1)).toContainText("toe/person");
 });
 
-test("'Compare all constituents' checkbox changes the number of chart bars/lines shown", async ({ page }) => {
+test("'Constituents' button changes the number of chart bars/lines shown", async ({ page }) => {
   await page.goto("index.html?region=eastleigh");
   await page.click('[data-view="historical"]');
   const before = await page.locator("#trend-chart .legend-item").count();
-  await page.check("#compare-constituents-toggle");
+  await page.click('[data-compare="constituents"]');
   const after = await page.locator("#trend-chart .legend-item").count();
   expect(after).not.toBe(before);
 });
@@ -238,6 +238,17 @@ for (const colorScheme of ["light", "dark"]) {
     await expect(page.locator("#dev-banner")).toBeHidden();
   });
 }
+
+test("all 14 council names and values fit on a phone, at a readable size", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("index.html?region=winchester");
+  await page.click('[data-compare="councils"]');
+  expect(await overflowingValueLabels(page, "#trend-chart svg")).toEqual([]);
+  const smallest = await page.locator("#trend-chart svg").evaluate((svg) =>
+    Math.min(...Array.from(svg.querySelectorAll("text")).map((t) => t.getBoundingClientRect().height)));
+  expect(smallest).toBeGreaterThan(11);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
 
 test("'Show % change since 2005' is only available in the historical view, and its tooltip stays on screen on a phone", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });

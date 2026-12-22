@@ -34,11 +34,13 @@
   // hatch for the (rarer) case where a small region's own internal composition needs the full
   // width to read clearly. See generationTierMax/consumptionTierMax below.
   let currentScaleMode = "fixed";
-  // "context" (self + ancestors up to Hampshire and the Solent, the default) or "constituents"
-  // (all siblings at the nearest level with children — see nearestHub() below) — drives the top
-  // trend chart's region set. Reset to "context" on every region change, since carrying
-  // "constituents" across a region switch would land on a sibling set unrelated to the click
-  // that triggered it.
+  // "context" (self + ancestors up to Hampshire and the Solent, the default), "constituents"
+  // (all siblings at the nearest level with children — see nearestHub() below) or "councils" (all
+  // 14 of today's councils, latest-year view only) — drives the top trend chart's region set.
+  // "constituents" resets to "context" on a region change, since carrying it across would land on
+  // a sibling set unrelated to the click that triggered it. "councils" is kept: the set is the
+  // same whichever region is selected, and only the highlight moves. This is the reader's choice;
+  // read activeCompareMode() for what applies right now.
   let compareMode = "context";
   let tooltipEl = null;
 
@@ -123,7 +125,7 @@
   }
 
   // The nearest region (self or an ancestor) that has constituents to show — used by the
-  // "compare all constituents" mode. A region with its own children (e.g. a proposed unitary)
+  // "Constituents" mode. A region with its own children (e.g. a proposed unitary)
   // is its own hub; a leaf (a historic district, or a current unitary like Portsmouth) defers to
   // its parent, so picking a leaf and toggling "constituents" shows its siblings, not itself.
   function nearestHub(key) {
@@ -191,7 +193,7 @@
   };
   // "county" (Hampshire) sits directly after "current-unitary" so it reads as grouped with
   // Portsmouth/Southampton/Isle of Wight in the list, even though it's a separate fixed-scale tier
-  // (see REGION_DEFS in la_config.py) and excluded from their "compare all constituents" set (see
+  // (see REGION_DEFS in la_config.py) and excluded from their "Constituents" set (see
   // regionChildren above) — this ordering is purely cosmetic, decoupled from both of those.
   const REGION_GROUP_ORDER = ["historic-district", "current-unitary", "county", "proposed-unitary"];
 
@@ -1170,6 +1172,22 @@
     if (reason) label.title = reason; else label.removeAttribute("title");
   }
 
+  function syncCompareButtons() {
+    const mode = activeCompareMode();
+    document.querySelectorAll("[data-compare]").forEach(b => {
+      const reason = b.dataset.compare === "councils" ? councilsUnavailableReason() : null;
+      b.classList.toggle("is-active", b.dataset.compare === mode);
+      b.setAttribute("aria-pressed", String(b.dataset.compare === mode));
+      b.disabled = reason !== null;
+      if (reason) b.title = reason; else b.removeAttribute("title");
+    });
+  }
+
+  const NARROW_SCREEN = "(max-width: 640px)"; // same breakpoint as style.css
+  function isNarrowScreen() {
+    return !!window.matchMedia && window.matchMedia(NARROW_SCREEN).matches;
+  }
+
   function footprintActive() {
     return footprintPref && footprintUnavailableReason() === null;
   }
@@ -1224,12 +1242,29 @@
 
   // ---------------- trend chart (historical line / latest bar) ----------------
 
+  // Latest-year view only: 14 lines on the historical chart would be unreadable.
+  function councilsUnavailableReason() {
+    return currentView === "latest" ? null : "Switch to the latest year view to show this";
+  }
+
+  function activeCompareMode() {
+    return compareMode === "councils" && councilsUnavailableReason() !== null ? "context" : compareMode;
+  }
+
+  // Today's 11 districts and 3 unitaries, which between them cover Hampshire and the Solent once.
+  function councilKeys() {
+    return REGIONS.filter(r => r.group === "historic-district" || r.group === "current-unitary").map(r => r.key);
+  }
+
   // Which regions the top chart plots: in "context" mode, the selected region and its ancestors
   // up to Hampshire and the Solent (self first); in "constituents" mode, all siblings at the
   // nearest level with children (see nearestHub()) — e.g. all historic districts within the
-  // selected region's unitary, or all unitaries within Hampshire and the Solent.
+  // selected region's unitary, or all unitaries within Hampshire and the Solent; in "councils"
+  // mode, all of today's councils.
   function contextRegionKeys() {
-    return compareMode === "constituents"
+    const mode = activeCompareMode();
+    if (mode === "councils") return councilKeys();
+    return mode === "constituents"
       ? regionChildren(nearestHub(currentRegion))
       : regionAncestors(currentRegion);
   }
@@ -1246,9 +1281,13 @@
   // parent (if shown) is always green (slot 6), Hampshire and the Solent is always violet
   // (slot 7) — same visual language regardless of which specific region is selected. In
   // "constituents" mode, the originally-selected region keeps its "you are here" blue if it's
-  // one of the siblings shown; everyone else cycles through the remaining validated slots.
+  // one of the siblings shown; everyone else cycles through the remaining validated slots. In
+  // "councils" mode there are more regions than slots, so all are blue and buildTrendRows() fades
+  // every bar but the selected region's.
   function contextRegionColors(keys) {
-    if (compareMode === "context") {
+    const mode = activeCompareMode();
+    if (mode === "councils") return keys.map(() => seriesColor(1));
+    if (mode === "context") {
       return keys.map((key, i) => {
         if (key === "hampshire-solent") return seriesColor(7);
         return seriesColor(i === 0 ? 1 : 6);
@@ -1311,10 +1350,13 @@
     const metricLabel = pctChange
       ? "% change in " + (metric === "total" ? "total emissions" : "emissions per person")
       : (metric === "total" ? "Total emissions" : "Emissions per person");
-    const modeSuffix = compareMode === "constituents" ? " — constituents of " + REGION_LABEL[nearestHub(currentRegion)] : "";
+    const compare = activeCompareMode();
+    const modeSuffix = compare === "constituents" ? " — constituents of " + REGION_LABEL[nearestHub(currentRegion)]
+      : compare === "councils" ? " — all current councils" : "";
     document.getElementById("trend-chart-title").textContent =
       metricLabel + ", " + (view === "historical" ? (years[0] + "–" + ly) : ly) + horizonTitleSuffix() + modeSuffix;
 
+    syncCompareButtons();
     syncTrendToggle("pct-change-toggle", pctChangePref, pctChangeUnavailableReason());
     syncTrendToggle("footprint-toggle", footprintPref, footprintUnavailableReason());
     updateTrendFallNote(currentRegion);
@@ -1323,12 +1365,16 @@
     const trendSetter = view === "historical" ? trendGlobalMaxSetter(metric, null, footprintActive()) : trendGlobalMaxSetter(metric, ly);
     trendScaleNoteText = pctChange
       ? "The % change view always runs down to −100%, under either scale setting, so regions are directly comparable."
+      : compare === "councils"
+      ? "With all current councils shown, the axis fits the largest of them under either scale setting, since the same councils are shown whichever region is selected."
       : trendSetter
       ? "Currently set by " + describeSetter(trendSetter, trendValueFmt) + "."
       : "";
 
     if (view === "historical") {
       buildTrendChartHistorical(container, years, metric);
+    } else if (compare === "councils") {
+      buildTrendChartCouncils(container, ly, metric);
     } else {
       buildTrendChartLatest(container, ly, metric);
     }
@@ -1681,6 +1727,80 @@
     }
 
     buildTrendTableLatest(ly, regions, values, metric, ukValue);
+  }
+
+  // Every current council's latest-year figure, largest first, with the UK average ranked among
+  // them (per person only: on totals it would flatten them).
+  function buildTrendChartCouncils(container, ly, metric) {
+    const py = DATA.meta.years[DATA.meta.years.length - 2];
+    const regions = contextRegions();
+    const row = (key, label, color) => {
+      const value = regionMetricValue(key, ly, metric), prev = regionMetricValue(key, py, metric);
+      return {
+        key: key, label: label, color: color, value: value, isReference: key === UK_KEY,
+        valueText: fmtAxisValue(metric, value) + " " + unitShort(metric),
+        tooltipText: fmtValue(metric, value) + " " + unitShort(metric) + " (" + fmtPct((value - prev) / prev * 100) + " vs " + py + ")"
+      };
+    };
+    const rows = regions.map(r => row(r.key, r.label, r.color));
+    const ukValue = metric === "per_capita" ? regionMetricValue(UK_KEY, ly, metric) : null;
+    if (ukValue !== null) rows.push(row(UK_KEY, "UK average", cssVar("--text-muted")));
+    rows.sort((a, b) => b.value - a.value);
+    buildTrendRows(container, rows, 0, Math.max(...rows.map(r => r.value)), ly, metric);
+
+    const ranked = regions.slice().sort((a, b) => regionMetricValue(b.key, ly, metric) - regionMetricValue(a.key, ly, metric));
+    buildTrendTableLatest(ly, ranked, ranked.map(r => regionMetricValue(r.key, ly, metric)), metric, ukValue);
+  }
+
+  // One labelled horizontal bar per row, drawn from zero, for sets of regions too long for the
+  // upright bars. Its viewBox is narrower on a phone, so 14 names stay readable there instead of
+  // shrinking with the chart. `minVal` is 0 or negative and `maxVal` 0 or positive.
+  function buildTrendRows(container, rows, minVal, maxVal, ly, metric) {
+    const narrow = isNarrowScreen();
+    const W = narrow ? 330 : 860;
+    const rowH = 28, barH = 19;
+    const labelW = narrow ? 152 : 190, valueW = narrow ? 56 : 66;
+    const M = { top: 6, right: valueW, bottom: 6, left: labelW + (minVal < 0 ? valueW : 0) };
+    const plotW = W - M.left - M.right;
+    const H = M.top + M.bottom + rows.length * rowH;
+    const svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    container.appendChild(svg);
+
+    const xScale = v => M.left + ((v - minVal) / ((maxVal - minVal) || 1)) * plotW;
+    const zeroX = xScale(0);
+    const highlighting = rows.some(r => r.key === currentRegion);
+
+    rows.forEach((r, i) => {
+      const y = M.top + i * rowH;
+      const selected = r.key === currentRegion;
+      const x = xScale(r.value);
+      const weight = selected ? "700" : "400";
+      const label = el("text", { x: 4, y: y + rowH / 2 + 4.5, "font-size": "13", "font-weight": weight, fill: cssVar(selected ? "--text-primary" : "--text-secondary") }, svg);
+      label.textContent = r.label;
+
+      const bar = el("rect", { class: "trend-row-bar" + (selected ? " is-selected" : "") + (r.isReference ? " uk-reference" : ""),
+        x: Math.min(x, zeroX), y: y + (rowH - barH) / 2, width: Math.max(1, Math.abs(x - zeroX)), height: barH, rx: "3", fill: r.color }, svg);
+      const faded = activeCompareMode() === "councils" && highlighting && !selected && !r.isReference;
+      if (faded) bar.setAttribute("fill-opacity", "0.45");
+
+      const value = el("text", { x: r.value < 0 ? x - 7 : x + 7, y: y + rowH / 2 + 4.5, "text-anchor": r.value < 0 ? "end" : "start", "font-size": "13", "font-weight": "700", fill: cssVar("--text-primary") }, svg);
+      value.textContent = r.valueText;
+
+      // The whole row responds, as a bar close to zero is too small to hover over or tap.
+      const hit = el("rect", { x: 0, y: y, width: W, height: rowH, fill: "transparent" }, svg);
+      hit.style.cursor = "pointer";
+      hit.addEventListener("pointerenter", () => bar.setAttribute("opacity", "0.82"));
+      hit.addEventListener("pointerleave", () => { bar.removeAttribute("opacity"); hideTooltip(); });
+      hit.addEventListener("pointermove", (ev) => {
+        showTooltip(ev.clientX, ev.clientY, (tt) => {
+          ttTitle(tt, r.label + " — " + ly);
+          ttRow(tt, r.color, metric === "total" ? "Total emissions" : "Emissions per person", r.tooltipText);
+          if (!r.isReference) ttPopulationRow(tt, r.key, ly, metric, true);
+        });
+      });
+    });
+    el("line", { x1: zeroX, x2: zeroX, y1: M.top, y2: H - M.bottom, stroke: cssVar("--baseline"), "stroke-width": "1", "pointer-events": "none" }, svg);
   }
 
   function legendItemLine(color, label) {
@@ -2813,7 +2933,8 @@
       dynamicIntro: () => trendFallNoteText,
       readIt: [
         "The chart shows the selected region in context: itself, the proposed unitary it rolls up to, and Hampshire and the Solent. Picking Eastleigh shows Eastleigh, South West Hampshire and Hampshire and the Solent.",
-        "Tick \"Compare all constituents\" to see every sibling instead — all historic districts within the selected unitary, or all unitaries within Hampshire and the Solent.",
+        "Choose \"Constituents\" to see every sibling instead — all historic districts within the selected unitary, or all unitaries within Hampshire and the Solent.",
+        "Choose \"All current councils\" to rank today's 11 districts and 3 unitaries, with the selected one highlighted. It's in the latest year view only, as 14 lines would be unreadable.",
         "The grey line is the UK average per person. It's hidden for totals, where the UK would dwarf every area here, but shown in the % change view.",
         "In the historical view, faint dashed lines are a straight-line pathway from each region's latest figure to zero at its own net-zero target.",
         "Tick \"Show % change since 2005\" there to compare how fast areas have cut emissions, whatever their size or starting level. A bigger fall doesn't mean lower emissions today.",
@@ -3209,16 +3330,14 @@
 
   function setRegion(regionKey) {
     currentRegion = regionKey;
-    compareMode = "context";
+    if (compareMode === "constituents") compareMode = "context";
     document.getElementById("region-select").value = regionKey;
     syncProvisionalChip();
-    const compareToggle = document.getElementById("compare-constituents-toggle");
-    if (compareToggle) compareToggle.checked = false;
     syncUrl(regionKey);
     renderRegionScopedCharts();
   }
 
-  // Wired to the trend chart's "Compare all constituents" checkbox — independent of setRegion()
+  // Wired to the trend chart's comparison buttons — independent of setRegion()
   // since toggling it shouldn't reset the selected region, only which set of regions the trend
   // chart plots (see contextRegionKeys()).
   function setCompareMode(mode) {
@@ -3309,8 +3428,8 @@
 
     document.getElementById("region-select").addEventListener("change", (ev) => setRegion(ev.target.value));
 
-    document.getElementById("compare-constituents-toggle").addEventListener("change", (ev) => {
-      setCompareMode(ev.target.checked ? "constituents" : "context");
+    document.querySelectorAll("[data-compare]").forEach(btn => {
+      btn.addEventListener("click", () => setCompareMode(btn.dataset.compare));
     });
 
     document.getElementById("pct-change-toggle").addEventListener("change", (ev) => {
@@ -3380,6 +3499,7 @@
 
     if (window.matchMedia) {
       window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", renderPageWideCharts);
+      window.matchMedia(NARROW_SCREEN).addEventListener("change", buildTrendChart);
     }
   }
 
