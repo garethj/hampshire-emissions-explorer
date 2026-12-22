@@ -192,7 +192,9 @@ main.wrap { padding-top: 24px; padding-bottom: 40px; }
   box-shadow: 0 2px 8px rgba(0,0,0,0.06);
 }
 .control-group { display: flex; align-items: center; gap: 8px; }
-.seg-toggle { display: inline-flex; border: 1px solid var(--gridline); border-radius: 8px; overflow: hidden; }
+/* flex: none because overflow: hidden (for the rounded corners) otherwise lets a flex row squash the
+   buttons out of sight on a narrow screen, instead of the row overflowing and scrolling. */
+.seg-toggle { display: inline-flex; flex: none; border: 1px solid var(--gridline); border-radius: 8px; overflow: hidden; }
 .seg-toggle .seg-btn[disabled] { opacity: 0.45; cursor: not-allowed; }
 
 /* ---------- Horizon banner & page-wide indicator ---------- */

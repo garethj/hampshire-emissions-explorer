@@ -239,6 +239,29 @@ for (const colorScheme of ["light", "dark"]) {
   });
 }
 
+test("no toolbar squashes its buttons on a narrow screen, and each scrolls to its last control", async ({ page }) => {
+  for (const width of [320, 390, 500, 700]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const region of ["winchester", "south-west-hampshire"]) {
+      await page.goto(`index.html?region=${region}`);
+      const problems = await page.evaluate(() => {
+        const out = [];
+        document.querySelectorAll(".control-panel, .region-toggle-row, .energy-unit-row").forEach((row) => {
+          row.querySelectorAll(".seg-toggle").forEach((t) => {
+            if (t.scrollWidth > t.clientWidth + 1) out.push(`${row.className}: ${t.textContent.trim()} is clipped`);
+          });
+          row.scrollLeft = row.scrollWidth;
+          const visible = Array.from(row.querySelectorAll("button")).filter((b) => b.offsetWidth);
+          const last = visible[visible.length - 1].getBoundingClientRect();
+          if (last.right > row.getBoundingClientRect().right + 1) out.push(`${row.className}: last control unreachable`);
+        });
+        return out;
+      });
+      expect(problems, `${region} at ${width}px`).toEqual([]);
+    }
+  }
+});
+
 test("the trend chart's options stay on one line on a desktop", async ({ page }) => {
   await page.setViewportSize({ width: 1100, height: 900 });
   await page.goto("index.html");
