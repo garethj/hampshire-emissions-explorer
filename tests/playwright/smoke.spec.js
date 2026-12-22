@@ -224,7 +224,7 @@ test("changing a setting never moves the chart being looked at, anywhere on the 
         const area = (key) => () => { const s = document.getElementById("region-select"); s.value = key; s.dispatchEvent(new Event("change", { bubbles: true })); };
         const press = (selector) => () => document.querySelector(selector).click();
         const steps = [
-          ['fixed scale', press('[data-scale-mode="fixed"]')], ["toe", press('[data-energy-unit="toe"]')], ["Winchester", area("winchester")],
+          ['fixed scale', press('[data-scale-mode="fixed"]')], ["by fuel", press('[data-sector-view="fuel"]')], ["toe", press('[data-energy-unit="toe"]')], ["Winchester", area("winchester")],
           ["trend", press('[data-view="historical"]')], ["20-year", press('[data-horizon="gwp20"]')], ["totals", press('[data-metric="total"]')],
           ["Gosport", area("gosport")], ["latest", press('[data-view="latest"]')], ["Hampshire", area("hampshire")], ["close options", press("#more-options-toggle")], ["reset", press("#reset-controls")]];
         window.scrollTo(0, where);
@@ -233,7 +233,8 @@ test("changing a setting never moves the chart being looked at, anywhere on the 
           const pinned = document.querySelector("#more.is-open") || document.getElementById("control-panel");
           const top = pinned.getBoundingClientRect().bottom;
           const seen = (e) => { const r = e.getBoundingClientRect(); return Math.min(r.bottom, innerHeight) - Math.max(r.top, top); };
-          const card = Array.from(document.querySelectorAll(".card")).sort((a, b) => seen(b) - seen(a))[0];
+          // A chart's own button holds that chart still, not whichever fills most of the screen.
+          const card = name === "by fuel" ? document.getElementById("sector-chart").closest(".card") : Array.from(document.querySelectorAll(".card")).sort((a, b) => seen(b) - seen(a))[0];
           const before = card.getBoundingClientRect().top;
           step();
           await frame();
@@ -304,7 +305,7 @@ test("a shared link opens the same view, Reset clears it without moving the page
 
 // Accessibility (WCAG 2.2 AA), as far as it can be measured. What the page says to a screen reader is
 // checked in the jsdom suite.
-const EVERYTHING = "&view=trend&footprint=1&fuels=all";
+const EVERYTHING = "&view=trend&footprint=1&fuels=all&emissions=fuel";
 
 for (const colorScheme of ["light", "dark"]) {
   test(`text and chart colours have enough contrast, in ${colorScheme} mode`, async ({ page }) => {
@@ -353,7 +354,8 @@ test("chart text stays full size and inside the chart at every width, without ov
   for (const width of [320, 360, 640, 1100]) {
     await page.setViewportSize({ width, height: 844 });
     for (const query of ["?region=south-west-hampshire&subsectors=1", "?region=new-forest&metric=total&units=ktoe&consumption=sector", "?region=new-forest&metric=total&fuels=all&scale=fixed",
-      "?region=winchester" + EVERYTHING, "?region=portsmouth&compare=all" + EVERYTHING, "?region=new-forest&metric=total&view=trend&consumption=sector"]) {
+      "?region=winchester" + EVERYTHING, "?region=portsmouth&compare=all" + EVERYTHING, "?region=new-forest&metric=total&view=trend&consumption=sector",
+      "?region=new-forest&emissions=fuel&subsectors=1", "?region=hampshire-solent&metric=total&emissions=fuel&subsectors=1", "?region=new-forest&view=trend&emissions=fuel"]) {
       await page.goto("index.html" + query);
       const problems = await page.evaluate(() => {
         const out = [];

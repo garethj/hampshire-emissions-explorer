@@ -23,6 +23,28 @@ GWP20 = {"CO2": 1.0, "CH4": 84.0, "N2O": 264.0}
 GWP20_OVER_GWP100 = {gas: GWP20[gas] / GWP100[gas] for gas in GWP100}
 GASES = ["CO2", "CH4", "N2O"]
 
+# Emissions regrouped by what was burned, from DESNZ's sub-sectors, which are mostly a sector x fuel
+# grid ("Domestic Gas", "Commercial Electricity"). Per DESNZ's technical report (2005 to 2024), a
+# sector's "'Other'" is its solid and liquid fuels, mostly oil, with a little that isn't fuel (some
+# industrial processes, for example). "Large Industrial Installations" mixes gas, other fuels and
+# processes without saying how much of each, so it's kept apart rather than guessed at.
+FUELS = ["Electricity", "Gas", "Transport fuel", "Livestock, waste & land", "Other fuels", "Large industrial sites"]
+
+def fuel_of(sector, subsector):
+    if subsector.endswith(" Electricity"):
+        return "Electricity"
+    if subsector.endswith(" Gas"):
+        return "Gas"
+    if sector == "Transport":
+        return "Transport fuel"
+    if subsector == "Large Industrial Installations":
+        return "Large industrial sites"
+    if sector in ("Waste", "LULUCF") or subsector in ("Agriculture Livestock", "Agriculture Soils"):
+        return "Livestock, waste & land"
+    if subsector.endswith(" 'Other'"):
+        return "Other fuels"
+    sys.exit(f"New DESNZ sub-sector {subsector!r} in {sector!r}: decide which fuel it belongs to in fuel_of()")
+
 detail = defaultdict(lambda: defaultdict(lambda: defaultdict(lambda: defaultdict(float))))
 detail_gwp20 = defaultdict(lambda: defaultdict(lambda: defaultdict(lambda: defaultdict(float))))
 detail_gas = defaultdict(lambda: defaultdict(lambda: defaultdict(float)))
@@ -110,8 +132,10 @@ out = {
         "note_hampshire_solent": "Hampshire and the Solent Combined County Authority (established 4 June 2026 under SI 2026/595) = Hampshire County Council + Portsmouth City Council + Southampton City Council + Isle of Wight Council. Modelled here as the sum of all 11 current Hampshire districts plus Portsmouth, Southampton and Isle of Wight (Hampshire CC itself isn't a DESNZ-reporting unit). This total isn't affected by the 7-parish boundary change above, since those parishes stay within the CCA regardless of which new unitary they land in.",
         "note_other_unitaries": "The minded-to decision of 10 December 2026 would create three further new unitaries alongside Mid-Hampshire: North Hampshire (Basingstoke and Deane + Hart + Rushmoor, no parish split) and South-East/South-West Hampshire (each combining whole neighbouring districts with the moving-parish fraction of a Mid-Hampshire district that joins them instead — see note_boundary above for which parishes). Isle of Wight is unaffected and remains standalone. Portsmouth and Southampton do NOT remain standalone unitaries — they're absorbed into South-East and South-West Hampshire respectively. The decision is provisional: representations close on 12 January 2027, and a final decision and Parliamentary approval would follow. It replaces the March 2026 decision, withdrawn on 7 September 2026, which also moved four New Forest parishes to South-West Hampshire. These four unitaries will be recalculated if the final boundaries differ. Sources: https://questions-statements.parliament.uk/written-statements/detail/2026-12-10/hcws568 and https://www.hants.gov.uk/News/20261210LGR_minded_to_decision",
         "region_index": [{"key": r["key"], "name": r["name"], "group": r["group"], "parent": r["parent"]} for r in REGION_DEFS],
-        "note_gwp20": "DESNZ's published figures (everything outside the 'gwp20' keys below) use 100-year Global Warming Potentials (GWP100), the international reporting standard, converting CH4 and N2O to CO2e using IPCC AR5 values. This site additionally computes an unofficial 20-year-horizon view (GWP20, same AR5 table) by rescaling each gas's already-published CO2e contribution by GWP20/GWP100 for that gas — methane is ~3x more potent on a 20-year view than on the standard 100-year one, so this shifts sectors, gases and regions with more Agriculture (livestock) and Waste (landfill) noticeably higher relative to their official figure. Nested 'gwp20' objects mirror the shape of their parent (same keys: total_kt_co2e, per_capita_t_co2e, sectors_kt_co2e, gases_kt_co2e, electricity_kt_co2e).",
-        "note_electricity": "electricity_kt_co2e is the sum of DESNZ's '<sector> Electricity' sub-sectors: emissions from power stations, which DESNZ allocates to where the electricity is used. It is part of total_kt_co2e, not additional to it.",
+        "note_gwp20": "DESNZ's published figures (everything outside the 'gwp20' keys below) use 100-year Global Warming Potentials (GWP100), the international reporting standard, converting CH4 and N2O to CO2e using IPCC AR5 values. This site additionally computes an unofficial 20-year-horizon view (GWP20, same AR5 table) by rescaling each gas's already-published CO2e contribution by GWP20/GWP100 for that gas — methane is ~3x more potent on a 20-year view than on the standard 100-year one, so this shifts sectors, gases and regions with more Agriculture (livestock) and Waste (landfill) noticeably higher relative to their official figure. Nested 'gwp20' objects mirror the shape of their parent (same keys: total_kt_co2e, per_capita_t_co2e, sectors_kt_co2e, gases_kt_co2e, fuels_kt_co2e).",
+        "note_fuels": "fuels_kt_co2e regroups DESNZ's sub-sectors by what was burned (fuel_of_subsector says which goes where). It adds up to total_kt_co2e, like sectors_kt_co2e. Electricity is emissions from power stations, which DESNZ allocates to where the electricity is used.",
+        "fuels": FUELS,
+        "fuel_of_subsector": {sub: fuel_of(s, sub) for s in sectors for sub in sorted({x for y in detail for la in detail[y] for x in detail[y][la].get(s, {})})},
         "gwp100_factors": {"CO2": GWP100["CO2"], "CH4": GWP100["CH4"], "N2O": GWP100["N2O"]},
         "gwp20_factors": {"CO2": GWP20["CO2"], "CH4": GWP20["CH4"], "N2O": GWP20["N2O"]},
         "note_uk": "'uk' is the reference line on the trend chart: every row in the DESNZ local dataset, including the small amount it can't assign to a local authority, divided by the summed population of every UK local authority.",
@@ -134,17 +158,15 @@ def gas_totals_for(detail_map, y, la_list, la_weight):
         for g in GASES
     }
 
-# DESNZ allocates power station emissions to wherever the electricity is used, as one "<sector>
-# Electricity" sub-sector per sector. Summed across sectors for every year (the site otherwise only
-# exports sub-sectors for the latest year) so the trend chart's dialog can say how much of a
-# region's fall came from the national grid getting cleaner.
-def electricity_total_for(detail_map, y, la_list, la_weight):
-    return round(sum(
-        v * (la_weight[la] if la_weight else 1.0)
-        for la in la_list
-        for subs in detail_map[y][la].values()
-        for sub, v in subs.items() if sub.endswith(" Electricity")
-    ), 4)
+# DESNZ allocates power station emissions to wherever the electricity is used, so "Electricity" is a
+# region's use of it, not its power stations.
+def fuel_totals_for(detail_map, y, la_list, la_weight):
+    totals = dict.fromkeys(FUELS, 0.0)
+    for la in la_list:
+        for sector, subs in detail_map[y][la].items():
+            for sub, v in subs.items():
+                totals[fuel_of(sector, sub)] += v * (la_weight[la] if la_weight else 1.0)
+    return {f: round(v, 4) for f, v in totals.items()}
 
 def build_region(name, la_list, la_weight=None):
     r = {"name": name, "las": la_list, "years": {}}
@@ -162,13 +184,13 @@ def build_region(name, la_list, la_weight=None):
             "per_capita_t_co2e": round((total * 1000) / (pop * 1000), 4) if pop else None,
             "sectors_kt_co2e": sector_totals,
             "gases_kt_co2e": gas_totals,
-            "electricity_kt_co2e": electricity_total_for(detail, y, la_list, la_weight),
+            "fuels_kt_co2e": fuel_totals_for(detail, y, la_list, la_weight),
             "gwp20": {
                 "total_kt_co2e": total_gwp20,
                 "per_capita_t_co2e": round((total_gwp20 * 1000) / (pop * 1000), 4) if pop else None,
                 "sectors_kt_co2e": sector_totals_gwp20,
                 "gases_kt_co2e": gas_totals_gwp20,
-                "electricity_kt_co2e": electricity_total_for(detail_gwp20, y, la_list, la_weight)
+                "fuels_kt_co2e": fuel_totals_for(detail_gwp20, y, la_list, la_weight)
             }
         }
     return r

@@ -11,6 +11,7 @@
   let regionChosen = false;
   let currentMetric = "per_capita"; // "total" | "per_capita"
   let currentView = "latest"; // "latest" | "historical"
+  let currentSectorView = "sector"; // the sector chart's breakdown: "sector" | "fuel"
   let currentDetail = false; // show sector chart as sub-sectors (latest view only)
   let currentConsumptionDetail = false; // show consumption chart as all fuel types instead of simple groups
   let currentConsumptionView = "fuel"; // "fuel" (by fuel type) | "sector" (by Domestic/Transport/Industrial)
@@ -232,6 +233,12 @@
   const sectorLabel = s => SECTOR_LABEL[s] || s;
   const SECTOR_ORDER = ["Transport", "Domestic", "LULUCF", "Waste", "Commercial", "Agriculture", "Public Sector", "Industry"];
 
+  // The sector chart's other breakdown: the same total by what was burned (see fuel_of in process.py).
+  // Ordered for the line chart's adjacent colours too, with Large industrial sites last because most
+  // areas have none and the chart leaves it out.
+  const EMISSIONS_FUEL_ORDER = ["Electricity", "Gas", "Transport fuel", "Livestock, waste & land", "Other fuels", "Large industrial sites"];
+  const sectorCategories = () => currentSectorView === "fuel" ? EMISSIONS_FUEL_ORDER : SECTOR_ORDER;
+
   // Gas display order — separate from the 1-8 sector slots since the sector and gas charts are
   // never shown side by side.
   const GAS_ORDER = ["CO2", "CH4", "N2O"];
@@ -324,6 +331,14 @@
     "Agriculture": 6,     // green — farming/land
     "Public Sector": 7,   // violet — civic/institutional
     "Industry": 8,        // red
+
+    // Emissions by fuel — Gas is shared with the consumption chart below, and transport fuel, nearly
+    // all oil, matches its Petroleum.
+    "Electricity": 4,               // yellow
+    "Transport fuel": 5,            // magenta
+    "Livestock, waste & land": 6,   // green — as Agriculture
+    "Other fuels": 7,               // violet — the "Other" slot
+    "Large industrial sites": 3,    // aqua — Industry's red is too close to transport fuel's magenta
 
     // Greenhouse gases — CO2 red (the near-universal "warming" hue). CH4 violet and N2O green
     // aren't the first-choice mnemonic (CH4 ties more naturally to gas/orange, N2O to
@@ -1032,9 +1047,10 @@
     return metric === "total" ? yd.total_kt_co2e : yd.per_capita_t_co2e;
   }
 
-  function sectorMetricValue(regionKey, year, sector, metric) {
+  // `category` is a sector or an emissions fuel: no name is both.
+  function sectorMetricValue(regionKey, year, category, metric) {
     const yd = yearData(regionKey, year);
-    const raw = yd.sectors_kt_co2e[sector];
+    const raw = category in yd.fuels_kt_co2e ? yd.fuels_kt_co2e[category] : yd.sectors_kt_co2e[category];
     return metric === "total" ? raw : raw / yd.population_thousands;
   }
 
@@ -1052,19 +1068,22 @@
   // detail" on doesn't reshuffle which sector sits at the top; it only expands each one in place.
   // Sub-sector rows for a single sector, sorted by magnitude — the building block both the
   // full sub-sector detail view and the latest-view tooltip's "breakdown" rows are built from.
-  function sectorSubrowsFor(regionKey, ly, sector, metric) {
+  // The same goes for a fuel, whose sub-sectors come from several sectors.
+  function sectorSubrowsFor(regionKey, ly, category, metric) {
     const detailRoot = currentHorizon === "gwp20" ? DATA.subsector_detail_latest_year.gwp20 : DATA.subsector_detail_latest_year;
-    const subs = detailRoot[regionKey][sector] || {};
     const population = DATA.regions[regionKey].years[ly].population_thousands;
-    return Object.keys(subs).map(name => ({
-      name: name,
-      sector: sector,
-      value: metric === "total" ? subs[name] : subs[name] / population
-    })).sort((a, b) => Math.abs(b.value) - Math.abs(a.value));
+    return Object.entries(detailRoot[regionKey]).flatMap(([sector, subs]) => Object.keys(subs)
+      .filter(name => category === sector || category === DATA.meta.fuel_of_subsector[name])
+      .map(name => ({
+        name: name,
+        category: category,
+        label: shortSubsectorLabel(category, sector, name),
+        value: metric === "total" ? subs[name] : subs[name] / population
+      }))).sort((a, b) => Math.abs(b.value) - Math.abs(a.value));
   }
 
   function sectorSubrows(regionKey, ly, metric) {
-    const sectorsByTotal = SECTOR_ORDER.slice()
+    const sectorsByTotal = sectorCategories().slice()
       .sort((a, b) => sectorMetricValue(regionKey, ly, b, metric) - sectorMetricValue(regionKey, ly, a, metric));
     const rows = [];
     sectorsByTotal.forEach(sector => {
@@ -1076,7 +1095,11 @@
   // Sub-sector names repeat their parent sector's name as a prefix (e.g. "Agriculture
   // Livestock", "LULUCF Net Emissions: Forestry") — strip it for the chart row label
   // since the row is already colour-coded by sector; full names still appear in the table.
-  function shortSubsectorLabel(sector, name) {
+  // Under a fuel that several sectors use, the sector is the useful part ("Gas — Domestic").
+  function shortSubsectorLabel(category, sector, name) {
+    if (["Electricity", "Gas", "Other fuels"].includes(category)) return sectorLabel(sector);
+    if (category !== sector && name === "Waste 'Other'") return "Other waste";
+    if (category === "Transport fuel") name = name.replace(/^Road Transport \((.*)\)$/, "$1");
     let label = name;
     if (label.startsWith(sector + " ")) label = label.slice(sector.length + 1);
     if (sector === "LULUCF") label = label.replace(/^Net Emissions:\s*/, "").replace("LULUCF", "land use").replace(" mineral soils change", " soils");
@@ -1270,7 +1293,7 @@
   const sectorTierMaxCache = {};
   const sectorTierMaxMetaCache = {};
   function sectorTierMaxKey(regionKey, metric, detail, onlyYear) {
-    return [tierScopeKey(regionKey, metric), metric, detail, onlyYear || "all"].join("|");
+    return [tierScopeKey(regionKey, metric), currentSectorView, metric, detail, onlyYear || "all"].join("|");
   }
   function sectorTierMax(regionKey, metric, detail, onlyYear) {
     const cacheKey = sectorTierMaxKey(regionKey, metric, detail, onlyYear);
@@ -1282,7 +1305,7 @@
         if (detail) {
           const ly = latestYear();
           for (const r of regions) {
-            for (const sector of SECTOR_ORDER) {
+            for (const sector of sectorCategories()) {
               for (const row of sectorSubrowsFor(r, ly, sector, metric)) {
                 const abs = Math.abs(row.value);
                 trackMax(t, abs, { region: r, year: ly, category: row.name, value: row.value, horizon: horizon });
@@ -1293,7 +1316,7 @@
           const years = onlyYear ? [onlyYear] : DATA.meta.years;
           for (const r of regions) {
             for (const year of years) {
-              for (const sector of SECTOR_ORDER) {
+              for (const sector of sectorCategories()) {
                 const raw = sectorMetricValue(r, year, sector, metric);
                 trackMax(t, Math.abs(raw), { region: r, year: year, category: sector, value: raw, horizon: horizon });
               }
@@ -1323,7 +1346,7 @@
   const sectorTierRangeCache = {};
   const sectorTierRangeMetaCache = {};
   function sectorTierRangeKey(regionKey, metric) {
-    return [tierScopeKey(regionKey, metric), metric].join("|");
+    return [tierScopeKey(regionKey, metric), currentSectorView, metric].join("|");
   }
   function sectorTierRange(regionKey, metric) {
     const cacheKey = sectorTierRangeKey(regionKey, metric);
@@ -1334,7 +1357,7 @@
       withHorizon(horizon, () => {
         for (const r of regions) {
           for (const year of DATA.meta.years) {
-            for (const sector of SECTOR_ORDER) {
+            for (const sector of sectorCategories()) {
               const v = sectorMetricValue(r, year, sector, metric);
               const setter = { region: r, year: year, category: sector, value: v, horizon: horizon };
               trackMax(t, v, setter);
@@ -1627,7 +1650,7 @@
     const y0 = DATA.meta.years[0], y1 = latestYear();
     const first = yearData(regionKey, y0), last = yearData(regionKey, y1);
     const fall = first.total_kt_co2e - last.total_kt_co2e;
-    const elecFall = first.electricity_kt_co2e - last.electricity_kt_co2e;
+    const elecFall = first.fuels_kt_co2e.Electricity - last.fuels_kt_co2e.Electricity;
     trendFallNoteText = "";
     trendElectricityUseText = "";
     // The sentences below only make sense for a fall that electricity contributed to. True of
@@ -1635,19 +1658,19 @@
     if (fall <= 0 || elecFall <= 0 || elecFall > fall) return;
 
     const pct = n => Math.round(n * 100) + "%";
-    const restFirst = first.total_kt_co2e - first.electricity_kt_co2e;
-    const restLast = last.total_kt_co2e - last.electricity_kt_co2e;
+    const restFirst = first.total_kt_co2e - first.fuels_kt_co2e.Electricity;
+    const restLast = last.total_kt_co2e - last.fuels_kt_co2e.Electricity;
     trendFallNoteText = "In " + REGION_LABEL[regionKey] + ", emissions fell " + pct(fall / first.total_kt_co2e) +
       " from " + y0 + " to " + y1 + ". Electricity accounts for " + pct(elecFall / fall) +
       " of that fall, as coal power stations closed nationally and renewables grew. Emissions from everything else fell " +
-      pct(1 - restLast / restFirst) + ". Electricity is now only " + pct(last.electricity_kt_co2e / last.total_kt_co2e) +
+      pct(1 - restLast / restFirst) + ". Electricity is now only " + pct(last.fuels_kt_co2e.Electricity / last.total_kt_co2e) +
       " of the total, so it can't deliver another fall on that scale.";
 
     const use0 = energyConsumption(regionKey, y0), use1 = energyConsumption(regionKey, y1);
     if (!use0 || !use1) return;
     const useChange = use1.electricity_consumption_mwh / use0.electricity_consumption_mwh - 1;
     trendElectricityUseText = "From " + y0 + " to " + y1 + ", emissions from electricity used in " + REGION_LABEL[regionKey] +
-      " fell " + pct(elecFall / first.electricity_kt_co2e) + ", while the amount of electricity used " +
+      " fell " + pct(elecFall / first.fuels_kt_co2e.Electricity) + ", while the amount of electricity used " +
       (useChange < 0 ? "fell " : "rose ") + pct(Math.abs(useChange)) + ". Most of the difference is cleaner generation.";
   }
 
@@ -2237,8 +2260,9 @@
     const detailAvailable = view === "latest";
     if (!detailAvailable) currentDetail = false;
     showOption("sector-detail-toggle", currentDetail, detailAvailable);
+    document.querySelectorAll("[data-sector-view]").forEach(b => setSelected(b, b.dataset.sectorView === currentSectorView));
 
-    const metricLabel = metric === "total" ? "emissions by sector" : "emissions per person by sector";
+    const metricLabel = (metric === "total" ? "emissions by " : "emissions per person by ") + currentSectorView;
     document.getElementById("sector-chart-title").textContent =
       REGION_LABEL[regionKey] + " " + metricLabel + ", " + (view === "historical" ? (DATA.meta.years[0] + "–" + ly) : ly) + horizonTitleSuffix();
 
@@ -2270,13 +2294,16 @@
     const regionTotal = regionMetricValue(regionKey, ly, metric);
     const rows = detail
       ? sectorSubrows(regionKey, ly, metric)
-      : SECTOR_ORDER.map(s => ({ name: s, value: sectorMetricValue(regionKey, ly, s, metric) }))
+      : sectorCategories().map(s => ({ name: s, value: sectorMetricValue(regionKey, ly, s, metric) }))
           .sort((a, b) => b.value - a.value);
 
     const valueWithUnit = v => fmtValue(metric, v) + " " + unitLabel(metric);
-    const barRows = rows.map(r => {
-      const label = detail ? sectorLabel(r.sector) + " — " + shortSubsectorLabel(r.sector, r.name) : sectorLabel(r.name);
-      const color = categoryColor(detail ? r.sector : r.name);
+    const byFuel = currentSectorView === "fuel";
+    // Most areas have no large industrial sites: left to the table, as for generation.
+    const shown = byFuel ? rows.filter(r => !isNegligible(Math.abs(r.value), regionTotal)) : rows;
+    const barRows = shown.map(r => {
+      const label = r.name === "Large Industrial Installations" && byFuel ? r.category : detail ? sectorLabel(r.category) + " — " + r.label : sectorLabel(r.name);
+      const color = categoryColor(detail ? r.category : r.name);
       return {
         label: label, value: r.value, color: color, barClass: "sector-bar",
         valueText: fmtAxisValue(metric, r.value), spoken: valueWithUnit(r.value),
@@ -2287,7 +2314,7 @@
           // need to tick "Show sub-sector detail" just to see what's inside e.g. Transport.
           if (!detail) {
             sectorSubrowsFor(regionKey, ly, r.name, metric).forEach((sub, i) => {
-              ttSubRow(tt, shortSubsectorLabel(sub.sector, sub.name), fmtValue(metric, sub.value) + " " + unitShort(metric), i === 0);
+              ttSubRow(tt, sub.label, fmtValue(metric, sub.value) + " " + unitShort(metric), i === 0);
             });
           }
           ttPopulationRow(tt, regionKey, ly, metric, true);
@@ -2302,7 +2329,7 @@
     drawBars(container, barRows, {
       lo: fit ? Math.min(0, ...values) : -maxAbs, hi: fit ? Math.max(0, ...values) : maxAbs,
       rowH: detail ? 26 : 34, gap: detail ? 3 : 6, barH: detail ? 18 : 24, fontSize: detail ? 11 : 12.5,
-      left: detail ? 235 : 130, right: 70
+      left: detail ? 235 : byFuel ? 165 : 130, right: 70
     });
 
     buildSectorTableLatest(regionKey, ly, rows, metric, detail);
@@ -2310,16 +2337,18 @@
 
   function buildSectorChartHistorical(container, regionKey, metric) {
     const years = DATA.meta.years;
-    const series = SECTOR_ORDER.map(s => ({
+    const series = sectorCategories().map(s => ({
       name: sectorLabel(s),
       color: categoryColor(s),
       values: years.map(y => sectorMetricValue(regionKey, y, s, metric))
     }));
 
+    const shown = series.filter(s => currentSectorView === "sector" ||
+      s.values.some((v, i) => !isNegligible(Math.abs(v), regionMetricValue(regionKey, years[i], metric))));
     const allValues = series.flatMap(s => s.values);
     const fixedRange = currentScaleMode === "fixed" ? sectorTierRange(regionKey, metric) : null;
     const valueText = v => fmtValue(metric, v) + " " + unitShort(metric);
-    drawLines(container, years, series, {
+    drawLines(container, years, shown, {
       minVal: (fixedRange ? fixedRange.min : Math.min(...allValues, 0)) * 1.08,
       maxVal: (fixedRange ? fixedRange.max : Math.max(...allValues, 0)) * 1.08,
       axisText: v => fmtAxisValue(metric, v), valueText: valueText,
@@ -2330,9 +2359,9 @@
   }
 
   function buildSectorTableLatest(regionKey, ly, rows, metric, detail) {
-    renderShareTable("sector-table", detail ? ["Sector", "Sub-sector"] : ["Sector"], r => (detail ? [sectorLabel(r.sector), r.name.replace(/^LULUCF /, "").replace("Other LULUCF", "Other land use")] : [sectorLabel(r.name)]),
+    renderShareTable("sector-table", (currentSectorView === "fuel" ? ["Fuel"] : ["Sector"]).concat(detail ? "Sub-sector" : []), r => (detail ? [sectorLabel(r.category), r.name.replace(/^LULUCF /, "").replace("Other LULUCF", "Other land use")] : [sectorLabel(r.name)]),
       rows, regionMetricValue(regionKey, ly, metric), v => fmtValue(metric, v), unitLabel(metric), ly,
-      populationNote(regionKey, ly, metric) + (detail ? "" : "Tick \"Show sub-sector detail\" to see what each sector is made up of."));
+      populationNote(regionKey, ly, metric) + (detail ? "" : "Tick \"Show sub-sector detail\" to see what each " + currentSectorView + " is made up of."));
   }
 
   function buildSectorTableHistorical(regionKey, years, series, metric) {
@@ -2809,7 +2838,7 @@
             ". These were national changes, not local ones. See [[generation-chart|Renewable electricity generation]] for how the grid pools power, and DESNZ's [[https://www.gov.uk/government/statistics/electricity-chapter-5-digest-of-united-kingdom-energy-statistics-dukes|electricity statistics]].";
         }],
         ["Cleaner power or less use?", () => trendElectricityUseText],
-        ["Calculated here", "Electricity's share of the fall adds up DESNZ's electricity sub-sectors (domestic, commercial, industrial, public sector and agricultural) in the first and latest years. DESNZ counts power station emissions where the electricity is used, not where it's generated. Shares use total emissions, even when the chart shows per-person figures."],
+        ["Calculated here", "Electricity's share of the fall adds up DESNZ's electricity sub-sectors in the first and latest years. For the other fuels, choose \"By fuel\" on the chart below: see [[sector-chart|Emissions by sector or fuel]]. DESNZ counts power station emissions where the electricity is used, not where it's generated. Shares use total emissions, even when the chart shows per-person figures."],
         ["UK average", () => {
           const ly = latestYear();
           const industry = key => { const yd = DATA.regions[key].years[ly]; return yd.sectors_kt_co2e.Industry / yd.population_thousands; };
@@ -2875,17 +2904,22 @@
       link: { href: "https://www.gov.uk/government/statistics/uks-carbon-footprint", label: "gov.uk statistical release" }
     },
     "sector-chart": {
-      title: "Emissions by sector",
-      summary: "The same total emissions, split across the eight DESNZ sectors.",
+      title: "Emissions by sector or fuel",
+      summary: "The same total emissions, split by who caused them (eight sectors) or by what was burned.",
       readIt: [
-        "The sectors are Agriculture, Commercial, Domestic, Industry, Land use & forestry, Public Sector, Transport and Waste.",
+        "\"By sector\": the sectors are Agriculture, Commercial, Domestic, Industry, Land use & forestry, Public Sector, Transport and Waste.",
         "Land use & forestry is usually negative: a net carbon sink from woodland, hedgerows and soils, which subtracts from the total rather than adding to it.",
-        "In the latest-year view, tick \"Show sub-sector detail\" to break each sector down further, for example Transport into road, rail and other.",
+        "\"By fuel\": electricity is the emissions from power stations supplying the area, wherever they are. Transport fuel is mostly petrol and diesel. Other fuels are mostly oil, plus some solid fuel, for heating, farm machinery and industry. Livestock, waste & land aren't from burning fuel.",
+        "Choose \"By fuel\" and the historical view to see which falls came from cleaner electricity, and which fuels have barely changed. See [[trend-chart|Total emissions over time]].",
+        "In the latest-year view, tick \"Show sub-sector detail\" to break each sector or fuel down further, for example Transport into road, rail and other.",
         "Switching the time horizon to \"20-year\" makes Agriculture and Waste noticeably larger, while Transport, Domestic and Commercial barely move. See [[horizon-toggle|100-year vs 20-year time horizon]]."
       ],
       axisNote: () => sectorScaleNoteText,
       method: [
         ["Source", "DESNZ local authority greenhouse gas emissions statistics, each sector summed across its sub-sectors and gases. DESNZ calls Land use & forestry \"LULUCF\": land use, land-use change and forestry."],
+        ["Calculated here", "DESNZ doesn't publish totals by fuel. This site adds up its sub-sectors, most of which name a fuel (\"Domestic Gas\", \"Commercial Electricity\"). They come to the same total as the sectors."],
+        ["What each fuel includes", "Other fuels are DESNZ's \"Other\" sub-sectors for homes, businesses, public buildings, farms and industry: oil and solid fuels, plus small amounts that aren't fuel, such as some industrial processes. Transport fuel is all of DESNZ's Transport sector. Electricity for trains and electric vehicles counts as electricity."],
+        ["Large industrial sites", "DESNZ's \"Large Industrial Installations\" cover several fuels, gas included, and some industrial processes, without saying how much of each. So they're kept separate, and an area's gas can be higher than shown. Anything under 0.1% of an area's emissions is left off the chart by fuel, but is in its table."],
         ["Sub-sector detail", "DESNZ publishes sub-sector figures for every year from 2005, but this site currently includes only the latest year's, so that breakdown isn't available in the historical trend view."],
         ["Composite regions", "Each sector is the sum of that sector's figure across the constituent districts, scaled as described in [[region-toggle|Choosing an area]]."]
       ]
@@ -3213,6 +3247,7 @@
     { param: "compare", value: "all", isSet: () => activeCompareMode() === "constituents", set: on => { compareMode = on ? "constituents" : "context"; } },
     { param: "change", value: "1", isSet: () => pctChangePref, set: on => { pctChangePref = on; } },
     { param: "footprint", value: "1", isSet: () => footprintActive(), set: on => { footprintPref = on; } },
+    { param: "emissions", value: "fuel", isSet: () => currentSectorView === "fuel", set: on => { currentSectorView = on ? "fuel" : "sector"; } },
     { param: "subsectors", value: "1", isSet: () => currentDetail, set: on => { currentDetail = on; } },
     { param: "units", value: "ktoe", more: "ktoe units", isSet: () => currentEnergyUnit === "toe", set: on => { currentEnergyUnit = on ? "toe" : "kwh"; } },
     { param: "consumption", value: "sector", isSet: () => currentConsumptionView === "sector", set: on => { currentConsumptionView = on ? "sector" : "fuel"; } },
@@ -3443,6 +3478,13 @@
     document.getElementById("sector-detail-toggle").addEventListener("change", (ev) => {
       currentDetail = ev.target.checked;
       buildSectorChart(currentRegion);
+    });
+
+    document.querySelectorAll("[data-sector-view]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentSectorView = btn.dataset.sectorView;
+        buildSectorChart(currentRegion);
+      });
     });
 
     document.getElementById("consumption-detail-toggle").addEventListener("change", (ev) => {

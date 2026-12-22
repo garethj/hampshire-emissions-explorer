@@ -177,8 +177,50 @@ window.MHE_DATA = {
     "parent": "south-west-hampshire"
    }
   ],
-  "note_gwp20": "DESNZ's published figures (everything outside the 'gwp20' keys below) use 100-year Global Warming Potentials (GWP100), the international reporting standard, converting CH4 and N2O to CO2e using IPCC AR5 values. This site additionally computes an unofficial 20-year-horizon view (GWP20, same AR5 table) by rescaling each gas's already-published CO2e contribution by GWP20/GWP100 for that gas \u2014 methane is ~3x more potent on a 20-year view than on the standard 100-year one, so this shifts sectors, gases and regions with more Agriculture (livestock) and Waste (landfill) noticeably higher relative to their official figure. Nested 'gwp20' objects mirror the shape of their parent (same keys: total_kt_co2e, per_capita_t_co2e, sectors_kt_co2e, gases_kt_co2e, electricity_kt_co2e).",
-  "note_electricity": "electricity_kt_co2e is the sum of DESNZ's '<sector> Electricity' sub-sectors: emissions from power stations, which DESNZ allocates to where the electricity is used. It is part of total_kt_co2e, not additional to it.",
+  "note_gwp20": "DESNZ's published figures (everything outside the 'gwp20' keys below) use 100-year Global Warming Potentials (GWP100), the international reporting standard, converting CH4 and N2O to CO2e using IPCC AR5 values. This site additionally computes an unofficial 20-year-horizon view (GWP20, same AR5 table) by rescaling each gas's already-published CO2e contribution by GWP20/GWP100 for that gas \u2014 methane is ~3x more potent on a 20-year view than on the standard 100-year one, so this shifts sectors, gases and regions with more Agriculture (livestock) and Waste (landfill) noticeably higher relative to their official figure. Nested 'gwp20' objects mirror the shape of their parent (same keys: total_kt_co2e, per_capita_t_co2e, sectors_kt_co2e, gases_kt_co2e, fuels_kt_co2e).",
+  "note_fuels": "fuels_kt_co2e regroups DESNZ's sub-sectors by what was burned (fuel_of_subsector says which goes where). It adds up to total_kt_co2e, like sectors_kt_co2e. Electricity is emissions from power stations, which DESNZ allocates to where the electricity is used.",
+  "fuels": [
+   "Electricity",
+   "Gas",
+   "Transport fuel",
+   "Livestock, waste & land",
+   "Other fuels",
+   "Large industrial sites"
+  ],
+  "fuel_of_subsector": {
+   "Agriculture 'Other'": "Other fuels",
+   "Agriculture Electricity": "Electricity",
+   "Agriculture Gas": "Gas",
+   "Agriculture Livestock": "Livestock, waste & land",
+   "Agriculture Soils": "Livestock, waste & land",
+   "Commercial 'Other'": "Other fuels",
+   "Commercial Electricity": "Electricity",
+   "Commercial Gas": "Gas",
+   "Domestic 'Other'": "Other fuels",
+   "Domestic Electricity": "Electricity",
+   "Domestic Gas": "Gas",
+   "Industry 'Other'": "Other fuels",
+   "Industry Electricity": "Electricity",
+   "Industry Gas": "Gas",
+   "Large Industrial Installations": "Large industrial sites",
+   "Net Emissions: Bioenergy crops": "Livestock, waste & land",
+   "Net Emissions: Cropland mineral soils change": "Livestock, waste & land",
+   "Net Emissions: Forestry": "Livestock, waste & land",
+   "Net Emissions: Grassland mineral soils change": "Livestock, waste & land",
+   "Net Emissions: Other LULUCF": "Livestock, waste & land",
+   "Net Emissions: Peatland": "Livestock, waste & land",
+   "Net Emissions: Settlements": "Livestock, waste & land",
+   "Public Sector 'Other'": "Other fuels",
+   "Public Sector Electricity": "Electricity",
+   "Public Sector Gas": "Gas",
+   "Diesel Railways": "Transport fuel",
+   "Road Transport (A roads)": "Transport fuel",
+   "Road Transport (Minor roads)": "Transport fuel",
+   "Road Transport (Motorways)": "Transport fuel",
+   "Transport 'Other'": "Transport fuel",
+   "Landfill": "Livestock, waste & land",
+   "Waste 'Other'": "Livestock, waste & land"
+  },
   "gwp100_factors": {
    "CO2": 1.0,
    "CH4": 28.0,
@@ -369,7 +411,14 @@ window.MHE_DATA = {
       "CH4": 1637.726,
       "N2O": 427.1045
      },
-     "electricity_kt_co2e": 5006.7001,
+     "fuels_kt_co2e": {
+      "Electricity": 5006.7001,
+      "Gas": 3280.7713,
+      "Transport fuel": 4521.0025,
+      "Livestock, waste & land": 1118.0158,
+      "Other fuels": 1078.5864,
+      "Large industrial sites": 1423.8484
+     },
      "gwp20": {
       "total_kt_co2e": 19702.7648,
       "per_capita_t_co2e": 10.8065,
@@ -388,7 +437,14 @@ window.MHE_DATA = {
        "CH4": 4913.1781,
        "N2O": 425.4928
       },
-      "electricity_kt_co2e": 5312.6024
+      "fuels_kt_co2e": {
+       "Electricity": 5312.6024,
+       "Gas": 3483.2354,
+       "Transport fuel": 4584.1106,
+       "Livestock, waste & land": 3281.0307,
+       "Other fuels": 1130.1606,
+       "Large industrial sites": 1911.6252
+      }
      }
     },
     "2006": {
@@ -410,7 +466,14 @@ window.MHE_DATA = {
       "CH4": 1573.0695,
       "N2O": 413.7495
      },
-     "electricity_kt_co2e": 5156.9056,
+     "fuels_kt_co2e": {
+      "Electricity": 5156.9056,
+      "Gas": 3044.0136,
+      "Transport fuel": 4496.2072,
+      "Livestock, waste & land": 1071.3341,
+      "Other fuels": 1025.8043,
+      "Large industrial sites": 1249.3946
+     },
      "gwp20": {
       "total_kt_co2e": 19188.2371,
       "per_capita_t_co2e": 10.4689,
@@ -429,7 +492,14 @@ window.MHE_DATA = {
        "CH4": 4719.2086,
        "N2O": 412.1881
       },
-      "electricity_kt_co2e": 5436.0404
+      "fuels_kt_co2e": {
+       "Electricity": 5436.0404,
+       "Gas": 3231.882,
+       "Transport fuel": 4554.7355,
+       "Livestock, waste & land": 3186.2529,
+       "Other fuels": 1075.4662,
+       "Large industrial sites": 1703.86
+      }
      }
     },
     "2007": {
@@ -451,7 +521,14 @@ window.MHE_DATA = {
       "CH4": 1503.0269,
       "N2O": 402.4135
      },
-     "electricity_kt_co2e": 4990.8483,
+     "fuels_kt_co2e": {
+      "Electricity": 4990.8483,
+      "Gas": 2876.9257,
+      "Transport fuel": 4483.9355,
+      "Livestock, waste & land": 952.0899,
+      "Other fuels": 1014.6306,
+      "Large industrial sites": 1502.3181
+     },
      "gwp20": {
       "total_kt_co2e": 18825.2835,
       "per_capita_t_co2e": 10.2097,
@@ -470,7 +547,14 @@ window.MHE_DATA = {
        "CH4": 4509.0808,
        "N2O": 400.8949
       },
-      "electricity_kt_co2e": 5248.9436
+      "fuels_kt_co2e": {
+       "Electricity": 5248.9436,
+       "Gas": 3050.9808,
+       "Transport fuel": 4541.0686,
+       "Livestock, waste & land": 2869.3113,
+       "Other fuels": 1062.4054,
+       "Large industrial sites": 2052.5737
+      }
      }
     },
     "2008": {
@@ -492,7 +576,14 @@ window.MHE_DATA = {
       "CH4": 1438.0123,
       "N2O": 387.4312
      },
-     "electricity_kt_co2e": 5038.857,
+     "fuels_kt_co2e": {
+      "Electricity": 5038.857,
+      "Gas": 2902.6671,
+      "Transport fuel": 4300.4123,
+      "Livestock, waste & land": 920.663,
+      "Other fuels": 952.4352,
+      "Large industrial sites": 1374.8874
+     },
      "gwp20": {
       "total_kt_co2e": 18364.4846,
       "per_capita_t_co2e": 9.8908,
@@ -511,7 +602,14 @@ window.MHE_DATA = {
        "CH4": 4314.0369,
        "N2O": 385.9692
       },
-      "electricity_kt_co2e": 5302.0978
+      "fuels_kt_co2e": {
+       "Electricity": 5302.0978,
+       "Gas": 3066.4443,
+       "Transport fuel": 4350.121,
+       "Livestock, waste & land": 2815.8368,
+       "Other fuels": 999.1926,
+       "Large industrial sites": 1830.7921
+      }
      }
     },
     "2009": {
@@ -533,7 +631,14 @@ window.MHE_DATA = {
       "CH4": 1336.3045,
       "N2O": 380.4696
      },
-     "electricity_kt_co2e": 4462.9915,
+     "fuels_kt_co2e": {
+      "Electricity": 4462.9915,
+      "Gas": 2631.6468,
+      "Transport fuel": 4171.039,
+      "Livestock, waste & land": 789.6435,
+      "Other fuels": 888.5528,
+      "Large industrial sites": 1359.197
+     },
      "gwp20": {
       "total_kt_co2e": 16974.2439,
       "per_capita_t_co2e": 9.0817,
@@ -552,7 +657,14 @@ window.MHE_DATA = {
        "CH4": 4008.9136,
        "N2O": 379.0339
       },
-      "electricity_kt_co2e": 4722.7108
+      "fuels_kt_co2e": {
+       "Electricity": 4722.7108,
+       "Gas": 2783.7711,
+       "Transport fuel": 4221.9426,
+       "Livestock, waste & land": 2434.1259,
+       "Other fuels": 936.966,
+       "Large industrial sites": 1874.7274
+      }
      }
     },
     "2010": {
@@ -574,7 +686,14 @@ window.MHE_DATA = {
       "CH4": 1187.1133,
       "N2O": 382.3646
      },
-     "electricity_kt_co2e": 4545.8757,
+     "fuels_kt_co2e": {
+      "Electricity": 4545.8757,
+      "Gas": 2949.4885,
+      "Transport fuel": 4129.7707,
+      "Livestock, waste & land": 748.1754,
+      "Other fuels": 997.3165,
+      "Large industrial sites": 511.862
+     },
      "gwp20": {
       "total_kt_co2e": 16255.2727,
       "per_capita_t_co2e": 8.6166,
@@ -593,7 +712,14 @@ window.MHE_DATA = {
        "CH4": 3561.34,
        "N2O": 380.9218
       },
-      "electricity_kt_co2e": 4789.7131
+      "fuels_kt_co2e": {
+       "Electricity": 4789.7131,
+       "Gas": 3118.6495,
+       "Transport fuel": 4174.9402,
+       "Livestock, waste & land": 2311.1341,
+       "Other fuels": 1049.8827,
+       "Large industrial sites": 810.9529
+      }
      }
     },
     "2011": {
@@ -615,7 +741,14 @@ window.MHE_DATA = {
       "CH4": 1162.9105,
       "N2O": 388.7714
      },
-     "electricity_kt_co2e": 4287.7284,
+     "fuels_kt_co2e": {
+      "Electricity": 4287.7284,
+      "Gas": 2425.4407,
+      "Transport fuel": 4058.6853,
+      "Livestock, waste & land": 748.4423,
+      "Other fuels": 897.1504,
+      "Large industrial sites": 359.5565
+     },
      "gwp20": {
       "total_kt_co2e": 15101.3575,
       "per_capita_t_co2e": 7.9405,
@@ -634,7 +767,14 @@ window.MHE_DATA = {
        "CH4": 3488.7315,
        "N2O": 387.3044
       },
-      "electricity_kt_co2e": 4520.9668
+      "fuels_kt_co2e": {
+       "Electricity": 4520.9668,
+       "Gas": 2579.0124,
+       "Transport fuel": 4108.2051,
+       "Livestock, waste & land": 2321.5606,
+       "Other fuels": 947.9176,
+       "Large industrial sites": 623.695
+      }
      }
     },
     "2012": {
@@ -656,7 +796,14 @@ window.MHE_DATA = {
       "CH4": 1167.9005,
       "N2O": 399.6868
      },
-     "electricity_kt_co2e": 4554.3289,
+     "fuels_kt_co2e": {
+      "Electricity": 4554.3289,
+      "Gas": 2666.941,
+      "Transport fuel": 4018.5707,
+      "Livestock, waste & land": 762.8678,
+      "Other fuels": 879.5376,
+      "Large industrial sites": 373.6322
+     },
      "gwp20": {
       "total_kt_co2e": 15590.1709,
       "per_capita_t_co2e": 8.1452,
@@ -675,7 +822,14 @@ window.MHE_DATA = {
        "CH4": 3503.7015,
        "N2O": 398.1786
       },
-      "electricity_kt_co2e": 4764.5383
+      "fuels_kt_co2e": {
+       "Electricity": 4764.5383,
+       "Gas": 2853.0313,
+       "Transport fuel": 4061.1103,
+       "Livestock, waste & land": 2338.3408,
+       "Other fuels": 928.2458,
+       "Large industrial sites": 644.9044
+      }
      }
     },
     "2013": {
@@ -697,7 +851,14 @@ window.MHE_DATA = {
       "CH4": 1098.9264,
       "N2O": 391.7019
      },
-     "electricity_kt_co2e": 4135.6496,
+     "fuels_kt_co2e": {
+      "Electricity": 4135.6496,
+      "Gas": 2709.9974,
+      "Transport fuel": 3961.334,
+      "Livestock, waste & land": 695.1371,
+      "Other fuels": 907.7645,
+      "Large industrial sites": 381.3168
+     },
      "gwp20": {
       "total_kt_co2e": 14987.5744,
       "per_capita_t_co2e": 7.7919,
@@ -716,7 +877,14 @@ window.MHE_DATA = {
        "CH4": 3296.7793,
        "N2O": 390.2238
       },
-      "electricity_kt_co2e": 4293.5516
+      "fuels_kt_co2e": {
+       "Electricity": 4293.5516,
+       "Gas": 2882.2454,
+       "Transport fuel": 4002.3994,
+       "Livestock, waste & land": 2195.4773,
+       "Other fuels": 958.3621,
+       "Large industrial sites": 655.5385
+      }
      }
     },
     "2014": {
@@ -738,7 +906,14 @@ window.MHE_DATA = {
       "CH4": 948.5507,
       "N2O": 387.9934
      },
-     "electricity_kt_co2e": 3520.7673,
+     "fuels_kt_co2e": {
+      "Electricity": 3520.7673,
+      "Gas": 2307.7253,
+      "Transport fuel": 4037.8809,
+      "Livestock, waste & land": 689.6202,
+      "Other fuels": 878.401,
+      "Large industrial sites": 107.6137
+     },
      "gwp20": {
       "total_kt_co2e": 13437.6457,
       "per_capita_t_co2e": 6.9399,
@@ -757,7 +932,14 @@ window.MHE_DATA = {
        "CH4": 2845.6521,
        "N2O": 386.5293
       },
-      "electricity_kt_co2e": 3682.6496
+      "fuels_kt_co2e": {
+       "Electricity": 3682.6496,
+       "Gas": 2462.8116,
+       "Transport fuel": 4077.8582,
+       "Livestock, waste & land": 2169.8839,
+       "Other fuels": 927.335,
+       "Large industrial sites": 117.1074
+      }
      }
     },
     "2015": {
@@ -779,7 +961,14 @@ window.MHE_DATA = {
       "CH4": 945.322,
       "N2O": 387.3131
      },
-     "electricity_kt_co2e": 2978.6907,
+     "fuels_kt_co2e": {
+      "Electricity": 2978.6907,
+      "Gas": 2412.1767,
+      "Transport fuel": 4072.8306,
+      "Livestock, waste & land": 679.8055,
+      "Other fuels": 886.6398,
+      "Large industrial sites": 56.9302
+     },
      "gwp20": {
       "total_kt_co2e": 12976.2561,
       "per_capita_t_co2e": 6.6538,
@@ -798,7 +987,14 @@ window.MHE_DATA = {
        "CH4": 2835.9661,
        "N2O": 385.8515
       },
-      "electricity_kt_co2e": 3124.7315
+      "fuels_kt_co2e": {
+       "Electricity": 3124.7315,
+       "Gas": 2567.7395,
+       "Transport fuel": 4111.845,
+       "Livestock, waste & land": 2177.2261,
+       "Other fuels": 936.6352,
+       "Large industrial sites": 58.0788
+      }
      }
     },
     "2016": {
@@ -820,7 +1016,14 @@ window.MHE_DATA = {
       "CH4": 894.2222,
       "N2O": 377.9601
      },
-     "electricity_kt_co2e": 2385.5978,
+     "fuels_kt_co2e": {
+      "Electricity": 2385.5978,
+      "Gas": 2468.2534,
+      "Transport fuel": 4183.5346,
+      "Livestock, waste & land": 658.4343,
+      "Other fuels": 848.4833,
+      "Large industrial sites": 64.7422
+     },
      "gwp20": {
       "total_kt_co2e": 12396.0638,
       "per_capita_t_co2e": 6.3031,
@@ -839,7 +1042,14 @@ window.MHE_DATA = {
        "CH4": 2682.6665,
        "N2O": 376.5338
       },
-      "electricity_kt_co2e": 2504.6249
+      "fuels_kt_co2e": {
+       "Electricity": 2504.6249,
+       "Gas": 2608.4654,
+       "Transport fuel": 4222.7331,
+       "Livestock, waste & land": 2095.0576,
+       "Other fuels": 897.7665,
+       "Large industrial sites": 67.4163
+      }
      }
     },
     "2017": {
@@ -861,7 +1071,14 @@ window.MHE_DATA = {
       "CH4": 868.2589,
       "N2O": 387.2464
      },
-     "electricity_kt_co2e": 2091.2905,
+     "fuels_kt_co2e": {
+      "Electricity": 2091.2905,
+      "Gas": 2364.5197,
+      "Transport fuel": 4196.7381,
+      "Livestock, waste & land": 637.088,
+      "Other fuels": 818.8016,
+      "Large industrial sites": 73.8045
+     },
      "gwp20": {
       "total_kt_co2e": 11917.2988,
       "per_capita_t_co2e": 6.0294,
@@ -880,7 +1097,14 @@ window.MHE_DATA = {
        "CH4": 2604.7767,
        "N2O": 385.7851
       },
-      "electricity_kt_co2e": 2200.2305
+      "fuels_kt_co2e": {
+       "Electricity": 2200.2305,
+       "Gas": 2490.1219,
+       "Transport fuel": 4239.0785,
+       "Livestock, waste & land": 2039.6196,
+       "Other fuels": 871.5111,
+       "Large industrial sites": 76.7371
+      }
      }
     },
     "2018": {
@@ -902,7 +1126,14 @@ window.MHE_DATA = {
       "CH4": 855.9784,
       "N2O": 381.857
      },
-     "electricity_kt_co2e": 1929.0046,
+     "fuels_kt_co2e": {
+      "Electricity": 1929.0046,
+      "Gas": 2478.8915,
+      "Transport fuel": 4090.8082,
+      "Livestock, waste & land": 618.206,
+      "Other fuels": 835.8824,
+      "Large industrial sites": 73.4296
+     },
      "gwp20": {
       "total_kt_co2e": 11736.7382,
       "per_capita_t_co2e": 5.9221,
@@ -921,7 +1152,14 @@ window.MHE_DATA = {
        "CH4": 2567.9351,
        "N2O": 380.416
       },
-      "electricity_kt_co2e": 2032.7089
+      "fuels_kt_co2e": {
+       "Electricity": 2032.7089,
+       "Gas": 2608.449,
+       "Transport fuel": 4135.9257,
+       "Livestock, waste & land": 1990.9707,
+       "Other fuels": 892.6894,
+       "Large industrial sites": 75.9946
+      }
      }
     },
     "2019": {
@@ -943,7 +1181,14 @@ window.MHE_DATA = {
       "CH4": 757.4846,
       "N2O": 393.8718
      },
-     "electricity_kt_co2e": 1710.7965,
+     "fuels_kt_co2e": {
+      "Electricity": 1710.7965,
+      "Gas": 2364.2976,
+      "Transport fuel": 3953.9091,
+      "Livestock, waste & land": 534.8278,
+      "Other fuels": 793.1577,
+      "Large industrial sites": 81.6083
+     },
      "gwp20": {
       "total_kt_co2e": 10952.0801,
       "per_capita_t_co2e": 5.5147,
@@ -962,7 +1207,14 @@ window.MHE_DATA = {
        "CH4": 2272.4539,
        "N2O": 392.3855
       },
-      "electricity_kt_co2e": 1814.18
+      "fuels_kt_co2e": {
+       "Electricity": 1814.18,
+       "Gas": 2487.9919,
+       "Transport fuel": 3994.9723,
+       "Livestock, waste & land": 1720.2582,
+       "Other fuels": 850.7922,
+       "Large industrial sites": 83.8856
+      }
      }
     },
     "2020": {
@@ -984,7 +1236,14 @@ window.MHE_DATA = {
       "CH4": 674.5668,
       "N2O": 371.879
      },
-     "electricity_kt_co2e": 1472.2753,
+     "fuels_kt_co2e": {
+      "Electricity": 1472.2753,
+      "Gas": 2386.7429,
+      "Transport fuel": 3239.9934,
+      "Livestock, waste & land": 437.2011,
+      "Other fuels": 807.3029,
+      "Large industrial sites": 77.0341
+     },
      "gwp20": {
       "total_kt_co2e": 9768.2799,
       "per_capita_t_co2e": 4.9086,
@@ -1003,7 +1262,14 @@ window.MHE_DATA = {
        "CH4": 2023.7003,
        "N2O": 370.4757
       },
-      "electricity_kt_co2e": 1563.3098
+      "fuels_kt_co2e": {
+       "Electricity": 1563.3098,
+       "Gas": 2504.8596,
+       "Transport fuel": 3272.8289,
+       "Livestock, waste & land": 1482.0428,
+       "Other fuels": 866.8914,
+       "Large industrial sites": 78.3473
+      }
      }
     },
     "2021": {
@@ -1025,7 +1291,14 @@ window.MHE_DATA = {
       "CH4": 671.8332,
       "N2O": 379.6707
      },
-     "electricity_kt_co2e": 1596.7903,
+     "fuels_kt_co2e": {
+      "Electricity": 1596.7903,
+      "Gas": 2479.7168,
+      "Transport fuel": 3415.9518,
+      "Livestock, waste & land": 465.1228,
+      "Other fuels": 810.6701,
+      "Large industrial sites": 76.421
+     },
      "gwp20": {
       "total_kt_co2e": 10186.9065,
       "per_capita_t_co2e": 5.0889,
@@ -1044,7 +1317,14 @@ window.MHE_DATA = {
        "CH4": 2015.4996,
        "N2O": 378.238
       },
-      "electricity_kt_co2e": 1688.2666
+      "fuels_kt_co2e": {
+       "Electricity": 1688.2666,
+       "Gas": 2589.4216,
+       "Transport fuel": 3444.0216,
+       "Livestock, waste & land": 1516.9021,
+       "Other fuels": 870.1218,
+       "Large industrial sites": 78.1728
+      }
      }
     },
     "2022": {
@@ -1066,7 +1346,14 @@ window.MHE_DATA = {
       "CH4": 633.9458,
       "N2O": 359.0606
      },
-     "electricity_kt_co2e": 1514.0758,
+     "fuels_kt_co2e": {
+      "Electricity": 1514.0758,
+      "Gas": 2087.8212,
+      "Transport fuel": 3443.3053,
+      "Livestock, waste & land": 439.9047,
+      "Other fuels": 681.7657,
+      "Large industrial sites": 71.7233
+     },
      "gwp20": {
       "total_kt_co2e": 9505.1325,
       "per_capita_t_co2e": 4.7044,
@@ -1085,7 +1372,14 @@ window.MHE_DATA = {
        "CH4": 1901.8373,
        "N2O": 357.7057
       },
-      "electricity_kt_co2e": 1600.2213
+      "fuels_kt_co2e": {
+       "Electricity": 1600.2213,
+       "Gas": 2183.9143,
+       "Transport fuel": 3468.0448,
+       "Livestock, waste & land": 1441.5521,
+       "Other fuels": 738.1148,
+       "Large industrial sites": 73.2853
+      }
      }
     },
     "2023": {
@@ -1107,7 +1401,14 @@ window.MHE_DATA = {
       "CH4": 628.7089,
       "N2O": 356.4461
      },
-     "electricity_kt_co2e": 1291.7266,
+     "fuels_kt_co2e": {
+      "Electricity": 1291.7266,
+      "Gas": 1918.6162,
+      "Transport fuel": 3407.199,
+      "Livestock, waste & land": 426.9783,
+      "Other fuels": 712.6194,
+      "Large industrial sites": 67.2341
+     },
      "gwp20": {
       "total_kt_co2e": 9080.4463,
       "per_capita_t_co2e": 4.4377,
@@ -1126,7 +1427,14 @@ window.MHE_DATA = {
        "CH4": 1886.1266,
        "N2O": 355.101
       },
-      "electricity_kt_co2e": 1368.5943
+      "fuels_kt_co2e": {
+       "Electricity": 1368.5943,
+       "Gas": 2005.5468,
+       "Transport fuel": 3431.4762,
+       "Livestock, waste & land": 1439.528,
+       "Other fuels": 766.5318,
+       "Large industrial sites": 68.7691
+      }
      }
     },
     "2024": {
@@ -1148,7 +1456,14 @@ window.MHE_DATA = {
       "CH4": 584.0206,
       "N2O": 351.8968
      },
-     "electricity_kt_co2e": 1085.5224,
+     "fuels_kt_co2e": {
+      "Electricity": 1085.5224,
+      "Gas": 2038.2563,
+      "Transport fuel": 3399.3747,
+      "Livestock, waste & land": 380.2647,
+      "Other fuels": 718.0655,
+      "Large industrial sites": 62.8313
+     },
      "gwp20": {
       "total_kt_co2e": 8851.028,
       "per_capita_t_co2e": 4.2912,
@@ -1167,7 +1482,14 @@ window.MHE_DATA = {
        "CH4": 1752.0618,
        "N2O": 350.5689
       },
-      "electricity_kt_co2e": 1157.5044
+      "fuels_kt_co2e": {
+       "Electricity": 1157.5044,
+       "Gas": 2129.053,
+       "Transport fuel": 3423.0477,
+       "Livestock, waste & land": 1302.2319,
+       "Other fuels": 774.8536,
+       "Large industrial sites": 64.3375
+      }
      }
     }
    }
@@ -1199,7 +1521,14 @@ window.MHE_DATA = {
       "CH4": 253.2725,
       "N2O": 93.732
      },
-     "electricity_kt_co2e": 951.1536,
+     "fuels_kt_co2e": {
+      "Electricity": 951.1536,
+      "Gas": 662.9865,
+      "Transport fuel": 992.007,
+      "Livestock, waste & land": 200.9065,
+      "Other fuels": 218.9479,
+      "Large industrial sites": 0.6324
+     },
      "gwp20": {
       "total_kt_co2e": 3532.8254,
       "per_capita_t_co2e": 10.5439,
@@ -1218,7 +1547,14 @@ window.MHE_DATA = {
        "CH4": 759.8176,
        "N2O": 93.3783
       },
-      "electricity_kt_co2e": 1009.2677
+      "fuels_kt_co2e": {
+       "Electricity": 1009.2677,
+       "Gas": 703.9009,
+       "Transport fuel": 1005.59,
+       "Livestock, waste & land": 584.2067,
+       "Other fuels": 229.0489,
+       "Large industrial sites": 0.8111
+      }
      }
     },
     "2006": {
@@ -1240,7 +1576,14 @@ window.MHE_DATA = {
       "CH4": 247.0256,
       "N2O": 89.8901
      },
-     "electricity_kt_co2e": 1009.9993,
+     "fuels_kt_co2e": {
+      "Electricity": 1009.9993,
+      "Gas": 623.4763,
+      "Transport fuel": 994.0434,
+      "Livestock, waste & land": 192.7406,
+      "Other fuels": 209.8233,
+      "Large industrial sites": 0.6342
+     },
      "gwp20": {
       "total_kt_co2e": 3524.4293,
       "per_capita_t_co2e": 10.4056,
@@ -1259,7 +1602,14 @@ window.MHE_DATA = {
        "CH4": 741.0769,
        "N2O": 89.5509
       },
-      "electricity_kt_co2e": 1064.6689
+      "fuels_kt_co2e": {
+       "Electricity": 1064.6689,
+       "Gas": 661.9556,
+       "Transport fuel": 1006.7503,
+       "Livestock, waste & land": 570.6604,
+       "Other fuels": 219.5806,
+       "Large industrial sites": 0.8133
+      }
      }
     },
     "2007": {
@@ -1281,7 +1631,14 @@ window.MHE_DATA = {
       "CH4": 216.0791,
       "N2O": 84.6987
      },
-     "electricity_kt_co2e": 985.4515,
+     "fuels_kt_co2e": {
+      "Electricity": 985.4515,
+      "Gas": 597.6518,
+      "Transport fuel": 993.7581,
+      "Livestock, waste & land": 158.0921,
+      "Other fuels": 208.1362,
+      "Large industrial sites": 0.6949
+     },
      "gwp20": {
       "total_kt_co2e": 3375.6232,
       "per_capita_t_co2e": 9.872,
@@ -1300,7 +1657,14 @@ window.MHE_DATA = {
        "CH4": 648.2373,
        "N2O": 84.3791
       },
-      "electricity_kt_co2e": 1036.4129
+      "fuels_kt_co2e": {
+       "Electricity": 1036.4129,
+       "Gas": 633.8101,
+       "Transport fuel": 1006.1834,
+       "Livestock, waste & land": 480.7186,
+       "Other fuels": 217.603,
+       "Large industrial sites": 0.8952
+      }
      }
     },
     "2008": {
@@ -1322,7 +1686,14 @@ window.MHE_DATA = {
       "CH4": 210.5071,
       "N2O": 80.6218
      },
-     "electricity_kt_co2e": 992.3801,
+     "fuels_kt_co2e": {
+      "Electricity": 992.3801,
+      "Gas": 609.4998,
+      "Transport fuel": 968.4303,
+      "Livestock, waste & land": 147.0042,
+      "Other fuels": 195.7496,
+      "Large industrial sites": 1.4384
+     },
      "gwp20": {
       "total_kt_co2e": 3335.2125,
       "per_capita_t_co2e": 9.6619,
@@ -1341,7 +1712,14 @@ window.MHE_DATA = {
        "CH4": 631.5214,
        "N2O": 80.3175
       },
-      "electricity_kt_co2e": 1044.2242
+      "fuels_kt_co2e": {
+       "Electricity": 1044.2242,
+       "Gas": 643.8894,
+       "Transport fuel": 979.3759,
+       "Livestock, waste & land": 460.8548,
+       "Other fuels": 204.9412,
+       "Large industrial sites": 1.9269
+      }
      }
     },
     "2009": {
@@ -1363,7 +1741,14 @@ window.MHE_DATA = {
       "CH4": 224.3423,
       "N2O": 77.8194
      },
-     "electricity_kt_co2e": 891.1677,
+     "fuels_kt_co2e": {
+      "Electricity": 891.1677,
+      "Gas": 549.1673,
+      "Transport fuel": 928.3583,
+      "Livestock, waste & land": 159.9622,
+      "Other fuels": 182.8114,
+      "Large industrial sites": 1.4094
+     },
      "gwp20": {
       "total_kt_co2e": 3161.2675,
       "per_capita_t_co2e": 9.0921,
@@ -1382,7 +1767,14 @@ window.MHE_DATA = {
        "CH4": 673.027,
        "N2O": 77.5257
       },
-      "electricity_kt_co2e": 943.0283
+      "fuels_kt_co2e": {
+       "Electricity": 943.0283,
+       "Gas": 580.9124,
+       "Transport fuel": 939.5126,
+       "Livestock, waste & land": 503.7046,
+       "Other fuels": 192.2334,
+       "Large industrial sites": 1.8762
+      }
      }
     },
     "2010": {
@@ -1404,7 +1796,14 @@ window.MHE_DATA = {
       "CH4": 200.1689,
       "N2O": 78.3593
      },
-     "electricity_kt_co2e": 898.6712,
+     "fuels_kt_co2e": {
+      "Electricity": 898.6712,
+      "Gas": 610.6771,
+      "Transport fuel": 919.9183,
+      "Livestock, waste & land": 135.8779,
+      "Other fuels": 204.5464,
+      "Large industrial sites": 1.7466
+     },
      "gwp20": {
       "total_kt_co2e": 3171.4795,
       "per_capita_t_co2e": 9.0346,
@@ -1423,7 +1822,14 @@ window.MHE_DATA = {
        "CH4": 600.5066,
        "N2O": 78.0636
       },
-      "electricity_kt_co2e": 946.8753
+      "fuels_kt_co2e": {
+       "Electricity": 946.8753,
+       "Gas": 645.701,
+       "Transport fuel": 929.8196,
+       "Livestock, waste & land": 432.2367,
+       "Other fuels": 214.8187,
+       "Large industrial sites": 2.0282
+      }
      }
     },
     "2011": {
@@ -1445,7 +1851,14 @@ window.MHE_DATA = {
       "CH4": 194.9304,
       "N2O": 84.746
      },
-     "electricity_kt_co2e": 859.2001,
+     "fuels_kt_co2e": {
+      "Electricity": 859.2001,
+      "Gas": 500.019,
+      "Transport fuel": 898.7311,
+      "Livestock, waste & land": 137.9215,
+      "Other fuels": 181.3898,
+      "Large industrial sites": 0.847
+     },
      "gwp20": {
       "total_kt_co2e": 2967.6495,
       "per_capita_t_co2e": 8.3698,
@@ -1464,7 +1877,14 @@ window.MHE_DATA = {
        "CH4": 584.7913,
        "N2O": 84.4262
       },
-      "electricity_kt_co2e": 905.9378
+      "fuels_kt_co2e": {
+       "Electricity": 905.9378,
+       "Gas": 531.6788,
+       "Transport fuel": 909.5459,
+       "Livestock, waste & land": 428.1491,
+       "Other fuels": 191.2145,
+       "Large industrial sites": 1.1235
+      }
      }
     },
     "2012": {
@@ -1486,7 +1906,14 @@ window.MHE_DATA = {
       "CH4": 187.7839,
       "N2O": 90.7954
      },
-     "electricity_kt_co2e": 886.5128,
+     "fuels_kt_co2e": {
+      "Electricity": 886.5128,
+      "Gas": 551.6421,
+      "Transport fuel": 881.7073,
+      "Livestock, waste & land": 138.6601,
+      "Other fuels": 181.5653,
+      "Large industrial sites": 1.1535
+     },
      "gwp20": {
       "total_kt_co2e": 3016.4663,
       "per_capita_t_co2e": 8.3976,
@@ -1505,7 +1932,14 @@ window.MHE_DATA = {
        "CH4": 563.3517,
        "N2O": 90.4528
       },
-      "electricity_kt_co2e": 927.4306
+      "fuels_kt_co2e": {
+       "Electricity": 927.4306,
+       "Gas": 590.1338,
+       "Transport fuel": 890.9011,
+       "Livestock, waste & land": 415.5468,
+       "Other fuels": 190.9842,
+       "Large industrial sites": 1.4697
+      }
      }
     },
     "2013": {
@@ -1527,7 +1961,14 @@ window.MHE_DATA = {
       "CH4": 181.6323,
       "N2O": 81.3051
      },
-     "electricity_kt_co2e": 796.94,
+     "fuels_kt_co2e": {
+      "Electricity": 796.94,
+      "Gas": 565.0441,
+      "Transport fuel": 870.8602,
+      "Livestock, waste & land": 124.4839,
+      "Other fuels": 185.6766,
+      "Large industrial sites": 0.7513
+     },
      "gwp20": {
       "total_kt_co2e": 2906.7137,
       "per_capita_t_co2e": 8.015,
@@ -1546,7 +1987,14 @@ window.MHE_DATA = {
        "CH4": 544.8968,
        "N2O": 80.9983
       },
-      "electricity_kt_co2e": 827.3678
+      "fuels_kt_co2e": {
+       "Electricity": 827.3678,
+       "Gas": 600.9586,
+       "Transport fuel": 879.7621,
+       "Livestock, waste & land": 402.1822,
+       "Other fuels": 195.491,
+       "Large industrial sites": 0.952
+      }
      }
     },
     "2014": {
@@ -1568,7 +2016,14 @@ window.MHE_DATA = {
       "CH4": 170.9503,
       "N2O": 83.5873
      },
-     "electricity_kt_co2e": 684.2522,
+     "fuels_kt_co2e": {
+      "Electricity": 684.2522,
+      "Gas": 486.1089,
+      "Transport fuel": 889.1717,
+      "Livestock, waste & land": 118.1774,
+      "Other fuels": 178.8758,
+      "Large industrial sites": 1.2939
+     },
      "gwp20": {
       "total_kt_co2e": 2699.4649,
       "per_capita_t_co2e": 7.3726,
@@ -1587,7 +2042,14 @@ window.MHE_DATA = {
        "CH4": 512.8508,
        "N2O": 83.2719
       },
-      "electricity_kt_co2e": 715.7136
+      "fuels_kt_co2e": {
+       "Electricity": 715.7136,
+       "Gas": 518.7769,
+       "Transport fuel": 897.8556,
+       "Livestock, waste & land": 377.2051,
+       "Other fuels": 188.4043,
+       "Large industrial sites": 1.5093
+      }
      }
     },
     "2015": {
@@ -1609,7 +2071,14 @@ window.MHE_DATA = {
       "CH4": 165.7151,
       "N2O": 82.4155
      },
-     "electricity_kt_co2e": 593.2276,
+     "fuels_kt_co2e": {
+      "Electricity": 593.2276,
+      "Gas": 505.5449,
+      "Transport fuel": 898.462,
+      "Livestock, waste & land": 109.8114,
+      "Other fuels": 180.0335,
+      "Large industrial sites": 0.4616
+     },
      "gwp20": {
       "total_kt_co2e": 2618.6602,
       "per_capita_t_co2e": 7.0911,
@@ -1628,7 +2097,14 @@ window.MHE_DATA = {
        "CH4": 497.1453,
        "N2O": 82.1045
       },
-      "electricity_kt_co2e": 622.3127
+      "fuels_kt_co2e": {
+       "Electricity": 622.3127,
+       "Gas": 538.1478,
+       "Transport fuel": 906.9515,
+       "Livestock, waste & land": 360.9912,
+       "Other fuels": 189.734,
+       "Large industrial sites": 0.523
+      }
      }
     },
     "2016": {
@@ -1650,7 +2126,14 @@ window.MHE_DATA = {
       "CH4": 177.9525,
       "N2O": 82.766
      },
-     "electricity_kt_co2e": 480.1394,
+     "fuels_kt_co2e": {
+      "Electricity": 480.1394,
+      "Gas": 511.7827,
+      "Transport fuel": 926.3697,
+      "Livestock, waste & land": 131.4268,
+      "Other fuels": 174.9449,
+      "Large industrial sites": 1.3184
+     },
      "gwp20": {
       "total_kt_co2e": 2581.5746,
       "per_capita_t_co2e": 6.9156,
@@ -1669,7 +2152,14 @@ window.MHE_DATA = {
        "CH4": 533.8574,
        "N2O": 82.4537
       },
-      "electricity_kt_co2e": 504.0955
+      "fuels_kt_co2e": {
+       "Electricity": 504.0955,
+       "Gas": 540.855,
+       "Transport fuel": 934.9338,
+       "Livestock, waste & land": 415.6294,
+       "Other fuels": 184.6451,
+       "Large industrial sites": 1.4158
+      }
      }
     },
     "2017": {
@@ -1691,7 +2181,14 @@ window.MHE_DATA = {
       "CH4": 195.3026,
       "N2O": 85.8695
      },
-     "electricity_kt_co2e": 419.6393,
+     "fuels_kt_co2e": {
+      "Electricity": 419.6393,
+      "Gas": 471.9117,
+      "Transport fuel": 927.9165,
+      "Livestock, waste & land": 151.4746,
+      "Other fuels": 176.6121,
+      "Large industrial sites": 1.4248
+     },
      "gwp20": {
       "total_kt_co2e": 2539.2601,
       "per_capita_t_co2e": 6.7715,
@@ -1710,7 +2207,14 @@ window.MHE_DATA = {
        "CH4": 585.9077,
        "N2O": 85.5454
       },
-      "electricity_kt_co2e": 441.4992
+      "fuels_kt_co2e": {
+       "Electricity": 441.4992,
+       "Gas": 496.9793,
+       "Transport fuel": 937.1696,
+       "Livestock, waste & land": 474.8873,
+       "Other fuels": 187.1595,
+       "Large industrial sites": 1.5652
+      }
      }
     },
     "2018": {
@@ -1732,7 +2236,14 @@ window.MHE_DATA = {
       "CH4": 194.1382,
       "N2O": 84.7716
      },
-     "electricity_kt_co2e": 388.7967,
+     "fuels_kt_co2e": {
+      "Electricity": 388.7967,
+      "Gas": 507.9723,
+      "Transport fuel": 912.0273,
+      "Livestock, waste & land": 148.6129,
+      "Other fuels": 180.8441,
+      "Large industrial sites": 0.8788
+     },
      "gwp20": {
       "total_kt_co2e": 2527.0885,
       "per_capita_t_co2e": 6.717,
@@ -1751,7 +2262,14 @@ window.MHE_DATA = {
        "CH4": 582.4147,
        "N2O": 84.4517
       },
-      "electricity_kt_co2e": 409.6985
+      "fuels_kt_co2e": {
+       "Electricity": 409.6985,
+       "Gas": 534.5211,
+       "Transport fuel": 921.9843,
+       "Livestock, waste & land": 467.699,
+       "Other fuels": 192.2039,
+       "Large industrial sites": 0.9816
+      }
      }
     },
     "2019": {
@@ -1773,7 +2291,14 @@ window.MHE_DATA = {
       "CH4": 149.5376,
       "N2O": 88.9523
      },
-     "electricity_kt_co2e": 350.0789,
+     "fuels_kt_co2e": {
+      "Electricity": 350.0789,
+      "Gas": 491.3618,
+      "Transport fuel": 887.8665,
+      "Livestock, waste & land": 108.6223,
+      "Other fuels": 176.4423,
+      "Large industrial sites": 0.3647
+     },
      "gwp20": {
       "total_kt_co2e": 2313.476,
       "per_capita_t_co2e": 6.1061,
@@ -1792,7 +2317,14 @@ window.MHE_DATA = {
        "CH4": 448.6127,
        "N2O": 88.6166
       },
-      "electricity_kt_co2e": 371.2342
+      "fuels_kt_co2e": {
+       "Electricity": 371.2342,
+       "Gas": 517.0687,
+       "Transport fuel": 896.9723,
+       "Livestock, waste & land": 340.0088,
+       "Other fuels": 187.7566,
+       "Large industrial sites": 0.4355
+      }
      }
     },
     "2020": {
@@ -1814,7 +2346,14 @@ window.MHE_DATA = {
       "CH4": 134.4343,
       "N2O": 80.4186
      },
-     "electricity_kt_co2e": 310.5879,
+     "fuels_kt_co2e": {
+      "Electricity": 310.5879,
+      "Gas": 486.8708,
+      "Transport fuel": 720.6486,
+      "Livestock, waste & land": 87.1972,
+      "Other fuels": 175.3977,
+      "Large industrial sites": 1.9236
+     },
      "gwp20": {
       "total_kt_co2e": 2051.1908,
       "per_capita_t_co2e": 5.3757,
@@ -1833,7 +2372,14 @@ window.MHE_DATA = {
        "CH4": 403.3029,
        "N2O": 80.1151
       },
-      "electricity_kt_co2e": 329.7922
+      "fuels_kt_co2e": {
+       "Electricity": 329.7922,
+       "Gas": 510.9653,
+       "Transport fuel": 727.8488,
+       "Livestock, waste & land": 293.5153,
+       "Other fuels": 187.0418,
+       "Large industrial sites": 2.0274
+      }
      }
     },
     "2021": {
@@ -1855,7 +2401,14 @@ window.MHE_DATA = {
       "CH4": 130.3967,
       "N2O": 81.0234
      },
-     "electricity_kt_co2e": 337.2784,
+     "fuels_kt_co2e": {
+      "Electricity": 337.2784,
+      "Gas": 506.7422,
+      "Transport fuel": 770.9512,
+      "Livestock, waste & land": 88.5207,
+      "Other fuels": 176.5543,
+      "Large industrial sites": 1.0048
+     },
      "gwp20": {
       "total_kt_co2e": 2141.5393,
       "per_capita_t_co2e": 5.547,
@@ -1874,7 +2427,14 @@ window.MHE_DATA = {
        "CH4": 391.1901,
        "N2O": 80.7176
       },
-      "electricity_kt_co2e": 356.6003
+      "fuels_kt_co2e": {
+       "Electricity": 356.6003,
+       "Gas": 529.1609,
+       "Transport fuel": 777.183,
+       "Livestock, waste & land": 289.155,
+       "Other fuels": 188.2536,
+       "Large industrial sites": 1.1866
+      }
      }
     },
     "2022": {
@@ -1896,7 +2456,14 @@ window.MHE_DATA = {
       "CH4": 127.5995,
       "N2O": 76.7951
      },
-     "electricity_kt_co2e": 317.9979,
+     "fuels_kt_co2e": {
+      "Electricity": 317.9979,
+      "Gas": 410.7448,
+      "Transport fuel": 773.8399,
+      "Livestock, waste & land": 88.066,
+      "Other fuels": 144.0703,
+      "Large industrial sites": 1.0388
+     },
      "gwp20": {
       "total_kt_co2e": 1990.6668,
       "per_capita_t_co2e": 5.1026,
@@ -1915,7 +2482,14 @@ window.MHE_DATA = {
        "CH4": 382.7984,
        "N2O": 76.5053
       },
-      "electricity_kt_co2e": 336.0909
+      "fuels_kt_co2e": {
+       "Electricity": 336.0909,
+       "Gas": 429.6495,
+       "Transport fuel": 779.2884,
+       "Livestock, waste & land": 289.4158,
+       "Other fuels": 155.0517,
+       "Large industrial sites": 1.1704
+      }
      }
     },
     "2023": {
@@ -1937,7 +2511,14 @@ window.MHE_DATA = {
       "CH4": 129.5622,
       "N2O": 77.1859
      },
-     "electricity_kt_co2e": 268.9567,
+     "fuels_kt_co2e": {
+      "Electricity": 268.9567,
+      "Gas": 369.3957,
+      "Transport fuel": 769.959,
+      "Livestock, waste & land": 89.2441,
+      "Other fuels": 148.6485,
+      "Large industrial sites": 0.6357
+     },
      "gwp20": {
       "total_kt_co2e": 1905.6728,
       "per_capita_t_co2e": 4.8034,
@@ -1956,7 +2537,14 @@ window.MHE_DATA = {
        "CH4": 388.6865,
        "N2O": 76.8946
       },
-      "electricity_kt_co2e": 284.9618
+      "fuels_kt_co2e": {
+       "Electricity": 284.9618,
+       "Gas": 386.1327,
+       "Transport fuel": 775.3334,
+       "Livestock, waste & land": 299.2178,
+       "Other fuels": 159.2334,
+       "Large industrial sites": 0.7936
+      }
      }
     },
     "2024": {
@@ -1978,7 +2566,14 @@ window.MHE_DATA = {
       "CH4": 124.9119,
       "N2O": 76.4807
      },
-     "electricity_kt_co2e": 230.3303,
+     "fuels_kt_co2e": {
+      "Electricity": 230.3303,
+      "Gas": 398.5274,
+      "Transport fuel": 770.8458,
+      "Livestock, waste & land": 84.115,
+      "Other fuels": 151.8562,
+      "Large industrial sites": 0.6317
+     },
      "gwp20": {
       "total_kt_co2e": 1885.8415,
       "per_capita_t_co2e": 4.6909,
@@ -1997,7 +2592,14 @@ window.MHE_DATA = {
        "CH4": 374.7358,
        "N2O": 76.1921
       },
-      "electricity_kt_co2e": 245.6036
+      "fuels_kt_co2e": {
+       "Electricity": 245.6036,
+       "Gas": 416.2804,
+       "Transport fuel": 776.0545,
+       "Livestock, waste & land": 284.4206,
+       "Other fuels": 162.6976,
+       "Large industrial sites": 0.7849
+      }
      }
     }
    }
@@ -2030,7 +2632,14 @@ window.MHE_DATA = {
       "CH4": 704.1734,
       "N2O": 199.222
      },
-     "electricity_kt_co2e": 1315.8293,
+     "fuels_kt_co2e": {
+      "Electricity": 1315.8293,
+      "Gas": 859.5258,
+      "Transport fuel": 1672.1724,
+      "Livestock, waste & land": 325.8037,
+      "Other fuels": 420.9262,
+      "Large industrial sites": 1416.287
+     },
      "gwp20": {
       "total_kt_co2e": 7418.1393,
       "per_capita_t_co2e": 15.7634,
@@ -2049,7 +2658,14 @@ window.MHE_DATA = {
        "CH4": 2112.5201,
        "N2O": 198.4702
       },
-      "electricity_kt_co2e": 1396.2246
+      "fuels_kt_co2e": {
+       "Electricity": 1396.2246,
+       "Gas": 912.5691,
+       "Transport fuel": 1695.0173,
+       "Livestock, waste & land": 1072.2679,
+       "Other fuels": 438.559,
+       "Large industrial sites": 1903.5015
+      }
      }
     },
     "2006": {
@@ -2071,7 +2687,14 @@ window.MHE_DATA = {
       "CH4": 665.4068,
       "N2O": 190.4894
      },
-     "electricity_kt_co2e": 1344.2153,
+     "fuels_kt_co2e": {
+      "Electricity": 1344.2153,
+      "Gas": 770.4976,
+      "Transport fuel": 1662.0405,
+      "Livestock, waste & land": 296.8007,
+      "Other fuels": 404.1195,
+      "Large industrial sites": 1240.7848
+     },
      "gwp20": {
       "total_kt_co2e": 7048.5532,
       "per_capita_t_co2e": 14.8932,
@@ -2090,7 +2713,14 @@ window.MHE_DATA = {
        "CH4": 1996.2203,
        "N2O": 189.7706
       },
-      "electricity_kt_co2e": 1416.9755
+      "fuels_kt_co2e": {
+       "Electricity": 1416.9755,
+       "Gas": 818.0507,
+       "Transport fuel": 1683.2676,
+       "Livestock, waste & land": 1014.5004,
+       "Other fuels": 421.1112,
+       "Large industrial sites": 1694.6477
+      }
      }
     },
     "2007": {
@@ -2112,7 +2742,14 @@ window.MHE_DATA = {
       "CH4": 677.2495,
       "N2O": 188.3042
      },
-     "electricity_kt_co2e": 1327.0828,
+     "fuels_kt_co2e": {
+      "Electricity": 1327.0828,
+      "Gas": 722.9443,
+      "Transport fuel": 1675.7549,
+      "Livestock, waste & land": 255.5626,
+      "Other fuels": 399.5302,
+      "Large industrial sites": 1494.745
+     },
      "gwp20": {
       "total_kt_co2e": 7229.4081,
       "per_capita_t_co2e": 15.1568,
@@ -2131,7 +2768,14 @@ window.MHE_DATA = {
        "CH4": 2031.7484,
        "N2O": 187.5936
       },
-      "electricity_kt_co2e": 1395.7111
+      "fuels_kt_co2e": {
+       "Electricity": 1395.7111,
+       "Gas": 766.6827,
+       "Transport fuel": 1696.6311,
+       "Livestock, waste & land": 909.7972,
+       "Other fuels": 416.2161,
+       "Large industrial sites": 2044.3699
+      }
      }
     },
     "2008": {
@@ -2153,7 +2797,14 @@ window.MHE_DATA = {
       "CH4": 620.1976,
       "N2O": 181.3751
      },
-     "electricity_kt_co2e": 1332.0994,
+     "fuels_kt_co2e": {
+      "Electricity": 1332.0994,
+      "Gas": 725.4291,
+      "Transport fuel": 1620.9761,
+      "Livestock, waste & land": 239.0194,
+      "Other fuels": 392.9022,
+      "Large industrial sites": 1365.6613
+     },
      "gwp20": {
       "total_kt_co2e": 6915.7983,
       "per_capita_t_co2e": 14.4019,
@@ -2172,7 +2823,14 @@ window.MHE_DATA = {
        "CH4": 1860.5929,
        "N2O": 180.6907
       },
-      "electricity_kt_co2e": 1401.6912
+      "fuels_kt_co2e": {
+       "Electricity": 1401.6912,
+       "Gas": 766.3601,
+       "Transport fuel": 1639.2773,
+       "Livestock, waste & land": 879.3248,
+       "Other fuels": 409.1654,
+       "Large industrial sites": 1819.9794
+      }
      }
     },
     "2009": {
@@ -2194,7 +2852,14 @@ window.MHE_DATA = {
       "CH4": 613.1953,
       "N2O": 178.886
      },
-     "electricity_kt_co2e": 1201.3827,
+     "fuels_kt_co2e": {
+      "Electricity": 1201.3827,
+      "Gas": 659.9989,
+      "Transport fuel": 1562.4964,
+      "Livestock, waste & land": 200.2131,
+      "Other fuels": 371.4203,
+      "Large industrial sites": 1350.5383
+     },
      "gwp20": {
       "total_kt_co2e": 6571.7652,
       "per_capita_t_co2e": 13.5972,
@@ -2213,7 +2878,14 @@ window.MHE_DATA = {
        "CH4": 1839.5858,
        "N2O": 178.2109
       },
-      "electricity_kt_co2e": 1271.2959
+      "fuels_kt_co2e": {
+       "Electricity": 1271.2959,
+       "Gas": 698.1507,
+       "Transport fuel": 1581.1295,
+       "Livestock, waste & land": 768.044,
+       "Other fuels": 388.5724,
+       "Large industrial sites": 1864.5728
+      }
      }
     },
     "2010": {
@@ -2235,7 +2907,14 @@ window.MHE_DATA = {
       "CH4": 492.6257,
       "N2O": 177.6464
      },
-     "electricity_kt_co2e": 1231.5151,
+     "fuels_kt_co2e": {
+      "Electricity": 1231.5151,
+      "Gas": 730.268,
+      "Transport fuel": 1552.5027,
+      "Livestock, waste & land": 186.0342,
+      "Other fuels": 411.5197,
+      "Large industrial sites": 504.6513
+     },
      "gwp20": {
       "total_kt_co2e": 5601.072,
       "per_capita_t_co2e": 11.5046,
@@ -2254,7 +2933,14 @@ window.MHE_DATA = {
        "CH4": 1477.8771,
        "N2O": 176.976
       },
-      "electricity_kt_co2e": 1297.5726
+      "fuels_kt_co2e": {
+       "Electricity": 1297.5726,
+       "Gas": 772.1507,
+       "Transport fuel": 1569.0595,
+       "Livestock, waste & land": 729.5915,
+       "Other fuels": 429.9062,
+       "Large industrial sites": 802.7915
+      }
      }
     },
     "2011": {
@@ -2276,7 +2962,14 @@ window.MHE_DATA = {
       "CH4": 471.5028,
       "N2O": 179.3847
      },
-     "electricity_kt_co2e": 1174.5397,
+     "fuels_kt_co2e": {
+      "Electricity": 1174.5397,
+      "Gas": 606.6577,
+      "Transport fuel": 1531.5938,
+      "Livestock, waste & land": 179.1597,
+      "Other fuels": 357.7954,
+      "Large industrial sites": 352.8906
+     },
      "gwp20": {
       "total_kt_co2e": 5144.9655,
       "per_capita_t_co2e": 10.5073,
@@ -2295,7 +2988,14 @@ window.MHE_DATA = {
        "CH4": 1414.5083,
        "N2O": 178.7078
       },
-      "electricity_kt_co2e": 1238.4308
+      "fuels_kt_co2e": {
+       "Electricity": 1238.4308,
+       "Gas": 645.0694,
+       "Transport fuel": 1549.8427,
+       "Livestock, waste & land": 719.8118,
+       "Other fuels": 375.7442,
+       "Large industrial sites": 616.0666
+      }
      }
     },
     "2012": {
@@ -2317,7 +3017,14 @@ window.MHE_DATA = {
       "CH4": 477.1759,
       "N2O": 179.3353
      },
-     "electricity_kt_co2e": 1251.6444,
+     "fuels_kt_co2e": {
+      "Electricity": 1251.6444,
+      "Gas": 674.0054,
+      "Transport fuel": 1509.4781,
+      "Livestock, waste & land": 188.3652,
+      "Other fuels": 360.2549,
+      "Large industrial sites": 365.1713
+     },
      "gwp20": {
       "total_kt_co2e": 5302.5943,
       "per_capita_t_co2e": 10.7786,
@@ -2336,7 +3043,14 @@ window.MHE_DATA = {
        "CH4": 1431.5276,
        "N2O": 178.6585
       },
-      "electricity_kt_co2e": 1309.4153
+      "fuels_kt_co2e": {
+       "Electricity": 1309.4153,
+       "Gas": 721.0354,
+       "Transport fuel": 1525.0276,
+       "Livestock, waste & land": 734.1989,
+       "Other fuels": 377.5359,
+       "Large industrial sites": 635.3813
+      }
      }
     },
     "2013": {
@@ -2358,7 +3072,14 @@ window.MHE_DATA = {
       "CH4": 448.9909,
       "N2O": 181.0562
      },
-     "electricity_kt_co2e": 1146.2316,
+     "fuels_kt_co2e": {
+      "Electricity": 1146.2316,
+      "Gas": 703.6505,
+      "Transport fuel": 1497.6611,
+      "Livestock, waste & land": 153.7749,
+      "Other fuels": 368.6199,
+      "Large industrial sites": 370.5646
+     },
      "gwp20": {
       "total_kt_co2e": 5137.801,
       "per_capita_t_co2e": 10.3731,
@@ -2377,7 +3098,14 @@ window.MHE_DATA = {
        "CH4": 1346.9726,
        "N2O": 180.3729
       },
-      "electricity_kt_co2e": 1189.9956
+      "fuels_kt_co2e": {
+       "Electricity": 1189.9956,
+       "Gas": 748.3747,
+       "Transport fuel": 1512.7649,
+       "Livestock, waste & land": 656.2366,
+       "Other fuels": 386.3656,
+       "Large industrial sites": 644.0637
+      }
      }
     },
     "2014": {
@@ -2399,7 +3127,14 @@ window.MHE_DATA = {
       "CH4": 324.3209,
       "N2O": 175.7415
      },
-     "electricity_kt_co2e": 975.5738,
+     "fuels_kt_co2e": {
+      "Electricity": 975.5738,
+      "Gas": 595.4132,
+      "Transport fuel": 1541.5772,
+      "Livestock, waste & land": 164.0542,
+      "Other fuels": 341.2695,
+      "Large industrial sites": 100.3714
+     },
      "gwp20": {
       "total_kt_co2e": 4366.2378,
       "per_capita_t_co2e": 8.7537,
@@ -2418,7 +3153,14 @@ window.MHE_DATA = {
        "CH4": 972.9626,
        "N2O": 175.0783
       },
-      "electricity_kt_co2e": 1020.43
+      "fuels_kt_co2e": {
+       "Electricity": 1020.43,
+       "Gas": 635.4267,
+       "Transport fuel": 1556.405,
+       "Livestock, waste & land": 686.7011,
+       "Other fuels": 358.1698,
+       "Large industrial sites": 109.1054
+      }
      }
     },
     "2015": {
@@ -2440,7 +3182,14 @@ window.MHE_DATA = {
       "CH4": 334.5897,
       "N2O": 175.684
      },
-     "electricity_kt_co2e": 818.7971,
+     "fuels_kt_co2e": {
+      "Electricity": 818.7971,
+      "Gas": 616.2744,
+      "Transport fuel": 1563.9971,
+      "Livestock, waste & land": 169.4347,
+      "Other fuels": 354.8553,
+      "Large industrial sites": 50.9552
+     },
      "gwp20": {
       "total_kt_co2e": 4242.8301,
       "per_capita_t_co2e": 8.4454,
@@ -2459,7 +3208,14 @@ window.MHE_DATA = {
        "CH4": 1003.769,
        "N2O": 175.021
       },
-      "electricity_kt_co2e": 858.9415
+      "fuels_kt_co2e": {
+       "Electricity": 858.9415,
+       "Gas": 656.0184,
+       "Transport fuel": 1578.548,
+       "Livestock, waste & land": 725.1851,
+       "Other fuels": 372.3135,
+       "Large industrial sites": 51.8236
+      }
      }
     },
     "2016": {
@@ -2481,7 +3237,14 @@ window.MHE_DATA = {
       "CH4": 305.6506,
       "N2O": 170.5264
      },
-     "electricity_kt_co2e": 653.5482,
+     "fuels_kt_co2e": {
+      "Electricity": 653.5482,
+      "Gas": 633.72,
+      "Transport fuel": 1619.007,
+      "Livestock, waste & land": 149.515,
+      "Other fuels": 342.8302,
+      "Large industrial sites": 56.0491
+     },
      "gwp20": {
       "total_kt_co2e": 4065.3271,
       "per_capita_t_co2e": 8.0417,
@@ -2500,7 +3263,14 @@ window.MHE_DATA = {
        "CH4": 916.9517,
        "N2O": 169.8829
       },
-      "electricity_kt_co2e": 686.1564
+      "fuels_kt_co2e": {
+       "Electricity": 686.1564,
+       "Gas": 669.7192,
+       "Transport fuel": 1633.7386,
+       "Livestock, waste & land": 657.1992,
+       "Other fuels": 360.1908,
+       "Large industrial sites": 58.323
+      }
      }
     },
     "2017": {
@@ -2522,7 +3292,14 @@ window.MHE_DATA = {
       "CH4": 303.2897,
       "N2O": 174.6906
      },
-     "electricity_kt_co2e": 579.3042,
+     "fuels_kt_co2e": {
+      "Electricity": 579.3042,
+      "Gas": 606.0262,
+      "Transport fuel": 1635.0754,
+      "Livestock, waste & land": 143.2721,
+      "Other fuels": 343.2129,
+      "Large industrial sites": 61.006
+     },
      "gwp20": {
       "total_kt_co2e": 3973.817,
       "per_capita_t_co2e": 7.8272,
@@ -2541,7 +3318,14 @@ window.MHE_DATA = {
        "CH4": 909.8692,
        "N2O": 174.0314
       },
-      "electricity_kt_co2e": 609.4814
+      "fuels_kt_co2e": {
+       "Electricity": 609.4814,
+       "Gas": 638.2182,
+       "Transport fuel": 1651.1449,
+       "Livestock, waste & land": 649.6767,
+       "Other fuels": 361.897,
+       "Large industrial sites": 63.3989
+      }
      }
     },
     "2018": {
@@ -2563,7 +3347,14 @@ window.MHE_DATA = {
       "CH4": 297.8316,
       "N2O": 170.8336
      },
-     "electricity_kt_co2e": 532.4277,
+     "fuels_kt_co2e": {
+      "Electricity": 532.4277,
+      "Gas": 647.3603,
+      "Transport fuel": 1610.9145,
+      "Livestock, waste & land": 133.4695,
+      "Other fuels": 340.5364,
+      "Large industrial sites": 62.4295
+     },
      "gwp20": {
       "total_kt_co2e": 3922.1564,
       "per_capita_t_co2e": 7.694,
@@ -2582,7 +3373,14 @@ window.MHE_DATA = {
        "CH4": 893.4947,
        "N2O": 170.189
       },
-      "electricity_kt_co2e": 561.0513
+      "fuels_kt_co2e": {
+       "Electricity": 561.0513,
+       "Gas": 681.1942,
+       "Transport fuel": 1628.2825,
+       "Livestock, waste & land": 626.4853,
+       "Other fuels": 360.5686,
+       "Large industrial sites": 64.5744
+      }
      }
     },
     "2019": {
@@ -2604,7 +3402,14 @@ window.MHE_DATA = {
       "CH4": 264.4412,
       "N2O": 177.3461
      },
-     "electricity_kt_co2e": 473.4345,
+     "fuels_kt_co2e": {
+      "Electricity": 473.4345,
+      "Gas": 606.7412,
+      "Transport fuel": 1554.3022,
+      "Livestock, waste & land": 106.8127,
+      "Other fuels": 327.8489,
+      "Large industrial sites": 70.982
+     },
      "gwp20": {
       "total_kt_co2e": 3668.3345,
       "per_capita_t_co2e": 7.1625,
@@ -2623,7 +3428,14 @@ window.MHE_DATA = {
        "CH4": 793.3235,
        "N2O": 176.6768
       },
-      "electricity_kt_co2e": 502.0443
+      "fuels_kt_co2e": {
+       "Electricity": 502.0443,
+       "Gas": 638.4843,
+       "Transport fuel": 1570.0943,
+       "Livestock, waste & land": 536.8713,
+       "Other fuels": 347.9132,
+       "Large industrial sites": 72.9271
+      }
      }
     },
     "2020": {
@@ -2645,7 +3457,14 @@ window.MHE_DATA = {
       "CH4": 244.7897,
       "N2O": 165.7674
      },
-     "electricity_kt_co2e": 415.2657,
+     "fuels_kt_co2e": {
+      "Electricity": 415.2657,
+      "Gas": 605.018,
+      "Transport fuel": 1287.1786,
+      "Livestock, waste & land": 75.9222,
+      "Other fuels": 339.35,
+      "Large industrial sites": 64.1578
+     },
      "gwp20": {
       "total_kt_co2e": 3275.8461,
       "per_capita_t_co2e": 6.3651,
@@ -2664,7 +3483,14 @@ window.MHE_DATA = {
        "CH4": 734.3692,
        "N2O": 165.1419
       },
-      "electricity_kt_co2e": 440.9427
+      "fuels_kt_co2e": {
+       "Electricity": 440.9427,
+       "Gas": 634.9595,
+       "Transport fuel": 1299.9661,
+       "Livestock, waste & land": 474.5776,
+       "Other fuels": 360.3106,
+       "Large industrial sites": 65.0897
+      }
      }
     },
     "2021": {
@@ -2686,7 +3512,14 @@ window.MHE_DATA = {
       "CH4": 239.2526,
       "N2O": 170.676
      },
-     "electricity_kt_co2e": 451.3913,
+     "fuels_kt_co2e": {
+      "Electricity": 451.3913,
+      "Gas": 627.9755,
+      "Transport fuel": 1355.5663,
+      "Livestock, waste & land": 88.5521,
+      "Other fuels": 336.7901,
+      "Large industrial sites": 62.174
+     },
      "gwp20": {
       "total_kt_co2e": 3400.3105,
       "per_capita_t_co2e": 6.525,
@@ -2705,7 +3538,14 @@ window.MHE_DATA = {
        "CH4": 717.7579,
        "N2O": 170.0319
       },
-      "electricity_kt_co2e": 477.2505
+      "fuels_kt_co2e": {
+       "Electricity": 477.2505,
+       "Gas": 655.7577,
+       "Transport fuel": 1366.422,
+       "Livestock, waste & land": 480.2532,
+       "Other fuels": 357.3176,
+       "Large industrial sites": 63.3096
+      }
      }
     },
     "2022": {
@@ -2727,7 +3567,14 @@ window.MHE_DATA = {
       "CH4": 226.8169,
       "N2O": 161.0244
      },
-     "electricity_kt_co2e": 428.2007,
+     "fuels_kt_co2e": {
+      "Electricity": 428.2007,
+      "Gas": 531.7688,
+      "Transport fuel": 1356.8781,
+      "Livestock, waste & land": 80.6076,
+      "Other fuels": 277.4434,
+      "Large industrial sites": 59.3683
+     },
      "gwp20": {
       "total_kt_co2e": 3187.2932,
       "per_capita_t_co2e": 6.0591,
@@ -2746,7 +3593,14 @@ window.MHE_DATA = {
        "CH4": 680.4508,
        "N2O": 160.4167
       },
-      "electricity_kt_co2e": 452.5638
+      "fuels_kt_co2e": {
+       "Electricity": 452.5638,
+       "Gas": 556.2438,
+       "Transport fuel": 1366.3278,
+       "Livestock, waste & land": 455.2757,
+       "Other fuels": 296.4657,
+       "Large industrial sites": 60.4164
+      }
      }
     },
     "2023": {
@@ -2768,7 +3622,14 @@ window.MHE_DATA = {
       "CH4": 232.7147,
       "N2O": 157.6028
      },
-     "electricity_kt_co2e": 364.7503,
+     "fuels_kt_co2e": {
+      "Electricity": 364.7503,
+      "Gas": 491.2645,
+      "Transport fuel": 1338.7633,
+      "Livestock, waste & land": 75.9811,
+      "Other fuels": 305.9355,
+      "Large industrial sites": 56.4646
+     },
      "gwp20": {
       "total_kt_co2e": 3097.9941,
       "per_capita_t_co2e": 5.8352,
@@ -2787,7 +3648,14 @@ window.MHE_DATA = {
        "CH4": 698.1442,
        "N2O": 157.008
       },
-      "electricity_kt_co2e": 386.4557
+      "fuels_kt_co2e": {
+       "Electricity": 386.4557,
+       "Gas": 513.5231,
+       "Transport fuel": 1348.0155,
+       "Livestock, waste & land": 468.2205,
+       "Other fuels": 324.3247,
+       "Large industrial sites": 57.4545
+      }
      }
     },
     "2024": {
@@ -2809,7 +3677,14 @@ window.MHE_DATA = {
       "CH4": 219.8144,
       "N2O": 154.2662
      },
-     "electricity_kt_co2e": 303.9333,
+     "fuels_kt_co2e": {
+      "Electricity": 303.9333,
+      "Gas": 527.1373,
+      "Transport fuel": 1347.4381,
+      "Livestock, waste & land": 61.5068,
+      "Other fuels": 303.7366,
+      "Large industrial sites": 52.9158
+     },
      "gwp20": {
       "total_kt_co2e": 3035.7145,
       "per_capita_t_co2e": 5.6717,
@@ -2828,7 +3703,14 @@ window.MHE_DATA = {
        "CH4": 659.4431,
        "N2O": 153.684
       },
-      "electricity_kt_co2e": 324.0874
+      "fuels_kt_co2e": {
+       "Electricity": 324.0874,
+       "Gas": 550.6193,
+       "Transport fuel": 1356.6198,
+       "Livestock, waste & land": 427.3684,
+       "Other fuels": 323.1446,
+       "Large industrial sites": 53.8751
+      }
      }
     }
    }
@@ -2863,7 +3745,14 @@ window.MHE_DATA = {
       "CH4": 294.5328,
       "N2O": 59.8425
      },
-     "electricity_kt_co2e": 1381.3102,
+     "fuels_kt_co2e": {
+      "Electricity": 1381.3102,
+      "Gas": 872.396,
+      "Transport fuel": 958.2322,
+      "Livestock, waste & land": 248.4858,
+      "Other fuels": 218.1383,
+      "Large industrial sites": 4.1803
+     },
      "gwp20": {
       "total_kt_co2e": 4271.5825,
       "per_capita_t_co2e": 8.1671,
@@ -2882,7 +3771,14 @@ window.MHE_DATA = {
        "CH4": 883.5984,
        "N2O": 59.6166
       },
-      "electricity_kt_co2e": 1465.7063
+      "fuels_kt_co2e": {
+       "Electricity": 1465.7063,
+       "Gas": 926.2336,
+       "Transport fuel": 972.1453,
+       "Livestock, waste & land": 672.3354,
+       "Other fuels": 230.6316,
+       "Large industrial sites": 4.5302
+      }
      }
     },
     "2006": {
@@ -2904,7 +3800,14 @@ window.MHE_DATA = {
       "CH4": 287.9203,
       "N2O": 59.605
      },
-     "electricity_kt_co2e": 1416.4599,
+     "fuels_kt_co2e": {
+      "Electricity": 1416.4599,
+      "Gas": 832.1311,
+      "Transport fuel": 940.2368,
+      "Livestock, waste & land": 247.0578,
+      "Other fuels": 204.8614,
+      "Large industrial sites": 3.5142
+     },
      "gwp20": {
       "total_kt_co2e": 4219.8768,
       "per_capita_t_co2e": 8.048,
@@ -2923,7 +3826,14 @@ window.MHE_DATA = {
        "CH4": 863.7608,
        "N2O": 59.3801
       },
-      "electricity_kt_co2e": 1493.1305
+      "fuels_kt_co2e": {
+       "Electricity": 1493.1305,
+       "Gas": 883.4879,
+       "Transport fuel": 952.9871,
+       "Livestock, waste & land": 669.6043,
+       "Other fuels": 216.7794,
+       "Large industrial sites": 3.8877
+      }
      }
     },
     "2007": {
@@ -2945,7 +3855,14 @@ window.MHE_DATA = {
       "CH4": 247.876,
       "N2O": 57.6674
      },
-     "electricity_kt_co2e": 1361.5504,
+     "fuels_kt_co2e": {
+      "Electricity": 1361.5504,
+      "Gas": 779.0608,
+      "Transport fuel": 932.0691,
+      "Livestock, waste & land": 211.401,
+      "Other fuels": 203.8385,
+      "Large industrial sites": 4.0368
+     },
      "gwp20": {
       "total_kt_co2e": 3987.491,
       "per_capita_t_co2e": 7.5804,
@@ -2964,7 +3881,14 @@ window.MHE_DATA = {
        "CH4": 743.6281,
        "N2O": 57.4498
       },
-      "electricity_kt_co2e": 1431.9612
+      "fuels_kt_co2e": {
+       "Electricity": 1431.9612,
+       "Gas": 826.1942,
+       "Transport fuel": 944.4644,
+       "Livestock, waste & land": 565.4128,
+       "Other fuels": 215.0213,
+       "Large industrial sites": 4.437
+      }
      }
     },
     "2008": {
@@ -2986,7 +3910,14 @@ window.MHE_DATA = {
       "CH4": 209.2041,
       "N2O": 55.3835
      },
-     "electricity_kt_co2e": 1375.2317,
+     "fuels_kt_co2e": {
+      "Electricity": 1375.2317,
+      "Gas": 799.1847,
+      "Transport fuel": 886.1906,
+      "Livestock, waste & land": 171.6727,
+      "Other fuels": 180.9986,
+      "Large industrial sites": 5.0081
+     },
      "gwp20": {
       "total_kt_co2e": 3836.4857,
       "per_capita_t_co2e": 7.2385,
@@ -3005,7 +3936,14 @@ window.MHE_DATA = {
        "CH4": 627.6124,
        "N2O": 55.1745
       },
-      "electricity_kt_co2e": 1447.0767
+      "fuels_kt_co2e": {
+       "Electricity": 1447.0767,
+       "Gas": 844.277,
+       "Transport fuel": 896.8926,
+       "Livestock, waste & land": 450.0385,
+       "Other fuels": 192.1275,
+       "Large industrial sites": 6.0735
+      }
      }
     },
     "2009": {
@@ -3027,7 +3965,14 @@ window.MHE_DATA = {
       "CH4": 232.203,
       "N2O": 54.5337
      },
-     "electricity_kt_co2e": 1203.8882,
+     "fuels_kt_co2e": {
+      "Electricity": 1203.8882,
+      "Gas": 722.2799,
+      "Transport fuel": 868.7673,
+      "Livestock, waste & land": 196.5899,
+      "Other fuels": 165.7998,
+      "Large industrial sites": 4.367
+     },
      "gwp20": {
       "total_kt_co2e": 3625.8921,
       "per_capita_t_co2e": 6.785,
@@ -3046,7 +3991,14 @@ window.MHE_DATA = {
        "CH4": 696.6089,
        "N2O": 54.3279
       },
-      "electricity_kt_co2e": 1273.9473
+      "fuels_kt_co2e": {
+       "Electricity": 1273.9473,
+       "Gas": 764.0318,
+       "Transport fuel": 879.7855,
+       "Livestock, waste & land": 525.6108,
+       "Other fuels": 177.2162,
+       "Large industrial sites": 5.3006
+      }
      }
     },
     "2010": {
@@ -3068,7 +4020,14 @@ window.MHE_DATA = {
       "CH4": 227.071,
       "N2O": 56.0904
      },
-     "electricity_kt_co2e": 1239.0152,
+     "fuels_kt_co2e": {
+      "Electricity": 1239.0152,
+      "Gas": 796.6432,
+      "Transport fuel": 854.9341,
+      "Livestock, waste & land": 192.7422,
+      "Other fuels": 192.6398,
+      "Large industrial sites": 2.9771
+     },
      "gwp20": {
       "total_kt_co2e": 3732.8819,
       "per_capita_t_co2e": 6.9134,
@@ -3087,7 +4046,14 @@ window.MHE_DATA = {
        "CH4": 681.2131,
        "N2O": 55.8787
       },
-      "electricity_kt_co2e": 1305.4751
+      "fuels_kt_co2e": {
+       "Electricity": 1305.4751,
+       "Gas": 842.3328,
+       "Transport fuel": 864.6839,
+       "Livestock, waste & land": 511.5474,
+       "Other fuels": 205.2579,
+       "Large industrial sites": 3.5849
+      }
      }
     },
     "2011": {
@@ -3109,7 +4075,14 @@ window.MHE_DATA = {
       "CH4": 233.4443,
       "N2O": 56.4187
      },
-     "electricity_kt_co2e": 1156.0228,
+     "fuels_kt_co2e": {
+      "Electricity": 1156.0228,
+      "Gas": 653.3953,
+      "Transport fuel": 838.0297,
+      "Livestock, waste & land": 202.1236,
+      "Other fuels": 182.6505,
+      "Large industrial sites": 3.2411
+     },
      "gwp20": {
       "total_kt_co2e": 3502.1385,
       "per_capita_t_co2e": 6.4329,
@@ -3128,7 +4101,14 @@ window.MHE_DATA = {
        "CH4": 700.3328,
        "N2O": 56.2058
       },
-      "electricity_kt_co2e": 1218.9067
+      "fuels_kt_co2e": {
+       "Electricity": 1218.9067,
+       "Gas": 694.7663,
+       "Transport fuel": 848.6453,
+       "Livestock, waste & land": 541.2077,
+       "Other fuels": 194.7764,
+       "Large industrial sites": 3.8362
+      }
      }
     },
     "2012": {
@@ -3150,7 +4130,14 @@ window.MHE_DATA = {
       "CH4": 223.3302,
       "N2O": 58.5876
      },
-     "electricity_kt_co2e": 1230.9587,
+     "fuels_kt_co2e": {
+      "Electricity": 1230.9587,
+      "Gas": 709.3837,
+      "Transport fuel": 846.2427,
+      "Livestock, waste & land": 191.4948,
+      "Other fuels": 173.5233,
+      "Large industrial sites": 3.6776
+     },
      "gwp20": {
       "total_kt_co2e": 3601.7199,
       "per_capita_t_co2e": 6.5905,
@@ -3169,7 +4156,14 @@ window.MHE_DATA = {
        "CH4": 669.9906,
        "N2O": 58.3665
       },
-      "electricity_kt_co2e": 1287.7748
+      "fuels_kt_co2e": {
+       "Electricity": 1287.7748,
+       "Gas": 758.8821,
+       "Transport fuel": 855.5702,
+       "Livestock, waste & land": 510.0864,
+       "Other fuels": 185.0626,
+       "Large industrial sites": 4.3439
+      }
      }
     },
     "2013": {
@@ -3191,7 +4185,14 @@ window.MHE_DATA = {
       "CH4": 201.6309,
       "N2O": 58.4624
      },
-     "electricity_kt_co2e": 1126.6806,
+     "fuels_kt_co2e": {
+      "Electricity": 1126.6806,
+      "Gas": 726.871,
+      "Transport fuel": 827.3154,
+      "Livestock, waste & land": 177.1443,
+      "Other fuels": 185.4546,
+      "Large industrial sites": 5.9976
+     },
      "gwp20": {
       "total_kt_co2e": 3452.5047,
       "per_capita_t_co2e": 6.3081,
@@ -3210,7 +4211,14 @@ window.MHE_DATA = {
        "CH4": 604.8926,
        "N2O": 58.2418
       },
-      "electricity_kt_co2e": 1169.6979
+      "fuels_kt_co2e": {
+       "Electricity": 1169.6979,
+       "Gas": 773.071,
+       "Transport fuel": 836.2413,
+       "Livestock, waste & land": 469.3842,
+       "Other fuels": 197.6659,
+       "Large industrial sites": 6.4444
+      }
      }
     },
     "2014": {
@@ -3232,7 +4240,14 @@ window.MHE_DATA = {
       "CH4": 176.5067,
       "N2O": 58.9393
      },
-     "electricity_kt_co2e": 952.2498,
+     "fuels_kt_co2e": {
+      "Electricity": 952.2498,
+      "Gas": 609.5341,
+      "Transport fuel": 830.5813,
+      "Livestock, waste & land": 155.3288,
+      "Other fuels": 188.214,
+      "Large industrial sites": 3.6872
+     },
      "gwp20": {
       "total_kt_co2e": 3092.3863,
       "per_capita_t_co2e": 5.628,
@@ -3251,7 +4266,14 @@ window.MHE_DATA = {
        "CH4": 529.5201,
        "N2O": 58.7169
       },
-      "electricity_kt_co2e": 996.0334
+      "fuels_kt_co2e": {
+       "Electricity": 996.0334,
+       "Gas": 650.4966,
+       "Transport fuel": 839.1594,
+       "Livestock, waste & land": 402.3066,
+       "Other fuels": 200.2356,
+       "Large industrial sites": 4.1545
+      }
      }
     },
     "2015": {
@@ -3273,7 +4295,14 @@ window.MHE_DATA = {
       "CH4": 179.8808,
       "N2O": 59.5477
      },
-     "electricity_kt_co2e": 804.6177,
+     "fuels_kt_co2e": {
+      "Electricity": 804.6177,
+      "Gas": 633.7317,
+      "Transport fuel": 833.3552,
+      "Livestock, waste & land": 160.6318,
+      "Other fuels": 181.4222,
+      "Large industrial sites": 3.3
+     },
      "gwp20": {
       "total_kt_co2e": 2976.5954,
       "per_capita_t_co2e": 5.3868,
@@ -3292,7 +4321,14 @@ window.MHE_DATA = {
        "CH4": 539.6424,
        "N2O": 59.323
       },
-      "electricity_kt_co2e": 844.0668
+      "fuels_kt_co2e": {
+       "Electricity": 844.0668,
+       "Gas": 674.6014,
+       "Transport fuel": 841.6817,
+       "Livestock, waste & land": 419.2274,
+       "Other fuels": 193.5481,
+       "Large industrial sites": 3.47
+      }
      }
     },
     "2016": {
@@ -3314,7 +4350,14 @@ window.MHE_DATA = {
       "CH4": 168.2015,
       "N2O": 57.7732
      },
-     "electricity_kt_co2e": 641.6234,
+     "fuels_kt_co2e": {
+      "Electricity": 641.6234,
+      "Gas": 651.1296,
+      "Transport fuel": 850.9794,
+      "Livestock, waste & land": 154.8336,
+      "Other fuels": 170.551,
+      "Large industrial sites": 4.8523
+     },
      "gwp20": {
       "total_kt_co2e": 2810.1543,
       "per_capita_t_co2e": 5.0469,
@@ -3333,7 +4376,14 @@ window.MHE_DATA = {
        "CH4": 504.6046,
        "N2O": 57.5552
       },
-      "electricity_kt_co2e": 673.6366
+      "fuels_kt_co2e": {
+       "Electricity": 673.6366,
+       "Gas": 688.1178,
+       "Transport fuel": 859.2962,
+       "Livestock, waste & land": 401.8573,
+       "Other fuels": 182.1405,
+       "Large industrial sites": 5.1059
+      }
      }
     },
     "2017": {
@@ -3355,7 +4405,14 @@ window.MHE_DATA = {
       "CH4": 175.8453,
       "N2O": 59.3092
      },
-     "electricity_kt_co2e": 553.4902,
+     "fuels_kt_co2e": {
+      "Electricity": 553.4902,
+      "Gas": 639.5589,
+      "Transport fuel": 851.9135,
+      "Livestock, waste & land": 166.4031,
+      "Other fuels": 147.5368,
+      "Large industrial sites": 9.2444
+     },
      "gwp20": {
       "total_kt_co2e": 2719.6137,
       "per_capita_t_co2e": 4.8682,
@@ -3374,7 +4431,14 @@ window.MHE_DATA = {
        "CH4": 527.536,
        "N2O": 59.0854
       },
-      "electricity_kt_co2e": 582.3229
+      "fuels_kt_co2e": {
+       "Electricity": 582.3229,
+       "Gas": 673.532,
+       "Transport fuel": 860.8354,
+       "Livestock, waste & land": 433.6974,
+       "Other fuels": 159.6292,
+       "Large industrial sites": 9.5969
+      }
      }
     },
     "2018": {
@@ -3396,7 +4460,14 @@ window.MHE_DATA = {
       "CH4": 167.3657,
       "N2O": 58.3342
      },
-     "electricity_kt_co2e": 510.5032,
+     "fuels_kt_co2e": {
+      "Electricity": 510.5032,
+      "Gas": 662.8695,
+      "Transport fuel": 814.0158,
+      "Livestock, waste & land": 156.6773,
+      "Other fuels": 156.6308,
+      "Large industrial sites": 8.168
+     },
      "gwp20": {
       "total_kt_co2e": 2643.3759,
       "per_capita_t_co2e": 4.7311,
@@ -3415,7 +4486,14 @@ window.MHE_DATA = {
        "CH4": 502.097,
        "N2O": 58.1141
       },
-      "electricity_kt_co2e": 537.9481
+      "fuels_kt_co2e": {
+       "Electricity": 537.9481,
+       "Gas": 697.5139,
+       "Transport fuel": 823.3035,
+       "Livestock, waste & land": 406.3489,
+       "Other fuels": 169.8235,
+       "Large industrial sites": 8.4379
+      }
      }
     },
     "2019": {
@@ -3437,7 +4515,14 @@ window.MHE_DATA = {
       "CH4": 123.8953,
       "N2O": 58.9377
      },
-     "electricity_kt_co2e": 449.0695,
+     "fuels_kt_co2e": {
+      "Electricity": 449.0695,
+      "Gas": 628.8151,
+      "Transport fuel": 789.2496,
+      "Livestock, waste & land": 115.4316,
+      "Other fuels": 145.5238,
+      "Large industrial sites": 8.1662
+     },
      "gwp20": {
       "total_kt_co2e": 2383.8241,
       "per_capita_t_co2e": 4.2776,
@@ -3456,7 +4541,14 @@ window.MHE_DATA = {
        "CH4": 371.6859,
        "N2O": 58.7153
       },
-      "electricity_kt_co2e": 476.2068
+      "fuels_kt_co2e": {
+       "Electricity": 476.2068,
+       "Gas": 661.7132,
+       "Transport fuel": 797.7384,
+       "Livestock, waste & land": 280.5485,
+       "Other fuels": 159.2353,
+       "Large industrial sites": 8.3818
+      }
      }
     },
     "2020": {
@@ -3478,7 +4570,14 @@ window.MHE_DATA = {
       "CH4": 122.3785,
       "N2O": 60.3129
      },
-     "electricity_kt_co2e": 375.2888,
+     "fuels_kt_co2e": {
+      "Electricity": 375.2888,
+      "Gas": 652.0574,
+      "Transport fuel": 649.164,
+      "Livestock, waste & land": 115.937,
+      "Other fuels": 145.0847,
+      "Large industrial sites": 8.9213
+     },
      "gwp20": {
       "total_kt_co2e": 2190.9825,
       "per_capita_t_co2e": 3.9426,
@@ -3497,7 +4596,14 @@ window.MHE_DATA = {
        "CH4": 367.1355,
        "N2O": 60.0853
       },
-      "electricity_kt_co2e": 398.4939
+      "fuels_kt_co2e": {
+       "Electricity": 398.4939,
+       "Gas": 684.3268,
+       "Transport fuel": 655.9622,
+       "Livestock, waste & land": 283.9147,
+       "Other fuels": 159.1303,
+       "Large industrial sites": 9.1546
+      }
      }
     },
     "2021": {
@@ -3519,7 +4625,14 @@ window.MHE_DATA = {
       "CH4": 133.5322,
       "N2O": 61.9716
      },
-     "electricity_kt_co2e": 404.3744,
+     "fuels_kt_co2e": {
+      "Electricity": 404.3744,
+      "Gas": 669.9169,
+      "Transport fuel": 685.4733,
+      "Livestock, waste & land": 131.526,
+      "Other fuels": 145.2422,
+      "Large industrial sites": 9.0516
+     },
      "gwp20": {
       "total_kt_co2e": 2312.4148,
       "per_capita_t_co2e": 4.1711,
@@ -3538,7 +4651,14 @@ window.MHE_DATA = {
        "CH4": 400.5966,
        "N2O": 61.7378
       },
-      "electricity_kt_co2e": 427.54
+      "fuels_kt_co2e": {
+       "Electricity": 427.54,
+       "Gas": 699.5547,
+       "Transport fuel": 691.3412,
+       "Livestock, waste & land": 325.5796,
+       "Other fuels": 158.9826,
+       "Large industrial sites": 9.4167
+      }
      }
     },
     "2022": {
@@ -3560,7 +4680,14 @@ window.MHE_DATA = {
       "CH4": 129.4695,
       "N2O": 57.6478
      },
-     "electricity_kt_co2e": 383.1326,
+     "fuels_kt_co2e": {
+      "Electricity": 383.1326,
+      "Gas": 560.8797,
+      "Transport fuel": 695.6383,
+      "Livestock, waste & land": 130.9442,
+      "Other fuels": 129.8248,
+      "Large industrial sites": 6.9821
+     },
      "gwp20": {
       "total_kt_co2e": 2166.1231,
       "per_capita_t_co2e": 3.8863,
@@ -3579,7 +4706,14 @@ window.MHE_DATA = {
        "CH4": 388.4084,
        "N2O": 57.4303
       },
-      "electricity_kt_co2e": 404.9314
+      "fuels_kt_co2e": {
+       "Electricity": 404.9314,
+       "Gas": 586.6944,
+       "Transport fuel": 700.884,
+       "Livestock, waste & land": 323.1221,
+       "Other fuels": 143.1937,
+       "Large industrial sites": 7.2974
+      }
      }
     },
     "2023": {
@@ -3601,7 +4735,14 @@ window.MHE_DATA = {
       "CH4": 116.3303,
       "N2O": 57.9368
      },
-     "electricity_kt_co2e": 327.7681,
+     "fuels_kt_co2e": {
+      "Electricity": 327.7681,
+      "Gas": 519.2662,
+      "Transport fuel": 684.8446,
+      "Livestock, waste & land": 120.3235,
+      "Other fuels": 126.7125,
+      "Large industrial sites": 7.0363
+     },
      "gwp20": {
       "total_kt_co2e": 2018.3931,
       "per_capita_t_co2e": 3.5798,
@@ -3620,7 +4761,14 @@ window.MHE_DATA = {
        "CH4": 348.9908,
        "N2O": 57.7182
       },
-      "electricity_kt_co2e": 347.2728
+      "fuels_kt_co2e": {
+       "Electricity": 347.2728,
+       "Gas": 542.7938,
+       "Transport fuel": 689.9677,
+       "Livestock, waste & land": 291.6681,
+       "Other fuels": 139.3194,
+       "Large industrial sites": 7.3712
+      }
      }
     },
     "2024": {
@@ -3642,7 +4790,14 @@ window.MHE_DATA = {
       "CH4": 109.3903,
       "N2O": 58.2745
      },
-     "electricity_kt_co2e": 273.1374,
+     "fuels_kt_co2e": {
+      "Electricity": 273.1374,
+      "Gas": 550.2699,
+      "Transport fuel": 669.6349,
+      "Livestock, waste & land": 113.8806,
+      "Other fuels": 126.8627,
+      "Large industrial sites": 7.0452
+     },
      "gwp20": {
       "total_kt_co2e": 1959.3917,
       "per_capita_t_co2e": 3.4606,
@@ -3661,7 +4816,14 @@ window.MHE_DATA = {
        "CH4": 328.171,
        "N2O": 58.0546
       },
-      "electricity_kt_co2e": 291.2495
+      "fuels_kt_co2e": {
+       "Electricity": 291.2495,
+       "Gas": 574.7823,
+       "Transport fuel": 674.5323,
+       "Livestock, waste & land": 271.2078,
+       "Other fuels": 140.2212,
+       "Large industrial sites": 7.3986
+      }
      }
     }
    }
@@ -3693,7 +4855,14 @@ window.MHE_DATA = {
       "CH4": 225.6298,
       "N2O": 46.1257
      },
-     "electricity_kt_co2e": 1020.1063,
+     "fuels_kt_co2e": {
+      "Electricity": 1020.1063,
+      "Gas": 621.6087,
+      "Transport fuel": 751.7141,
+      "Livestock, waste & land": 200.4773,
+      "Other fuels": 146.2852,
+      "Large industrial sites": 0.9482
+     },
      "gwp20": {
       "total_kt_co2e": 3192.2254,
       "per_capita_t_co2e": 8.9324,
@@ -3712,7 +4881,14 @@ window.MHE_DATA = {
        "CH4": 676.8894,
        "N2O": 45.9516
       },
-      "electricity_kt_co2e": 1082.4334
+      "fuels_kt_co2e": {
+       "Electricity": 1082.4334,
+       "Gas": 659.9696,
+       "Transport fuel": 762.3111,
+       "Livestock, waste & land": 532.7186,
+       "Other fuels": 153.8374,
+       "Large industrial sites": 0.9554
+      }
      }
     },
     "2006": {
@@ -3734,7 +4910,14 @@ window.MHE_DATA = {
       "CH4": 217.701,
       "N2O": 46.2496
      },
-     "electricity_kt_co2e": 1043.4236,
+     "fuels_kt_co2e": {
+      "Electricity": 1043.4236,
+      "Gas": 572.5864,
+      "Transport fuel": 752.4758,
+      "Livestock, waste & land": 196.8571,
+      "Other fuels": 136.8409,
+      "Large industrial sites": 1.8584
+     },
      "gwp20": {
       "total_kt_co2e": 3139.2696,
       "per_capita_t_co2e": 8.7482,
@@ -3753,7 +4936,14 @@ window.MHE_DATA = {
        "CH4": 653.1031,
        "N2O": 46.0751
       },
-      "electricity_kt_co2e": 1099.9025
+      "fuels_kt_co2e": {
+       "Electricity": 1099.9025,
+       "Gas": 607.925,
+       "Transport fuel": 762.2901,
+       "Livestock, waste & land": 523.1254,
+       "Other fuels": 144.1556,
+       "Large industrial sites": 1.8712
+      }
      }
     },
     "2007": {
@@ -3775,7 +4965,14 @@ window.MHE_DATA = {
       "CH4": 203.8174,
       "N2O": 45.0731
      },
-     "electricity_kt_co2e": 988.9515,
+     "fuels_kt_co2e": {
+      "Electricity": 988.9515,
+      "Gas": 542.4833,
+      "Transport fuel": 735.7285,
+      "Livestock, waste & land": 186.2479,
+      "Other fuels": 136.0857,
+      "Large industrial sites": 1.2543
+     },
      "gwp20": {
       "total_kt_co2e": 2998.2159,
       "per_capita_t_co2e": 8.3138,
@@ -3794,7 +4991,14 @@ window.MHE_DATA = {
        "CH4": 611.4523,
        "N2O": 44.903
       },
-      "electricity_kt_co2e": 1040.0939
+      "fuels_kt_co2e": {
+       "Electricity": 1040.0939,
+       "Gas": 575.3037,
+       "Transport fuel": 745.2004,
+       "Livestock, waste & land": 493.3733,
+       "Other fuels": 142.9834,
+       "Large industrial sites": 1.2612
+      }
      }
     },
     "2008": {
@@ -3816,7 +5020,14 @@ window.MHE_DATA = {
       "CH4": 221.7885,
       "N2O": 43.1945
      },
-     "electricity_kt_co2e": 1003.7882,
+     "fuels_kt_co2e": {
+      "Electricity": 1003.7882,
+      "Gas": 541.2224,
+      "Transport fuel": 685.662,
+      "Livestock, waste & land": 204.0379,
+      "Other fuels": 117.5488,
+      "Large industrial sites": 1.2891
+     },
      "gwp20": {
       "total_kt_co2e": 2996.9624,
       "per_capita_t_co2e": 8.2641,
@@ -3835,7 +5046,14 @@ window.MHE_DATA = {
        "CH4": 665.3656,
        "N2O": 43.0315
       },
-      "electricity_kt_co2e": 1056.2282
+      "fuels_kt_co2e": {
+       "Electricity": 1056.2282,
+       "Gas": 571.7598,
+       "Transport fuel": 693.7209,
+       "Livestock, waste & land": 549.7744,
+       "Other fuels": 124.1777,
+       "Large industrial sites": 1.3015
+      }
      }
     },
     "2009": {
@@ -3857,7 +5075,14 @@ window.MHE_DATA = {
       "CH4": 131.1344,
       "N2O": 42.9914
      },
-     "electricity_kt_co2e": 872.4019,
+     "fuels_kt_co2e": {
+      "Electricity": 872.4019,
+      "Gas": 505.1686,
+      "Transport fuel": 677.029,
+      "Livestock, waste & land": 114.7246,
+      "Other fuels": 107.1214,
+      "Large industrial sites": 1.1053
+     },
      "gwp20": {
       "total_kt_co2e": 2539.6573,
       "per_capita_t_co2e": 6.9523,
@@ -3876,7 +5101,14 @@ window.MHE_DATA = {
        "CH4": 393.4031,
        "N2O": 42.8292
       },
-      "electricity_kt_co2e": 923.1704
+      "fuels_kt_co2e": {
+       "Electricity": 923.1704,
+       "Gas": 534.3702,
+       "Transport fuel": 685.4255,
+       "Livestock, waste & land": 281.6998,
+       "Other fuels": 113.8712,
+       "Large industrial sites": 1.12
+      }
      }
     },
     "2010": {
@@ -3898,7 +5130,14 @@ window.MHE_DATA = {
       "CH4": 134.8548,
       "N2O": 43.7164
      },
-     "electricity_kt_co2e": 872.6094,
+     "fuels_kt_co2e": {
+      "Electricity": 872.6094,
+      "Gas": 551.0029,
+      "Transport fuel": 669.0807,
+      "Livestock, waste & land": 119.9365,
+      "Other fuels": 120.1879,
+      "Large industrial sites": 0.9257
+     },
      "gwp20": {
       "total_kt_co2e": 2603.2877,
       "per_capita_t_co2e": 7.0303,
@@ -3917,7 +5156,14 @@ window.MHE_DATA = {
        "CH4": 404.5644,
        "N2O": 43.5515
       },
-      "electricity_kt_co2e": 919.4155
+      "fuels_kt_co2e": {
+       "Electricity": 919.4155,
+       "Gas": 582.6044,
+       "Transport fuel": 676.5335,
+       "Livestock, waste & land": 296.3138,
+       "Other fuels": 127.4816,
+       "Large industrial sites": 0.9389
+      }
      }
     },
     "2011": {
@@ -3939,7 +5185,14 @@ window.MHE_DATA = {
       "CH4": 141.3609,
       "N2O": 44.2728
      },
-     "electricity_kt_co2e": 821.6482,
+     "fuels_kt_co2e": {
+      "Electricity": 821.6482,
+      "Gas": 449.9706,
+      "Transport fuel": 658.7173,
+      "Livestock, waste & land": 128.728,
+      "Other fuels": 111.6531,
+      "Large industrial sites": 0.9269
+     },
      "gwp20": {
       "total_kt_co2e": 2454.1988,
       "per_capita_t_co2e": 6.5482,
@@ -3958,7 +5211,14 @@ window.MHE_DATA = {
        "CH4": 424.0828,
        "N2O": 44.1058
       },
-      "electricity_kt_co2e": 866.3432
+      "fuels_kt_co2e": {
+       "Electricity": 866.3432,
+       "Gas": 478.4614,
+       "Transport fuel": 666.9031,
+       "Livestock, waste & land": 322.9106,
+       "Other fuels": 118.6418,
+       "Large industrial sites": 0.9388
+      }
      }
     },
     "2012": {
@@ -3980,7 +5240,14 @@ window.MHE_DATA = {
       "CH4": 144.9003,
       "N2O": 46.9724
      },
-     "electricity_kt_co2e": 881.7615,
+     "fuels_kt_co2e": {
+      "Electricity": 881.7615,
+      "Gas": 499.8845,
+      "Transport fuel": 651.3599,
+      "Livestock, waste & land": 131.6249,
+      "Other fuels": 103.1441,
+      "Large industrial sites": 2.0054
+     },
      "gwp20": {
       "total_kt_co2e": 2559.4037,
       "per_capita_t_co2e": 6.7757,
@@ -3999,7 +5266,14 @@ window.MHE_DATA = {
        "CH4": 434.7008,
        "N2O": 46.7951
       },
-      "electricity_kt_co2e": 922.46
+      "fuels_kt_co2e": {
+       "Electricity": 922.46,
+       "Gas": 534.7648,
+       "Transport fuel": 658.4139,
+       "Livestock, waste & land": 331.9288,
+       "Other fuels": 109.8227,
+       "Large industrial sites": 2.0133
+      }
      }
     },
     "2013": {
@@ -4021,7 +5295,14 @@ window.MHE_DATA = {
       "CH4": 116.928,
       "N2O": 47.067
      },
-     "electricity_kt_co2e": 791.6246,
+     "fuels_kt_co2e": {
+      "Electricity": 791.6246,
+      "Gas": 490.9325,
+      "Transport fuel": 638.494,
+      "Livestock, waste & land": 110.5972,
+      "Other fuels": 104.4969,
+      "Large industrial sites": 2.0078
+     },
      "gwp20": {
       "total_kt_co2e": 2371.8313,
       "per_capita_t_co2e": 6.2406,
@@ -4040,7 +5321,14 @@ window.MHE_DATA = {
        "CH4": 350.7839,
        "N2O": 46.8894
       },
-      "electricity_kt_co2e": 821.8494
+      "fuels_kt_co2e": {
+       "Electricity": 821.8494,
+       "Gas": 522.1362,
+       "Transport fuel": 645.2708,
+       "Livestock, waste & land": 269.1645,
+       "Other fuels": 111.3939,
+       "Large industrial sites": 2.0165
+      }
      }
     },
     "2014": {
@@ -4062,7 +5350,14 @@ window.MHE_DATA = {
       "CH4": 116.2443,
       "N2O": 45.6738
      },
-     "electricity_kt_co2e": 669.3158,
+     "fuels_kt_co2e": {
+      "Electricity": 669.3158,
+      "Gas": 420.4636,
+      "Transport fuel": 647.9904,
+      "Livestock, waste & land": 111.4532,
+      "Other fuels": 109.2414,
+      "Large industrial sites": 0.5978
+     },
      "gwp20": {
       "total_kt_co2e": 2191.3784,
       "per_capita_t_co2e": 5.722,
@@ -4081,7 +5376,14 @@ window.MHE_DATA = {
        "CH4": 348.7329,
        "N2O": 45.5014
       },
-      "electricity_kt_co2e": 700.0905
+      "fuels_kt_co2e": {
+       "Electricity": 700.0905,
+       "Gas": 448.72,
+       "Transport fuel": 654.5661,
+       "Livestock, waste & land": 271.4192,
+       "Other fuels": 115.9724,
+       "Large industrial sites": 0.6102
+      }
      }
     },
     "2015": {
@@ -4103,7 +5405,14 @@ window.MHE_DATA = {
       "CH4": 117.7805,
       "N2O": 45.6977
      },
-     "electricity_kt_co2e": 560.3669,
+     "fuels_kt_co2e": {
+      "Electricity": 560.3669,
+      "Gas": 441.9396,
+      "Transport fuel": 647.811,
+      "Livestock, waste & land": 113.6754,
+      "Other fuels": 106.8573,
+      "Large industrial sites": 0.6692
+     },
      "gwp20": {
       "total_kt_co2e": 2106.7079,
       "per_capita_t_co2e": 5.4488,
@@ -4122,7 +5431,14 @@ window.MHE_DATA = {
        "CH4": 353.3416,
        "N2O": 45.5253
       },
-      "electricity_kt_co2e": 587.8409
+      "fuels_kt_co2e": {
+       "Electricity": 587.8409,
+       "Gas": 470.4405,
+       "Transport fuel": 654.1849,
+       "Livestock, waste & land": 279.9041,
+       "Other fuels": 113.6538,
+       "Large industrial sites": 0.6836
+      }
      }
     },
     "2016": {
@@ -4144,7 +5460,14 @@ window.MHE_DATA = {
       "CH4": 104.9259,
       "N2O": 44.609
      },
-     "electricity_kt_co2e": 446.5221,
+     "fuels_kt_co2e": {
+      "Electricity": 446.5221,
+      "Gas": 449.5232,
+      "Transport fuel": 654.5267,
+      "Livestock, waste & land": 105.0237,
+      "Other fuels": 101.2968,
+      "Large industrial sites": 1.0573
+     },
      "gwp20": {
       "total_kt_co2e": 1967.6333,
       "per_capita_t_co2e": 5.0275,
@@ -4163,7 +5486,14 @@ window.MHE_DATA = {
        "CH4": 314.7777,
        "N2O": 44.4407
       },
-      "electricity_kt_co2e": 468.8008
+      "fuels_kt_co2e": {
+       "Electricity": 468.8008,
+       "Gas": 475.0589,
+       "Transport fuel": 660.8376,
+       "Livestock, waste & land": 253.777,
+       "Other fuels": 108.0762,
+       "Large industrial sites": 1.0827
+      }
      }
     },
     "2017": {
@@ -4185,7 +5515,14 @@ window.MHE_DATA = {
       "CH4": 83.8771,
       "N2O": 44.8206
      },
-     "electricity_kt_co2e": 395.2369,
+     "fuels_kt_co2e": {
+      "Electricity": 395.2369,
+      "Gas": 435.7656,
+      "Transport fuel": 648.583,
+      "Livestock, waste & land": 85.6791,
+      "Other fuels": 99.3747,
+      "Large industrial sites": 0.6631
+     },
      "gwp20": {
       "total_kt_co2e": 1832.8875,
       "per_capita_t_co2e": 4.6531,
@@ -4204,7 +5541,14 @@ window.MHE_DATA = {
        "CH4": 251.6314,
        "N2O": 44.6515
       },
-      "electricity_kt_co2e": 415.8257
+      "fuels_kt_co2e": {
+       "Electricity": 415.8257,
+       "Gas": 458.9133,
+       "Transport fuel": 655.3042,
+       "Livestock, waste & land": 195.4091,
+       "Other fuels": 106.7503,
+       "Large industrial sites": 0.685
+      }
      }
     },
     "2018": {
@@ -4226,7 +5570,14 @@ window.MHE_DATA = {
       "CH4": 78.7898,
       "N2O": 44.9801
      },
-     "electricity_kt_co2e": 365.3637,
+     "fuels_kt_co2e": {
+      "Electricity": 365.3637,
+      "Gas": 448.7795,
+      "Transport fuel": 623.4829,
+      "Livestock, waste & land": 80.568,
+      "Other fuels": 103.7046,
+      "Large industrial sites": 0.4869
+     },
      "gwp20": {
       "total_kt_co2e": 1779.7955,
       "per_capita_t_co2e": 4.5003,
@@ -4245,7 +5596,14 @@ window.MHE_DATA = {
        "CH4": 236.3693,
        "N2O": 44.8103
       },
-      "electricity_kt_co2e": 385.0059
+      "fuels_kt_co2e": {
+       "Electricity": 385.0059,
+       "Gas": 472.2347,
+       "Transport fuel": 630.5248,
+       "Livestock, waste & land": 179.8867,
+       "Other fuels": 111.6355,
+       "Large industrial sites": 0.508
+      }
      }
     },
     "2019": {
@@ -4267,7 +5625,14 @@ window.MHE_DATA = {
       "CH4": 81.0823,
       "N2O": 45.3892
      },
-     "electricity_kt_co2e": 321.2248,
+     "fuels_kt_co2e": {
+      "Electricity": 321.2248,
+      "Gas": 436.1676,
+      "Transport fuel": 596.5544,
+      "Livestock, waste & land": 84.1458,
+      "Other fuels": 92.8612,
+      "Large industrial sites": 0.6269
+     },
      "gwp20": {
       "total_kt_co2e": 1693.574,
       "per_capita_t_co2e": 4.2778,
@@ -4286,7 +5651,14 @@ window.MHE_DATA = {
        "CH4": 243.247,
        "N2O": 45.2179
       },
-      "electricity_kt_co2e": 340.6363
+      "fuels_kt_co2e": {
+       "Electricity": 340.6363,
+       "Gas": 458.9868,
+       "Transport fuel": 602.8985,
+       "Livestock, waste & land": 189.4523,
+       "Other fuels": 100.9527,
+       "Large industrial sites": 0.6474
+      }
      }
     },
     "2020": {
@@ -4308,7 +5680,14 @@ window.MHE_DATA = {
       "CH4": 70.4687,
       "N2O": 44.2032
      },
-     "electricity_kt_co2e": 271.3029,
+     "fuels_kt_co2e": {
+      "Electricity": 271.3029,
+      "Gas": 440.2836,
+      "Transport fuel": 481.0909,
+      "Livestock, waste & land": 75.4844,
+      "Other fuels": 96.384,
+      "Large industrial sites": 0.5494
+     },
      "gwp20": {
       "total_kt_co2e": 1505.8656,
       "per_capita_t_co2e": 3.7912,
@@ -4327,7 +5706,14 @@ window.MHE_DATA = {
        "CH4": 211.406,
        "N2O": 44.0364
       },
-      "electricity_kt_co2e": 288.0782
+      "fuels_kt_co2e": {
+       "Electricity": 288.0782,
+       "Gas": 462.0727,
+       "Transport fuel": 486.0902,
+       "Livestock, waste & land": 164.2581,
+       "Other fuels": 104.798,
+       "Large industrial sites": 0.5686
+      }
      }
     },
     "2021": {
@@ -4349,7 +5735,14 @@ window.MHE_DATA = {
       "CH4": 89.0426,
       "N2O": 44.842
      },
-     "electricity_kt_co2e": 294.9293,
+     "fuels_kt_co2e": {
+      "Electricity": 294.9293,
+      "Gas": 458.27,
+      "Transport fuel": 495.2474,
+      "Livestock, waste & land": 95.7129,
+      "Other fuels": 100.3145,
+      "Large industrial sites": 2.7228
+     },
      "gwp20": {
       "total_kt_co2e": 1625.1129,
       "per_capita_t_co2e": 4.0697,
@@ -4368,7 +5761,14 @@ window.MHE_DATA = {
        "CH4": 267.1277,
        "N2O": 44.6728
       },
-      "electricity_kt_co2e": 311.825
+      "fuels_kt_co2e": {
+       "Electricity": 311.825,
+       "Gas": 478.5442,
+       "Transport fuel": 499.4508,
+       "Livestock, waste & land": 223.3721,
+       "Other fuels": 109.1509,
+       "Large industrial sites": 2.7699
+      }
      }
     },
     "2022": {
@@ -4390,7 +5790,14 @@ window.MHE_DATA = {
       "CH4": 83.4606,
       "N2O": 43.8455
      },
-     "electricity_kt_co2e": 281.9483,
+     "fuels_kt_co2e": {
+      "Electricity": 281.9483,
+      "Gas": 399.629,
+      "Transport fuel": 505.3372,
+      "Livestock, waste & land": 92.097,
+      "Other fuels": 84.7508,
+      "Large industrial sites": 2.8789
+     },
      "gwp20": {
       "total_kt_co2e": 1533.3968,
       "per_capita_t_co2e": 3.7751,
@@ -4409,7 +5816,14 @@ window.MHE_DATA = {
        "CH4": 250.3819,
        "N2O": 43.68
       },
-      "electricity_kt_co2e": 297.9901
+      "fuels_kt_co2e": {
+       "Electricity": 297.9901,
+       "Gas": 418.0221,
+       "Transport fuel": 509.1129,
+       "Livestock, waste & land": 212.0917,
+       "Other fuels": 93.2546,
+       "Large industrial sites": 2.9255
+      }
      }
     },
     "2023": {
@@ -4431,7 +5845,14 @@ window.MHE_DATA = {
       "CH4": 81.745,
       "N2O": 44.5315
      },
-     "electricity_kt_co2e": 242.9458,
+     "fuels_kt_co2e": {
+      "Electricity": 242.9458,
+      "Gas": 366.8259,
+      "Transport fuel": 503.1301,
+      "Livestock, waste & land": 92.2179,
+      "Other fuels": 85.5891,
+      "Large industrial sites": 1.6438
+     },
      "gwp20": {
       "total_kt_co2e": 1455.6744,
       "per_capita_t_co2e": 3.521,
@@ -4450,7 +5871,14 @@ window.MHE_DATA = {
        "CH4": 245.235,
        "N2O": 44.3634
       },
-      "electricity_kt_co2e": 257.4029
+      "fuels_kt_co2e": {
+       "Electricity": 257.4029,
+       "Gas": 383.4464,
+       "Transport fuel": 506.8535,
+       "Livestock, waste & land": 212.5343,
+       "Other fuels": 93.7615,
+       "Large industrial sites": 1.6758
+      }
      }
     },
     "2024": {
@@ -4472,7 +5900,14 @@ window.MHE_DATA = {
       "CH4": 66.4091,
       "N2O": 44.4116
      },
-     "electricity_kt_co2e": 205.9323,
+     "fuels_kt_co2e": {
+      "Electricity": 205.9323,
+      "Gas": 379.6593,
+      "Transport fuel": 501.7212,
+      "Livestock, waste & land": 77.4089,
+      "Other fuels": 86.9096,
+      "Large industrial sites": 0.7922
+     },
      "gwp20": {
       "total_kt_co2e": 1385.0739,
       "per_capita_t_co2e": 3.3176,
@@ -4491,7 +5926,14 @@ window.MHE_DATA = {
        "CH4": 199.2272,
        "N2O": 44.244
       },
-      "electricity_kt_co2e": 219.5879
+      "fuels_kt_co2e": {
+       "Electricity": 219.5879,
+       "Gas": 396.5718,
+       "Transport fuel": 505.3252,
+       "Livestock, waste & land": 167.2123,
+       "Other fuels": 95.564,
+       "Large industrial sites": 0.8128
+      }
      }
     }
    }
@@ -4521,7 +5963,14 @@ window.MHE_DATA = {
       "CH4": 160.1175,
       "N2O": 28.1824
      },
-     "electricity_kt_co2e": 338.3007,
+     "fuels_kt_co2e": {
+      "Electricity": 338.3007,
+      "Gas": 264.2543,
+      "Transport fuel": 146.8768,
+      "Livestock, waste & land": 142.3425,
+      "Other fuels": 74.2888,
+      "Large industrial sites": 1.8004
+     },
      "gwp20": {
       "total_kt_co2e": 1287.9922,
       "per_capita_t_co2e": 9.3891,
@@ -4540,7 +5989,14 @@ window.MHE_DATA = {
        "CH4": 480.3526,
        "N2O": 28.076
       },
-      "electricity_kt_co2e": 358.9704
+      "fuels_kt_co2e": {
+       "Electricity": 358.9704,
+       "Gas": 280.5621,
+       "Transport fuel": 149.0469,
+       "Livestock, waste & land": 419.5021,
+       "Other fuels": 78.0837,
+       "Large industrial sites": 1.827
+      }
      }
     },
     "2006": {
@@ -4562,7 +6018,14 @@ window.MHE_DATA = {
       "CH4": 155.0158,
       "N2O": 27.5154
      },
-     "electricity_kt_co2e": 342.8074,
+     "fuels_kt_co2e": {
+      "Electricity": 342.8074,
+      "Gas": 245.3222,
+      "Transport fuel": 147.4107,
+      "Livestock, waste & land": 137.878,
+      "Other fuels": 70.1592,
+      "Large industrial sites": 2.603
+     },
      "gwp20": {
       "total_kt_co2e": 1256.1083,
       "per_capita_t_co2e": 9.1203,
@@ -4581,7 +6044,14 @@ window.MHE_DATA = {
        "CH4": 465.0474,
        "N2O": 27.4115
       },
-      "electricity_kt_co2e": 361.3631
+      "fuels_kt_co2e": {
+       "Electricity": 361.3631,
+       "Gas": 260.4628,
+       "Transport fuel": 149.4404,
+       "Livestock, waste & land": 408.3624,
+       "Other fuels": 73.8394,
+       "Large industrial sites": 2.6402
+      }
      }
     },
     "2007": {
@@ -4603,7 +6073,14 @@ window.MHE_DATA = {
       "CH4": 158.0049,
       "N2O": 26.6701
      },
-     "electricity_kt_co2e": 327.8121,
+     "fuels_kt_co2e": {
+      "Electricity": 327.8121,
+      "Gas": 234.7856,
+      "Transport fuel": 146.625,
+      "Livestock, waste & land": 140.7863,
+      "Other fuels": 67.04,
+      "Large industrial sites": 1.5871
+     },
      "gwp20": {
       "total_kt_co2e": 1234.5451,
       "per_capita_t_co2e": 8.9273,
@@ -4622,7 +6099,14 @@ window.MHE_DATA = {
        "CH4": 474.0146,
        "N2O": 26.5694
       },
-      "electricity_kt_co2e": 344.7645
+      "fuels_kt_co2e": {
+       "Electricity": 344.7645,
+       "Gas": 248.9902,
+       "Transport fuel": 148.5892,
+       "Livestock, waste & land": 420.0094,
+       "Other fuels": 70.5816,
+       "Large industrial sites": 1.6103
+      }
      }
     },
     "2008": {
@@ -4644,7 +6128,14 @@ window.MHE_DATA = {
       "CH4": 176.3148,
       "N2O": 26.8563
      },
-     "electricity_kt_co2e": 335.3577,
+     "fuels_kt_co2e": {
+      "Electricity": 335.3577,
+      "Gas": 227.3312,
+      "Transport fuel": 139.1532,
+      "Livestock, waste & land": 158.9287,
+      "Other fuels": 65.236,
+      "Large industrial sites": 1.4905
+     },
      "gwp20": {
       "total_kt_co2e": 1280.0258,
       "per_capita_t_co2e": 9.2304,
@@ -4663,7 +6154,14 @@ window.MHE_DATA = {
        "CH4": 528.9445,
        "N2O": 26.755
       },
-      "electricity_kt_co2e": 352.8775
+      "fuels_kt_co2e": {
+       "Electricity": 352.8775,
+       "Gas": 240.158,
+       "Transport fuel": 140.8544,
+       "Livestock, waste & land": 475.8442,
+       "Other fuels": 68.7808,
+       "Large industrial sites": 1.5109
+      }
      }
     },
     "2009": {
@@ -4685,7 +6183,14 @@ window.MHE_DATA = {
       "CH4": 135.4296,
       "N2O": 26.2392
      },
-     "electricity_kt_co2e": 294.1511,
+     "fuels_kt_co2e": {
+      "Electricity": 294.1511,
+      "Gas": 195.032,
+      "Transport fuel": 134.3881,
+      "Livestock, waste & land": 118.1536,
+      "Other fuels": 61.3999,
+      "Large industrial sites": 1.7769
+     },
      "gwp20": {
       "total_kt_co2e": 1075.6618,
       "per_capita_t_co2e": 7.7743,
@@ -4704,7 +6209,14 @@ window.MHE_DATA = {
        "CH4": 406.2888,
        "N2O": 26.1402
       },
-      "electricity_kt_co2e": 311.2689
+      "fuels_kt_co2e": {
+       "Electricity": 311.2689,
+       "Gas": 206.3061,
+       "Transport fuel": 136.0895,
+       "Livestock, waste & land": 355.0668,
+       "Other fuels": 65.0727,
+       "Large industrial sites": 1.8579
+      }
      }
     },
     "2010": {
@@ -4726,7 +6238,14 @@ window.MHE_DATA = {
       "CH4": 132.3929,
       "N2O": 26.5522
      },
-     "electricity_kt_co2e": 304.0649,
+     "fuels_kt_co2e": {
+      "Electricity": 304.0649,
+      "Gas": 260.8973,
+      "Transport fuel": 133.3349,
+      "Livestock, waste & land": 113.5845,
+      "Other fuels": 68.4227,
+      "Large industrial sites": 1.5614
+     },
      "gwp20": {
       "total_kt_co2e": 1146.5513,
       "per_capita_t_co2e": 8.2865,
@@ -4745,7 +6264,14 @@ window.MHE_DATA = {
        "CH4": 397.1788,
        "N2O": 26.452
       },
-      "electricity_kt_co2e": 320.3747
+      "fuels_kt_co2e": {
+       "Electricity": 320.3747,
+       "Gas": 275.8605,
+       "Transport fuel": 134.8436,
+       "Livestock, waste & land": 341.4447,
+       "Other fuels": 72.4184,
+       "Large industrial sites": 1.6094
+      }
      }
     },
     "2011": {
@@ -4767,7 +6293,14 @@ window.MHE_DATA = {
       "CH4": 121.6721,
       "N2O": 23.9492
      },
-     "electricity_kt_co2e": 276.3176,
+     "fuels_kt_co2e": {
+      "Electricity": 276.3176,
+      "Gas": 215.3981,
+      "Transport fuel": 131.6134,
+      "Livestock, waste & land": 100.5096,
+      "Other fuels": 63.6616,
+      "Large industrial sites": 1.6509
+     },
      "gwp20": {
       "total_kt_co2e": 1032.4049,
       "per_capita_t_co2e": 7.46,
@@ -4786,7 +6319,14 @@ window.MHE_DATA = {
        "CH4": 365.0163,
        "N2O": 23.8588
       },
-      "electricity_kt_co2e": 291.3484
+      "fuels_kt_co2e": {
+       "Electricity": 291.3484,
+       "Gas": 229.0365,
+       "Transport fuel": 133.2681,
+       "Livestock, waste & land": 309.4815,
+       "Other fuels": 67.5407,
+       "Large industrial sites": 1.7299
+      }
      }
     },
     "2012": {
@@ -4808,7 +6348,14 @@ window.MHE_DATA = {
       "CH4": 134.7103,
       "N2O": 23.9961
      },
-     "electricity_kt_co2e": 303.4515,
+     "fuels_kt_co2e": {
+      "Electricity": 303.4515,
+      "Gas": 232.0252,
+      "Transport fuel": 129.7827,
+      "Livestock, waste & land": 112.7229,
+      "Other fuels": 61.0499,
+      "Large industrial sites": 1.6245
+     },
      "gwp20": {
       "total_kt_co2e": 1109.9868,
       "per_capita_t_co2e": 8.0067,
@@ -4827,7 +6374,14 @@ window.MHE_DATA = {
        "CH4": 404.1309,
        "N2O": 23.9056
       },
-      "electricity_kt_co2e": 317.4576
+      "fuels_kt_co2e": {
+       "Electricity": 317.4576,
+       "Gas": 248.2152,
+       "Transport fuel": 131.1975,
+       "Livestock, waste & land": 346.5798,
+       "Other fuels": 64.8403,
+       "Large industrial sites": 1.6963
+      }
      }
     },
     "2013": {
@@ -4849,7 +6403,14 @@ window.MHE_DATA = {
       "CH4": 149.7445,
       "N2O": 23.8113
      },
-     "electricity_kt_co2e": 274.1728,
+     "fuels_kt_co2e": {
+      "Electricity": 274.1728,
+      "Gas": 223.4994,
+      "Transport fuel": 127.0034,
+      "Livestock, waste & land": 129.1368,
+      "Other fuels": 63.5165,
+      "Large industrial sites": 1.9955
+     },
      "gwp20": {
       "total_kt_co2e": 1118.7234,
       "per_capita_t_co2e": 8.0981,
@@ -4868,7 +6429,14 @@ window.MHE_DATA = {
        "CH4": 449.2335,
        "N2O": 23.7215
       },
-      "electricity_kt_co2e": 284.6409
+      "fuels_kt_co2e": {
+       "Electricity": 284.6409,
+       "Gas": 237.705,
+       "Transport fuel": 128.3602,
+       "Livestock, waste & land": 398.5098,
+       "Other fuels": 67.4458,
+       "Large industrial sites": 2.0618
+      }
      }
     },
     "2014": {
@@ -4890,7 +6458,14 @@ window.MHE_DATA = {
       "CH4": 160.5286,
       "N2O": 24.0515
      },
-     "electricity_kt_co2e": 239.3756,
+     "fuels_kt_co2e": {
+      "Electricity": 239.3756,
+      "Gas": 196.2056,
+      "Transport fuel": 128.5602,
+      "Livestock, waste & land": 140.6066,
+      "Other fuels": 60.8003,
+      "Large industrial sites": 1.6635
+     },
      "gwp20": {
       "total_kt_co2e": 1088.1783,
       "per_capita_t_co2e": 7.8343,
@@ -4909,7 +6484,14 @@ window.MHE_DATA = {
        "CH4": 481.5858,
        "N2O": 23.9607
       },
-      "electricity_kt_co2e": 250.382
+      "fuels_kt_co2e": {
+       "Electricity": 250.382,
+       "Gas": 209.3913,
+       "Transport fuel": 129.8721,
+       "Livestock, waste & land": 432.2519,
+       "Other fuels": 64.553,
+       "Large industrial sites": 1.728
+      }
      }
     },
     "2015": {
@@ -4931,7 +6513,14 @@ window.MHE_DATA = {
       "CH4": 147.356,
       "N2O": 23.9682
      },
-     "electricity_kt_co2e": 201.6815,
+     "fuels_kt_co2e": {
+      "Electricity": 201.6815,
+      "Gas": 214.6862,
+      "Transport fuel": 129.2054,
+      "Livestock, waste & land": 126.2524,
+      "Other fuels": 63.4714,
+      "Large industrial sites": 1.5443
+     },
      "gwp20": {
       "total_kt_co2e": 1031.4626,
       "per_capita_t_co2e": 7.4038,
@@ -4950,7 +6539,14 @@ window.MHE_DATA = {
        "CH4": 442.0679,
        "N2O": 23.8777
       },
-      "electricity_kt_co2e": 211.5696
+      "fuels_kt_co2e": {
+       "Electricity": 211.5696,
+       "Gas": 228.5314,
+       "Transport fuel": 130.4789,
+       "Livestock, waste & land": 391.9182,
+       "Other fuels": 67.3859,
+       "Large industrial sites": 1.5787
+      }
      }
     },
     "2016": {
@@ -4972,7 +6568,14 @@ window.MHE_DATA = {
       "CH4": 137.4917,
       "N2O": 22.2854
      },
-     "electricity_kt_co2e": 163.7647,
+     "fuels_kt_co2e": {
+      "Electricity": 163.7647,
+      "Gas": 222.0979,
+      "Transport fuel": 132.6518,
+      "Livestock, waste & land": 117.6352,
+      "Other fuels": 58.8604,
+      "Large industrial sites": 1.4651
+     },
      "gwp20": {
       "total_kt_co2e": 971.3746,
       "per_capita_t_co2e": 6.9558,
@@ -4991,7 +6594,14 @@ window.MHE_DATA = {
        "CH4": 412.4751,
        "N2O": 22.2013
       },
-      "electricity_kt_co2e": 171.9356
+      "fuels_kt_co2e": {
+       "Electricity": 171.9356,
+       "Gas": 234.7145,
+       "Transport fuel": 133.9269,
+       "Livestock, waste & land": 366.5947,
+       "Other fuels": 62.7139,
+       "Large industrial sites": 1.4889
+      }
      }
     },
     "2017": {
@@ -5013,7 +6623,14 @@ window.MHE_DATA = {
       "CH4": 109.9441,
       "N2O": 22.5565
      },
-     "electricity_kt_co2e": 143.6199,
+     "fuels_kt_co2e": {
+      "Electricity": 143.6199,
+      "Gas": 211.2572,
+      "Transport fuel": 133.2496,
+      "Livestock, waste & land": 90.2592,
+      "Other fuels": 52.0651,
+      "Large industrial sites": 1.4662
+     },
      "gwp20": {
       "total_kt_co2e": 851.7203,
       "per_capita_t_co2e": 6.0287,
@@ -5032,7 +6649,14 @@ window.MHE_DATA = {
        "CH4": 329.8324,
        "N2O": 22.4714
       },
-      "electricity_kt_co2e": 151.1013
+      "fuels_kt_co2e": {
+       "Electricity": 151.1013,
+       "Gas": 222.4791,
+       "Transport fuel": 134.6243,
+       "Livestock, waste & land": 285.9492,
+       "Other fuels": 56.0752,
+       "Large industrial sites": 1.4912
+      }
      }
     },
     "2018": {
@@ -5054,7 +6678,14 @@ window.MHE_DATA = {
       "CH4": 117.8532,
       "N2O": 22.9375
      },
-     "electricity_kt_co2e": 131.9132,
+     "fuels_kt_co2e": {
+      "Electricity": 131.9132,
+      "Gas": 211.9099,
+      "Transport fuel": 130.3678,
+      "Livestock, waste & land": 98.8783,
+      "Other fuels": 54.1666,
+      "Large industrial sites": 1.4664
+     },
      "gwp20": {
       "total_kt_co2e": 864.3221,
       "per_capita_t_co2e": 6.1012,
@@ -5073,7 +6704,14 @@ window.MHE_DATA = {
        "CH4": 353.5595,
        "N2O": 22.8509
       },
-      "electricity_kt_co2e": 139.005
+      "fuels_kt_co2e": {
+       "Electricity": 139.005,
+       "Gas": 222.9852,
+       "Transport fuel": 131.8306,
+       "Livestock, waste & land": 310.5508,
+       "Other fuels": 58.4579,
+       "Large industrial sites": 1.4926
+      }
      }
     },
     "2019": {
@@ -5095,7 +6733,14 @@ window.MHE_DATA = {
       "CH4": 138.5283,
       "N2O": 23.2466
      },
-     "electricity_kt_co2e": 116.9888,
+     "fuels_kt_co2e": {
+      "Electricity": 116.9888,
+      "Gas": 201.212,
+      "Transport fuel": 125.9364,
+      "Livestock, waste & land": 119.8154,
+      "Other fuels": 50.4815,
+      "Large industrial sites": 1.4685
+     },
      "gwp20": {
       "total_kt_co2e": 892.8713,
       "per_capita_t_co2e": 6.2983,
@@ -5114,7 +6759,14 @@ window.MHE_DATA = {
        "CH4": 415.5848,
        "N2O": 23.1589
       },
-      "electricity_kt_co2e": 124.0584
+      "fuels_kt_co2e": {
+       "Electricity": 124.0584,
+       "Gas": 211.7389,
+       "Transport fuel": 127.2688,
+       "Livestock, waste & land": 373.3773,
+       "Other fuels": 54.9343,
+       "Large industrial sites": 1.4937
+      }
      }
     },
     "2020": {
@@ -5136,7 +6788,14 @@ window.MHE_DATA = {
       "CH4": 102.4956,
       "N2O": 21.1769
      },
-     "electricity_kt_co2e": 99.83,
+     "fuels_kt_co2e": {
+      "Electricity": 99.83,
+      "Gas": 202.5131,
+      "Transport fuel": 101.9113,
+      "Livestock, waste & land": 82.6602,
+      "Other fuels": 51.0865,
+      "Large industrial sites": 1.482
+     },
      "gwp20": {
       "total_kt_co2e": 744.3946,
       "per_capita_t_co2e": 5.2826,
@@ -5155,7 +6814,14 @@ window.MHE_DATA = {
        "CH4": 307.4868,
        "N2O": 21.097
       },
-      "electricity_kt_co2e": 106.0029
+      "fuels_kt_co2e": {
+       "Electricity": 106.0029,
+       "Gas": 212.5353,
+       "Transport fuel": 102.9616,
+       "Livestock, waste & land": 265.7772,
+       "Other fuels": 55.6107,
+       "Large industrial sites": 1.507
+      }
      }
     },
     "2021": {
@@ -5177,7 +6843,14 @@ window.MHE_DATA = {
       "CH4": 79.6091,
       "N2O": 21.1578
      },
-     "electricity_kt_co2e": 108.8169,
+     "fuels_kt_co2e": {
+      "Electricity": 108.8169,
+      "Gas": 216.8123,
+      "Transport fuel": 108.7136,
+      "Livestock, waste & land": 60.8112,
+      "Other fuels": 51.7689,
+      "Large industrial sites": 1.4678
+     },
      "gwp20": {
       "total_kt_co2e": 707.529,
       "per_capita_t_co2e": 5.022,
@@ -5196,7 +6869,14 @@ window.MHE_DATA = {
        "CH4": 238.8273,
        "N2O": 21.0779
       },
-      "electricity_kt_co2e": 115.0508
+      "fuels_kt_co2e": {
+       "Electricity": 115.0508,
+       "Gas": 226.4042,
+       "Transport fuel": 109.6245,
+       "Livestock, waste & land": 198.5423,
+       "Other fuels": 56.4172,
+       "Large industrial sites": 1.49
+      }
      }
     },
     "2022": {
@@ -5218,7 +6898,14 @@ window.MHE_DATA = {
       "CH4": 66.5993,
       "N2O": 19.7478
      },
-     "electricity_kt_co2e": 102.7963,
+     "fuels_kt_co2e": {
+      "Electricity": 102.7963,
+      "Gas": 184.799,
+      "Transport fuel": 111.6119,
+      "Livestock, waste & land": 48.1899,
+      "Other fuels": 45.6764,
+      "Large industrial sites": 1.4552
+     },
      "gwp20": {
       "total_kt_co2e": 627.6527,
       "per_capita_t_co2e": 4.4592,
@@ -5237,7 +6924,14 @@ window.MHE_DATA = {
        "CH4": 199.7978,
        "N2O": 19.6733
       },
-      "electricity_kt_co2e": 108.6451
+      "fuels_kt_co2e": {
+       "Electricity": 108.6451,
+       "Gas": 193.3045,
+       "Transport fuel": 112.4317,
+       "Livestock, waste & land": 161.6468,
+       "Other fuels": 50.1491,
+       "Large industrial sites": 1.4756
+      }
      }
     },
     "2023": {
@@ -5259,7 +6953,14 @@ window.MHE_DATA = {
       "CH4": 68.3567,
       "N2O": 19.1891
      },
-     "electricity_kt_co2e": 87.3057,
+     "fuels_kt_co2e": {
+      "Electricity": 87.3057,
+      "Gas": 171.8639,
+      "Transport fuel": 110.5021,
+      "Livestock, waste & land": 49.2117,
+      "Other fuels": 45.7337,
+      "Large industrial sites": 1.4537
+     },
      "gwp20": {
       "total_kt_co2e": 602.7118,
       "per_capita_t_co2e": 4.266,
@@ -5278,7 +6979,14 @@ window.MHE_DATA = {
        "CH4": 205.0701,
        "N2O": 19.1167
       },
-      "electricity_kt_co2e": 92.5011
+      "fuels_kt_co2e": {
+       "Electricity": 92.5011,
+       "Gas": 179.6508,
+       "Transport fuel": 111.3061,
+       "Livestock, waste & land": 167.8872,
+       "Other fuels": 49.8927,
+       "Large industrial sites": 1.4739
+      }
      }
     },
     "2024": {
@@ -5300,7 +7008,14 @@ window.MHE_DATA = {
       "CH4": 63.4949,
       "N2O": 18.4638
      },
-     "electricity_kt_co2e": 72.1891,
+     "fuels_kt_co2e": {
+      "Electricity": 72.1891,
+      "Gas": 182.6624,
+      "Transport fuel": 109.7348,
+      "Livestock, waste & land": 43.3533,
+      "Other fuels": 48.7003,
+      "Large industrial sites": 1.4463
+     },
      "gwp20": {
       "total_kt_co2e": 585.0064,
       "per_capita_t_co2e": 4.1297,
@@ -5319,7 +7034,14 @@ window.MHE_DATA = {
        "CH4": 190.4846,
        "N2O": 18.3941
       },
-      "electricity_kt_co2e": 76.9759
+      "fuels_kt_co2e": {
+       "Electricity": 76.9759,
+       "Gas": 190.7993,
+       "Transport fuel": 110.5158,
+       "Livestock, waste & land": 152.0229,
+       "Other fuels": 53.2262,
+       "Large industrial sites": 1.4661
+      }
      }
     }
    }
@@ -5349,7 +7071,14 @@ window.MHE_DATA = {
       "CH4": 93.2008,
       "N2O": 10.669
      },
-     "electricity_kt_co2e": 582.863,
+     "fuels_kt_co2e": {
+      "Electricity": 582.863,
+      "Gas": 336.7318,
+      "Transport fuel": 342.4354,
+      "Livestock, waste & land": 65.1976,
+      "Other fuels": 79.9813,
+      "Large industrial sites": 1.9727
+     },
      "gwp20": {
       "total_kt_co2e": 1595.5431,
       "per_capita_t_co2e": 8.1273,
@@ -5368,7 +7097,14 @@ window.MHE_DATA = {
        "CH4": 279.6025,
        "N2O": 10.6287
       },
-      "electricity_kt_co2e": 618.4751
+      "fuels_kt_co2e": {
+       "Electricity": 618.4751,
+       "Gas": 357.5123,
+       "Transport fuel": 347.4292,
+       "Livestock, waste & land": 185.7313,
+       "Other fuels": 84.0919,
+       "Large industrial sites": 2.3034
+      }
      }
     },
     "2006": {
@@ -5390,7 +7126,14 @@ window.MHE_DATA = {
       "CH4": 91.12,
       "N2O": 10.841
      },
-     "electricity_kt_co2e": 592.3575,
+     "fuels_kt_co2e": {
+      "Electricity": 592.3575,
+      "Gas": 312.4212,
+      "Transport fuel": 335.888,
+      "Livestock, waste & land": 66.1857,
+      "Other fuels": 73.0305,
+      "Large industrial sites": 1.7865
+     },
      "gwp20": {
       "total_kt_co2e": 1563.8687,
       "per_capita_t_co2e": 7.9804,
@@ -5409,7 +7152,14 @@ window.MHE_DATA = {
        "CH4": 273.3601,
        "N2O": 10.8001
       },
-      "electricity_kt_co2e": 624.4208
+      "fuels_kt_co2e": {
+       "Electricity": 624.4208,
+       "Gas": 331.703,
+       "Transport fuel": 340.4514,
+       "Livestock, waste & land": 188.2299,
+       "Other fuels": 76.9149,
+       "Large industrial sites": 2.1485
+      }
      }
     },
     "2007": {
@@ -5431,7 +7181,14 @@ window.MHE_DATA = {
       "CH4": 79.8996,
       "N2O": 10.5527
      },
-     "electricity_kt_co2e": 563.1227,
+     "fuels_kt_co2e": {
+      "Electricity": 563.1227,
+      "Gas": 289.5135,
+      "Transport fuel": 331.2533,
+      "Livestock, waste & land": 57.5399,
+      "Other fuels": 71.4033,
+      "Large industrial sites": 3.1258
+     },
      "gwp20": {
       "total_kt_co2e": 1475.7178,
       "per_capita_t_co2e": 7.5714,
@@ -5450,7 +7207,14 @@ window.MHE_DATA = {
        "CH4": 239.6987,
        "N2O": 10.5128
       },
-      "electricity_kt_co2e": 592.2438
+      "fuels_kt_co2e": {
+       "Electricity": 592.2438,
+       "Gas": 307.0292,
+       "Transport fuel": 335.6684,
+       "Livestock, waste & land": 162.4187,
+       "Other fuels": 74.8439,
+       "Large industrial sites": 3.5137
+      }
      }
     },
     "2008": {
@@ -5472,7 +7236,14 @@ window.MHE_DATA = {
       "CH4": 44.4726,
       "N2O": 9.825
      },
-     "electricity_kt_co2e": 577.915,
+     "fuels_kt_co2e": {
+      "Electricity": 577.915,
+      "Gas": 298.2271,
+      "Transport fuel": 312.6596,
+      "Livestock, waste & land": 21.5864,
+      "Other fuels": 62.1791,
+      "Large industrial sites": 4.1261
+     },
      "gwp20": {
       "total_kt_co2e": 1365.6015,
       "per_capita_t_co2e": 6.9661,
@@ -5491,7 +7262,14 @@ window.MHE_DATA = {
        "CH4": 133.4178,
        "N2O": 9.788
       },
-      "electricity_kt_co2e": 608.1066
+      "fuels_kt_co2e": {
+       "Electricity": 608.1066,
+       "Gas": 315.0539,
+       "Transport fuel": 316.4467,
+       "Livestock, waste & land": 55.2203,
+       "Other fuels": 65.6056,
+       "Large industrial sites": 5.1682
+      }
      }
     },
     "2009": {
@@ -5513,7 +7291,14 @@ window.MHE_DATA = {
       "CH4": 62.5908,
       "N2O": 9.6107
      },
-     "electricity_kt_co2e": 515.1714,
+     "fuels_kt_co2e": {
+      "Electricity": 515.1714,
+      "Gas": 275.8634,
+      "Transport fuel": 308.1804,
+      "Livestock, waste & land": 40.2339,
+      "Other fuels": 56.0496,
+      "Large industrial sites": 3.5161
+     },
      "gwp20": {
       "total_kt_co2e": 1324.1602,
       "per_capita_t_co2e": 6.6546,
@@ -5532,7 +7317,14 @@ window.MHE_DATA = {
        "CH4": 187.7724,
        "N2O": 9.5744
       },
-      "electricity_kt_co2e": 545.1512
+      "fuels_kt_co2e": {
+       "Electricity": 545.1512,
+       "Gas": 291.8099,
+       "Transport fuel": 312.0897,
+       "Livestock, waste & land": 111.1713,
+       "Other fuels": 59.5144,
+       "Large industrial sites": 4.4236
+      }
      }
     },
     "2010": {
@@ -5554,7 +7346,14 @@ window.MHE_DATA = {
       "CH4": 68.7041,
       "N2O": 10.0794
      },
-     "electricity_kt_co2e": 529.0424,
+     "fuels_kt_co2e": {
+      "Electricity": 529.0424,
+      "Gas": 307.7344,
+      "Transport fuel": 305.9236,
+      "Livestock, waste & land": 46.8088,
+      "Other fuels": 67.342,
+      "Large industrial sites": 2.5502
+     },
      "gwp20": {
       "total_kt_co2e": 1396.7715,
       "per_capita_t_co2e": 6.8908,
@@ -5573,7 +7372,14 @@ window.MHE_DATA = {
        "CH4": 206.1123,
        "N2O": 10.0414
       },
-      "electricity_kt_co2e": 557.4198
+      "fuels_kt_co2e": {
+       "Electricity": 557.4198,
+       "Gas": 325.3838,
+       "Transport fuel": 309.4193,
+       "Livestock, waste & land": 130.1434,
+       "Other fuels": 71.2689,
+       "Large industrial sites": 3.1362
+      }
      }
     },
     "2011": {
@@ -5595,7 +7401,14 @@ window.MHE_DATA = {
       "CH4": 75.5154,
       "N2O": 10.3674
      },
-     "electricity_kt_co2e": 515.7955,
+     "fuels_kt_co2e": {
+      "Electricity": 515.7955,
+      "Gas": 246.0527,
+      "Transport fuel": 299.0471,
+      "Livestock, waste & land": 54.8164,
+      "Other fuels": 64.2023,
+      "Large industrial sites": 2.7244
+     },
      "gwp20": {
       "total_kt_co2e": 1333.63,
       "per_capita_t_co2e": 6.4918,
@@ -5614,7 +7427,14 @@ window.MHE_DATA = {
        "CH4": 226.5462,
        "N2O": 10.3283
       },
-      "electricity_kt_co2e": 543.8531
+      "fuels_kt_co2e": {
+       "Electricity": 543.8531,
+       "Gas": 261.632,
+       "Transport fuel": 302.8445,
+       "Livestock, waste & land": 154.0995,
+       "Other fuels": 67.9041,
+       "Large industrial sites": 3.2969
+      }
      }
     },
     "2012": {
@@ -5636,7 +7456,14 @@ window.MHE_DATA = {
       "CH4": 75.986,
       "N2O": 11.4188
      },
-     "electricity_kt_co2e": 547.7488,
+     "fuels_kt_co2e": {
+      "Electricity": 547.7488,
+      "Gas": 268.1411,
+      "Transport fuel": 302.4295,
+      "Livestock, waste & land": 55.3811,
+      "Other fuels": 56.7802,
+      "Large industrial sites": 3.2756
+     },
      "gwp20": {
       "total_kt_co2e": 1385.6851,
       "per_capita_t_co2e": 6.7355,
@@ -5655,7 +7482,14 @@ window.MHE_DATA = {
        "CH4": 227.9579,
        "N2O": 11.3757
       },
-      "electricity_kt_co2e": 573.0306
+      "fuels_kt_co2e": {
+       "Electricity": 573.0306,
+       "Gas": 286.8512,
+       "Transport fuel": 305.7711,
+       "Livestock, waste & land": 155.9303,
+       "Other fuels": 60.1792,
+       "Large industrial sites": 3.9228
+      }
      }
     },
     "2013": {
@@ -5677,7 +7511,14 @@ window.MHE_DATA = {
       "CH4": 44.6199,
       "N2O": 11.4206
      },
-     "electricity_kt_co2e": 500.4197,
+     "fuels_kt_co2e": {
+      "Electricity": 500.4197,
+      "Gas": 275.2226,
+      "Transport fuel": 295.5803,
+      "Livestock, waste & land": 27.8149,
+      "Other fuels": 62.3236,
+      "Large industrial sites": 5.424
+     },
      "gwp20": {
       "total_kt_co2e": 1255.9818,
       "per_capita_t_co2e": 6.0998,
@@ -5696,7 +7537,14 @@ window.MHE_DATA = {
        "CH4": 133.8596,
        "N2O": 11.3775
       },
-      "electricity_kt_co2e": 519.5261
+      "fuels_kt_co2e": {
+       "Electricity": 519.5261,
+       "Gas": 292.7157,
+       "Transport fuel": 298.7795,
+       "Livestock, waste & land": 73.2305,
+       "Other fuels": 65.8804,
+       "Large industrial sites": 5.8495
+      }
      }
     },
     "2014": {
@@ -5718,7 +7566,14 @@ window.MHE_DATA = {
       "CH4": 46.0577,
       "N2O": 11.4054
      },
-     "electricity_kt_co2e": 419.9229,
+     "fuels_kt_co2e": {
+      "Electricity": 419.9229,
+      "Gas": 230.7713,
+      "Transport fuel": 294.3316,
+      "Livestock, waste & land": 30.4329,
+      "Other fuels": 67.1964,
+      "Large industrial sites": 3.3281
+     },
      "gwp20": {
       "total_kt_co2e": 1138.0555,
       "per_capita_t_co2e": 5.5192,
@@ -5737,7 +7592,14 @@ window.MHE_DATA = {
        "CH4": 138.1732,
        "N2O": 11.3623
       },
-      "electricity_kt_co2e": 439.2306
+      "fuels_kt_co2e": {
+       "Electricity": 439.2306,
+       "Gas": 246.2798,
+       "Transport fuel": 297.3818,
+       "Livestock, waste & land": 80.6017,
+       "Other fuels": 70.784,
+       "Large industrial sites": 3.7776
+      }
      }
     },
     "2015": {
@@ -5759,7 +7621,14 @@ window.MHE_DATA = {
       "CH4": 50.9227,
       "N2O": 11.4476
      },
-     "electricity_kt_co2e": 349.452,
+     "fuels_kt_co2e": {
+      "Electricity": 349.452,
+      "Gas": 241.892,
+      "Transport fuel": 294.9463,
+      "Livestock, waste & land": 36.38,
+      "Other fuels": 64.4965,
+      "Large industrial sites": 2.4089
+     },
      "gwp20": {
       "total_kt_co2e": 1091.3778,
       "per_capita_t_co2e": 5.2502,
@@ -5778,7 +7647,14 @@ window.MHE_DATA = {
        "CH4": 152.768,
        "N2O": 11.4044
       },
-      "electricity_kt_co2e": 366.5851
+      "fuels_kt_co2e": {
+       "Electricity": 366.5851,
+       "Gas": 257.4917,
+       "Transport fuel": 297.9013,
+       "Livestock, waste & land": 98.799,
+       "Other fuels": 68.0458,
+       "Large industrial sites": 2.5547
+      }
      }
     },
     "2016": {
@@ -5800,7 +7676,14 @@ window.MHE_DATA = {
       "CH4": 61.7006,
       "N2O": 11.0694
      },
-     "electricity_kt_co2e": 276.3978,
+     "fuels_kt_co2e": {
+      "Electricity": 276.3978,
+      "Gas": 249.9275,
+      "Transport fuel": 302.2942,
+      "Livestock, waste & land": 49.6001,
+      "Other fuels": 59.5606,
+      "Large industrial sites": 2.1416
+     },
      "gwp20": {
       "total_kt_co2e": 1063.2812,
       "per_capita_t_co2e": 5.0644,
@@ -5819,7 +7702,14 @@ window.MHE_DATA = {
        "CH4": 185.1017,
        "N2O": 11.0276
       },
-      "electricity_kt_co2e": 290.1884
+      "fuels_kt_co2e": {
+       "Electricity": 290.1884,
+       "Gas": 264.1249,
+       "Transport fuel": 305.2517,
+       "Livestock, waste & land": 138.4323,
+       "Other fuels": 62.941,
+       "Large industrial sites": 2.3429
+      }
      }
     },
     "2017": {
@@ -5841,7 +7731,14 @@ window.MHE_DATA = {
       "CH4": 73.2247,
       "N2O": 11.0547
      },
-     "electricity_kt_co2e": 233.5995,
+     "fuels_kt_co2e": {
+      "Electricity": 233.5995,
+      "Gas": 246.2137,
+      "Transport fuel": 300.3045,
+      "Livestock, waste & land": 62.5334,
+      "Other fuels": 47.7688,
+      "Large industrial sites": 2.2206
+     },
      "gwp20": {
       "total_kt_co2e": 1039.0482,
       "per_capita_t_co2e": 4.9252,
@@ -5860,7 +7757,14 @@ window.MHE_DATA = {
        "CH4": 219.6742,
        "N2O": 11.0129
       },
-      "electricity_kt_co2e": 245.7682
+      "fuels_kt_co2e": {
+       "Electricity": 245.7682,
+       "Gas": 259.2924,
+       "Transport fuel": 303.4546,
+       "Livestock, waste & land": 176.6539,
+       "Other fuels": 51.4103,
+       "Large industrial sites": 2.4687
+      }
      }
     },
     "2018": {
@@ -5882,7 +7786,14 @@ window.MHE_DATA = {
       "CH4": 67.4264,
       "N2O": 11.1694
      },
-     "electricity_kt_co2e": 220.2149,
+     "fuels_kt_co2e": {
+      "Electricity": 220.2149,
+      "Gas": 245.8847,
+      "Transport fuel": 285.7347,
+      "Livestock, waste & land": 56.6973,
+      "Other fuels": 55.4389,
+      "Large industrial sites": 2.6219
+     },
      "gwp20": {
       "total_kt_co2e": 1001.403,
       "per_capita_t_co2e": 4.7412,
@@ -5901,7 +7812,14 @@ window.MHE_DATA = {
        "CH4": 202.2793,
        "N2O": 11.1273
       },
-      "electricity_kt_co2e": 232.0537
+      "fuels_kt_co2e": {
+       "Electricity": 232.0537,
+       "Gas": 258.7357,
+       "Transport fuel": 288.9984,
+       "Livestock, waste & land": 159.2581,
+       "Other fuels": 59.548,
+       "Large industrial sites": 2.8092
+      }
      }
     },
     "2019": {
@@ -5923,7 +7841,14 @@ window.MHE_DATA = {
       "CH4": 48.4604,
       "N2O": 10.9973
      },
-     "electricity_kt_co2e": 192.9113,
+     "fuels_kt_co2e": {
+      "Electricity": 192.9113,
+      "Gas": 240.0766,
+      "Transport fuel": 278.2098,
+      "Livestock, waste & land": 37.9722,
+      "Other fuels": 50.393,
+      "Large industrial sites": 4.0043
+     },
      "gwp20": {
       "total_kt_co2e": 900.4465,
       "per_capita_t_co2e": 4.2794,
@@ -5942,7 +7867,14 @@ window.MHE_DATA = {
        "CH4": 145.3813,
        "N2O": 10.9558
       },
-      "electricity_kt_co2e": 204.5689
+      "fuels_kt_co2e": {
+       "Electricity": 204.5689,
+       "Gas": 252.6368,
+       "Transport fuel": 281.2014,
+       "Livestock, waste & land": 103.0969,
+       "Other fuels": 54.7894,
+       "Large industrial sites": 4.1531
+      }
      }
     },
     "2020": {
@@ -5964,7 +7896,14 @@ window.MHE_DATA = {
       "CH4": 50.0336,
       "N2O": 13.7722
      },
-     "electricity_kt_co2e": 153.1953,
+     "fuels_kt_co2e": {
+      "Electricity": 153.1953,
+      "Gas": 268.3821,
+      "Transport fuel": 226.8654,
+      "Livestock, waste & land": 40.4337,
+      "Other fuels": 51.5586,
+      "Large industrial sites": 6.1426
+     },
      "gwp20": {
       "total_kt_co2e": 846.5928,
       "per_capita_t_co2e": 4.0479,
@@ -5983,7 +7922,14 @@ window.MHE_DATA = {
        "CH4": 150.1007,
        "N2O": 13.7202
       },
-      "electricity_kt_co2e": 162.6678
+      "fuels_kt_co2e": {
+       "Electricity": 162.6678,
+       "Gas": 281.6639,
+       "Transport fuel": 229.2439,
+       "Livestock, waste & land": 110.5711,
+       "Other fuels": 56.1241,
+       "Large industrial sites": 6.3221
+      }
      }
     },
     "2021": {
@@ -6005,7 +7951,14 @@ window.MHE_DATA = {
       "CH4": 54.7831,
       "N2O": 13.801
      },
-     "electricity_kt_co2e": 166.5647,
+     "fuels_kt_co2e": {
+      "Electricity": 166.5647,
+      "Gas": 276.2598,
+      "Transport fuel": 240.5317,
+      "Livestock, waste & land": 46.0337,
+      "Other fuels": 50.4155,
+      "Large industrial sites": 6.2997
+     },
      "gwp20": {
       "total_kt_co2e": 895.6193,
       "per_capita_t_co2e": 4.3242,
@@ -6024,7 +7977,14 @@ window.MHE_DATA = {
        "CH4": 164.3493,
        "N2O": 13.7489
       },
-      "electricity_kt_co2e": 176.1067
+      "fuels_kt_co2e": {
+       "Electricity": 176.1067,
+       "Gas": 288.4818,
+       "Transport fuel": 242.5903,
+       "Livestock, waste & land": 127.008,
+       "Other fuels": 54.8165,
+       "Large industrial sites": 6.6161
+      }
      }
     },
     "2022": {
@@ -6046,7 +8006,14 @@ window.MHE_DATA = {
       "CH4": 50.4483,
       "N2O": 10.4047
      },
-     "electricity_kt_co2e": 159.954,
+     "fuels_kt_co2e": {
+      "Electricity": 159.954,
+      "Gas": 234.1746,
+      "Transport fuel": 249.2485,
+      "Livestock, waste & land": 42.7687,
+      "Other fuels": 46.7831,
+      "Large industrial sites": 4.2544
+     },
      "gwp20": {
       "total_kt_co2e": 838.0404,
       "per_capita_t_co2e": 3.9983,
@@ -6065,7 +8032,14 @@ window.MHE_DATA = {
        "CH4": 151.3448,
        "N2O": 10.3654
       },
-      "electricity_kt_co2e": 169.0548
+      "fuels_kt_co2e": {
+       "Electricity": 169.0548,
+       "Gas": 244.9526,
+       "Transport fuel": 251.1216,
+       "Livestock, waste & land": 117.3578,
+       "Other fuels": 51.0285,
+       "Large industrial sites": 4.5252
+      }
      }
     },
     "2023": {
@@ -6087,7 +8061,14 @@ window.MHE_DATA = {
       "CH4": 35.9697,
       "N2O": 10.8996
      },
-     "electricity_kt_co2e": 136.0313,
+     "fuels_kt_co2e": {
+      "Electricity": 136.0313,
+      "Gas": 211.8243,
+      "Transport fuel": 240.7408,
+      "Livestock, waste & land": 29.9499,
+      "Other fuels": 45.1654,
+      "Large industrial sites": 4.3118
+     },
      "gwp20": {
       "total_kt_co2e": 739.9218,
       "per_capita_t_co2e": 3.458,
@@ -6106,7 +8087,14 @@ window.MHE_DATA = {
        "CH4": 107.909,
        "N2O": 10.8585
       },
-      "electricity_kt_co2e": 144.1263
+      "fuels_kt_co2e": {
+       "Electricity": 144.1263,
+       "Gas": 221.4219,
+       "Transport fuel": 242.5384,
+       "Livestock, waste & land": 77.9673,
+       "Other fuels": 49.2645,
+       "Large industrial sites": 4.6035
+      }
      }
     },
     "2024": {
@@ -6128,7 +8116,14 @@ window.MHE_DATA = {
       "CH4": 36.4121,
       "N2O": 10.9318
      },
-     "electricity_kt_co2e": 112.7238,
+     "fuels_kt_co2e": {
+      "Electricity": 112.7238,
+      "Gas": 224.3155,
+      "Transport fuel": 234.4114,
+      "Livestock, waste & land": 30.7134,
+      "Other fuels": 46.4516,
+      "Large industrial sites": 4.3348
+     },
      "gwp20": {
       "total_kt_co2e": 725.7333,
       "per_capita_t_co2e": 3.3862,
@@ -6147,7 +8142,14 @@ window.MHE_DATA = {
        "CH4": 109.2362,
        "N2O": 10.8906
       },
-      "electricity_kt_co2e": 120.1987
+      "fuels_kt_co2e": {
+       "Electricity": 120.1987,
+       "Gas": 234.3079,
+       "Transport fuel": 236.1131,
+       "Livestock, waste & land": 79.9612,
+       "Other fuels": 50.5064,
+       "Large industrial sites": 4.646
+      }
      }
     }
    }
@@ -6177,7 +8179,14 @@ window.MHE_DATA = {
       "CH4": 137.5773,
       "N2O": 26.5074
      },
-     "electricity_kt_co2e": 677.3994,
+     "fuels_kt_co2e": {
+      "Electricity": 677.3994,
+      "Gas": 392.2265,
+      "Transport fuel": 391.1785,
+      "Livestock, waste & land": 118.4655,
+      "Other fuels": 70.9809,
+      "Large industrial sites": 0.4377
+     },
      "gwp20": {
       "total_kt_co2e": 1925.7433,
       "per_capita_t_co2e": 8.4964,
@@ -6196,7 +8205,14 @@ window.MHE_DATA = {
        "CH4": 412.7319,
        "N2O": 26.4074
       },
-      "electricity_kt_co2e": 718.7875
+      "fuels_kt_co2e": {
+       "Electricity": 718.7875,
+       "Gas": 416.4317,
+       "Transport fuel": 396.9148,
+       "Livestock, waste & land": 318.3098,
+       "Other fuels": 74.8561,
+       "Large industrial sites": 0.4433
+      }
      }
     },
     "2006": {
@@ -6218,7 +8234,14 @@ window.MHE_DATA = {
       "CH4": 132.9717,
       "N2O": 27.1899
      },
-     "electricity_kt_co2e": 684.2387,
+     "fuels_kt_co2e": {
+      "Electricity": 684.2387,
+      "Gas": 357.1214,
+      "Transport fuel": 399.4374,
+      "Livestock, waste & land": 117.5722,
+      "Other fuels": 65.8278,
+      "Large industrial sites": 1.5209
+     },
      "gwp20": {
       "total_kt_co2e": 1891.5592,
       "per_capita_t_co2e": 8.344,
@@ -6237,7 +8260,14 @@ window.MHE_DATA = {
        "CH4": 398.9151,
        "N2O": 27.0873
       },
-      "electricity_kt_co2e": 721.2754
+      "fuels_kt_co2e": {
+       "Electricity": 721.2754,
+       "Gas": 379.162,
+       "Transport fuel": 404.796,
+       "Livestock, waste & land": 315.2445,
+       "Other fuels": 69.5489,
+       "Large industrial sites": 1.5325
+      }
      }
     },
     "2007": {
@@ -6259,7 +8289,14 @@ window.MHE_DATA = {
       "CH4": 128.9861,
       "N2O": 26.2706
      },
-     "electricity_kt_co2e": 640.4683,
+     "fuels_kt_co2e": {
+      "Electricity": 640.4683,
+      "Gas": 339.9831,
+      "Transport fuel": 379.3599,
+      "Livestock, waste & land": 116.1162,
+      "Other fuels": 65.1075,
+      "Large industrial sites": 0.938
+     },
      "gwp20": {
       "total_kt_co2e": 1799.8463,
       "per_capita_t_co2e": 7.9211,
@@ -6278,7 +8315,14 @@ window.MHE_DATA = {
        "CH4": 386.9584,
        "N2O": 26.1714
       },
-      "electricity_kt_co2e": 673.5893
+      "fuels_kt_co2e": {
+       "Electricity": 673.5893,
+       "Gas": 360.5522,
+       "Transport fuel": 384.4283,
+       "Livestock, waste & land": 311.7831,
+       "Other fuels": 68.5493,
+       "Large industrial sites": 0.944
+      }
      }
     },
     "2008": {
@@ -6300,7 +8344,14 @@ window.MHE_DATA = {
       "CH4": 148.7183,
       "N2O": 25.152
      },
-     "electricity_kt_co2e": 652.5361,
+     "fuels_kt_co2e": {
+      "Electricity": 652.5361,
+      "Gas": 337.1612,
+      "Transport fuel": 351.4042,
+      "Livestock, waste & land": 135.9207,
+      "Other fuels": 55.701,
+      "Large industrial sites": 1.0445
+     },
      "gwp20": {
       "total_kt_co2e": 1831.1095,
       "per_capita_t_co2e": 8.0155,
@@ -6319,7 +8370,14 @@ window.MHE_DATA = {
        "CH4": 446.1549,
        "N2O": 25.0571
       },
-      "electricity_kt_co2e": 686.6261
+      "fuels_kt_co2e": {
+       "Electricity": 686.6261,
+       "Gas": 356.1849,
+       "Transport fuel": 355.7023,
+       "Livestock, waste & land": 372.5245,
+       "Other fuels": 59.0152,
+       "Large industrial sites": 1.0566
+      }
      }
     },
     "2009": {
@@ -6341,7 +8399,14 @@ window.MHE_DATA = {
       "CH4": 77.9984,
       "N2O": 25.0639
      },
-     "electricity_kt_co2e": 560.6842,
+     "fuels_kt_co2e": {
+      "Electricity": 560.6842,
+      "Gas": 320.291,
+      "Transport fuel": 344.8061,
+      "Livestock, waste & land": 66.2806,
+      "Other fuels": 50.6251,
+      "Large industrial sites": 0.9023
+     },
      "gwp20": {
       "total_kt_co2e": 1499.4915,
       "per_capita_t_co2e": 6.519,
@@ -6360,7 +8425,14 @@ window.MHE_DATA = {
        "CH4": 233.9952,
        "N2O": 24.9693
       },
-      "electricity_kt_co2e": 593.3126
+      "fuels_kt_co2e": {
+       "Electricity": 593.3126,
+       "Gas": 338.8057,
+       "Transport fuel": 349.205,
+       "Livestock, waste & land": 163.2619,
+       "Other fuels": 53.9896,
+       "Large industrial sites": 0.9167
+      }
      }
     },
     "2010": {
@@ -6382,7 +8454,14 @@ window.MHE_DATA = {
       "CH4": 85.8248,
       "N2O": 25.3417
      },
-     "electricity_kt_co2e": 554.0955,
+     "fuels_kt_co2e": {
+      "Electricity": 554.0955,
+      "Gas": 346.6225,
+      "Transport fuel": 334.4859,
+      "Livestock, waste & land": 75.2384,
+      "Other fuels": 56.3829,
+      "Large industrial sites": 0.7474
+     },
      "gwp20": {
       "total_kt_co2e": 1539.1265,
       "per_capita_t_co2e": 6.6033,
@@ -6401,7 +8480,14 @@ window.MHE_DATA = {
        "CH4": 257.4744,
        "N2O": 25.2461
       },
-      "electricity_kt_co2e": 583.8168
+      "fuels_kt_co2e": {
+       "Electricity": 583.8168,
+       "Gas": 366.5023,
+       "Transport fuel": 338.3317,
+       "Livestock, waste & land": 189.7025,
+       "Other fuels": 60.0129,
+       "Large industrial sites": 0.7603
+      }
      }
     },
     "2011": {
@@ -6423,7 +8509,14 @@ window.MHE_DATA = {
       "CH4": 90.7067,
       "N2O": 25.6584
      },
-     "electricity_kt_co2e": 518.4031,
+     "fuels_kt_co2e": {
+      "Electricity": 518.4031,
+      "Gas": 282.6811,
+      "Transport fuel": 329.1341,
+      "Livestock, waste & land": 81.8859,
+      "Other fuels": 52.4997,
+      "Large industrial sites": 0.6988
+     },
      "gwp20": {
       "total_kt_co2e": 1446.6192,
       "per_capita_t_co2e": 6.1331,
@@ -6442,7 +8535,14 @@ window.MHE_DATA = {
        "CH4": 272.12,
        "N2O": 25.5616
       },
-      "electricity_kt_co2e": 546.6025
+      "fuels_kt_co2e": {
+       "Electricity": 546.6025,
+       "Gas": 300.5796,
+       "Transport fuel": 333.3472,
+       "Livestock, waste & land": 209.423,
+       "Other fuels": 55.9566,
+       "Large industrial sites": 0.7104
+      }
      }
     },
     "2012": {
@@ -6464,7 +8564,14 @@ window.MHE_DATA = {
       "CH4": 92.2446,
       "N2O": 27.6905
      },
-     "electricity_kt_co2e": 558.2055,
+     "fuels_kt_co2e": {
+      "Electricity": 558.2055,
+      "Gas": 315.1021,
+      "Transport fuel": 326.4183,
+      "Livestock, waste & land": 82.7432,
+      "Other fuels": 48.3103,
+      "Large industrial sites": 1.7793
+     },
      "gwp20": {
       "total_kt_co2e": 1516.9434,
       "per_capita_t_co2e": 6.3711,
@@ -6483,7 +8590,14 @@ window.MHE_DATA = {
        "CH4": 276.7338,
        "N2O": 27.586
       },
-      "electricity_kt_co2e": 583.97
+      "fuels_kt_co2e": {
+       "Electricity": 583.97,
+       "Gas": 337.0889,
+       "Transport fuel": 330.0733,
+       "Livestock, waste & land": 212.4216,
+       "Other fuels": 51.6027,
+       "Large industrial sites": 1.7869
+      }
      }
     },
     "2013": {
@@ -6505,7 +8619,14 @@ window.MHE_DATA = {
       "CH4": 71.0851,
       "N2O": 27.5035
      },
-     "electricity_kt_co2e": 491.9079,
+     "fuels_kt_co2e": {
+      "Electricity": 491.9079,
+      "Gas": 299.9903,
+      "Transport fuel": 317.5216,
+      "Livestock, waste & land": 66.6707,
+      "Other fuels": 48.9611,
+      "Large industrial sites": 1.8014
+     },
      "gwp20": {
       "total_kt_co2e": 1368.9194,
       "per_capita_t_co2e": 5.7161,
@@ -6524,7 +8645,14 @@ window.MHE_DATA = {
        "CH4": 213.2554,
        "N2O": 27.3997
       },
-      "electricity_kt_co2e": 510.6893
+      "fuels_kt_co2e": {
+       "Electricity": 510.6893,
+       "Gas": 319.0577,
+       "Transport fuel": 321.0084,
+       "Livestock, waste & land": 164.0003,
+       "Other fuels": 52.354,
+       "Large industrial sites": 1.8099
+      }
      }
     },
     "2014": {
@@ -6546,7 +8674,14 @@ window.MHE_DATA = {
       "CH4": 70.5536,
       "N2O": 26.2656
      },
-     "electricity_kt_co2e": 415.2234,
+     "fuels_kt_co2e": {
+      "Electricity": 415.2234,
+      "Gas": 257.9559,
+      "Transport fuel": 324.1582,
+      "Livestock, waste & land": 67.1245,
+      "Other fuels": 52.4229,
+      "Large industrial sites": 0.3678
+     },
      "gwp20": {
       "total_kt_co2e": 1258.2609,
       "per_capita_t_co2e": 5.216,
@@ -6565,7 +8700,14 @@ window.MHE_DATA = {
        "CH4": 211.6608,
        "N2O": 26.1665
       },
-      "electricity_kt_co2e": 434.3151
+      "fuels_kt_co2e": {
+       "Electricity": 434.3151,
+       "Gas": 275.2914,
+       "Transport fuel": 327.5573,
+       "Livestock, waste & land": 164.9581,
+       "Other fuels": 55.759,
+       "Large industrial sites": 0.3799
+      }
      }
     },
     "2015": {
@@ -6587,7 +8729,14 @@ window.MHE_DATA = {
       "CH4": 71.3427,
       "N2O": 26.5297
      },
-     "electricity_kt_co2e": 346.597,
+     "fuels_kt_co2e": {
+      "Electricity": 346.597,
+      "Gas": 275.3738,
+      "Transport fuel": 318.9223,
+      "Livestock, waste & land": 68.7385,
+      "Other fuels": 50.0411,
+      "Large industrial sites": 0.4425
+     },
      "gwp20": {
       "total_kt_co2e": 1202.7006,
       "per_capita_t_co2e": 4.9157,
@@ -6606,7 +8755,14 @@ window.MHE_DATA = {
        "CH4": 214.028,
        "N2O": 26.4296
       },
-      "electricity_kt_co2e": 363.5901
+      "fuels_kt_co2e": {
+       "Electricity": 363.5901,
+       "Gas": 293.1329,
+       "Transport fuel": 322.1736,
+       "Livestock, waste & land": 169.9946,
+       "Other fuels": 53.3527,
+       "Large industrial sites": 0.4567
+      }
      }
     },
     "2016": {
@@ -6628,7 +8784,14 @@ window.MHE_DATA = {
       "CH4": 63.1716,
       "N2O": 26.0772
      },
-     "electricity_kt_co2e": 273.1253,
+     "fuels_kt_co2e": {
+      "Electricity": 273.1253,
+      "Gas": 279.1026,
+      "Transport fuel": 313.8566,
+      "Livestock, waste & land": 63.3405,
+      "Other fuels": 47.7292,
+      "Large industrial sites": 0.8623
+     },
      "gwp20": {
       "total_kt_co2e": 1104.2612,
       "per_capita_t_co2e": 4.4408,
@@ -6647,7 +8810,14 @@ window.MHE_DATA = {
        "CH4": 189.5147,
        "N2O": 25.9788
       },
-      "electricity_kt_co2e": 286.7526
+      "fuels_kt_co2e": {
+       "Electricity": 286.7526,
+       "Gas": 294.9574,
+       "Transport fuel": 317.0034,
+       "Livestock, waste & land": 153.6347,
+       "Other fuels": 51.0258,
+       "Large industrial sites": 0.8872
+      }
      }
     },
     "2017": {
@@ -6669,7 +8839,14 @@ window.MHE_DATA = {
       "CH4": 43.3208,
       "N2O": 26.3575
      },
-     "electricity_kt_co2e": 241.3758,
+     "fuels_kt_co2e": {
+      "Electricity": 241.3758,
+      "Gas": 267.481,
+      "Transport fuel": 306.2134,
+      "Livestock, waste & land": 45.1429,
+      "Other fuels": 48.1602,
+      "Large industrial sites": 0.4568
+     },
      "gwp20": {
       "total_kt_co2e": 995.3723,
       "per_capita_t_co2e": 3.9737,
@@ -6688,7 +8865,14 @@ window.MHE_DATA = {
        "CH4": 129.9624,
        "N2O": 26.258
       },
-      "electricity_kt_co2e": 253.9496
+      "fuels_kt_co2e": {
+       "Electricity": 253.9496,
+       "Gas": 281.6894,
+       "Transport fuel": 309.5086,
+       "Livestock, waste & land": 97.9399,
+       "Other fuels": 51.8065,
+       "Large industrial sites": 0.4782
+      }
      }
     },
     "2018": {
@@ -6710,7 +8894,14 @@ window.MHE_DATA = {
       "CH4": 38.2541,
       "N2O": 26.7269
      },
-     "electricity_kt_co2e": 224.4766,
+     "fuels_kt_co2e": {
+      "Electricity": 224.4766,
+      "Gas": 273.2457,
+      "Transport fuel": 295.6043,
+      "Livestock, waste & land": 40.2128,
+      "Other fuels": 52.183,
+      "Large industrial sites": 0.3601
+     },
      "gwp20": {
       "total_kt_co2e": 962.4901,
       "per_capita_t_co2e": 3.8376,
@@ -6729,7 +8920,14 @@ window.MHE_DATA = {
        "CH4": 114.7624,
        "N2O": 26.6261
       },
-      "electricity_kt_co2e": 236.5446
+      "fuels_kt_co2e": {
+       "Electricity": 236.5446,
+       "Gas": 287.5266,
+       "Transport fuel": 299.0496,
+       "Livestock, waste & land": 82.8887,
+       "Other fuels": 56.0997,
+       "Large industrial sites": 0.3807
+      }
      }
     },
     "2019": {
@@ -6751,7 +8949,14 @@ window.MHE_DATA = {
       "CH4": 45.8218,
       "N2O": 26.8574
      },
-     "electricity_kt_co2e": 193.8762,
+     "fuels_kt_co2e": {
+      "Electricity": 193.8762,
+      "Gas": 268.8257,
+      "Transport fuel": 280.5241,
+      "Livestock, waste & land": 48.5198,
+      "Other fuels": 46.1323,
+      "Large industrial sites": 0.4075
+     },
      "gwp20": {
       "total_kt_co2e": 929.8278,
       "per_capita_t_co2e": 3.7278,
@@ -6770,7 +8975,14 @@ window.MHE_DATA = {
        "CH4": 137.4654,
        "N2O": 26.756
       },
-      "electricity_kt_co2e": 205.5922
+      "fuels_kt_co2e": {
+       "Electricity": 205.5922,
+       "Gas": 282.8901,
+       "Transport fuel": 283.608,
+       "Livestock, waste & land": 107.1593,
+       "Other fuels": 50.1505,
+       "Large industrial sites": 0.4279
+      }
      }
     },
     "2020": {
@@ -6792,7 +9004,14 @@ window.MHE_DATA = {
       "CH4": 39.3753,
       "N2O": 26.6493
      },
-     "electricity_kt_co2e": 162.8233,
+     "fuels_kt_co2e": {
+      "Electricity": 162.8233,
+      "Gas": 260.9557,
+      "Transport fuel": 224.6674,
+      "Livestock, waste & land": 44.0325,
+      "Other fuels": 48.4018,
+      "Large industrial sites": 0.3414
+     },
      "gwp20": {
       "total_kt_co2e": 819.8723,
       "per_capita_t_co2e": 3.2969,
@@ -6811,7 +9030,14 @@ window.MHE_DATA = {
        "CH4": 118.1259,
        "N2O": 26.5487
       },
-      "electricity_kt_co2e": 172.8911
+      "fuels_kt_co2e": {
+       "Electricity": 172.8911,
+       "Gas": 273.87,
+       "Transport fuel": 227.0782,
+       "Livestock, waste & land": 93.0995,
+       "Other fuels": 52.5729,
+       "Large industrial sites": 0.3604
+      }
      }
     },
     "2021": {
@@ -6833,7 +9059,14 @@ window.MHE_DATA = {
       "CH4": 57.3497,
       "N2O": 26.8987
      },
-     "electricity_kt_co2e": 178.5238,
+     "fuels_kt_co2e": {
+      "Electricity": 178.5238,
+      "Gas": 277.1291,
+      "Transport fuel": 225.2653,
+      "Livestock, waste & land": 62.5061,
+      "Other fuels": 48.7522,
+      "Large industrial sites": 2.5102
+     },
      "gwp20": {
       "total_kt_co2e": 909.2846,
       "per_capita_t_co2e": 3.6713,
@@ -6852,7 +9085,14 @@ window.MHE_DATA = {
        "CH4": 172.049,
        "N2O": 26.7972
       },
-      "electricity_kt_co2e": 188.751
+      "fuels_kt_co2e": {
+       "Electricity": 188.751,
+       "Gas": 289.3895,
+       "Transport fuel": 227.2568,
+       "Livestock, waste & land": 148.3244,
+       "Other fuels": 53.0058,
+       "Large industrial sites": 2.5572
+      }
      }
     },
     "2022": {
@@ -6874,7 +9114,14 @@ window.MHE_DATA = {
       "CH4": 52.603,
       "N2O": 26.6928
      },
-     "electricity_kt_co2e": 171.5438,
+     "fuels_kt_co2e": {
+      "Electricity": 171.5438,
+      "Gas": 244.0089,
+      "Transport fuel": 229.2064,
+      "Livestock, waste & land": 58.9901,
+      "Other fuels": 42.6428,
+      "Large industrial sites": 2.7633
+     },
      "gwp20": {
       "total_kt_co2e": 854.2606,
       "per_capita_t_co2e": 3.3875,
@@ -6893,7 +9140,14 @@ window.MHE_DATA = {
        "CH4": 157.809,
        "N2O": 26.5921
       },
-      "electricity_kt_co2e": 181.304
+      "fuels_kt_co2e": {
+       "Electricity": 181.304,
+       "Gas": 255.2396,
+       "Transport fuel": 231.0051,
+       "Livestock, waste & land": 137.1415,
+       "Other fuels": 46.761,
+       "Large industrial sites": 2.8095
+      }
      }
     },
     "2023": {
@@ -6915,7 +9169,14 @@ window.MHE_DATA = {
       "CH4": 47.8258,
       "N2O": 27.4569
      },
-     "electricity_kt_co2e": 149.3437,
+     "fuels_kt_co2e": {
+      "Electricity": 149.3437,
+      "Gas": 226.5056,
+      "Transport fuel": 228.7539,
+      "Livestock, waste & land": 55.6191,
+      "Other fuels": 42.6058,
+      "Large industrial sites": 1.5171
+     },
      "gwp20": {
       "total_kt_co2e": 799.8933,
       "per_capita_t_co2e": 3.1077,
@@ -6934,7 +9195,14 @@ window.MHE_DATA = {
        "CH4": 143.4775,
        "N2O": 27.3533
       },
-      "electricity_kt_co2e": 158.2309
+      "fuels_kt_co2e": {
+       "Electricity": 158.2309,
+       "Gas": 236.7683,
+       "Transport fuel": 230.5293,
+       "Livestock, waste & land": 126.2876,
+       "Other fuels": 46.5286,
+       "Large industrial sites": 1.5487
+      }
      }
     },
     "2024": {
@@ -6956,7 +9224,14 @@ window.MHE_DATA = {
       "CH4": 34.6438,
       "N2O": 27.1804
      },
-     "electricity_kt_co2e": 127.4212,
+     "fuels_kt_co2e": {
+      "Electricity": 127.4212,
+      "Gas": 229.1195,
+      "Transport fuel": 229.9213,
+      "Livestock, waste & land": 43.1213,
+      "Other fuels": 44.3282,
+      "Large industrial sites": 0.6737
+     },
      "gwp20": {
       "total_kt_co2e": 743.7701,
       "per_capita_t_co2e": 2.867,
@@ -6975,7 +9250,14 @@ window.MHE_DATA = {
        "CH4": 103.9315,
        "N2O": 27.0779
       },
-      "electricity_kt_co2e": 135.8706
+      "fuels_kt_co2e": {
+       "Electricity": 135.8706,
+       "Gas": 239.3259,
+       "Transport fuel": 231.6558,
+       "Livestock, waste & land": 87.9553,
+       "Other fuels": 48.2688,
+       "Large industrial sites": 0.6938
+      }
      }
     }
    }
@@ -7015,7 +9297,14 @@ window.MHE_DATA = {
       "CH4": 1246.8304,
       "N2O": 361.7458
      },
-     "electricity_kt_co2e": 3408.137,
+     "fuels_kt_co2e": {
+      "Electricity": 3408.137,
+      "Gas": 2287.5587,
+      "Transport fuel": 3640.5118,
+      "Livestock, waste & land": 792.0102,
+      "Other fuels": 853.3354,
+      "Large industrial sites": 1419.6376
+     },
      "gwp20": {
       "total_kt_co2e": 14893.4865,
       "per_capita_t_co2e": 11.7915,
@@ -7034,7 +9323,14 @@ window.MHE_DATA = {
        "CH4": 3740.4911,
        "N2O": 360.3807
       },
-      "electricity_kt_co2e": 3616.3693
+      "fuels_kt_co2e": {
+       "Electricity": 3616.3693,
+       "Gas": 2428.7293,
+       "Transport fuel": 3690.7197,
+       "Livestock, waste & land": 2357.4875,
+       "Other fuels": 893.1289,
+       "Large industrial sites": 1907.0515
+      }
      }
     },
     "2006": {
@@ -7056,7 +9352,14 @@ window.MHE_DATA = {
       "CH4": 1193.962,
       "N2O": 348.2032
      },
-     "electricity_kt_co2e": 3537.502,
+     "fuels_kt_co2e": {
+      "Electricity": 3537.502,
+      "Gas": 2129.1489,
+      "Transport fuel": 3613.471,
+      "Livestock, waste & land": 749.6982,
+      "Other fuels": 816.7868,
+      "Large industrial sites": 1243.4841
+     },
      "gwp20": {
       "total_kt_co2e": 14476.701,
       "per_capita_t_co2e": 11.3766,
@@ -7075,7 +9378,14 @@ window.MHE_DATA = {
        "CH4": 3581.886,
        "N2O": 346.8893
       },
-      "electricity_kt_co2e": 3728.9812
+      "fuels_kt_co2e": {
+       "Electricity": 3728.9812,
+       "Gas": 2260.5543,
+       "Transport fuel": 3660.0478,
+       "Livestock, waste & land": 2274.416,
+       "Other fuels": 855.163,
+       "Large industrial sites": 1697.5388
+      }
      }
     },
     "2007": {
@@ -7097,7 +9407,14 @@ window.MHE_DATA = {
       "CH4": 1136.1364,
       "N2O": 338.9202
      },
-     "electricity_kt_co2e": 3459.4452,
+     "fuels_kt_co2e": {
+      "Electricity": 3459.4452,
+      "Gas": 2012.6435,
+      "Transport fuel": 3626.6974,
+      "Livestock, waste & land": 637.6475,
+      "Other fuels": 811.0798,
+      "Large industrial sites": 1496.6671
+     },
      "gwp20": {
       "total_kt_co2e": 14315.1743,
       "per_capita_t_co2e": 11.1537,
@@ -7116,7 +9433,14 @@ window.MHE_DATA = {
        "CH4": 3408.4091,
        "N2O": 337.6413
       },
-      "electricity_kt_co2e": 3638.3459
+      "fuels_kt_co2e": {
+       "Electricity": 3638.3459,
+       "Gas": 2134.4093,
+       "Transport fuel": 3672.3827,
+       "Livestock, waste & land": 1975.1001,
+       "Other fuels": 848.4306,
+       "Large industrial sites": 2046.5057
+      }
      }
     },
     "2008": {
@@ -7138,7 +9462,14 @@ window.MHE_DATA = {
       "CH4": 1068.5066,
       "N2O": 325.5978
      },
-     "electricity_kt_co2e": 3473.0482,
+     "fuels_kt_co2e": {
+      "Electricity": 3473.0482,
+      "Gas": 2039.9476,
+      "Transport fuel": 3497.1952,
+      "Livestock, waste & land": 604.2272,
+      "Other fuels": 769.3191,
+      "Large industrial sites": 1368.2263
+     },
      "gwp20": {
       "total_kt_co2e": 13887.7481,
       "per_capita_t_co2e": 10.736,
@@ -7157,7 +9488,14 @@ window.MHE_DATA = {
        "CH4": 3205.5197,
        "N2O": 324.3692
       },
-      "electricity_kt_co2e": 3654.4876
+      "fuels_kt_co2e": {
+       "Electricity": 3654.4876,
+       "Gas": 2155.0475,
+       "Transport fuel": 3537.1177,
+       "Livestock, waste & land": 1912.2478,
+       "Other fuels": 805.791,
+       "Large industrial sites": 1823.0565
+      }
      }
     },
     "2009": {
@@ -7179,7 +9517,14 @@ window.MHE_DATA = {
       "CH4": 1060.2857,
       "N2O": 319.5559
      },
-     "electricity_kt_co2e": 3092.9849,
+     "fuels_kt_co2e": {
+      "Electricity": 3092.9849,
+      "Gas": 1840.4603,
+      "Transport fuel": 3383.6644,
+      "Livestock, waste & land": 564.9753,
+      "Other fuels": 720.4782,
+      "Large industrial sites": 1353.0017
+     },
      "gwp20": {
       "total_kt_co2e": 13074.9305,
       "per_capita_t_co2e": 10.0445,
@@ -7198,7 +9543,14 @@ window.MHE_DATA = {
        "CH4": 3180.8572,
        "N2O": 318.3501
       },
-      "electricity_kt_co2e": 3272.978
+      "fuels_kt_co2e": {
+       "Electricity": 3272.978,
+       "Gas": 1946.8495,
+       "Transport fuel": 3424.5584,
+       "Livestock, waste & land": 1804.626,
+       "Other fuels": 758.3892,
+       "Large industrial sites": 1867.5293
+      }
      }
     },
     "2010": {
@@ -7220,7 +9572,14 @@ window.MHE_DATA = {
       "CH4": 900.1915,
       "N2O": 320.3914
      },
-     "electricity_kt_co2e": 3158.673,
+     "fuels_kt_co2e": {
+      "Electricity": 3158.673,
+      "Gas": 2034.2343,
+      "Transport fuel": 3356.0263,
+      "Livestock, waste & land": 512.5437,
+      "Other fuels": 805.169,
+      "Large industrial sites": 507.0031
+     },
      "gwp20": {
       "total_kt_co2e": 12172.8234,
       "per_capita_t_co2e": 9.2756,
@@ -7239,7 +9598,14 @@ window.MHE_DATA = {
        "CH4": 2700.5745,
        "N2O": 319.1824
       },
-      "electricity_kt_co2e": 3328.1018
+      "fuels_kt_co2e": {
+       "Electricity": 3328.1018,
+       "Gas": 2150.9029,
+       "Transport fuel": 3392.3455,
+       "Livestock, waste & land": 1649.8435,
+       "Other fuels": 846.1826,
+       "Large industrial sites": 805.447
+      }
      }
     },
     "2011": {
@@ -7261,7 +9627,14 @@ window.MHE_DATA = {
       "CH4": 875.0163,
       "N2O": 328.7964
      },
-     "electricity_kt_co2e": 2977.2122,
+     "fuels_kt_co2e": {
+      "Electricity": 2977.2122,
+      "Gas": 1681.3089,
+      "Transport fuel": 3298.8907,
+      "Livestock, waste & land": 511.2304,
+      "Other fuels": 716.7868,
+      "Large industrial sites": 354.4824
+     },
      "gwp20": {
       "total_kt_co2e": 11288.7032,
       "per_capita_t_co2e": 8.5383,
@@ -7280,7 +9653,14 @@ window.MHE_DATA = {
        "CH4": 2625.049,
        "N2O": 327.5557
       },
-      "electricity_kt_co2e": 3139.1628
+      "fuels_kt_co2e": {
+       "Electricity": 3139.1628,
+       "Gas": 1787.7644,
+       "Transport fuel": 3338.7453,
+       "Livestock, waste & land": 1648.5567,
+       "Other fuels": 756.5163,
+       "Large industrial sites": 617.9578
+      }
      }
     },
     "2012": {
@@ -7302,7 +9682,14 @@ window.MHE_DATA = {
       "CH4": 864.9597,
       "N2O": 336.5814
      },
-     "electricity_kt_co2e": 3144.9231,
+     "fuels_kt_co2e": {
+      "Electricity": 3144.9231,
+      "Gas": 1851.6725,
+      "Transport fuel": 3259.9402,
+      "Livestock, waste & land": 512.0206,
+      "Other fuels": 713.3972,
+      "Large industrial sites": 366.9528
+     },
      "gwp20": {
       "total_kt_co2e": 11577.5557,
       "per_capita_t_co2e": 8.6947,
@@ -7321,7 +9708,14 @@ window.MHE_DATA = {
        "CH4": 2594.879,
        "N2O": 335.3113
       },
-      "electricity_kt_co2e": 3290.0801
+      "fuels_kt_co2e": {
+       "Electricity": 3290.0801,
+       "Gas": 1980.876,
+       "Transport fuel": 3294.0685,
+       "Livestock, waste & land": 1623.4091,
+       "Other fuels": 751.6235,
+       "Large industrial sites": 637.4984
+      }
      }
     },
     "2013": {
@@ -7343,7 +9737,14 @@ window.MHE_DATA = {
       "CH4": 833.477,
       "N2O": 328.9665
      },
-     "electricity_kt_co2e": 2869.1492,
+     "fuels_kt_co2e": {
+      "Electricity": 2869.1492,
+      "Gas": 1911.2852,
+      "Transport fuel": 3221.2288,
+      "Livestock, waste & land": 471.5146,
+      "Other fuels": 732.9633,
+      "Large industrial sites": 372.0959
+     },
      "gwp20": {
       "total_kt_co2e": 11243.9496,
       "per_capita_t_co2e": 8.3913,
@@ -7362,7 +9763,14 @@ window.MHE_DATA = {
        "CH4": 2500.4309,
        "N2O": 327.7251
       },
-      "electricity_kt_co2e": 2978.6953
+      "fuels_kt_co2e": {
+       "Electricity": 2978.6953,
+       "Gas": 2032.767,
+       "Transport fuel": 3254.2513,
+       "Livestock, waste & land": 1559.7368,
+       "Other fuels": 772.682,
+       "Large industrial sites": 645.8173
+      }
      }
     },
     "2014": {
@@ -7384,7 +9792,14 @@ window.MHE_DATA = {
       "CH4": 671.4108,
       "N2O": 326.2709
      },
-     "electricity_kt_co2e": 2446.2453,
+     "fuels_kt_co2e": {
+      "Electricity": 2446.2453,
+      "Gas": 1622.7925,
+      "Transport fuel": 3290.8308,
+      "Livestock, waste & land": 451.4562,
+      "Other fuels": 697.9814,
+      "Large industrial sites": 102.2544
+     },
      "gwp20": {
       "total_kt_co2e": 9953.151,
       "per_capita_t_co2e": 7.373,
@@ -7403,7 +9818,14 @@ window.MHE_DATA = {
        "CH4": 2014.2323,
        "N2O": 325.0397
       },
-      "electricity_kt_co2e": 2558.7218
+      "fuels_kt_co2e": {
+       "Electricity": 2558.7218,
+       "Gas": 1731.849,
+       "Transport fuel": 3323.0469,
+       "Livestock, waste & land": 1492.0722,
+       "Other fuels": 736.239,
+       "Large industrial sites": 111.2219
+      }
      }
     },
     "2015": {
@@ -7425,7 +9847,14 @@ window.MHE_DATA = {
       "CH4": 675.7008,
       "N2O": 325.3676
      },
-     "electricity_kt_co2e": 2080.9602,
+     "fuels_kt_co2e": {
+      "Electricity": 2080.9602,
+      "Gas": 1680.2247,
+      "Transport fuel": 3329.7566,
+      "Livestock, waste & land": 448.4347,
+      "Other fuels": 708.6308,
+      "Large industrial sites": 52.5344
+     },
      "gwp20": {
       "total_kt_co2e": 9650.715,
       "per_capita_t_co2e": 7.1048,
@@ -7444,7 +9873,14 @@ window.MHE_DATA = {
        "CH4": 2027.1023,
        "N2O": 324.1398
       },
-      "electricity_kt_co2e": 2182.9866
+      "fuels_kt_co2e": {
+       "Electricity": 2182.9866,
+       "Gas": 1788.5835,
+       "Transport fuel": 3361.2912,
+       "Livestock, waste & land": 1516.5142,
+       "Other fuels": 747.8508,
+       "Large industrial sites": 53.4888
+      }
      }
     },
     "2016": {
@@ -7466,7 +9902,14 @@ window.MHE_DATA = {
       "CH4": 631.8583,
       "N2O": 318.5281
      },
-     "electricity_kt_co2e": 1672.3101,
+     "fuels_kt_co2e": {
+      "Electricity": 1672.3101,
+      "Gas": 1717.1254,
+      "Transport fuel": 3434.7321,
+      "Livestock, waste & land": 427.8585,
+      "Other fuels": 682.3331,
+      "Large industrial sites": 60.2732
+     },
      "gwp20": {
       "total_kt_co2e": 9257.147,
       "per_capita_t_co2e": 6.765,
@@ -7485,7 +9928,14 @@ window.MHE_DATA = {
        "CH4": 1895.575,
        "N2O": 317.3261
       },
-      "electricity_kt_co2e": 1755.7483
+      "fuels_kt_co2e": {
+       "Electricity": 1755.7483,
+       "Gas": 1814.6686,
+       "Transport fuel": 3466.5511,
+       "Livestock, waste & land": 1436.3959,
+       "Other fuels": 721.0857,
+       "Large industrial sites": 62.6973
+      }
      }
     },
     "2017": {
@@ -7507,7 +9957,14 @@ window.MHE_DATA = {
       "CH4": 641.7692,
       "N2O": 327.2777
      },
-     "electricity_kt_co2e": 1472.6953,
+     "fuels_kt_co2e": {
+      "Electricity": 1472.6953,
+      "Gas": 1639.5678,
+      "Transport fuel": 3456.9705,
+      "Livestock, waste & land": 439.1525,
+      "Other fuels": 670.8075,
+      "Large industrial sites": 69.6609
+     },
      "gwp20": {
       "total_kt_co2e": 9031.158,
       "per_capita_t_co2e": 6.5739,
@@ -7526,7 +9983,14 @@ window.MHE_DATA = {
        "CH4": 1925.3077,
        "N2O": 326.0427
       },
-      "electricity_kt_co2e": 1549.4113
+      "fuels_kt_co2e": {
+       "Electricity": 1549.4113,
+       "Gas": 1726.6609,
+       "Transport fuel": 3491.491,
+       "Livestock, waste & land": 1479.0765,
+       "Other fuels": 712.2191,
+       "Large industrial sites": 72.299
+      }
      }
     },
     "2018": {
@@ -7548,7 +10012,14 @@ window.MHE_DATA = {
       "CH4": 632.4446,
       "N2O": 321.0232
      },
-     "electricity_kt_co2e": 1352.3999,
+     "fuels_kt_co2e": {
+      "Electricity": 1352.3999,
+      "Gas": 1747.8513,
+      "Transport fuel": 3379.1015,
+      "Livestock, waste & land": 422.4176,
+      "Other fuels": 674.0939,
+      "Large industrial sites": 68.9812
+     },
      "gwp20": {
       "total_kt_co2e": 8908.5231,
       "per_capita_t_co2e": 6.464,
@@ -7567,7 +10038,14 @@ window.MHE_DATA = {
        "CH4": 1897.3338,
        "N2O": 319.8118
       },
-      "electricity_kt_co2e": 1425.1056
+      "fuels_kt_co2e": {
+       "Electricity": 1425.1056,
+       "Gas": 1839.2015,
+       "Transport fuel": 3416.047,
+       "Livestock, waste & land": 1438.2731,
+       "Other fuels": 718.5837,
+       "Large industrial sites": 71.3121
+      }
      }
     },
     "2019": {
@@ -7589,7 +10067,14 @@ window.MHE_DATA = {
       "CH4": 524.6742,
       "N2O": 332.7705
      },
-     "electricity_kt_co2e": 1207.0202,
+     "fuels_kt_co2e": {
+      "Electricity": 1207.0202,
+      "Gas": 1654.1833,
+      "Transport fuel": 3269.2388,
+      "Livestock, waste & land": 328.5204,
+      "Other fuels": 646.1509,
+      "Large industrial sites": 75.728
+     },
      "gwp20": {
       "total_kt_co2e": 8228.9342,
       "per_capita_t_co2e": 5.9441,
@@ -7608,7 +10093,14 @@ window.MHE_DATA = {
        "CH4": 1574.0225,
        "N2O": 331.5148
       },
-      "electricity_kt_co2e": 1279.9605
+      "fuels_kt_co2e": {
+       "Electricity": 1279.9605,
+       "Gas": 1740.7261,
+       "Transport fuel": 3302.8941,
+       "Livestock, waste & land": 1136.6247,
+       "Other fuels": 690.918,
+       "Large industrial sites": 77.8109
+      }
      }
     },
     "2020": {
@@ -7630,7 +10122,14 @@ window.MHE_DATA = {
       "CH4": 482.6623,
       "N2O": 310.2806
      },
-     "electricity_kt_co2e": 1056.4266,
+     "fuels_kt_co2e": {
+      "Electricity": 1056.4266,
+      "Gas": 1654.892,
+      "Transport fuel": 2686.5493,
+      "Livestock, waste & land": 270.0747,
+      "Other fuels": 656.2559,
+      "Large industrial sites": 69.068
+     },
      "gwp20": {
       "total_kt_co2e": 7357.4202,
       "per_capita_t_co2e": 5.2881,
@@ -7649,7 +10148,14 @@ window.MHE_DATA = {
        "CH4": 1447.9869,
        "N2O": 309.1098
       },
-      "electricity_kt_co2e": 1121.7481
+      "fuels_kt_co2e": {
+       "Electricity": 1121.7481,
+       "Gas": 1736.7904,
+       "Transport fuel": 2713.5452,
+       "Livestock, waste & land": 1012.5951,
+       "Other fuels": 702.5837,
+       "Large industrial sites": 70.1578
+      }
      }
     },
     "2021": {
@@ -7671,7 +10177,14 @@ window.MHE_DATA = {
       "CH4": 480.0913,
       "N2O": 317.8133
      },
-     "electricity_kt_co2e": 1142.885,
+     "fuels_kt_co2e": {
+      "Electricity": 1142.885,
+      "Gas": 1709.5156,
+      "Transport fuel": 2841.4412,
+      "Livestock, waste & land": 295.7718,
+      "Other fuels": 659.7334,
+      "Large industrial sites": 66.1433
+     },
      "gwp20": {
       "total_kt_co2e": 7674.4737,
       "per_capita_t_co2e": 5.4579,
@@ -7690,7 +10203,14 @@ window.MHE_DATA = {
        "CH4": 1440.274,
        "N2O": 316.614
       },
-      "electricity_kt_co2e": 1208.358
+      "fuels_kt_co2e": {
+       "Electricity": 1208.358,
+       "Gas": 1785.1461,
+       "Transport fuel": 2864.55,
+       "Livestock, waste & land": 1043.0275,
+       "Other fuels": 705.8824,
+       "Large industrial sites": 67.5096
+      }
      }
     },
     "2022": {
@@ -7712,7 +10232,14 @@ window.MHE_DATA = {
       "CH4": 464.2952,
       "N2O": 302.2153
      },
-     "electricity_kt_co2e": 1079.7817,
+     "fuels_kt_co2e": {
+      "Electricity": 1079.7817,
+      "Gas": 1424.8386,
+      "Transport fuel": 2853.2385,
+      "Livestock, waste & land": 289.9559,
+      "Other fuels": 546.6634,
+      "Large industrial sites": 63.2505
+     },
      "gwp20": {
       "total_kt_co2e": 7185.1787,
       "per_capita_t_co2e": 5.0673,
@@ -7731,7 +10258,14 @@ window.MHE_DATA = {
        "CH4": 1392.8856,
        "N2O": 301.0749
       },
-      "electricity_kt_co2e": 1141.2174
+      "fuels_kt_co2e": {
+       "Electricity": 1141.2174,
+       "Gas": 1490.4177,
+       "Transport fuel": 2873.4865,
+       "Livestock, waste & land": 1025.406,
+       "Other fuels": 590.1761,
+       "Large industrial sites": 64.475
+      }
      }
     },
     "2023": {
@@ -7753,7 +10287,14 @@ window.MHE_DATA = {
       "CH4": 476.5567,
       "N2O": 298.9004
      },
-     "electricity_kt_co2e": 919.0458,
+     "fuels_kt_co2e": {
+      "Electricity": 919.0458,
+      "Gas": 1308.4224,
+      "Transport fuel": 2827.2022,
+      "Livestock, waste & land": 292.1976,
+      "Other fuels": 579.1144,
+      "Large industrial sites": 59.9515
+     },
      "gwp20": {
       "total_kt_co2e": 6937.9192,
       "per_capita_t_co2e": 4.8397,
@@ -7772,7 +10313,14 @@ window.MHE_DATA = {
        "CH4": 1429.67,
        "N2O": 297.7725
       },
-      "electricity_kt_co2e": 973.7362
+      "fuels_kt_co2e": {
+       "Electricity": 973.7362,
+       "Gas": 1367.7058,
+       "Transport fuel": 2847.1024,
+       "Livestock, waste & land": 1067.3859,
+       "Other fuels": 620.846,
+       "Large industrial sites": 61.1431
+      }
      }
     },
     "2024": {
@@ -7794,7 +10342,14 @@ window.MHE_DATA = {
       "CH4": 449.4698,
       "N2O": 295.3207
      },
-     "electricity_kt_co2e": 773.1883,
+     "fuels_kt_co2e": {
+      "Electricity": 773.1883,
+      "Gas": 1402.159,
+      "Transport fuel": 2825.3072,
+      "Livestock, waste & land": 263.0766,
+      "Other fuels": 578.5853,
+      "Large industrial sites": 56.3766
+     },
      "gwp20": {
       "total_kt_co2e": 6796.5183,
       "per_capita_t_co2e": 4.6963,
@@ -7813,7 +10368,14 @@ window.MHE_DATA = {
        "CH4": 1348.4095,
        "N2O": 294.2063
       },
-      "electricity_kt_co2e": 824.4592
+      "fuels_kt_co2e": {
+       "Electricity": 824.4592,
+       "Gas": 1464.6199,
+       "Transport fuel": 2844.7629,
+       "Livestock, waste & land": 982.2925,
+       "Other fuels": 622.8522,
+       "Large industrial sites": 57.5316
+      }
      }
     }
    }
@@ -7843,7 +10405,14 @@ window.MHE_DATA = {
       "CH4": 123.106,
       "N2O": 59.4535
      },
-     "electricity_kt_co2e": 352.4624,
+     "fuels_kt_co2e": {
+      "Electricity": 352.4624,
+      "Gas": 212.1858,
+      "Transport fuel": 481.8895,
+      "Livestock, waste & land": 122.3285,
+      "Other fuels": 114.8009,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 1529.6546,
       "per_capita_t_co2e": 13.9127,
@@ -7862,7 +10431,14 @@ window.MHE_DATA = {
        "CH4": 369.318,
        "N2O": 59.2292
       },
-      "electricity_kt_co2e": 373.9974
+      "fuels_kt_co2e": {
+       "Electricity": 373.9974,
+       "Gas": 225.2802,
+       "Transport fuel": 488.1786,
+       "Livestock, waste & land": 323.3377,
+       "Other fuels": 118.8607,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2006": {
@@ -7884,7 +10460,14 @@ window.MHE_DATA = {
       "CH4": 120.9524,
       "N2O": 58.6902
      },
-     "electricity_kt_co2e": 365.6874,
+     "fuels_kt_co2e": {
+      "Electricity": 365.6874,
+      "Gas": 182.2189,
+      "Transport fuel": 477.9406,
+      "Livestock, waste & land": 120.9999,
+      "Other fuels": 112.3641,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 1500.8942,
       "per_capita_t_co2e": 13.567,
@@ -7903,7 +10486,14 @@ window.MHE_DATA = {
        "CH4": 362.8573,
        "N2O": 58.4687
       },
-      "electricity_kt_co2e": 385.4815
+      "fuels_kt_co2e": {
+       "Electricity": 385.4815,
+       "Gas": 193.4649,
+       "Transport fuel": 483.7944,
+       "Livestock, waste & land": 321.8591,
+       "Other fuels": 116.2942,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2007": {
@@ -7925,7 +10515,14 @@ window.MHE_DATA = {
       "CH4": 108.7061,
       "N2O": 56.9903
      },
-     "electricity_kt_co2e": 364.9952,
+     "fuels_kt_co2e": {
+      "Electricity": 364.9952,
+      "Gas": 170.5943,
+      "Transport fuel": 482.7947,
+      "Livestock, waste & land": 106.5873,
+      "Other fuels": 109.4388,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 1451.6075,
       "per_capita_t_co2e": 12.9816,
@@ -7944,7 +10541,14 @@ window.MHE_DATA = {
        "CH4": 326.1182,
        "N2O": 56.7753
       },
-      "electricity_kt_co2e": 383.8705
+      "fuels_kt_co2e": {
+       "Electricity": 383.8705,
+       "Gas": 180.9153,
+       "Transport fuel": 488.5819,
+       "Livestock, waste & land": 284.9891,
+       "Other fuels": 113.2507,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2008": {
@@ -7966,7 +10570,14 @@ window.MHE_DATA = {
       "CH4": 108.0335,
       "N2O": 57.1825
      },
-     "electricity_kt_co2e": 372.3098,
+     "fuels_kt_co2e": {
+      "Electricity": 372.3098,
+      "Gas": 174.5169,
+      "Transport fuel": 468.8019,
+      "Livestock, waste & land": 104.3555,
+      "Other fuels": 108.8916,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 1444.727,
       "per_capita_t_co2e": 12.7551,
@@ -7985,7 +10596,14 @@ window.MHE_DATA = {
        "CH4": 324.1004,
        "N2O": 56.9667
       },
-      "electricity_kt_co2e": 391.7601
+      "fuels_kt_co2e": {
+       "Electricity": 391.7601,
+       "Gas": 184.3637,
+       "Transport fuel": 473.8861,
+       "Livestock, waste & land": 282.0455,
+       "Other fuels": 112.6715,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2009": {
@@ -8007,7 +10625,14 @@ window.MHE_DATA = {
       "CH4": 91.1413,
       "N2O": 56.8755
      },
-     "electricity_kt_co2e": 340.8452,
+     "fuels_kt_co2e": {
+      "Electricity": 340.8452,
+      "Gas": 161.0908,
+      "Transport fuel": 451.5533,
+      "Livestock, waste & land": 87.8325,
+      "Other fuels": 105.3737,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 1328.7636,
       "per_capita_t_co2e": 11.6044,
@@ -8026,7 +10651,14 @@ window.MHE_DATA = {
        "CH4": 273.424,
        "N2O": 56.6609
       },
-      "electricity_kt_co2e": 360.6803
+      "fuels_kt_co2e": {
+       "Electricity": 360.6803,
+       "Gas": 170.4027,
+       "Transport fuel": 456.8036,
+       "Livestock, waste & land": 231.5209,
+       "Other fuels": 109.356,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2010": {
@@ -8048,7 +10680,14 @@ window.MHE_DATA = {
       "CH4": 89.5857,
       "N2O": 58.8093
      },
-     "electricity_kt_co2e": 352.0851,
+     "fuels_kt_co2e": {
+      "Electricity": 352.0851,
+      "Gas": 177.7275,
+      "Transport fuel": 446.9078,
+      "Livestock, waste & land": 87.5718,
+      "Other fuels": 114.9432,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 1358.1848,
       "per_capita_t_co2e": 11.7298,
@@ -8067,7 +10706,14 @@ window.MHE_DATA = {
        "CH4": 268.7572,
        "N2O": 58.5874
       },
-      "electricity_kt_co2e": 370.9706
+      "fuels_kt_co2e": {
+       "Electricity": 370.9706,
+       "Gas": 187.9206,
+       "Transport fuel": 451.5477,
+       "Livestock, waste & land": 228.4977,
+       "Other fuels": 119.2483,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2011": {
@@ -8089,7 +10735,14 @@ window.MHE_DATA = {
       "CH4": 91.0375,
       "N2O": 59.4309
      },
-     "electricity_kt_co2e": 331.8697,
+     "fuels_kt_co2e": {
+      "Electricity": 331.8697,
+      "Gas": 147.2187,
+      "Transport fuel": 444.0954,
+      "Livestock, waste & land": 89.0112,
+      "Other fuels": 100.1504,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 1294.196,
       "per_capita_t_co2e": 11.0785,
@@ -8108,7 +10761,14 @@ window.MHE_DATA = {
        "CH4": 273.1124,
        "N2O": 59.2067
       },
-      "electricity_kt_co2e": 349.9224
+      "fuels_kt_co2e": {
+       "Electricity": 349.9224,
+       "Gas": 156.5401,
+       "Transport fuel": 449.2619,
+       "Livestock, waste & land": 234.1696,
+       "Other fuels": 104.3021,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2012": {
@@ -8130,7 +10790,14 @@ window.MHE_DATA = {
       "CH4": 91.4492,
       "N2O": 59.1257
      },
-     "electricity_kt_co2e": 353.5055,
+     "fuels_kt_co2e": {
+      "Electricity": 353.5055,
+      "Gas": 164.9595,
+      "Transport fuel": 436.0423,
+      "Livestock, waste & land": 90.1933,
+      "Other fuels": 104.977,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 1332.3529,
       "per_capita_t_co2e": 11.3114,
@@ -8149,7 +10816,14 @@ window.MHE_DATA = {
        "CH4": 274.3476,
        "N2O": 58.9026
       },
-      "electricity_kt_co2e": 369.8219
+      "fuels_kt_co2e": {
+       "Electricity": 369.8219,
+       "Gas": 176.4699,
+       "Transport fuel": 440.4216,
+       "Livestock, waste & land": 236.5708,
+       "Other fuels": 109.0688,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2013": {
@@ -8171,7 +10845,14 @@ window.MHE_DATA = {
       "CH4": 84.3095,
       "N2O": 58.9744
      },
-     "electricity_kt_co2e": 321.5012,
+     "fuels_kt_co2e": {
+      "Electricity": 321.5012,
+      "Gas": 169.754,
+      "Transport fuel": 433.8872,
+      "Livestock, waste & land": 82.0636,
+      "Other fuels": 107.0394,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 1282.642,
       "per_capita_t_co2e": 10.8025,
@@ -8190,7 +10871,14 @@ window.MHE_DATA = {
        "CH4": 252.9286,
        "N2O": 58.7519
       },
-      "electricity_kt_co2e": 333.7763
+      "fuels_kt_co2e": {
+       "Electricity": 333.7763,
+       "Gas": 180.5437,
+       "Transport fuel": 438.1566,
+       "Livestock, waste & land": 218.8792,
+       "Other fuels": 111.2861,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2014": {
@@ -8212,7 +10900,14 @@ window.MHE_DATA = {
       "CH4": 88.3743,
       "N2O": 58.6729
      },
-     "electricity_kt_co2e": 269.7289,
+     "fuels_kt_co2e": {
+      "Electricity": 269.7289,
+      "Gas": 147.8103,
+      "Transport fuel": 445.963,
+      "Livestock, waste & land": 86.5861,
+      "Other fuels": 97.3963,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 1224.0121,
       "per_capita_t_co2e": 10.2055,
@@ -8231,7 +10926,14 @@ window.MHE_DATA = {
        "CH4": 265.123,
        "N2O": 58.4514
       },
-      "electricity_kt_co2e": 282.1309
+      "fuels_kt_co2e": {
+       "Electricity": 282.1309,
+       "Gas": 157.7436,
+       "Transport fuel": 450.1542,
+       "Livestock, waste & land": 232.4976,
+       "Other fuels": 101.4856,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2015": {
@@ -8253,7 +10955,14 @@ window.MHE_DATA = {
       "CH4": 90.0585,
       "N2O": 58.6908
      },
-     "electricity_kt_co2e": 224.7471,
+     "fuels_kt_co2e": {
+      "Electricity": 224.7471,
+      "Gas": 150.0519,
+      "Transport fuel": 451.4979,
+      "Livestock, waste & land": 86.6316,
+      "Other fuels": 102.7394,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 1195.5632,
       "per_capita_t_co2e": 9.8449,
@@ -8272,7 +10981,14 @@ window.MHE_DATA = {
        "CH4": 270.1754,
        "N2O": 58.4693
       },
-      "electricity_kt_co2e": 235.7661
+      "fuels_kt_co2e": {
+       "Electricity": 235.7661,
+       "Gas": 159.7289,
+       "Transport fuel": 455.6054,
+       "Livestock, waste & land": 237.4994,
+       "Other fuels": 106.9635,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2016": {
@@ -8294,7 +11010,14 @@ window.MHE_DATA = {
       "CH4": 81.5556,
       "N2O": 55.737
      },
-     "electricity_kt_co2e": 178.6671,
+     "fuels_kt_co2e": {
+      "Electricity": 178.6671,
+      "Gas": 154.9435,
+      "Transport fuel": 464.9823,
+      "Livestock, waste & land": 79.7186,
+      "Other fuels": 98.0901,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 1139.3025,
       "per_capita_t_co2e": 9.2744,
@@ -8313,7 +11036,14 @@ window.MHE_DATA = {
        "CH4": 244.6668,
        "N2O": 55.5267
       },
-      "electricity_kt_co2e": 187.5816
+      "fuels_kt_co2e": {
+       "Electricity": 187.5816,
+       "Gas": 163.7453,
+       "Transport fuel": 469.1274,
+       "Livestock, waste & land": 216.5689,
+       "Other fuels": 102.2793,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2017": {
@@ -8335,7 +11065,14 @@ window.MHE_DATA = {
       "CH4": 83.5694,
       "N2O": 57.1479
      },
-     "electricity_kt_co2e": 156.9624,
+     "fuels_kt_co2e": {
+      "Electricity": 156.9624,
+      "Gas": 149.9077,
+      "Transport fuel": 471.5923,
+      "Livestock, waste & land": 81.705,
+      "Other fuels": 97.2034,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 1124.2939,
       "per_capita_t_co2e": 9.0837,
@@ -8354,7 +11091,14 @@ window.MHE_DATA = {
        "CH4": 250.7081,
        "N2O": 56.9323
       },
-      "electricity_kt_co2e": 165.139
+      "fuels_kt_co2e": {
+       "Electricity": 165.139,
+       "Gas": 157.8708,
+       "Transport fuel": 476.1453,
+       "Livestock, waste & land": 223.3813,
+       "Other fuels": 101.7575,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2018": {
@@ -8376,7 +11120,14 @@ window.MHE_DATA = {
       "CH4": 80.9211,
       "N2O": 55.3735
      },
-     "electricity_kt_co2e": 144.0939,
+     "fuels_kt_co2e": {
+      "Electricity": 144.0939,
+      "Gas": 159.4894,
+      "Transport fuel": 466.0598,
+      "Livestock, waste & land": 76.9114,
+      "Other fuels": 95.5412,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 1103.7288,
       "per_capita_t_co2e": 8.9099,
@@ -8395,7 +11146,14 @@ window.MHE_DATA = {
        "CH4": 242.7632,
        "N2O": 55.1645
       },
-      "electricity_kt_co2e": 151.8405
+      "fuels_kt_co2e": {
+       "Electricity": 151.8405,
+       "Gas": 167.8251,
+       "Transport fuel": 471.0103,
+       "Livestock, waste & land": 212.7167,
+       "Other fuels": 100.3361,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2019": {
@@ -8417,7 +11175,14 @@ window.MHE_DATA = {
       "CH4": 84.152,
       "N2O": 59.0245
      },
-     "electricity_kt_co2e": 127.6389,
+     "fuels_kt_co2e": {
+      "Electricity": 127.6389,
+      "Gas": 146.1727,
+      "Transport fuel": 448.3846,
+      "Livestock, waste & land": 84.5422,
+      "Other fuels": 94.4445,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 1069.2642,
       "per_capita_t_co2e": 8.5949,
@@ -8436,7 +11201,14 @@ window.MHE_DATA = {
        "CH4": 252.456,
        "N2O": 58.8017
       },
-      "electricity_kt_co2e": 135.3522
+      "fuels_kt_co2e": {
+       "Electricity": 135.3522,
+       "Gas": 153.8201,
+       "Transport fuel": 452.8722,
+       "Livestock, waste & land": 227.9124,
+       "Other fuels": 99.3073,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2020": {
@@ -8458,7 +11230,14 @@ window.MHE_DATA = {
       "CH4": 75.7725,
       "N2O": 53.6613
      },
-     "electricity_kt_co2e": 109.8637,
+     "fuels_kt_co2e": {
+      "Electricity": 109.8637,
+      "Gas": 147.1559,
+      "Transport fuel": 367.7598,
+      "Livestock, waste & land": 71.6927,
+      "Other fuels": 96.3243,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 944.1388,
       "per_capita_t_co2e": 7.5078,
@@ -8477,7 +11256,14 @@ window.MHE_DATA = {
        "CH4": 227.3176,
        "N2O": 53.4588
       },
-      "electricity_kt_co2e": 116.6569
+      "fuels_kt_co2e": {
+       "Electricity": 116.6569,
+       "Gas": 154.4386,
+       "Transport fuel": 371.3637,
+       "Livestock, waste & land": 200.2969,
+       "Other fuels": 101.3829,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2021": {
@@ -8499,7 +11285,14 @@ window.MHE_DATA = {
       "CH4": 71.9661,
       "N2O": 55.8665
      },
-     "electricity_kt_co2e": 120.614,
+     "fuels_kt_co2e": {
+      "Electricity": 120.614,
+      "Gas": 153.3528,
+      "Transport fuel": 389.3905,
+      "Livestock, waste & land": 72.6709,
+      "Other fuels": 97.6112,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 977.3607,
       "per_capita_t_co2e": 7.6403,
@@ -8518,7 +11311,14 @@ window.MHE_DATA = {
        "CH4": 215.8982,
        "N2O": 55.6557
       },
-      "electricity_kt_co2e": 127.5237
+      "fuels_kt_co2e": {
+       "Electricity": 127.5237,
+       "Gas": 160.1372,
+       "Transport fuel": 392.4605,
+       "Livestock, waste & land": 194.5502,
+       "Other fuels": 102.6891,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2022": {
@@ -8540,7 +11340,14 @@ window.MHE_DATA = {
       "CH4": 72.2602,
       "N2O": 52.2907
      },
-     "electricity_kt_co2e": 117.0664,
+     "fuels_kt_co2e": {
+      "Electricity": 117.0664,
+      "Gas": 134.1376,
+      "Transport fuel": 394.5154,
+      "Livestock, waste & land": 71.865,
+      "Other fuels": 83.0381,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 944.9456,
       "per_capita_t_co2e": 7.235,
@@ -8559,7 +11366,14 @@ window.MHE_DATA = {
        "CH4": 216.7807,
        "N2O": 52.0934
       },
-      "electricity_kt_co2e": 123.727
+      "fuels_kt_co2e": {
+       "Electricity": 123.727,
+       "Gas": 140.3114,
+       "Transport fuel": 397.2138,
+       "Livestock, waste & land": 195.9315,
+       "Other fuels": 87.7618,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2023": {
@@ -8581,7 +11395,14 @@ window.MHE_DATA = {
       "CH4": 70.3103,
       "N2O": 52.901
      },
-     "electricity_kt_co2e": 101.1327,
+     "fuels_kt_co2e": {
+      "Electricity": 101.1327,
+      "Gas": 125.933,
+      "Transport fuel": 388.6188,
+      "Livestock, waste & land": 68.9125,
+      "Other fuels": 87.6629,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 912.681,
       "per_capita_t_co2e": 6.8492,
@@ -8600,7 +11421,14 @@ window.MHE_DATA = {
        "CH4": 210.9309,
        "N2O": 52.7014
       },
-      "electricity_kt_co2e": 107.1508
+      "fuels_kt_co2e": {
+       "Electricity": 107.1508,
+       "Gas": 131.639,
+       "Transport fuel": 391.2574,
+       "Livestock, waste & land": 190.4884,
+       "Other fuels": 92.1453,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2024": {
@@ -8622,7 +11450,14 @@ window.MHE_DATA = {
       "CH4": 69.886,
       "N2O": 51.5598
      },
-     "electricity_kt_co2e": 85.7963,
+     "fuels_kt_co2e": {
+      "Electricity": 85.7963,
+      "Gas": 139.894,
+      "Transport fuel": 393.8058,
+      "Livestock, waste & land": 66.8328,
+      "Other fuels": 94.8146,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 920.7208,
       "per_capita_t_co2e": 6.7884,
@@ -8641,7 +11476,14 @@ window.MHE_DATA = {
        "CH4": 209.6581,
        "N2O": 51.3652
       },
-      "electricity_kt_co2e": 91.4855
+      "fuels_kt_co2e": {
+       "Electricity": 91.4855,
+       "Gas": 146.1257,
+       "Transport fuel": 396.4337,
+       "Livestock, waste & land": 187.2149,
+       "Other fuels": 99.461,
+       "Large industrial sites": 0.0
+      }
      }
     }
    }
@@ -8671,7 +11513,14 @@ window.MHE_DATA = {
       "CH4": 107.3056,
       "N2O": 43.4015
      },
-     "electricity_kt_co2e": 275.1027,
+     "fuels_kt_co2e": {
+      "Electricity": 275.1027,
+      "Gas": 190.6329,
+      "Transport fuel": 342.2532,
+      "Livestock, waste & land": 67.8875,
+      "Other fuels": 93.29,
+      "Large industrial sites": 0.356
+     },
      "gwp20": {
       "total_kt_co2e": 1183.9697,
       "per_capita_t_co2e": 10.7164,
@@ -8690,7 +11539,14 @@ window.MHE_DATA = {
        "CH4": 321.9167,
        "N2O": 43.2377
       },
-      "electricity_kt_co2e": 291.9111
+      "fuels_kt_co2e": {
+       "Electricity": 291.9111,
+       "Gas": 202.3973,
+       "Transport fuel": 347.0869,
+       "Livestock, waste & land": 245.1725,
+       "Other fuels": 97.046,
+       "Large industrial sites": 0.356
+      }
      }
     },
     "2006": {
@@ -8712,7 +11568,14 @@ window.MHE_DATA = {
       "CH4": 100.2876,
       "N2O": 40.7644
      },
-     "electricity_kt_co2e": 281.5116,
+     "fuels_kt_co2e": {
+      "Electricity": 281.5116,
+      "Gas": 186.5115,
+      "Transport fuel": 332.4622,
+      "Livestock, waste & land": 58.1417,
+      "Other fuels": 88.7537,
+      "Large industrial sites": 0.356
+     },
      "gwp20": {
       "total_kt_co2e": 1148.1579,
       "per_capita_t_co2e": 10.3316,
@@ -8731,7 +11594,14 @@ window.MHE_DATA = {
        "CH4": 300.8627,
        "N2O": 40.6106
       },
-      "electricity_kt_co2e": 296.7495
+      "fuels_kt_co2e": {
+       "Electricity": 296.7495,
+       "Gas": 198.0225,
+       "Transport fuel": 336.9042,
+       "Livestock, waste & land": 223.7648,
+       "Other fuels": 92.3609,
+       "Large industrial sites": 0.356
+      }
      }
     },
     "2007": {
@@ -8753,7 +11623,14 @@ window.MHE_DATA = {
       "CH4": 94.6322,
       "N2O": 39.3431
      },
-     "electricity_kt_co2e": 273.3597,
+     "fuels_kt_co2e": {
+      "Electricity": 273.3597,
+      "Gas": 179.782,
+      "Transport fuel": 335.7005,
+      "Livestock, waste & land": 50.8706,
+      "Other fuels": 85.9631,
+      "Large industrial sites": 0.356
+     },
      "gwp20": {
       "total_kt_co2e": 1115.148,
       "per_capita_t_co2e": 9.9304,
@@ -8772,7 +11649,14 @@ window.MHE_DATA = {
        "CH4": 283.8965,
        "N2O": 39.1946
       },
-      "electricity_kt_co2e": 287.4961
+      "fuels_kt_co2e": {
+       "Electricity": 287.4961,
+       "Gas": 190.6589,
+       "Transport fuel": 340.073,
+       "Livestock, waste & land": 206.9768,
+       "Other fuels": 89.5872,
+       "Large industrial sites": 0.356
+      }
      }
     },
     "2008": {
@@ -8794,7 +11678,14 @@ window.MHE_DATA = {
       "CH4": 92.021,
       "N2O": 39.5343
      },
-     "electricity_kt_co2e": 276.1439,
+     "fuels_kt_co2e": {
+      "Electricity": 276.1439,
+      "Gas": 184.7348,
+      "Transport fuel": 325.7384,
+      "Livestock, waste & land": 46.7924,
+      "Other fuels": 86.6841,
+      "Large industrial sites": 0.356
+     },
      "gwp20": {
       "total_kt_co2e": 1104.3424,
       "per_capita_t_co2e": 9.7581,
@@ -8813,7 +11704,14 @@ window.MHE_DATA = {
        "CH4": 276.0629,
        "N2O": 39.3851
       },
-      "electricity_kt_co2e": 290.5702
+      "fuels_kt_co2e": {
+       "Electricity": 290.5702,
+       "Gas": 195.1581,
+       "Transport fuel": 329.5898,
+       "Livestock, waste & land": 198.3114,
+       "Other fuels": 90.357,
+       "Large industrial sites": 0.356
+      }
      }
     },
     "2009": {
@@ -8835,7 +11733,14 @@ window.MHE_DATA = {
       "CH4": 71.2638,
       "N2O": 37.9393
      },
-     "electricity_kt_co2e": 252.5334,
+     "fuels_kt_co2e": {
+      "Electricity": 252.5334,
+      "Gas": 166.2756,
+      "Transport fuel": 313.5192,
+      "Livestock, waste & land": 24.8978,
+      "Other fuels": 82.0826,
+      "Large industrial sites": 0.3608
+     },
      "gwp20": {
       "total_kt_co2e": 982.0539,
       "per_capita_t_co2e": 8.5948,
@@ -8854,7 +11759,14 @@ window.MHE_DATA = {
        "CH4": 213.7914,
        "N2O": 37.7962
       },
-      "electricity_kt_co2e": 267.2293
+      "fuels_kt_co2e": {
+       "Electricity": 267.2293,
+       "Gas": 175.8873,
+       "Transport fuel": 317.3961,
+       "Livestock, waste & land": 135.2388,
+       "Other fuels": 85.9415,
+       "Large industrial sites": 0.3609
+      }
      }
     },
     "2010": {
@@ -8876,7 +11788,14 @@ window.MHE_DATA = {
       "CH4": 71.4692,
       "N2O": 38.2765
      },
-     "electricity_kt_co2e": 253.6179,
+     "fuels_kt_co2e": {
+      "Electricity": 253.6179,
+      "Gas": 183.2505,
+      "Transport fuel": 311.7063,
+      "Livestock, waste & land": 25.2931,
+      "Other fuels": 91.4415,
+      "Large industrial sites": 0.0022
+     },
      "gwp20": {
       "total_kt_co2e": 1008.1052,
       "per_capita_t_co2e": 8.7395,
@@ -8895,7 +11814,14 @@ window.MHE_DATA = {
        "CH4": 214.4075,
        "N2O": 38.1321
       },
-      "electricity_kt_co2e": 267.2217
+      "fuels_kt_co2e": {
+       "Electricity": 267.2217,
+       "Gas": 193.7603,
+       "Transport fuel": 315.1525,
+       "Livestock, waste & land": 136.3595,
+       "Other fuels": 95.6089,
+       "Large industrial sites": 0.0022
+      }
      }
     },
     "2011": {
@@ -8917,7 +11843,14 @@ window.MHE_DATA = {
       "CH4": 68.2257,
       "N2O": 38.6049
      },
-     "electricity_kt_co2e": 240.1771,
+     "fuels_kt_co2e": {
+      "Electricity": 240.1771,
+      "Gas": 153.2919,
+      "Transport fuel": 307.4502,
+      "Livestock, waste & land": 21.5813,
+      "Other fuels": 82.7048,
+      "Large industrial sites": 0.0024
+     },
      "gwp20": {
       "total_kt_co2e": 941.5135,
       "per_capita_t_co2e": 8.1158,
@@ -8936,7 +11869,14 @@ window.MHE_DATA = {
        "CH4": 204.677,
        "N2O": 38.4593
       },
-      "electricity_kt_co2e": 253.2419
+      "fuels_kt_co2e": {
+       "Electricity": 253.2419,
+       "Gas": 162.998,
+       "Transport fuel": 311.2165,
+       "Livestock, waste & land": 127.2859,
+       "Other fuels": 86.7687,
+       "Large industrial sites": 0.0024
+      }
      }
     },
     "2012": {
@@ -8958,7 +11898,14 @@ window.MHE_DATA = {
       "CH4": 66.8106,
       "N2O": 38.8382
      },
-     "electricity_kt_co2e": 256.1429,
+     "fuels_kt_co2e": {
+      "Electricity": 256.1429,
+      "Gas": 169.5892,
+      "Transport fuel": 310.5162,
+      "Livestock, waste & land": 21.9005,
+      "Other fuels": 81.979,
+      "Large industrial sites": 0.1932
+     },
      "gwp20": {
       "total_kt_co2e": 973.7957,
       "per_capita_t_co2e": 8.3558,
@@ -8977,7 +11924,14 @@ window.MHE_DATA = {
        "CH4": 200.4317,
        "N2O": 38.6916
       },
-      "electricity_kt_co2e": 267.9655
+      "fuels_kt_co2e": {
+       "Electricity": 267.9655,
+       "Gas": 181.4226,
+       "Transport fuel": 313.8108,
+       "Livestock, waste & land": 124.5332,
+       "Other fuels": 85.8695,
+       "Large industrial sites": 0.1941
+      }
      }
     },
     "2013": {
@@ -8999,7 +11953,14 @@ window.MHE_DATA = {
       "CH4": 61.8954,
       "N2O": 37.9651
      },
-     "electricity_kt_co2e": 232.3472,
+     "fuels_kt_co2e": {
+      "Electricity": 232.3472,
+      "Gas": 173.9099,
+      "Transport fuel": 313.0788,
+      "Livestock, waste & land": 14.9448,
+      "Other fuels": 84.0054,
+      "Large industrial sites": 0.0032
+     },
      "gwp20": {
       "total_kt_co2e": 941.9369,
       "per_capita_t_co2e": 8.0272,
@@ -9018,7 +11979,14 @@ window.MHE_DATA = {
        "CH4": 185.6861,
        "N2O": 37.8218
       },
-      "electricity_kt_co2e": 241.2184
+      "fuels_kt_co2e": {
+       "Electricity": 241.2184,
+       "Gas": 184.9637,
+       "Transport fuel": 316.3118,
+       "Livestock, waste & land": 111.4569,
+       "Other fuels": 87.9828,
+       "Large industrial sites": 0.0032
+      }
      }
     },
     "2014": {
@@ -9040,7 +12008,14 @@ window.MHE_DATA = {
       "CH4": 63.557,
       "N2O": 38.8261
      },
-     "electricity_kt_co2e": 196.6098,
+     "fuels_kt_co2e": {
+      "Electricity": 196.6098,
+      "Gas": 141.7002,
+      "Transport fuel": 321.8622,
+      "Livestock, waste & land": 18.5199,
+      "Other fuels": 77.0166,
+      "Large industrial sites": 0.0001
+     },
      "gwp20": {
       "total_kt_co2e": 882.6763,
       "per_capita_t_co2e": 7.4794,
@@ -9059,7 +12034,14 @@ window.MHE_DATA = {
        "CH4": 190.6709,
        "N2O": 38.6796
       },
-      "electricity_kt_co2e": 205.6498
+      "fuels_kt_co2e": {
+       "Electricity": 205.6498,
+       "Gas": 151.2229,
+       "Transport fuel": 325.0316,
+       "Livestock, waste & land": 119.9601,
+       "Other fuels": 80.8118,
+       "Large industrial sites": 0.0001
+      }
      }
     },
     "2015": {
@@ -9081,7 +12063,14 @@ window.MHE_DATA = {
       "CH4": 69.6463,
       "N2O": 39.1952
      },
-     "electricity_kt_co2e": 165.7173,
+     "fuels_kt_co2e": {
+      "Electricity": 165.7173,
+      "Gas": 144.9055,
+      "Transport fuel": 326.639,
+      "Livestock, waste & land": 23.4333,
+      "Other fuels": 77.1025,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 876.9422,
       "per_capita_t_co2e": 7.3842,
@@ -9100,7 +12089,14 @@ window.MHE_DATA = {
        "CH4": 208.939,
        "N2O": 39.0473
       },
-      "electricity_kt_co2e": 173.8422
+      "fuels_kt_co2e": {
+       "Electricity": 173.8422,
+       "Gas": 154.2505,
+       "Transport fuel": 329.7503,
+       "Livestock, waste & land": 138.1347,
+       "Other fuels": 80.9646,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2016": {
@@ -9122,7 +12118,14 @@ window.MHE_DATA = {
       "CH4": 65.5329,
       "N2O": 36.427
      },
-     "electricity_kt_co2e": 130.7512,
+     "fuels_kt_co2e": {
+      "Electricity": 130.7512,
+      "Gas": 148.3408,
+      "Transport fuel": 340.8698,
+      "Livestock, waste & land": 20.8499,
+      "Other fuels": 75.6679,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 847.4078,
       "per_capita_t_co2e": 7.132,
@@ -9141,7 +12144,14 @@ window.MHE_DATA = {
        "CH4": 196.5986,
        "N2O": 36.2896
       },
-      "electricity_kt_co2e": 137.2749
+      "fuels_kt_co2e": {
+       "Electricity": 137.2749,
+       "Gas": 156.7675,
+       "Transport fuel": 344.0404,
+       "Livestock, waste & land": 129.8163,
+       "Other fuels": 79.5087,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2017": {
@@ -9163,7 +12173,14 @@ window.MHE_DATA = {
       "CH4": 60.3166,
       "N2O": 37.9045
      },
-     "electricity_kt_co2e": 116.598,
+     "fuels_kt_co2e": {
+      "Electricity": 116.598,
+      "Gas": 144.8789,
+      "Transport fuel": 341.1384,
+      "Livestock, waste & land": 15.3439,
+      "Other fuels": 75.2179,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 813.6672,
       "per_capita_t_co2e": 6.8117,
@@ -9182,7 +12199,14 @@ window.MHE_DATA = {
        "CH4": 180.9497,
        "N2O": 37.7615
       },
-      "electricity_kt_co2e": 122.6719
+      "fuels_kt_co2e": {
+       "Electricity": 122.6719,
+       "Gas": 152.5748,
+       "Transport fuel": 344.5602,
+       "Livestock, waste & land": 114.5238,
+       "Other fuels": 79.3365,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2018": {
@@ -9204,7 +12228,14 @@ window.MHE_DATA = {
       "CH4": 56.9921,
       "N2O": 36.1992
      },
-     "electricity_kt_co2e": 106.8555,
+     "fuels_kt_co2e": {
+      "Electricity": 106.8555,
+      "Gas": 149.2711,
+      "Transport fuel": 332.5336,
+      "Livestock, waste & land": 10.4136,
+      "Other fuels": 74.927,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 787.8483,
       "per_capita_t_co2e": 6.5302,
@@ -9223,7 +12254,14 @@ window.MHE_DATA = {
        "CH4": 170.9763,
        "N2O": 36.0626
       },
-      "electricity_kt_co2e": 112.6
+      "fuels_kt_co2e": {
+       "Electricity": 112.6,
+       "Gas": 157.0726,
+       "Transport fuel": 336.1903,
+       "Livestock, waste & land": 102.6669,
+       "Other fuels": 79.3186,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2019": {
@@ -9245,7 +12283,14 @@ window.MHE_DATA = {
       "CH4": 48.7802,
       "N2O": 37.8404
      },
-     "electricity_kt_co2e": 96.0431,
+     "fuels_kt_co2e": {
+      "Electricity": 96.0431,
+      "Gas": 141.8794,
+      "Transport fuel": 321.7547,
+      "Livestock, waste & land": 4.0935,
+      "Other fuels": 72.0824,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 733.2706,
       "per_capita_t_co2e": 6.0028,
@@ -9264,7 +12309,14 @@ window.MHE_DATA = {
        "CH4": 146.3405,
        "N2O": 37.6976
       },
-      "electricity_kt_co2e": 101.8471
+      "fuels_kt_co2e": {
+       "Electricity": 101.8471,
+       "Gas": 149.3021,
+       "Transport fuel": 325.122,
+       "Livestock, waste & land": 80.375,
+       "Other fuels": 76.6245,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2020": {
@@ -9286,7 +12338,14 @@ window.MHE_DATA = {
       "CH4": 43.6066,
       "N2O": 35.381
      },
-     "electricity_kt_co2e": 85.4909,
+     "fuels_kt_co2e": {
+      "Electricity": 85.4909,
+      "Gas": 140.9207,
+      "Transport fuel": 265.972,
+      "Livestock, waste & land": -3.6019,
+      "Other fuels": 70.7508,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 646.6123,
       "per_capita_t_co2e": 5.2262,
@@ -9305,7 +12364,14 @@ window.MHE_DATA = {
        "CH4": 130.8199,
        "N2O": 35.2475
       },
-      "electricity_kt_co2e": 90.777
+      "fuels_kt_co2e": {
+       "Electricity": 90.777,
+       "Gas": 147.8947,
+       "Transport fuel": 268.7029,
+       "Livestock, waste & land": 63.7142,
+       "Other fuels": 75.5234,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2021": {
@@ -9327,7 +12393,14 @@ window.MHE_DATA = {
       "CH4": 44.8255,
       "N2O": 37.6492
      },
-     "electricity_kt_co2e": 91.9757,
+     "fuels_kt_co2e": {
+      "Electricity": 91.9757,
+      "Gas": 145.0911,
+      "Transport fuel": 280.965,
+      "Livestock, waste & land": 2.891,
+      "Other fuels": 68.7007,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 679.1325,
       "per_capita_t_co2e": 5.3817,
@@ -9346,7 +12419,14 @@ window.MHE_DATA = {
        "CH4": 134.4766,
        "N2O": 37.5071
       },
-      "electricity_kt_co2e": 97.2448
+      "fuels_kt_co2e": {
+       "Electricity": 97.2448,
+       "Gas": 151.5101,
+       "Transport fuel": 283.3032,
+       "Livestock, waste & land": 73.6198,
+       "Other fuels": 73.4546,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2022": {
@@ -9368,7 +12448,14 @@ window.MHE_DATA = {
       "CH4": 47.1269,
       "N2O": 36.1344
      },
-     "electricity_kt_co2e": 86.1874,
+     "fuels_kt_co2e": {
+      "Electricity": 86.1874,
+      "Gas": 122.7858,
+      "Transport fuel": 277.7778,
+      "Livestock, waste & land": 6.6236,
+      "Other fuels": 59.7601,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 647.2521,
       "per_capita_t_co2e": 5.081,
@@ -9387,7 +12474,14 @@ window.MHE_DATA = {
        "CH4": 141.3806,
        "N2O": 35.998
       },
-      "electricity_kt_co2e": 91.0911
+      "fuels_kt_co2e": {
+       "Electricity": 91.0911,
+       "Gas": 128.437,
+       "Transport fuel": 279.816,
+       "Livestock, waste & land": 83.6748,
+       "Other fuels": 64.2332,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2023": {
@@ -9409,7 +12503,14 @@ window.MHE_DATA = {
       "CH4": 50.8391,
       "N2O": 34.6502
      },
-     "electricity_kt_co2e": 73.1749,
+     "fuels_kt_co2e": {
+      "Electricity": 73.1749,
+      "Gas": 115.8329,
+      "Transport fuel": 279.6588,
+      "Livestock, waste & land": 6.9792,
+      "Other fuels": 61.7759,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 638.9691,
       "per_capita_t_co2e": 4.9554,
@@ -9428,7 +12529,14 @@ window.MHE_DATA = {
        "CH4": 152.5173,
        "N2O": 34.5195
       },
-      "electricity_kt_co2e": 77.5294
+      "fuels_kt_co2e": {
+       "Electricity": 77.5294,
+       "Gas": 121.0811,
+       "Transport fuel": 281.7053,
+       "Livestock, waste & land": 92.4534,
+       "Other fuels": 66.2,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2024": {
@@ -9450,7 +12558,14 @@ window.MHE_DATA = {
       "CH4": 49.5742,
       "N2O": 33.4622
      },
-     "electricity_kt_co2e": 61.1087,
+     "fuels_kt_co2e": {
+      "Electricity": 61.1087,
+      "Gas": 125.4461,
+      "Transport fuel": 277.0285,
+      "Livestock, waste & land": 4.644,
+      "Other fuels": 66.3274,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 633.5769,
       "per_capita_t_co2e": 4.8746,
@@ -9469,7 +12584,14 @@ window.MHE_DATA = {
        "CH4": 148.7227,
        "N2O": 33.3359
       },
-      "electricity_kt_co2e": 65.1609
+      "fuels_kt_co2e": {
+       "Electricity": 65.1609,
+       "Gas": 131.0342,
+       "Transport fuel": 279.1509,
+       "Livestock, waste & land": 87.1228,
+       "Other fuels": 71.108,
+       "Large industrial sites": 0.0
+      }
      }
     }
    }
@@ -9499,7 +12621,14 @@ window.MHE_DATA = {
       "CH4": 394.8704,
       "N2O": 53.9461
      },
-     "electricity_kt_co2e": 466.8654,
+     "fuels_kt_co2e": {
+      "Electricity": 466.8654,
+      "Gas": 355.921,
+      "Transport fuel": 516.457,
+      "Livestock, waste & land": 31.2058,
+      "Other fuels": 119.2552,
+      "Large industrial sites": 1411.9469
+     },
      "gwp20": {
       "total_kt_co2e": 3691.1886,
       "per_capita_t_co2e": 21.4078,
@@ -9518,7 +12647,14 @@ window.MHE_DATA = {
        "CH4": 1184.6112,
        "N2O": 53.7425
       },
-      "electricity_kt_co2e": 495.3902
+      "fuels_kt_co2e": {
+       "Electricity": 495.3902,
+       "Gas": 377.8857,
+       "Transport fuel": 523.7487,
+       "Livestock, waste & land": 268.9689,
+       "Other fuels": 126.0469,
+       "Large industrial sites": 1899.1482
+      }
      }
     },
     "2006": {
@@ -9540,7 +12676,14 @@ window.MHE_DATA = {
       "CH4": 369.6576,
       "N2O": 52.1037
      },
-     "electricity_kt_co2e": 463.7598,
+     "fuels_kt_co2e": {
+      "Electricity": 463.7598,
+      "Gas": 295.3189,
+      "Transport fuel": 518.6554,
+      "Livestock, waste & land": 20.324,
+      "Other fuels": 110.0393,
+      "Large industrial sites": 1237.8171
+     },
      "gwp20": {
       "total_kt_co2e": 3385.0333,
       "per_capita_t_co2e": 19.5363,
@@ -9559,7 +12702,14 @@ window.MHE_DATA = {
        "CH4": 1108.9729,
        "N2O": 51.9071
       },
-      "electricity_kt_co2e": 488.8624
+      "fuels_kt_co2e": {
+       "Electricity": 488.8624,
+       "Gas": 313.5452,
+       "Transport fuel": 525.4591,
+       "Livestock, waste & land": 248.9571,
+       "Other fuels": 116.5391,
+       "Large industrial sites": 1691.6703
+      }
      }
     },
     "2007": {
@@ -9581,7 +12731,14 @@ window.MHE_DATA = {
       "CH4": 402.3938,
       "N2O": 52.2178
      },
-     "electricity_kt_co2e": 454.8819,
+     "fuels_kt_co2e": {
+      "Electricity": 454.8819,
+      "Gas": 282.1967,
+      "Transport fuel": 516.9498,
+      "Livestock, waste & land": 3.3436,
+      "Other fuels": 114.4228,
+      "Large industrial sites": 1491.9454
+     },
      "gwp20": {
       "total_kt_co2e": 3668.3306,
       "per_capita_t_co2e": 21.0765,
@@ -9600,7 +12757,14 @@ window.MHE_DATA = {
        "CH4": 1207.1814,
        "N2O": 52.0208
       },
-      "electricity_kt_co2e": 478.4055
+      "fuels_kt_co2e": {
+       "Electricity": 478.4055,
+       "Gas": 299.2697,
+       "Transport fuel": 523.5553,
+       "Livestock, waste & land": 204.7253,
+       "Other fuels": 120.8124,
+       "Large industrial sites": 2041.5624
+      }
      }
     },
     "2008": {
@@ -9622,7 +12786,14 @@ window.MHE_DATA = {
       "CH4": 350.8997,
       "N2O": 44.1915
      },
-     "electricity_kt_co2e": 459.0419,
+     "fuels_kt_co2e": {
+      "Electricity": 459.0419,
+      "Gas": 273.2966,
+      "Transport fuel": 507.6409,
+      "Livestock, waste & land": -5.0366,
+      "Other fuels": 109.3246,
+      "Large industrial sites": 1363.4297
+     },
      "gwp20": {
       "total_kt_co2e": 3409.3298,
       "per_capita_t_co2e": 19.5323,
@@ -9641,7 +12812,14 @@ window.MHE_DATA = {
        "CH4": 1052.6992,
        "N2O": 44.0247
       },
-      "electricity_kt_co2e": 483.0232
+      "fuels_kt_co2e": {
+       "Electricity": 483.0232,
+       "Gas": 288.7169,
+       "Transport fuel": 513.516,
+       "Livestock, waste & land": 190.9771,
+       "Other fuels": 115.3513,
+       "Large industrial sites": 1817.7452
+      }
      }
     },
     "2009": {
@@ -9663,7 +12841,14 @@ window.MHE_DATA = {
       "CH4": 377.1987,
       "N2O": 43.7769
      },
-     "electricity_kt_co2e": 409.7661,
+     "fuels_kt_co2e": {
+      "Electricity": 409.7661,
+      "Gas": 239.6954,
+      "Transport fuel": 484.2984,
+      "Livestock, waste & land": -9.7985,
+      "Other fuels": 99.1066,
+      "Large industrial sites": 1348.6327
+     },
      "gwp20": {
       "total_kt_co2e": 3325.9328,
       "per_capita_t_co2e": 18.9585,
@@ -9682,7 +12867,14 @@ window.MHE_DATA = {
        "CH4": 1131.596,
        "N2O": 43.6117
       },
-      "electricity_kt_co2e": 433.612
+      "fuels_kt_co2e": {
+       "Electricity": 433.612,
+       "Gas": 253.5512,
+       "Transport fuel": 490.1599,
+       "Livestock, waste & land": 180.4327,
+       "Other fuels": 105.5123,
+       "Large industrial sites": 1862.6647
+      }
      }
     },
     "2010": {
@@ -9704,7 +12896,14 @@ window.MHE_DATA = {
       "CH4": 266.6825,
       "N2O": 41.8622
      },
-     "electricity_kt_co2e": 418.6183,
+     "fuels_kt_co2e": {
+      "Electricity": 418.6183,
+      "Gas": 265.9127,
+      "Transport fuel": 482.4926,
+      "Livestock, waste & land": -13.7553,
+      "Other fuels": 110.2193,
+      "Large industrial sites": 503.2359
+     },
      "gwp20": {
       "total_kt_co2e": 2299.9306,
       "per_capita_t_co2e": 13.0438,
@@ -9723,7 +12922,14 @@ window.MHE_DATA = {
        "CH4": 800.0475,
        "N2O": 41.7042
       },
-      "electricity_kt_co2e": 441.0727
+      "fuels_kt_co2e": {
+       "Electricity": 441.0727,
+       "Gas": 281.1634,
+       "Transport fuel": 487.7178,
+       "Livestock, waste & land": 171.6333,
+       "Other fuels": 116.9698,
+       "Large industrial sites": 801.3734
+      }
      }
     },
     "2011": {
@@ -9745,7 +12951,14 @@ window.MHE_DATA = {
       "CH4": 251.5344,
       "N2O": 42.0657
      },
-     "electricity_kt_co2e": 401.9012,
+     "fuels_kt_co2e": {
+      "Electricity": 401.9012,
+      "Gas": 219.0617,
+      "Transport fuel": 475.4546,
+      "Livestock, waste & land": -13.7713,
+      "Other fuels": 93.6584,
+      "Large industrial sites": 351.0796
+     },
      "gwp20": {
       "total_kt_co2e": 2030.2943,
       "per_capita_t_co2e": 11.4843,
@@ -9764,7 +12977,14 @@ window.MHE_DATA = {
        "CH4": 754.6031,
        "N2O": 41.9069
       },
-      "electricity_kt_co2e": 423.7633
+      "fuels_kt_co2e": {
+       "Electricity": 423.7633,
+       "Gas": 232.9319,
+       "Transport fuel": 481.2051,
+       "Livestock, waste & land": 177.7531,
+       "Other fuels": 100.3875,
+       "Large industrial sites": 614.2532
+      }
      }
     },
     "2012": {
@@ -9786,7 +13006,14 @@ window.MHE_DATA = {
       "CH4": 257.0681,
       "N2O": 41.7309
      },
-     "electricity_kt_co2e": 415.9823,
+     "fuels_kt_co2e": {
+      "Electricity": 415.9823,
+      "Gas": 241.9011,
+      "Transport fuel": 456.2234,
+      "Livestock, waste & land": -7.905,
+      "Other fuels": 88.8905,
+      "Large industrial sites": 363.2198
+     },
      "gwp20": {
       "total_kt_co2e": 2072.2906,
       "per_capita_t_co2e": 11.7059,
@@ -9805,7 +13032,14 @@ window.MHE_DATA = {
        "CH4": 771.2042,
        "N2O": 41.5734
       },
-      "electricity_kt_co2e": 435.1823
+      "fuels_kt_co2e": {
+       "Electricity": 435.1823,
+       "Gas": 258.7802,
+       "Transport fuel": 461.0082,
+       "Livestock, waste & land": 188.6318,
+       "Other fuels": 95.2613,
+       "Large industrial sites": 633.4268
+      }
      }
     },
     "2013": {
@@ -9827,7 +13061,14 @@ window.MHE_DATA = {
       "CH4": 240.3709,
       "N2O": 40.8417
      },
-     "electricity_kt_co2e": 382.6381,
+     "fuels_kt_co2e": {
+      "Electricity": 382.6381,
+      "Gas": 258.6382,
+      "Transport fuel": 448.4749,
+      "Livestock, waste & land": -31.0539,
+      "Other fuels": 91.4606,
+      "Large industrial sites": 368.9256
+     },
      "gwp20": {
       "total_kt_co2e": 1999.6712,
       "per_capita_t_co2e": 11.2745,
@@ -9846,7 +13087,14 @@ window.MHE_DATA = {
        "CH4": 721.1126,
        "N2O": 40.6876
       },
-      "electricity_kt_co2e": 397.2475
+      "fuels_kt_co2e": {
+       "Electricity": 397.2475,
+       "Gas": 275.0773,
+       "Transport fuel": 453.0853,
+       "Livestock, waste & land": 133.9191,
+       "Other fuels": 97.9198,
+       "Large industrial sites": 642.4223
+      }
      }
     },
     "2014": {
@@ -9868,7 +13116,14 @@ window.MHE_DATA = {
       "CH4": 109.9707,
       "N2O": 37.9333
      },
-     "electricity_kt_co2e": 331.3185,
+     "fuels_kt_co2e": {
+      "Electricity": 331.3185,
+      "Gas": 218.1969,
+      "Transport fuel": 469.7769,
+      "Livestock, waste & land": -26.6756,
+      "Other fuels": 88.2909,
+      "Large industrial sites": 98.5469
+     },
      "gwp20": {
       "total_kt_co2e": 1399.2529,
       "per_capita_t_co2e": 7.8665,
@@ -9887,7 +13142,14 @@ window.MHE_DATA = {
        "CH4": 329.9121,
        "N2O": 37.7901
       },
-      "electricity_kt_co2e": 346.5523
+      "fuels_kt_co2e": {
+       "Electricity": 346.5523,
+       "Gas": 232.8603,
+       "Transport fuel": 474.3728,
+       "Livestock, waste & land": 143.7904,
+       "Other fuels": 94.3983,
+       "Large industrial sites": 107.2787
+      }
      }
     },
     "2015": {
@@ -9909,7 +13171,14 @@ window.MHE_DATA = {
       "CH4": 111.4077,
       "N2O": 37.4039
      },
-     "electricity_kt_co2e": 279.4686,
+     "fuels_kt_co2e": {
+      "Electricity": 279.4686,
+      "Gas": 229.0119,
+      "Transport fuel": 475.6833,
+      "Livestock, waste & land": -25.6684,
+      "Other fuels": 90.7903,
+      "Large industrial sites": 49.158
+     },
      "gwp20": {
       "total_kt_co2e": 1321.1182,
       "per_capita_t_co2e": 7.4298,
@@ -9928,7 +13197,14 @@ window.MHE_DATA = {
        "CH4": 334.2232,
        "N2O": 37.2627
       },
-      "electricity_kt_co2e": 293.1706
+      "fuels_kt_co2e": {
+       "Electricity": 293.1706,
+       "Gas": 243.781,
+       "Transport fuel": 480.1861,
+       "Livestock, waste & land": 156.8198,
+       "Other fuels": 97.1366,
+       "Large industrial sites": 50.024
+      }
      }
     },
     "2016": {
@@ -9950,7 +13226,14 @@ window.MHE_DATA = {
       "CH4": 95.1743,
       "N2O": 39.5592
      },
-     "electricity_kt_co2e": 222.2998,
+     "fuels_kt_co2e": {
+      "Electricity": 222.2998,
+      "Gas": 229.1445,
+      "Transport fuel": 491.9787,
+      "Livestock, waste & land": -37.0867,
+      "Other fuels": 87.0449,
+      "Large industrial sites": 54.5026
+     },
      "gwp20": {
       "total_kt_co2e": 1238.0828,
       "per_capita_t_co2e": 6.9612,
@@ -9969,7 +13252,14 @@ window.MHE_DATA = {
        "CH4": 285.5228,
        "N2O": 39.4099
       },
-      "electricity_kt_co2e": 233.3913
+      "fuels_kt_co2e": {
+       "Electricity": 233.3913,
+       "Gas": 242.1612,
+       "Transport fuel": 496.5288,
+       "Livestock, waste & land": 115.8822,
+       "Other fuels": 93.3469,
+       "Large industrial sites": 56.7725
+      }
      }
     },
     "2017": {
@@ -9991,7 +13281,14 @@ window.MHE_DATA = {
       "CH4": 100.3992,
       "N2O": 39.2062
      },
-     "electricity_kt_co2e": 197.008,
+     "fuels_kt_co2e": {
+      "Electricity": 197.008,
+      "Gas": 222.0429,
+      "Transport fuel": 493.5336,
+      "Livestock, waste & land": -36.3897,
+      "Other fuels": 91.9339,
+      "Large industrial sites": 59.3705
+     },
      "gwp20": {
       "total_kt_co2e": 1228.1498,
       "per_capita_t_co2e": 6.9146,
@@ -10010,7 +13307,14 @@ window.MHE_DATA = {
        "CH4": 301.1976,
        "N2O": 39.0583
       },
-      "electricity_kt_co2e": 207.2706
+      "fuels_kt_co2e": {
+       "Electricity": 207.2706,
+       "Gas": 233.8378,
+       "Transport fuel": 498.4521,
+       "Livestock, waste & land": 128.1235,
+       "Other fuels": 98.7064,
+       "Large industrial sites": 61.7594
+      }
      }
     },
     "2018": {
@@ -10032,7 +13336,14 @@ window.MHE_DATA = {
       "CH4": 102.208,
       "N2O": 38.8604
      },
-     "electricity_kt_co2e": 183.0883,
+     "fuels_kt_co2e": {
+      "Electricity": 183.0883,
+      "Gas": 226.3482,
+      "Transport fuel": 485.4837,
+      "Livestock, waste & land": -34.2008,
+      "Other fuels": 93.9392,
+      "Large industrial sites": 61.4242
+     },
      "gwp20": {
       "total_kt_co2e": 1220.3522,
       "per_capita_t_co2e": 6.8743,
@@ -10051,7 +13362,14 @@ window.MHE_DATA = {
        "CH4": 306.6241,
        "N2O": 38.7138
       },
-      "electricity_kt_co2e": 192.9312
+      "fuels_kt_co2e": {
+       "Electricity": 192.9312,
+       "Gas": 238.1781,
+       "Transport fuel": 490.7762,
+       "Livestock, waste & land": 133.5926,
+       "Other fuels": 101.3089,
+       "Large industrial sites": 63.5652
+      }
      }
     },
     "2019": {
@@ -10073,7 +13391,14 @@ window.MHE_DATA = {
       "CH4": 77.9456,
       "N2O": 39.3333
      },
-     "electricity_kt_co2e": 162.8871,
+     "fuels_kt_co2e": {
+      "Electricity": 162.8871,
+      "Gas": 215.4678,
+      "Transport fuel": 461.6124,
+      "Livestock, waste & land": -58.1324,
+      "Other fuels": 84.5519,
+      "Large industrial sites": 69.2423
+     },
      "gwp20": {
       "total_kt_co2e": 1091.3717,
       "per_capita_t_co2e": 6.1621,
@@ -10092,7 +13417,14 @@ window.MHE_DATA = {
        "CH4": 233.8367,
        "N2O": 39.1849
       },
-      "electricity_kt_co2e": 172.7304
+      "fuels_kt_co2e": {
+       "Electricity": 172.7304,
+       "Gas": 226.7405,
+       "Transport fuel": 466.3453,
+       "Livestock, waste & land": 62.7198,
+       "Other fuels": 91.6494,
+       "Large industrial sites": 71.1863
+      }
      }
     },
     "2020": {
@@ -10114,7 +13446,14 @@ window.MHE_DATA = {
       "CH4": 77.1522,
       "N2O": 37.8183
      },
-     "electricity_kt_co2e": 143.6656,
+     "fuels_kt_co2e": {
+      "Electricity": 143.6656,
+      "Gas": 215.8614,
+      "Transport fuel": 390.7947,
+      "Livestock, waste & land": -61.6003,
+      "Other fuels": 94.1886,
+      "Large industrial sites": 62.5084
+     },
      "gwp20": {
       "total_kt_co2e": 999.5799,
       "per_capita_t_co2e": 5.6815,
@@ -10133,7 +13472,14 @@ window.MHE_DATA = {
        "CH4": 231.4565,
        "N2O": 37.6756
       },
-      "electricity_kt_co2e": 152.5487
+      "fuels_kt_co2e": {
+       "Electricity": 152.5487,
+       "Gas": 226.544,
+       "Transport fuel": 394.6998,
+       "Livestock, waste & land": 60.766,
+       "Other fuels": 101.5821,
+       "Large industrial sites": 63.4392
+      }
      }
     },
     "2021": {
@@ -10155,7 +13501,14 @@ window.MHE_DATA = {
       "CH4": 73.1815,
       "N2O": 37.5295
      },
-     "electricity_kt_co2e": 155.4464,
+     "fuels_kt_co2e": {
+      "Electricity": 155.4464,
+      "Gas": 221.3848,
+      "Transport fuel": 408.2954,
+      "Livestock, waste & land": -59.8777,
+      "Other fuels": 92.6682,
+      "Large industrial sites": 60.4878
+     },
      "gwp20": {
       "total_kt_co2e": 1024.6262,
       "per_capita_t_co2e": 5.8146,
@@ -10174,7 +13527,14 @@ window.MHE_DATA = {
        "CH4": 219.5445,
        "N2O": 37.3879
       },
-      "electricity_kt_co2e": 164.3515
+      "fuels_kt_co2e": {
+       "Electricity": 164.3515,
+       "Gas": 231.179,
+       "Transport fuel": 411.5889,
+       "Livestock, waste & land": 56.2611,
+       "Other fuels": 99.6231,
+       "Large industrial sites": 61.6224
+      }
      }
     },
     "2022": {
@@ -10196,7 +13556,14 @@ window.MHE_DATA = {
       "CH4": 65.6213,
       "N2O": 35.0424
      },
-     "electricity_kt_co2e": 145.657,
+     "fuels_kt_co2e": {
+      "Electricity": 145.657,
+      "Gas": 185.2438,
+      "Transport fuel": 401.8841,
+      "Livestock, waste & land": -63.722,
+      "Other fuels": 71.2866,
+      "Large industrial sites": 58.4516
+     },
      "gwp20": {
       "total_kt_co2e": 929.9114,
       "per_capita_t_co2e": 5.2855,
@@ -10215,7 +13582,14 @@ window.MHE_DATA = {
        "CH4": 196.8639,
        "N2O": 34.9102
       },
-      "electricity_kt_co2e": 153.9443
+      "fuels_kt_co2e": {
+       "Electricity": 153.9443,
+       "Gas": 193.7697,
+       "Transport fuel": 404.7005,
+       "Livestock, waste & land": 40.3597,
+       "Other fuels": 77.641,
+       "Large industrial sites": 59.4962
+      }
      }
     },
     "2023": {
@@ -10237,7 +13611,14 @@ window.MHE_DATA = {
       "CH4": 63.9512,
       "N2O": 33.6668
      },
-     "electricity_kt_co2e": 122.6553,
+     "fuels_kt_co2e": {
+      "Electricity": 122.6553,
+      "Gas": 174.4214,
+      "Transport fuel": 395.4757,
+      "Livestock, waste & land": -69.6735,
+      "Other fuels": 87.1206,
+      "Large industrial sites": 55.4597
+     },
      "gwp20": {
       "total_kt_co2e": 893.2346,
       "per_capita_t_co2e": 5.0832,
@@ -10256,7 +13637,14 @@ window.MHE_DATA = {
        "CH4": 191.8537,
        "N2O": 33.5398
       },
-      "electricity_kt_co2e": 129.9543
+      "fuels_kt_co2e": {
+       "Electricity": 129.9543,
+       "Gas": 182.3241,
+       "Transport fuel": 398.2194,
+       "Livestock, waste & land": 33.1673,
+       "Other fuels": 93.1232,
+       "Large industrial sites": 56.4463
+      }
      }
     },
     "2024": {
@@ -10278,7 +13666,14 @@ window.MHE_DATA = {
       "CH4": 59.1408,
       "N2O": 33.1464
      },
-     "electricity_kt_co2e": 100.1917,
+     "fuels_kt_co2e": {
+      "Electricity": 100.1917,
+      "Gas": 181.9775,
+      "Transport fuel": 397.7428,
+      "Livestock, waste & land": -72.8828,
+      "Other fuels": 72.9095,
+      "Large industrial sites": 51.98
+     },
      "gwp20": {
       "total_kt_co2e": 850.0751,
       "per_capita_t_co2e": 4.8268,
@@ -10297,7 +13692,14 @@ window.MHE_DATA = {
        "CH4": 177.4223,
        "N2O": 33.0213
       },
-      "electricity_kt_co2e": 106.8355
+      "fuels_kt_co2e": {
+       "Electricity": 106.8355,
+       "Gas": 190.084,
+       "Transport fuel": 400.42,
+       "Livestock, waste & land": 20.6194,
+       "Other fuels": 79.1802,
+       "Large industrial sites": 52.936
+      }
      }
     }
    }
@@ -10327,7 +13729,14 @@ window.MHE_DATA = {
       "CH4": 113.8001,
       "N2O": 58.1133
      },
-     "electricity_kt_co2e": 314.2529,
+     "fuels_kt_co2e": {
+      "Electricity": 314.2529,
+      "Gas": 157.6717,
+      "Transport fuel": 455.2813,
+      "Livestock, waste & land": 134.4741,
+      "Other fuels": 127.2798,
+      "Large industrial sites": 4.5589
+     },
      "gwp20": {
       "total_kt_co2e": 1420.8995,
       "per_capita_t_co2e": 12.5954,
@@ -10346,7 +13755,14 @@ window.MHE_DATA = {
        "CH4": 341.4002,
        "N2O": 57.894
       },
-      "electricity_kt_co2e": 333.4533
+      "fuels_kt_co2e": {
+       "Electricity": 333.4533,
+       "Gas": 167.402,
+       "Transport fuel": 461.4138,
+       "Livestock, waste & land": 322.5027,
+       "Other fuels": 131.554,
+       "Large industrial sites": 4.5737
+      }
      }
     },
     "2006": {
@@ -10368,7 +13784,14 @@ window.MHE_DATA = {
       "CH4": 107.3838,
       "N2O": 53.628
      },
-     "electricity_kt_co2e": 329.247,
+     "fuels_kt_co2e": {
+      "Electricity": 329.247,
+      "Gas": 162.4428,
+      "Transport fuel": 454.7778,
+      "Livestock, waste & land": 124.5241,
+      "Other fuels": 125.6001,
+      "Large industrial sites": 3.0133
+     },
      "gwp20": {
       "total_kt_co2e": 1414.1704,
       "per_capita_t_co2e": 12.4564,
@@ -10387,7 +13810,14 @@ window.MHE_DATA = {
        "CH4": 322.1514,
        "N2O": 53.4256
       },
-      "electricity_kt_co2e": 347.0686
+      "fuels_kt_co2e": {
+       "Electricity": 347.0686,
+       "Gas": 172.4683,
+       "Transport fuel": 460.4786,
+       "Livestock, waste & land": 301.3698,
+       "Other fuels": 129.7607,
+       "Large industrial sites": 3.0243
+      }
      }
     },
     "2007": {
@@ -10409,7 +13839,14 @@ window.MHE_DATA = {
       "CH4": 102.5518,
       "N2O": 54.221
      },
-     "electricity_kt_co2e": 328.2365,
+     "fuels_kt_co2e": {
+      "Electricity": 328.2365,
+      "Gas": 142.6731,
+      "Transport fuel": 463.8118,
+      "Livestock, waste & land": 119.7787,
+      "Other fuels": 121.2903,
+      "Large industrial sites": 2.8241
+     },
      "gwp20": {
       "total_kt_co2e": 1383.5135,
       "per_capita_t_co2e": 12.0902,
@@ -10428,7 +13865,14 @@ window.MHE_DATA = {
        "CH4": 307.6555,
        "N2O": 54.0164
       },
-      "electricity_kt_co2e": 345.2108
+      "fuels_kt_co2e": {
+       "Electricity": 345.2108,
+       "Gas": 151.3049,
+       "Transport fuel": 469.4783,
+       "Livestock, waste & land": 289.3411,
+       "Other fuels": 125.3454,
+       "Large industrial sites": 2.8329
+      }
      }
     },
     "2008": {
@@ -10450,7 +13894,14 @@ window.MHE_DATA = {
       "CH4": 99.4432,
       "N2O": 55.0687
      },
-     "electricity_kt_co2e": 318.5822,
+     "fuels_kt_co2e": {
+      "Electricity": 318.5822,
+      "Gas": 146.606,
+      "Transport fuel": 437.2009,
+      "Livestock, waste & land": 116.806,
+      "Other fuels": 119.5044,
+      "Large industrial sites": 2.1844
+     },
      "gwp20": {
       "total_kt_co2e": 1339.5625,
       "per_capita_t_co2e": 11.6381,
@@ -10469,7 +13920,14 @@ window.MHE_DATA = {
        "CH4": 298.3296,
        "N2O": 54.8609
       },
-      "electricity_kt_co2e": 335.2256
+      "fuels_kt_co2e": {
+       "Electricity": 335.2256,
+       "Gas": 154.878,
+       "Transport fuel": 442.0445,
+       "Livestock, waste & land": 281.7446,
+       "Other fuels": 123.4824,
+       "Large industrial sites": 2.1874
+      }
      }
     },
     "2009": {
@@ -10491,7 +13949,14 @@ window.MHE_DATA = {
       "CH4": 99.6884,
       "N2O": 54.5424
      },
-     "electricity_kt_co2e": 283.2874,
+     "fuels_kt_co2e": {
+      "Electricity": 283.2874,
+      "Gas": 142.5742,
+      "Transport fuel": 427.8915,
+      "Livestock, waste & land": 116.8577,
+      "Other fuels": 114.9381,
+      "Large industrial sites": 1.813
+     },
      "gwp20": {
       "total_kt_co2e": 1286.5329,
       "per_capita_t_co2e": 11.1629,
@@ -10510,7 +13975,14 @@ window.MHE_DATA = {
        "CH4": 299.0651,
        "N2O": 54.3365
       },
-      "electricity_kt_co2e": 299.7731
+      "fuels_kt_co2e": {
+       "Electricity": 299.7731,
+       "Gas": 150.8158,
+       "Transport fuel": 432.9178,
+       "Livestock, waste & land": 282.1147,
+       "Other fuels": 119.0959,
+       "Large industrial sites": 1.8157
+      }
      }
     },
     "2010": {
@@ -10532,7 +14004,14 @@ window.MHE_DATA = {
       "CH4": 89.8897,
       "N2O": 52.8633
      },
-     "electricity_kt_co2e": 293.8808,
+     "fuels_kt_co2e": {
+      "Electricity": 293.8808,
+      "Gas": 158.2068,
+      "Transport fuel": 425.4564,
+      "Livestock, waste & land": 105.2689,
+      "Other fuels": 128.4119,
+      "Large industrial sites": 1.5919
+     },
      "gwp20": {
       "total_kt_co2e": 1292.3966,
       "per_capita_t_co2e": 11.1592,
@@ -10551,7 +14030,14 @@ window.MHE_DATA = {
        "CH4": 269.669,
        "N2O": 52.6638
       },
-      "electricity_kt_co2e": 309.6444
+      "fuels_kt_co2e": {
+       "Electricity": 309.6444,
+       "Gas": 167.2803,
+       "Transport fuel": 429.9305,
+       "Livestock, waste & land": 251.0152,
+       "Other fuels": 132.9314,
+       "Large industrial sites": 1.5949
+      }
      }
     },
     "2011": {
@@ -10573,7 +14059,14 @@ window.MHE_DATA = {
       "CH4": 84.5572,
       "N2O": 53.6045
      },
-     "electricity_kt_co2e": 283.1968,
+     "fuels_kt_co2e": {
+      "Electricity": 283.1968,
+      "Gas": 132.9906,
+      "Transport fuel": 416.8593,
+      "Livestock, waste & land": 99.387,
+      "Other fuels": 110.9042,
+      "Large industrial sites": 2.0371
+     },
      "gwp20": {
       "total_kt_co2e": 1214.2872,
       "per_capita_t_co2e": 10.4054,
@@ -10592,7 +14085,14 @@ window.MHE_DATA = {
        "CH4": 253.6716,
        "N2O": 53.4022
       },
-      "electricity_kt_co2e": 298.6018
+      "fuels_kt_co2e": {
+       "Electricity": 298.6018,
+       "Gas": 141.4111,
+       "Transport fuel": 421.7722,
+       "Livestock, waste & land": 235.2427,
+       "Other fuels": 115.2195,
+       "Large industrial sites": 2.0399
+      }
      }
     },
     "2012": {
@@ -10614,7 +14114,14 @@ window.MHE_DATA = {
       "CH4": 85.567,
       "N2O": 54.0464
      },
-     "electricity_kt_co2e": 315.6233,
+     "fuels_kt_co2e": {
+      "Electricity": 315.6233,
+      "Gas": 148.5475,
+      "Transport fuel": 419.644,
+      "Livestock, waste & land": 101.5519,
+      "Other fuels": 114.4012,
+      "Large industrial sites": 2.0192
+     },
      "gwp20": {
       "total_kt_co2e": 1272.7173,
       "per_capita_t_co2e": 10.8351,
@@ -10633,7 +14140,14 @@ window.MHE_DATA = {
        "CH4": 256.701,
        "N2O": 53.8425
       },
-      "electricity_kt_co2e": 330.1912
+      "fuels_kt_co2e": {
+       "Electricity": 330.1912,
+       "Gas": 158.9126,
+       "Transport fuel": 423.9062,
+       "Livestock, waste & land": 239.0915,
+       "Other fuels": 118.5939,
+       "Large industrial sites": 2.0218
+      }
      }
     },
     "2013": {
@@ -10655,7 +14169,14 @@ window.MHE_DATA = {
       "CH4": 85.0238,
       "N2O": 57.9579
      },
-     "electricity_kt_co2e": 291.6477,
+     "fuels_kt_co2e": {
+      "Electricity": 291.6477,
+      "Gas": 153.8194,
+      "Transport fuel": 415.069,
+      "Livestock, waste & land": 104.0335,
+      "Other fuels": 116.787,
+      "Large industrial sites": 1.8428
+     },
      "gwp20": {
       "total_kt_co2e": 1253.0283,
       "per_capita_t_co2e": 10.5236,
@@ -10674,7 +14195,14 @@ window.MHE_DATA = {
        "CH4": 255.0713,
        "N2O": 57.7392
       },
-      "electricity_kt_co2e": 302.783
+      "fuels_kt_co2e": {
+       "Electricity": 302.783,
+       "Gas": 163.5962,
+       "Transport fuel": 419.2037,
+       "Livestock, waste & land": 244.4472,
+       "Other fuels": 121.1528,
+       "Large industrial sites": 1.8454
+      }
      }
     },
     "2014": {
@@ -10696,7 +14224,14 @@ window.MHE_DATA = {
       "CH4": 85.4698,
       "N2O": 54.7855
      },
-     "electricity_kt_co2e": 247.2166,
+     "fuels_kt_co2e": {
+      "Electricity": 247.2166,
+      "Gas": 131.3485,
+      "Transport fuel": 419.1396,
+      "Livestock, waste & land": 102.4022,
+      "Other fuels": 106.6191,
+      "Large industrial sites": 2.0545
+     },
      "gwp20": {
       "total_kt_co2e": 1179.5135,
       "per_capita_t_co2e": 9.7903,
@@ -10715,7 +14250,14 @@ window.MHE_DATA = {
        "CH4": 256.4095,
        "N2O": 54.5788
       },
-      "electricity_kt_co2e": 258.5835
+      "fuels_kt_co2e": {
+       "Electricity": 258.5835,
+       "Gas": 140.1756,
+       "Transport fuel": 423.1244,
+       "Livestock, waste & land": 244.8029,
+       "Other fuels": 110.7703,
+       "Large industrial sites": 2.0569
+      }
      }
     },
     "2015": {
@@ -10737,7 +14279,14 @@ window.MHE_DATA = {
       "CH4": 87.9422,
       "N2O": 54.9566
      },
-     "electricity_kt_co2e": 207.0703,
+     "fuels_kt_co2e": {
+      "Electricity": 207.0703,
+      "Gas": 137.2368,
+      "Transport fuel": 427.2359,
+      "Livestock, waste & land": 102.7425,
+      "Other fuels": 113.1443,
+      "Large industrial sites": 2.0238
+     },
      "gwp20": {
       "total_kt_co2e": 1165.1307,
       "per_capita_t_co2e": 9.5303,
@@ -10756,7 +14305,14 @@ window.MHE_DATA = {
        "CH4": 263.8266,
        "N2O": 54.7492
       },
-      "electricity_kt_co2e": 217.2226
+      "fuels_kt_co2e": {
+       "Electricity": 217.2226,
+       "Gas": 146.0873,
+       "Transport fuel": 431.1595,
+       "Livestock, waste & land": 251.1901,
+       "Other fuels": 117.4446,
+       "Large industrial sites": 2.0265
+      }
      }
     },
     "2016": {
@@ -10778,7 +14334,14 @@ window.MHE_DATA = {
       "CH4": 86.7879,
       "N2O": 52.5268
      },
-     "electricity_kt_co2e": 168.3411,
+     "fuels_kt_co2e": {
+      "Electricity": 168.3411,
+      "Gas": 148.1793,
+      "Transport fuel": 442.8598,
+      "Livestock, waste & land": 103.161,
+      "Other fuels": 110.261,
+      "Large industrial sites": 1.7416
+     },
      "gwp20": {
       "total_kt_co2e": 1147.9213,
       "per_capita_t_co2e": 9.2459,
@@ -10797,7 +14360,14 @@ window.MHE_DATA = {
        "CH4": 260.3637,
        "N2O": 52.3285
       },
-      "electricity_kt_co2e": 176.7403
+      "fuels_kt_co2e": {
+       "Electricity": 176.7403,
+       "Gas": 156.5968,
+       "Transport fuel": 446.8374,
+       "Livestock, waste & land": 251.4415,
+       "Other fuels": 114.5593,
+       "Large industrial sites": 1.746
+      }
      }
     },
     "2017": {
@@ -10819,7 +14389,14 @@ window.MHE_DATA = {
       "CH4": 80.8434,
       "N2O": 54.6973
      },
-     "electricity_kt_co2e": 150.1633,
+     "fuels_kt_co2e": {
+      "Electricity": 150.1633,
+      "Gas": 133.7273,
+      "Transport fuel": 451.6813,
+      "Livestock, waste & land": 98.2412,
+      "Other fuels": 106.5775,
+      "Large industrial sites": 1.8418
+     },
      "gwp20": {
       "total_kt_co2e": 1103.7128,
       "per_capita_t_co2e": 8.8121,
@@ -10838,7 +14415,14 @@ window.MHE_DATA = {
        "CH4": 242.5303,
        "N2O": 54.4909
       },
-      "electricity_kt_co2e": 157.9856
+      "fuels_kt_co2e": {
+       "Electricity": 157.9856,
+       "Gas": 140.8308,
+       "Transport fuel": 456.0701,
+       "Livestock, waste & land": 235.8016,
+       "Other fuels": 111.1785,
+       "Large industrial sites": 1.8462
+      }
      }
     },
     "2018": {
@@ -10860,7 +14444,14 @@ window.MHE_DATA = {
       "CH4": 78.6425,
       "N2O": 54.27
      },
-     "electricity_kt_co2e": 136.2035,
+     "fuels_kt_co2e": {
+      "Electricity": 136.2035,
+      "Gas": 160.8273,
+      "Transport fuel": 447.5682,
+      "Livestock, waste & land": 94.5629,
+      "Other fuels": 103.4031,
+      "Large industrial sites": 1.1321
+     },
      "gwp20": {
       "total_kt_co2e": 1100.7774,
       "per_capita_t_co2e": 8.7036,
@@ -10879,7 +14470,14 @@ window.MHE_DATA = {
        "CH4": 235.9276,
        "N2O": 54.0652
       },
-      "electricity_kt_co2e": 143.5259
+      "fuels_kt_co2e": {
+       "Electricity": 143.5259,
+       "Gas": 169.2329,
+       "Transport fuel": 452.3438,
+       "Livestock, waste & land": 226.2057,
+       "Other fuels": 108.3326,
+       "Large industrial sites": 1.1365
+      }
      }
     },
     "2019": {
@@ -10901,7 +14499,14 @@ window.MHE_DATA = {
       "CH4": 72.3865,
       "N2O": 55.5386
      },
-     "electricity_kt_co2e": 120.6068,
+     "fuels_kt_co2e": {
+      "Electricity": 120.6068,
+      "Gas": 148.815,
+      "Transport fuel": 440.0974,
+      "Livestock, waste & land": 88.9292,
+      "Other fuels": 103.5188,
+      "Large industrial sites": 1.9591
+     },
      "gwp20": {
       "total_kt_co2e": 1048.4898,
       "per_capita_t_co2e": 8.2137,
@@ -10920,7 +14525,14 @@ window.MHE_DATA = {
        "CH4": 217.1596,
        "N2O": 55.329
       },
-      "electricity_kt_co2e": 127.895
+      "fuels_kt_co2e": {
+       "Electricity": 127.895,
+       "Gas": 156.6006,
+       "Transport fuel": 444.505,
+       "Livestock, waste & land": 208.9512,
+       "Other fuels": 108.5775,
+       "Large industrial sites": 1.9604
+      }
      }
     },
     "2020": {
@@ -10942,7 +14554,14 @@ window.MHE_DATA = {
       "CH4": 65.1466,
       "N2O": 52.3777
      },
-     "electricity_kt_co2e": 106.048,
+     "fuels_kt_co2e": {
+      "Electricity": 106.048,
+      "Gas": 146.234,
+      "Transport fuel": 359.2445,
+      "Livestock, waste & land": 79.2913,
+      "Other fuels": 104.7785,
+      "Large industrial sites": 1.8574
+     },
      "gwp20": {
       "total_kt_co2e": 927.5491,
       "per_capita_t_co2e": 7.1982,
@@ -10961,7 +14580,14 @@ window.MHE_DATA = {
        "CH4": 195.4397,
        "N2O": 52.18
       },
-      "electricity_kt_co2e": 112.6053
+      "fuels_kt_co2e": {
+       "Electricity": 112.6053,
+       "Gas": 153.4709,
+       "Transport fuel": 362.7605,
+       "Livestock, waste & land": 186.7689,
+       "Other fuels": 110.0849,
+       "Large industrial sites": 1.8586
+      }
      }
     },
     "2021": {
@@ -10983,7 +14609,14 @@ window.MHE_DATA = {
       "CH4": 66.4467,
       "N2O": 53.7105
      },
-     "electricity_kt_co2e": 115.6475,
+     "fuels_kt_co2e": {
+      "Electricity": 115.6475,
+      "Gas": 155.1983,
+      "Transport fuel": 378.9073,
+      "Livestock, waste & land": 84.5053,
+      "Other fuels": 104.0838,
+      "Large industrial sites": 1.8988
+     },
      "gwp20": {
       "total_kt_co2e": 972.9316,
       "per_capita_t_co2e": 7.418,
@@ -11002,7 +14635,14 @@ window.MHE_DATA = {
        "CH4": 199.34,
        "N2O": 53.5078
       },
-      "electricity_kt_co2e": 122.2726
+      "fuels_kt_co2e": {
+       "Electricity": 122.2726,
+       "Gas": 162.0644,
+       "Transport fuel": 381.8867,
+       "Livestock, waste & land": 195.4156,
+       "Other fuels": 109.3924,
+       "Large industrial sites": 1.8999
+      }
      }
     },
     "2022": {
@@ -11024,7 +14664,14 @@ window.MHE_DATA = {
       "CH4": 58.5088,
       "N2O": 50.9755
      },
-     "electricity_kt_co2e": 109.8024,
+     "fuels_kt_co2e": {
+      "Electricity": 109.8024,
+      "Gas": 129.2893,
+      "Transport fuel": 384.9057,
+      "Livestock, waste & land": 77.3303,
+      "Other fuels": 85.6198,
+      "Large industrial sites": 1.0323
+     },
      "gwp20": {
       "total_kt_co2e": 904.805,
       "per_capita_t_co2e": 6.8057,
@@ -11043,7 +14690,14 @@ window.MHE_DATA = {
        "CH4": 175.5265,
        "N2O": 50.7832
       },
-      "electricity_kt_co2e": 116.0498
+      "fuels_kt_co2e": {
+       "Electricity": 116.0498,
+       "Gas": 135.2399,
+       "Transport fuel": 387.5251,
+       "Livestock, waste & land": 174.3956,
+       "Other fuels": 90.5585,
+       "Large industrial sites": 1.0362
+      }
      }
     },
     "2023": {
@@ -11065,7 +14719,14 @@ window.MHE_DATA = {
       "CH4": 65.7509,
       "N2O": 49.3697
      },
-     "electricity_kt_co2e": 93.7967,
+     "fuels_kt_co2e": {
+      "Electricity": 93.7967,
+      "Gas": 111.3103,
+      "Transport fuel": 376.4762,
+      "Livestock, waste & land": 81.7434,
+      "Other fuels": 92.9242,
+      "Large industrial sites": 1.1316
+     },
      "gwp20": {
       "total_kt_co2e": 888.698,
       "per_capita_t_co2e": 6.6155,
@@ -11084,7 +14745,14 @@ window.MHE_DATA = {
        "CH4": 197.2528,
        "N2O": 49.1834
       },
-      "electricity_kt_co2e": 99.3783
+      "fuels_kt_co2e": {
+       "Electricity": 99.3783,
+       "Gas": 116.3537,
+       "Transport fuel": 379.0132,
+       "Livestock, waste & land": 194.9605,
+       "Other fuels": 97.857,
+       "Large industrial sites": 1.1353
+      }
      }
     },
     "2024": {
@@ -11106,7 +14774,14 @@ window.MHE_DATA = {
       "CH4": 58.2752,
       "N2O": 48.7707
      },
-     "electricity_kt_co2e": 78.62,
+     "fuels_kt_co2e": {
+      "Electricity": 78.62,
+      "Gas": 118.962,
+      "Transport fuel": 380.4113,
+      "Livestock, waste & land": 73.5017,
+      "Other fuels": 94.3804,
+      "Large industrial sites": 1.0538
+     },
      "gwp20": {
       "total_kt_co2e": 863.2956,
       "per_capita_t_co2e": 6.3853,
@@ -11125,7 +14800,14 @@ window.MHE_DATA = {
        "CH4": 174.8255,
        "N2O": 48.5867
       },
-      "electricity_kt_co2e": 83.8334
+      "fuels_kt_co2e": {
+       "Electricity": 83.8334,
+       "Gas": 124.2614,
+       "Transport fuel": 382.8854,
+       "Livestock, waste & land": 171.609,
+       "Other fuels": 99.649,
+       "Large industrial sites": 1.0574
+      }
      }
     }
    }
@@ -11155,7 +14837,14 @@ window.MHE_DATA = {
       "CH4": 139.2547,
       "N2O": 64.6057
      },
-     "electricity_kt_co2e": 481.621,
+     "fuels_kt_co2e": {
+      "Electricity": 481.621,
+      "Gas": 323.5355,
+      "Transport fuel": 557.457,
+      "Livestock, waste & land": 127.7139,
+      "Other fuels": 129.8864,
+      "Large industrial sites": 0.6084
+     },
      "gwp20": {
       "total_kt_co2e": 1899.0877,
       "per_capita_t_co2e": 12.0578,
@@ -11174,7 +14863,14 @@ window.MHE_DATA = {
        "CH4": 417.764,
        "N2O": 64.3619
       },
-      "electricity_kt_co2e": 511.0474
+      "fuels_kt_co2e": {
+       "Electricity": 511.0474,
+       "Gas": 343.5016,
+       "Transport fuel": 564.9574,
+       "Livestock, waste & land": 343.6414,
+       "Other fuels": 135.1532,
+       "Large industrial sites": 0.7867
+      }
      }
     },
     "2006": {
@@ -11196,7 +14892,14 @@ window.MHE_DATA = {
       "CH4": 135.7536,
       "N2O": 60.8136
      },
-     "electricity_kt_co2e": 511.865,
+     "fuels_kt_co2e": {
+      "Electricity": 511.865,
+      "Gas": 290.8504,
+      "Transport fuel": 562.5473,
+      "Livestock, waste & land": 121.9714,
+      "Other fuels": 124.7465,
+      "Large industrial sites": 0.6077
+     },
      "gwp20": {
       "total_kt_co2e": 1883.866,
       "per_capita_t_co2e": 11.8658,
@@ -11215,7 +14918,14 @@ window.MHE_DATA = {
        "CH4": 407.2608,
        "N2O": 60.5841
       },
-      "electricity_kt_co2e": 539.5714
+      "fuels_kt_co2e": {
+       "Electricity": 539.5714,
+       "Gas": 308.8009,
+       "Transport fuel": 569.6157,
+       "Livestock, waste & land": 335.2617,
+       "Other fuels": 129.8298,
+       "Large industrial sites": 0.7865
+      }
      }
     },
     "2007": {
@@ -11237,7 +14947,14 @@ window.MHE_DATA = {
       "CH4": 120.0037,
       "N2O": 56.5762
      },
-     "electricity_kt_co2e": 502.9922,
+     "fuels_kt_co2e": {
+      "Electricity": 502.9922,
+      "Gas": 280.5756,
+      "Transport fuel": 559.5915,
+      "Livestock, waste & land": 102.0747,
+      "Other fuels": 121.2607,
+      "Large industrial sites": 0.668
+     },
      "gwp20": {
       "total_kt_co2e": 1806.9564,
       "per_capita_t_co2e": 11.2806,
@@ -11256,7 +14973,14 @@ window.MHE_DATA = {
        "CH4": 360.0111,
        "N2O": 56.3627
       },
-      "electricity_kt_co2e": 529.0037
+      "fuels_kt_co2e": {
+       "Electricity": 529.0037,
+       "Gas": 297.5506,
+       "Transport fuel": 566.4718,
+       "Livestock, waste & land": 286.8134,
+       "Other fuels": 126.249,
+       "Large industrial sites": 0.868
+      }
      }
     },
     "2008": {
@@ -11278,7 +15002,14 @@ window.MHE_DATA = {
       "CH4": 116.2231,
       "N2O": 53.2894
      },
-     "electricity_kt_co2e": 518.4927,
+     "fuels_kt_co2e": {
+      "Electricity": 518.4927,
+      "Gas": 282.1569,
+      "Transport fuel": 547.9916,
+      "Livestock, waste & land": 93.1401,
+      "Other fuels": 120.5882,
+      "Large industrial sites": 1.4384
+     },
      "gwp20": {
       "total_kt_co2e": 1796.0529,
       "per_capita_t_co2e": 11.0843,
@@ -11297,7 +15028,14 @@ window.MHE_DATA = {
        "CH4": 348.6692,
        "N2O": 53.0883
       },
-      "electricity_kt_co2e": 545.5799
+      "fuels_kt_co2e": {
+       "Electricity": 545.5799,
+       "Gas": 298.077,
+       "Transport fuel": 554.0699,
+       "Livestock, waste & land": 270.8794,
+       "Other fuels": 125.5198,
+       "Large industrial sites": 1.9269
+      }
      }
     },
     "2009": {
@@ -11319,7 +15057,14 @@ window.MHE_DATA = {
       "CH4": 112.126,
       "N2O": 50.9482
      },
-     "electricity_kt_co2e": 464.7844,
+     "fuels_kt_co2e": {
+      "Electricity": 464.7844,
+      "Gas": 259.2661,
+      "Transport fuel": 524.4345,
+      "Livestock, waste & land": 87.8394,
+      "Other fuels": 114.5483,
+      "Large industrial sites": 1.4094
+     },
      "gwp20": {
       "total_kt_co2e": 1676.3418,
       "per_capita_t_co2e": 10.2132,
@@ -11338,7 +15083,14 @@ window.MHE_DATA = {
        "CH4": 336.378,
        "N2O": 50.756
       },
-      "electricity_kt_co2e": 491.8321
+      "fuels_kt_co2e": {
+       "Electricity": 491.8321,
+       "Gas": 274.2531,
+       "Transport fuel": 530.6376,
+       "Livestock, waste & land": 258.0716,
+       "Other fuels": 119.6712,
+       "Large industrial sites": 1.8762
+      }
      }
     },
     "2010": {
@@ -11360,7 +15112,14 @@ window.MHE_DATA = {
       "CH4": 113.0187,
       "N2O": 51.2399
      },
-     "electricity_kt_co2e": 472.1739,
+     "fuels_kt_co2e": {
+      "Electricity": 472.1739,
+      "Gas": 285.7142,
+      "Transport fuel": 524.679,
+      "Livestock, waste & land": 88.8262,
+      "Other fuels": 125.0101,
+      "Large industrial sites": 1.7466
+     },
      "gwp20": {
       "total_kt_co2e": 1723.9941,
       "per_capita_t_co2e": 10.3628,
@@ -11379,7 +15138,14 @@ window.MHE_DATA = {
        "CH4": 339.0562,
        "N2O": 51.0465
       },
-      "electricity_kt_co2e": 497.501
+      "fuels_kt_co2e": {
+       "Electricity": 497.501,
+       "Gas": 302.1007,
+       "Transport fuel": 530.2333,
+       "Livestock, waste & land": 261.6164,
+       "Other fuels": 130.5145,
+       "Large industrial sites": 2.0282
+      }
      }
     },
     "2011": {
@@ -11401,7 +15167,14 @@ window.MHE_DATA = {
       "CH4": 111.0374,
       "N2O": 56.8892
      },
-     "electricity_kt_co2e": 469.6093,
+     "fuels_kt_co2e": {
+      "Electricity": 469.6093,
+      "Gas": 227.7564,
+      "Transport fuel": 511.5087,
+      "Livestock, waste & land": 92.1931,
+      "Other fuels": 111.7923,
+      "Large industrial sites": 0.847
+     },
      "gwp20": {
       "total_kt_co2e": 1635.5669,
       "per_capita_t_co2e": 9.7037,
@@ -11420,7 +15193,14 @@ window.MHE_DATA = {
        "CH4": 333.1121,
        "N2O": 56.6745
       },
-      "electricity_kt_co2e": 495.1545
+      "fuels_kt_co2e": {
+       "Electricity": 495.1545,
+       "Gas": 242.1772,
+       "Transport fuel": 517.5699,
+       "Livestock, waste & land": 262.4302,
+       "Other fuels": 117.1115,
+       "Large industrial sites": 1.1235
+      }
      }
     },
     "2012": {
@@ -11442,7 +15222,14 @@ window.MHE_DATA = {
       "CH4": 109.0168,
       "N2O": 62.0807
      },
-     "electricity_kt_co2e": 473.8303,
+     "fuels_kt_co2e": {
+      "Electricity": 473.8303,
+      "Gas": 259.1863,
+      "Transport fuel": 503.3752,
+      "Livestock, waste & land": 96.9645,
+      "Other fuels": 112.251,
+      "Large industrial sites": 1.1535
+     },
      "gwp20": {
       "total_kt_co2e": 1664.5601,
       "per_capita_t_co2e": 9.7188,
@@ -11461,7 +15248,14 @@ window.MHE_DATA = {
        "CH4": 327.0504,
        "N2O": 61.8465
       },
-      "electricity_kt_co2e": 495.7004
+      "fuels_kt_co2e": {
+       "Electricity": 495.7004,
+       "Gas": 277.2715,
+       "Transport fuel": 508.5292,
+       "Livestock, waste & land": 264.2505,
+       "Other fuels": 117.3389,
+       "Large industrial sites": 1.4697
+      }
      }
     },
     "2013": {
@@ -11483,7 +15277,14 @@ window.MHE_DATA = {
       "CH4": 108.6367,
       "N2O": 53.2496
      },
-     "electricity_kt_co2e": 425.5917,
+     "fuels_kt_co2e": {
+      "Electricity": 425.5917,
+      "Gas": 268.526,
+      "Transport fuel": 496.9662,
+      "Livestock, waste & land": 87.7355,
+      "Other fuels": 113.6733,
+      "Large industrial sites": 0.7513
+     },
      "gwp20": {
       "total_kt_co2e": 1610.3168,
       "per_capita_t_co2e": 9.2921,
@@ -11502,7 +15303,14 @@ window.MHE_DATA = {
        "CH4": 325.9102,
        "N2O": 53.0486
       },
-      "electricity_kt_co2e": 441.8411
+      "fuels_kt_co2e": {
+       "Electricity": 441.8411,
+       "Gas": 285.5935,
+       "Transport fuel": 501.9529,
+       "Livestock, waste & land": 261.0908,
+       "Other fuels": 118.8863,
+       "Large industrial sites": 0.952
+      }
      }
     },
     "2014": {
@@ -11524,7 +15332,14 @@ window.MHE_DATA = {
       "CH4": 100.4857,
       "N2O": 54.336
      },
-     "electricity_kt_co2e": 362.7084,
+     "fuels_kt_co2e": {
+      "Electricity": 362.7084,
+      "Gas": 229.1922,
+      "Transport fuel": 509.3192,
+      "Livestock, waste & land": 81.9196,
+      "Other fuels": 106.61,
+      "Large industrial sites": 1.2939
+     },
      "gwp20": {
       "total_kt_co2e": 1491.8095,
       "per_capita_t_co2e": 8.5176,
@@ -11543,7 +15358,14 @@ window.MHE_DATA = {
        "CH4": 301.457,
        "N2O": 54.131
       },
-      "electricity_kt_co2e": 379.3855
+      "fuels_kt_co2e": {
+       "Electricity": 379.3855,
+       "Gas": 244.5946,
+       "Transport fuel": 514.1979,
+       "Livestock, waste & land": 240.5343,
+       "Other fuels": 111.5879,
+       "Large industrial sites": 1.5093
+      }
      }
     },
     "2015": {
@@ -11565,7 +15387,14 @@ window.MHE_DATA = {
       "CH4": 100.6599,
       "N2O": 54.0066
      },
-     "electricity_kt_co2e": 309.0883,
+     "fuels_kt_co2e": {
+      "Electricity": 309.0883,
+      "Gas": 236.2074,
+      "Transport fuel": 516.4856,
+      "Livestock, waste & land": 80.3496,
+      "Other fuels": 107.729,
+      "Large industrial sites": 0.4616
+     },
      "gwp20": {
       "total_kt_co2e": 1451.4373,
       "per_capita_t_co2e": 8.2077,
@@ -11584,7 +15413,14 @@ window.MHE_DATA = {
        "CH4": 301.9796,
        "N2O": 53.8028
       },
-      "electricity_kt_co2e": 324.2424
+      "fuels_kt_co2e": {
+       "Electricity": 324.2424,
+       "Gas": 251.4406,
+       "Transport fuel": 521.2708,
+       "Livestock, waste & land": 241.1614,
+       "Other fuels": 112.7992,
+       "Large industrial sites": 0.523
+      }
      }
     },
     "2016": {
@@ -11606,7 +15442,14 @@ window.MHE_DATA = {
       "CH4": 117.9096,
       "N2O": 55.7114
      },
-     "electricity_kt_co2e": 250.2862,
+     "fuels_kt_co2e": {
+      "Electricity": 250.2862,
+      "Gas": 238.8793,
+      "Transport fuel": 533.5619,
+      "Livestock, waste & land": 104.6295,
+      "Other fuels": 105.2878,
+      "Large industrial sites": 1.3184
+     },
      "gwp20": {
       "total_kt_co2e": 1469.5719,
       "per_capita_t_co2e": 8.2397,
@@ -11625,7 +15468,14 @@ window.MHE_DATA = {
        "CH4": 353.7288,
        "N2O": 55.5011
       },
-      "electricity_kt_co2e": 262.774
+      "fuels_kt_co2e": {
+       "Electricity": 262.774,
+       "Gas": 252.4491,
+       "Transport fuel": 538.3986,
+       "Livestock, waste & land": 304.1418,
+       "Other fuels": 110.3927,
+       "Large industrial sites": 1.4158
+      }
      }
     },
     "2017": {
@@ -11647,7 +15497,14 @@ window.MHE_DATA = {
       "CH4": 124.2823,
       "N2O": 58.2241
      },
-     "electricity_kt_co2e": 217.2005,
+     "fuels_kt_co2e": {
+      "Electricity": 217.2005,
+      "Gas": 210.5568,
+      "Transport fuel": 533.1598,
+      "Livestock, waste & land": 113.2284,
+      "Other fuels": 105.3089,
+      "Large industrial sites": 1.1949
+     },
      "gwp20": {
       "total_kt_co2e": 1428.9941,
       "per_capita_t_co2e": 7.9795,
@@ -11666,7 +15523,14 @@ window.MHE_DATA = {
        "CH4": 372.8468,
        "N2O": 58.0044
       },
-      "electricity_kt_co2e": 228.515
+      "fuels_kt_co2e": {
+       "Electricity": 228.515,
+       "Gas": 221.7415,
+       "Transport fuel": 538.3862,
+       "Livestock, waste & land": 328.2319,
+       "Other fuels": 110.7877,
+       "Large industrial sites": 1.3319
+      }
      }
     },
     "2018": {
@@ -11688,7 +15552,14 @@ window.MHE_DATA = {
       "CH4": 122.4537,
       "N2O": 57.829
      },
-     "electricity_kt_co2e": 196.0843,
+     "fuels_kt_co2e": {
+      "Electricity": 196.0843,
+      "Gas": 238.9834,
+      "Transport fuel": 525.9293,
+      "Livestock, waste & land": 110.2293,
+      "Other fuels": 106.8543,
+      "Large industrial sites": 0.7977
+     },
      "gwp20": {
       "total_kt_co2e": 1423.5676,
       "per_capita_t_co2e": 7.9163,
@@ -11707,7 +15578,14 @@ window.MHE_DATA = {
        "CH4": 367.3611,
        "N2O": 57.6108
       },
-      "electricity_kt_co2e": 206.6259
+      "fuels_kt_co2e": {
+       "Electricity": 206.6259,
+       "Gas": 251.4737,
+       "Transport fuel": 531.5844,
+       "Livestock, waste & land": 320.253,
+       "Other fuels": 112.7313,
+       "Large industrial sites": 0.8993
+      }
      }
     },
     "2019": {
@@ -11729,7 +15607,14 @@ window.MHE_DATA = {
       "CH4": 95.3032,
       "N2O": 61.7293
      },
-     "electricity_kt_co2e": 176.934,
+     "fuels_kt_co2e": {
+      "Electricity": 176.934,
+      "Gas": 229.5568,
+      "Transport fuel": 506.3156,
+      "Livestock, waste & land": 87.0279,
+      "Other fuels": 111.4861,
+      "Large industrial sites": 0.268
+     },
      "gwp20": {
       "total_kt_co2e": 1301.9618,
       "per_capita_t_co2e": 7.1775,
@@ -11748,7 +15633,14 @@ window.MHE_DATA = {
        "CH4": 285.9095,
        "N2O": 61.4964
       },
-      "electricity_kt_co2e": 187.6261
+      "fuels_kt_co2e": {
+       "Electricity": 187.6261,
+       "Gas": 241.5667,
+       "Transport fuel": 511.4276,
+       "Livestock, waste & land": 243.4246,
+       "Other fuels": 117.5796,
+       "Large industrial sites": 0.3373
+      }
      }
     },
     "2020": {
@@ -11770,7 +15662,14 @@ window.MHE_DATA = {
       "CH4": 85.2298,
       "N2O": 54.6552
      },
-     "electricity_kt_co2e": 154.4963,
+     "fuels_kt_co2e": {
+      "Electricity": 154.4963,
+      "Gas": 223.7605,
+      "Transport fuel": 410.0803,
+      "Livestock, waste & land": 71.0377,
+      "Other fuels": 109.9949,
+      "Large industrial sites": 1.866
+     },
      "gwp20": {
       "total_kt_co2e": 1141.4892,
       "per_capita_t_co2e": 6.2334,
@@ -11789,7 +15688,14 @@ window.MHE_DATA = {
        "CH4": 255.6895,
        "N2O": 54.4489
       },
-      "electricity_kt_co2e": 164.0491
+      "fuels_kt_co2e": {
+       "Electricity": 164.0491,
+       "Gas": 234.8341,
+       "Transport fuel": 414.1197,
+       "Livestock, waste & land": 210.233,
+       "Other fuels": 116.2842,
+       "Large industrial sites": 1.969
+      }
      }
     },
     "2021": {
@@ -11811,7 +15717,14 @@ window.MHE_DATA = {
       "CH4": 82.6929,
       "N2O": 53.3014
      },
-     "electricity_kt_co2e": 164.996,
+     "fuels_kt_co2e": {
+      "Electricity": 164.996,
+      "Gas": 232.292,
+      "Transport fuel": 443.8079,
+      "Livestock, waste & land": 69.9773,
+      "Other fuels": 109.6946,
+      "Large industrial sites": 0.9477
+     },
      "gwp20": {
       "total_kt_co2e": 1186.8999,
       "per_capita_t_co2e": 6.391,
@@ -11830,7 +15743,14 @@ window.MHE_DATA = {
        "CH4": 248.0786,
        "N2O": 53.1002
       },
-      "electricity_kt_co2e": 174.4482
+      "fuels_kt_co2e": {
+       "Electricity": 174.4482,
+       "Gas": 242.5688,
+       "Transport fuel": 447.3328,
+       "Livestock, waste & land": 205.4306,
+       "Other fuels": 115.9909,
+       "Large industrial sites": 1.1287
+      }
      }
     },
     "2022": {
@@ -11852,7 +15772,14 @@ window.MHE_DATA = {
       "CH4": 83.1403,
       "N2O": 49.8204
      },
-     "electricity_kt_co2e": 154.8843,
+     "fuels_kt_co2e": {
+      "Electricity": 154.8843,
+      "Gas": 180.1292,
+      "Transport fuel": 446.9086,
+      "Livestock, waste & land": 70.5936,
+      "Other fuels": 88.7333,
+      "Large industrial sites": 0.9822
+     },
      "gwp20": {
       "total_kt_co2e": 1108.3237,
       "per_capita_t_co2e": 5.8939,
@@ -11871,7 +15798,14 @@ window.MHE_DATA = {
        "CH4": 249.4209,
        "N2O": 49.6324
       },
-      "electricity_kt_co2e": 163.6966
+      "fuels_kt_co2e": {
+       "Electricity": 163.6966,
+       "Gas": 188.4197,
+       "Transport fuel": 449.9883,
+       "Livestock, waste & land": 210.5809,
+       "Other fuels": 94.5252,
+       "Large industrial sites": 1.1131
+      }
      }
     },
     "2023": {
@@ -11893,7 +15827,14 @@ window.MHE_DATA = {
       "CH4": 81.1044,
       "N2O": 50.7426
      },
-     "electricity_kt_co2e": 127.5881,
+     "fuels_kt_co2e": {
+      "Electricity": 127.5881,
+      "Gas": 160.4579,
+      "Transport fuel": 441.4858,
+      "Livestock, waste & land": 68.3748,
+      "Other fuels": 92.26,
+      "Large industrial sites": 0.5791
+     },
      "gwp20": {
       "total_kt_co2e": 1052.7629,
       "per_capita_t_co2e": 5.5105,
@@ -11912,7 +15853,14 @@ window.MHE_DATA = {
        "CH4": 243.3132,
        "N2O": 50.5511
       },
-      "electricity_kt_co2e": 135.1806
+      "fuels_kt_co2e": {
+       "Electricity": 135.1806,
+       "Gas": 167.728,
+       "Transport fuel": 444.5051,
+       "Livestock, waste & land": 206.6733,
+       "Other fuels": 97.9396,
+       "Large industrial sites": 0.7364
+      }
      }
     },
     "2024": {
@@ -11934,7 +15882,14 @@ window.MHE_DATA = {
       "CH4": 77.9286,
       "N2O": 49.781
      },
-     "electricity_kt_co2e": 107.0127,
+     "fuels_kt_co2e": {
+      "Electricity": 107.0127,
+      "Gas": 172.8416,
+      "Transport fuel": 445.4098,
+      "Livestock, waste & land": 64.227,
+      "Other fuels": 100.0203,
+      "Large industrial sites": 0.5755
+     },
      "gwp20": {
       "total_kt_co2e": 1045.7562,
       "per_capita_t_co2e": 5.4153,
@@ -11953,7 +15908,14 @@ window.MHE_DATA = {
        "CH4": 233.7858,
        "N2O": 49.5931
       },
-      "electricity_kt_co2e": 114.1088
+      "fuels_kt_co2e": {
+       "Electricity": 114.1088,
+       "Gas": 180.541,
+       "Transport fuel": 448.3542,
+       "Livestock, waste & land": 196.1694,
+       "Other fuels": 105.8547,
+       "Large industrial sites": 0.728
+      }
      }
     }
    }
@@ -11983,7 +15945,14 @@ window.MHE_DATA = {
       "CH4": 62.0041,
       "N2O": 22.4123
      },
-     "electricity_kt_co2e": 203.4504,
+     "fuels_kt_co2e": {
+      "Electricity": 203.4504,
+      "Gas": 166.331,
+      "Transport fuel": 263.7367,
+      "Livestock, waste & land": 35.0079,
+      "Other fuels": 51.8075,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 844.2571,
       "per_capita_t_co2e": 9.6466,
@@ -12002,7 +15971,14 @@ window.MHE_DATA = {
        "CH4": 186.0122,
        "N2O": 22.3277
       },
-      "electricity_kt_co2e": 215.8809
+      "fuels_kt_co2e": {
+       "Electricity": 215.8809,
+       "Gas": 176.5957,
+       "Transport fuel": 267.2645,
+       "Livestock, waste & land": 130.0854,
+       "Other fuels": 54.4306,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2006": {
@@ -12024,7 +16000,14 @@ window.MHE_DATA = {
       "CH4": 60.4215,
       "N2O": 22.2582
      },
-     "electricity_kt_co2e": 211.9814,
+     "fuels_kt_co2e": {
+      "Electricity": 211.9814,
+      "Gas": 165.7896,
+      "Transport fuel": 260.7218,
+      "Livestock, waste & land": 33.1657,
+      "Other fuels": 49.6437,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 842.0612,
       "per_capita_t_co2e": 9.4748,
@@ -12043,7 +16026,14 @@ window.MHE_DATA = {
        "CH4": 181.2645,
        "N2O": 22.1742
       },
-      "electricity_kt_co2e": 223.4556
+      "fuels_kt_co2e": {
+       "Electricity": 223.4556,
+       "Gas": 176.0217,
+       "Transport fuel": 263.984,
+       "Livestock, waste & land": 126.4017,
+       "Other fuels": 52.1983,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2007": {
@@ -12065,7 +16055,14 @@ window.MHE_DATA = {
       "CH4": 53.4561,
       "N2O": 21.6959
      },
-     "electricity_kt_co2e": 206.9152,
+     "fuels_kt_co2e": {
+      "Electricity": 206.9152,
+      "Gas": 157.9522,
+      "Transport fuel": 264.587,
+      "Livestock, waste & land": 25.9101,
+      "Other fuels": 50.6138,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 812.8085,
       "per_capita_t_co2e": 9.0447,
@@ -12084,7 +16081,14 @@ window.MHE_DATA = {
        "CH4": 160.3682,
        "N2O": 21.614
       },
-      "electricity_kt_co2e": 217.6155
+      "fuels_kt_co2e": {
+       "Electricity": 217.6155,
+       "Gas": 167.5085,
+       "Transport fuel": 267.8283,
+       "Livestock, waste & land": 106.7429,
+       "Other fuels": 53.1132,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2008": {
@@ -12106,7 +16110,14 @@ window.MHE_DATA = {
       "CH4": 52.7487,
       "N2O": 21.5705
      },
-     "electricity_kt_co2e": 209.8507,
+     "fuels_kt_co2e": {
+      "Electricity": 209.8507,
+      "Gas": 163.8774,
+      "Transport fuel": 255.8556,
+      "Livestock, waste & land": 24.701,
+      "Other fuels": 44.7363,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 804.437,
       "per_capita_t_co2e": 8.8823,
@@ -12125,7 +16136,14 @@ window.MHE_DATA = {
        "CH4": 158.2461,
        "N2O": 21.4891
       },
-      "electricity_kt_co2e": 220.8138
+      "fuels_kt_co2e": {
+       "Electricity": 220.8138,
+       "Gas": 173.1237,
+       "Transport fuel": 258.6903,
+       "Livestock, waste & land": 104.7223,
+       "Other fuels": 47.0869,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2009": {
@@ -12147,7 +16165,14 @@ window.MHE_DATA = {
       "CH4": 41.7821,
       "N2O": 21.2159
      },
-     "electricity_kt_co2e": 189.2247,
+     "fuels_kt_co2e": {
+      "Electricity": 189.2247,
+      "Gas": 148.412,
+      "Transport fuel": 245.93,
+      "Livestock, waste & land": 13.7073,
+      "Other fuels": 41.0396,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 721.7976,
       "per_capita_t_co2e": 7.9331,
@@ -12166,7 +16191,14 @@ window.MHE_DATA = {
        "CH4": 125.3463,
        "N2O": 21.1358
       },
-      "electricity_kt_co2e": 200.2364
+      "fuels_kt_co2e": {
+       "Electricity": 200.2364,
+       "Gas": 156.991,
+       "Transport fuel": 248.8379,
+       "Livestock, waste & land": 72.3005,
+       "Other fuels": 43.4317,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2010": {
@@ -12188,7 +16220,14 @@ window.MHE_DATA = {
       "CH4": 40.9186,
       "N2O": 21.2002
      },
-     "electricity_kt_co2e": 193.1827,
+     "fuels_kt_co2e": {
+      "Electricity": 193.1827,
+      "Gas": 161.0188,
+      "Transport fuel": 239.6419,
+      "Livestock, waste & land": 12.6231,
+      "Other fuels": 44.9105,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 733.1343,
       "per_capita_t_co2e": 8.0321,
@@ -12207,7 +16246,14 @@ window.MHE_DATA = {
        "CH4": 122.7559,
        "N2O": 21.1202
       },
-      "electricity_kt_co2e": 203.5448
+      "fuels_kt_co2e": {
+       "Electricity": 203.5448,
+       "Gas": 170.2537,
+       "Transport fuel": 242.1795,
+       "Livestock, waste & land": 69.6806,
+       "Other fuels": 47.4756,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2011": {
@@ -12229,7 +16275,14 @@ window.MHE_DATA = {
       "CH4": 38.2547,
       "N2O": 21.9017
      },
-     "electricity_kt_co2e": 179.4914,
+     "fuels_kt_co2e": {
+      "Electricity": 179.4914,
+      "Gas": 134.885,
+      "Transport fuel": 236.6398,
+      "Livestock, waste & land": 11.0141,
+      "Other fuels": 39.9319,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 678.3889,
       "per_capita_t_co2e": 7.401,
@@ -12248,7 +16301,14 @@ window.MHE_DATA = {
        "CH4": 114.7641,
        "N2O": 21.8191
       },
-      "electricity_kt_co2e": 189.2552
+      "fuels_kt_co2e": {
+       "Electricity": 189.2552,
+       "Gas": 143.4256,
+       "Transport fuel": 239.4483,
+       "Livestock, waste & land": 63.8691,
+       "Other fuels": 42.3909,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2012": {
@@ -12270,7 +16330,14 @@ window.MHE_DATA = {
       "CH4": 38.8,
       "N2O": 22.2589
      },
-     "electricity_kt_co2e": 186.749,
+     "fuels_kt_co2e": {
+      "Electricity": 186.749,
+      "Gas": 148.3024,
+      "Transport fuel": 228.6919,
+      "Livestock, waste & land": 12.6495,
+      "Other fuels": 39.8993,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 693.8082,
       "per_capita_t_co2e": 7.5125,
@@ -12289,7 +16356,14 @@ window.MHE_DATA = {
        "CH4": 116.4001,
        "N2O": 22.1749
       },
-      "electricity_kt_co2e": 195.3686
+      "fuels_kt_co2e": {
+       "Electricity": 195.3686,
+       "Gas": 158.6504,
+       "Transport fuel": 231.0447,
+       "Livestock, waste & land": 66.4443,
+       "Other fuels": 42.3003,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2013": {
@@ -12311,7 +16385,14 @@ window.MHE_DATA = {
       "CH4": 38.9307,
       "N2O": 21.5016
      },
-     "electricity_kt_co2e": 171.6161,
+     "fuels_kt_co2e": {
+      "Electricity": 171.6161,
+      "Gas": 153.6586,
+      "Transport fuel": 226.4459,
+      "Livestock, waste & land": 11.8429,
+      "Other fuels": 39.4235,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 680.7671,
       "per_capita_t_co2e": 7.3189,
@@ -12330,7 +16411,14 @@ window.MHE_DATA = {
        "CH4": 116.792,
        "N2O": 21.4205
       },
-      "electricity_kt_co2e": 178.1686
+      "fuels_kt_co2e": {
+       "Electricity": 178.1686,
+       "Gas": 163.4253,
+       "Transport fuel": 228.7356,
+       "Livestock, waste & land": 68.5357,
+       "Other fuels": 41.9019,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2014": {
@@ -12352,7 +16440,14 @@ window.MHE_DATA = {
       "CH4": 37.9703,
       "N2O": 22.5558
      },
-     "electricity_kt_co2e": 147.0591,
+     "fuels_kt_co2e": {
+      "Electricity": 147.0591,
+      "Gas": 133.6029,
+      "Transport fuel": 229.9132,
+      "Livestock, waste & land": 12.5699,
+      "Other fuels": 37.6423,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 636.6429,
       "per_capita_t_co2e": 6.7771,
@@ -12371,7 +16466,14 @@ window.MHE_DATA = {
        "CH4": 113.9108,
        "N2O": 22.4707
       },
-      "electricity_kt_co2e": 153.8208
+      "fuels_kt_co2e": {
+       "Electricity": 153.8208,
+       "Gas": 142.5815,
+       "Transport fuel": 232.1341,
+       "Livestock, waste & land": 68.0926,
+       "Other fuels": 40.0139,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2015": {
@@ -12393,7 +16495,14 @@ window.MHE_DATA = {
       "CH4": 34.6372,
       "N2O": 21.6673
      },
-     "electricity_kt_co2e": 136.5793,
+     "fuels_kt_co2e": {
+      "Electricity": 136.5793,
+      "Gas": 136.0466,
+      "Transport fuel": 231.5739,
+      "Livestock, waste & land": 7.5415,
+      "Other fuels": 39.5721,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 620.5061,
       "per_capita_t_co2e": 6.5478,
@@ -12412,7 +16521,14 @@ window.MHE_DATA = {
        "CH4": 103.9116,
        "N2O": 21.5855
       },
-      "electricity_kt_co2e": 143.2756
+      "fuels_kt_co2e": {
+       "Electricity": 143.2756,
+       "Gas": 144.8203,
+       "Transport fuel": 233.7405,
+       "Livestock, waste & land": 56.6581,
+       "Other fuels": 42.0115,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2016": {
@@ -12434,7 +16550,14 @@ window.MHE_DATA = {
       "CH4": 33.7475,
       "N2O": 20.4782
      },
-     "electricity_kt_co2e": 112.506,
+     "fuels_kt_co2e": {
+      "Electricity": 112.506,
+      "Gas": 140.9818,
+      "Transport fuel": 240.5939,
+      "Livestock, waste & land": 7.6818,
+      "Other fuels": 38.3699,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 607.5511,
       "per_capita_t_co2e": 6.3578,
@@ -12453,7 +16576,14 @@ window.MHE_DATA = {
        "CH4": 101.2426,
        "N2O": 20.4009
       },
-      "electricity_kt_co2e": 118.1194
+      "fuels_kt_co2e": {
+       "Electricity": 118.1194,
+       "Gas": 148.9902,
+       "Transport fuel": 242.7981,
+       "Livestock, waste & land": 56.8067,
+       "Other fuels": 40.8367,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2017": {
@@ -12475,7 +16605,14 @@ window.MHE_DATA = {
       "CH4": 43.559,
       "N2O": 20.8561
      },
-     "electricity_kt_co2e": 103.8684,
+     "fuels_kt_co2e": {
+      "Electricity": 103.8684,
+      "Gas": 136.2008,
+      "Transport fuel": 241.4309,
+      "Livestock, waste & land": 17.223,
+      "Other fuels": 39.8616,
+      "Large industrial sites": 0.2299
+     },
      "gwp20": {
       "total_kt_co2e": 625.8538,
       "per_capita_t_co2e": 6.4975,
@@ -12494,7 +16631,14 @@ window.MHE_DATA = {
        "CH4": 130.677,
        "N2O": 20.7774
       },
-      "electricity_kt_co2e": 109.2791
+      "fuels_kt_co2e": {
+       "Electricity": 109.2791,
+       "Gas": 143.4355,
+       "Transport fuel": 243.8193,
+       "Livestock, waste & land": 86.5313,
+       "Other fuels": 42.5552,
+       "Large industrial sites": 0.2333
+      }
      }
     },
     "2018": {
@@ -12516,7 +16660,14 @@ window.MHE_DATA = {
       "CH4": 40.7424,
       "N2O": 19.9496
      },
-     "electricity_kt_co2e": 99.1951,
+     "fuels_kt_co2e": {
+      "Electricity": 99.1951,
+      "Gas": 138.8376,
+      "Transport fuel": 234.6891,
+      "Livestock, waste & land": 13.868,
+      "Other fuels": 40.49,
+      "Large industrial sites": 0.0811
+     },
      "gwp20": {
       "total_kt_co2e": 608.5704,
       "per_capita_t_co2e": 6.2725,
@@ -12535,7 +16686,14 @@ window.MHE_DATA = {
        "CH4": 122.2271,
        "N2O": 19.8743
       },
-      "electricity_kt_co2e": 104.5278
+      "fuels_kt_co2e": {
+       "Electricity": 104.5278,
+       "Gas": 146.0939,
+       "Transport fuel": 237.2349,
+       "Livestock, waste & land": 77.2937,
+       "Other fuels": 43.3376,
+       "Large industrial sites": 0.0824
+      }
      }
     },
     "2019": {
@@ -12557,7 +16715,14 @@ window.MHE_DATA = {
       "CH4": 33.4116,
       "N2O": 20.1581
      },
-     "electricity_kt_co2e": 93.1338,
+     "fuels_kt_co2e": {
+      "Electricity": 93.1338,
+      "Gas": 133.7453,
+      "Transport fuel": 234.2884,
+      "Livestock, waste & land": 6.6858,
+      "Other fuels": 38.3673,
+      "Large industrial sites": 0.0967
+     },
      "gwp20": {
       "total_kt_co2e": 573.0645,
       "per_capita_t_co2e": 5.8639,
@@ -12576,7 +16741,14 @@ window.MHE_DATA = {
        "CH4": 100.2347,
        "N2O": 20.082
       },
-      "electricity_kt_co2e": 98.7619
+      "fuels_kt_co2e": {
+       "Electricity": 98.7619,
+       "Gas": 140.7425,
+       "Transport fuel": 236.6734,
+       "Livestock, waste & land": 55.5529,
+       "Other fuels": 41.2355,
+       "Large industrial sites": 0.0982
+      }
      }
     },
     "2020": {
@@ -12598,7 +16770,14 @@ window.MHE_DATA = {
       "CH4": 28.9874,
       "N2O": 18.9845
      },
-     "electricity_kt_co2e": 86.0752,
+     "fuels_kt_co2e": {
+      "Electricity": 86.0752,
+      "Gas": 133.2752,
+      "Transport fuel": 191.2859,
+      "Livestock, waste & land": 1.458,
+      "Other fuels": 39.1735,
+      "Large industrial sites": 0.0576
+     },
      "gwp20": {
       "total_kt_co2e": 509.2286,
       "per_capita_t_co2e": 5.1804,
@@ -12617,7 +16796,14 @@ window.MHE_DATA = {
        "CH4": 86.9623,
        "N2O": 18.9128
       },
-      "electricity_kt_co2e": 91.3975
+      "fuels_kt_co2e": {
+       "Electricity": 91.3975,
+       "Gas": 139.8707,
+       "Transport fuel": 193.1845,
+       "Livestock, waste & land": 42.6002,
+       "Other fuels": 42.1172,
+       "Large industrial sites": 0.0585
+      }
      }
     },
     "2021": {
@@ -12639,7 +16825,14 @@ window.MHE_DATA = {
       "CH4": 30.3469,
       "N2O": 20.7519
      },
-     "electricity_kt_co2e": 96.9752,
+     "fuels_kt_co2e": {
+      "Electricity": 96.9752,
+      "Gas": 136.2847,
+      "Transport fuel": 202.4912,
+      "Livestock, waste & land": 6.1144,
+      "Other fuels": 39.1523,
+      "Large industrial sites": 0.0571
+     },
      "gwp20": {
       "total_kt_co2e": 541.6903,
       "per_capita_t_co2e": 5.4027,
@@ -12658,7 +16851,14 @@ window.MHE_DATA = {
        "CH4": 91.0406,
        "N2O": 20.6736
       },
-      "electricity_kt_co2e": 102.5306
+      "fuels_kt_co2e": {
+       "Electricity": 102.5306,
+       "Gas": 142.3141,
+       "Transport fuel": 204.1134,
+       "Livestock, waste & land": 50.5041,
+       "Other fuels": 42.1703,
+       "Large industrial sites": 0.0579
+      }
      }
     },
     "2022": {
@@ -12680,7 +16880,14 @@ window.MHE_DATA = {
       "CH4": 28.3736,
       "N2O": 20.2585
      },
-     "electricity_kt_co2e": 91.9639,
+     "fuels_kt_co2e": {
+      "Electricity": 91.9639,
+      "Gas": 116.0721,
+      "Transport fuel": 202.8965,
+      "Livestock, waste & land": 5.6019,
+      "Other fuels": 31.9026,
+      "Large industrial sites": 0.0566
+     },
      "gwp20": {
       "total_kt_co2e": 505.1644,
       "per_capita_t_co2e": 5.0029,
@@ -12699,7 +16906,14 @@ window.MHE_DATA = {
        "CH4": 85.1209,
        "N2O": 20.1821
       },
-      "electricity_kt_co2e": 97.1964
+      "fuels_kt_co2e": {
+       "Electricity": 97.1964,
+       "Gas": 121.4143,
+       "Transport fuel": 204.3093,
+       "Livestock, waste & land": 47.4314,
+       "Other fuels": 34.7556,
+       "Large industrial sites": 0.0573
+      }
      }
     },
     "2023": {
@@ -12721,7 +16935,14 @@ window.MHE_DATA = {
       "CH4": 29.1869,
       "N2O": 19.7324
      },
-     "electricity_kt_co2e": 78.891,
+     "fuels_kt_co2e": {
+      "Electricity": 78.891,
+      "Gas": 107.7057,
+      "Transport fuel": 200.1501,
+      "Livestock, waste & land": 5.4237,
+      "Other fuels": 33.5601,
+      "Large industrial sites": 0.0566
+     },
      "gwp20": {
       "total_kt_co2e": 484.0865,
       "per_capita_t_co2e": 4.7318,
@@ -12740,7 +16961,14 @@ window.MHE_DATA = {
        "CH4": 87.5608,
        "N2O": 19.6579
       },
-      "electricity_kt_co2e": 83.5856
+      "fuels_kt_co2e": {
+       "Electricity": 83.5856,
+       "Gas": 112.5858,
+       "Transport fuel": 201.5301,
+       "Livestock, waste & land": 50.0696,
+       "Other fuels": 36.2582,
+       "Large industrial sites": 0.0573
+      }
      }
     },
     "2024": {
@@ -12762,7 +16990,14 @@ window.MHE_DATA = {
       "CH4": 26.9074,
       "N2O": 19.6266
      },
-     "electricity_kt_co2e": 68.3757,
+     "fuels_kt_co2e": {
+      "Electricity": 68.3757,
+      "Gas": 117.4634,
+      "Transport fuel": 196.1932,
+      "Livestock, waste & land": 3.3221,
+      "Other fuels": 30.1731,
+      "Large industrial sites": 0.0563
+     },
      "gwp20": {
       "total_kt_co2e": 469.3245,
       "per_capita_t_co2e": 4.5494,
@@ -12781,7 +17016,14 @@ window.MHE_DATA = {
        "CH4": 80.7221,
        "N2O": 19.5526
       },
-      "electricity_kt_co2e": 72.9097
+      "fuels_kt_co2e": {
+       "Electricity": 72.9097,
+       "Gas": 122.696,
+       "Transport fuel": 197.5019,
+       "Livestock, waste & land": 43.1492,
+       "Other fuels": 33.0108,
+       "Large industrial sites": 0.0569
+      }
      }
     }
    }
@@ -12811,7 +17053,14 @@ window.MHE_DATA = {
       "CH4": 52.0138,
       "N2O": 6.714
      },
-     "electricity_kt_co2e": 266.0821,
+     "fuels_kt_co2e": {
+      "Electricity": 266.0821,
+      "Gas": 173.12,
+      "Transport fuel": 170.8133,
+      "Livestock, waste & land": 38.1847,
+      "Other fuels": 37.254,
+      "Large industrial sites": 0.024
+     },
      "gwp20": {
       "total_kt_co2e": 789.4805,
       "per_capita_t_co2e": 8.7681,
@@ -12830,7 +17079,14 @@ window.MHE_DATA = {
        "CH4": 156.0414,
        "N2O": 6.6887
       },
-      "electricity_kt_co2e": 282.3394
+      "fuels_kt_co2e": {
+       "Electricity": 282.3394,
+       "Gas": 183.8036,
+       "Transport fuel": 173.368,
+       "Livestock, waste & land": 110.48,
+       "Other fuels": 39.4651,
+       "Large industrial sites": 0.0244
+      }
      }
     },
     "2006": {
@@ -12852,7 +17108,14 @@ window.MHE_DATA = {
       "CH4": 50.8505,
       "N2O": 6.8183
      },
-     "electricity_kt_co2e": 286.1529,
+     "fuels_kt_co2e": {
+      "Electricity": 286.1529,
+      "Gas": 166.8363,
+      "Transport fuel": 170.7743,
+      "Livestock, waste & land": 37.6034,
+      "Other fuels": 35.4331,
+      "Large industrial sites": 0.0265
+     },
      "gwp20": {
       "total_kt_co2e": 798.5019,
       "per_capita_t_co2e": 8.7685,
@@ -12871,7 +17134,14 @@ window.MHE_DATA = {
        "CH4": 152.5516,
        "N2O": 6.7926
       },
-      "electricity_kt_co2e": 301.6419
+      "fuels_kt_co2e": {
+       "Electricity": 301.6419,
+       "Gas": 177.133,
+       "Transport fuel": 173.1506,
+       "Livestock, waste & land": 108.997,
+       "Other fuels": 37.5525,
+       "Large industrial sites": 0.0268
+      }
      }
     },
     "2007": {
@@ -12893,7 +17163,14 @@ window.MHE_DATA = {
       "CH4": 42.6193,
       "N2O": 6.4267
      },
-     "electricity_kt_co2e": 275.5442,
+     "fuels_kt_co2e": {
+      "Electricity": 275.5442,
+      "Gas": 159.124,
+      "Transport fuel": 169.5797,
+      "Livestock, waste & land": 30.1074,
+      "Other fuels": 36.2618,
+      "Large industrial sites": 0.0269
+     },
      "gwp20": {
       "total_kt_co2e": 755.8583,
       "per_capita_t_co2e": 8.2256,
@@ -12912,7 +17189,14 @@ window.MHE_DATA = {
        "CH4": 127.858,
        "N2O": 6.4024
       },
-      "electricity_kt_co2e": 289.7936
+      "fuels_kt_co2e": {
+       "Electricity": 289.7936,
+       "Gas": 168.7511,
+       "Transport fuel": 171.8833,
+       "Livestock, waste & land": 87.1622,
+       "Other fuels": 38.2408,
+       "Large industrial sites": 0.0273
+      }
      }
     },
     "2008": {
@@ -12934,7 +17218,14 @@ window.MHE_DATA = {
       "CH4": 41.5354,
       "N2O": 5.7618
      },
-     "electricity_kt_co2e": 264.0366,
+     "fuels_kt_co2e": {
+      "Electricity": 264.0366,
+      "Gas": 163.4655,
+      "Transport fuel": 164.5831,
+      "Livestock, waste & land": 29.1632,
+      "Other fuels": 30.4251,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 734.7224,
       "per_capita_t_co2e": 7.9353,
@@ -12953,7 +17244,14 @@ window.MHE_DATA = {
        "CH4": 124.6061,
        "N2O": 5.7401
       },
-      "electricity_kt_co2e": 277.8304
+      "fuels_kt_co2e": {
+       "Electricity": 277.8304,
+       "Gas": 172.6887,
+       "Transport fuel": 166.6157,
+       "Livestock, waste & land": 85.2531,
+       "Other fuels": 32.3345,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2009": {
@@ -12975,7 +17273,14 @@ window.MHE_DATA = {
       "CH4": 70.4342,
       "N2O": 5.6553
      },
-     "electricity_kt_co2e": 237.1586,
+     "fuels_kt_co2e": {
+      "Electricity": 237.1586,
+      "Gas": 141.4893,
+      "Transport fuel": 157.9938,
+      "Livestock, waste & land": 58.4155,
+      "Other fuels": 27.2236,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 763.1278,
       "per_capita_t_co2e": 8.2436,
@@ -12994,7 +17299,14 @@ window.MHE_DATA = {
        "CH4": 211.3027,
        "N2O": 5.6339
       },
-      "electricity_kt_co2e": 250.9598
+      "fuels_kt_co2e": {
+       "Electricity": 250.9598,
+       "Gas": 149.6682,
+       "Transport fuel": 160.037,
+       "Livestock, waste & land": 173.3325,
+       "Other fuels": 29.1305,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2010": {
@@ -13016,7 +17328,14 @@ window.MHE_DATA = {
       "CH4": 46.2315,
       "N2O": 5.9192
      },
-     "electricity_kt_co2e": 233.3146,
+     "fuels_kt_co2e": {
+      "Electricity": 233.3146,
+      "Gas": 163.9441,
+      "Transport fuel": 155.5974,
+      "Livestock, waste & land": 34.4286,
+      "Other fuels": 34.6258,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 714.3511,
       "per_capita_t_co2e": 7.6485,
@@ -13035,7 +17354,14 @@ window.MHE_DATA = {
        "CH4": 138.6945,
        "N2O": 5.8969
       },
-      "electricity_kt_co2e": 245.8294
+      "fuels_kt_co2e": {
+       "Electricity": 245.8294,
+       "Gas": 173.3467,
+       "Transport fuel": 157.4067,
+       "Livestock, waste & land": 100.9397,
+       "Other fuels": 36.8287,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2011": {
@@ -13057,7 +17383,14 @@ window.MHE_DATA = {
       "CH4": 45.6384,
       "N2O": 5.9551
      },
-     "electricity_kt_co2e": 210.0994,
+     "fuels_kt_co2e": {
+      "Electricity": 210.0994,
+      "Gas": 137.3777,
+      "Transport fuel": 150.5826,
+      "Livestock, waste & land": 34.7143,
+      "Other fuels": 29.6655,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 653.6937,
       "per_capita_t_co2e": 6.9281,
@@ -13076,7 +17409,14 @@ window.MHE_DATA = {
        "CH4": 136.9151,
        "N2O": 5.9327
       },
-      "electricity_kt_co2e": 221.5281
+      "fuels_kt_co2e": {
+       "Electricity": 221.5281,
+       "Gas": 146.076,
+       "Transport fuel": 152.5277,
+       "Livestock, waste & land": 101.8497,
+       "Other fuels": 31.7122,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2012": {
@@ -13098,7 +17438,14 @@ window.MHE_DATA = {
       "CH4": 39.967,
       "N2O": 6.4558
      },
-     "electricity_kt_co2e": 225.9335,
+     "fuels_kt_co2e": {
+      "Electricity": 225.9335,
+      "Gas": 144.1534,
+      "Transport fuel": 149.6402,
+      "Livestock, waste & land": 29.0461,
+      "Other fuels": 29.4151,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 658.0979,
       "per_capita_t_co2e": 6.8852,
@@ -13117,7 +17464,14 @@ window.MHE_DATA = {
        "CH4": 119.9011,
        "N2O": 6.4314
       },
-      "electricity_kt_co2e": 236.3617
+      "fuels_kt_co2e": {
+       "Electricity": 236.3617,
+       "Gas": 154.2119,
+       "Transport fuel": 151.3272,
+       "Livestock, waste & land": 84.8521,
+       "Other fuels": 31.3451,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2013": {
@@ -13139,7 +17493,14 @@ window.MHE_DATA = {
       "CH4": 34.0649,
       "N2O": 6.5539
      },
-     "electricity_kt_co2e": 199.7322,
+     "fuels_kt_co2e": {
+      "Electricity": 199.7322,
+      "Gas": 142.8595,
+      "Transport fuel": 147.448,
+      "Livestock, waste & land": 24.9055,
+      "Other fuels": 32.5798,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 615.6301,
       "per_capita_t_co2e": 6.3899,
@@ -13158,7 +17519,14 @@ window.MHE_DATA = {
        "CH4": 102.1946,
        "N2O": 6.5292
       },
-      "electricity_kt_co2e": 207.3581
+      "fuels_kt_co2e": {
+       "Electricity": 207.3581,
+       "Gas": 151.9397,
+       "Transport fuel": 149.0737,
+       "Livestock, waste & land": 72.5558,
+       "Other fuels": 34.7028,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2014": {
@@ -13180,7 +17548,14 @@ window.MHE_DATA = {
       "CH4": 32.4943,
       "N2O": 6.6955
      },
-     "electricity_kt_co2e": 174.4847,
+     "fuels_kt_co2e": {
+      "Electricity": 174.4847,
+      "Gas": 123.3138,
+      "Transport fuel": 149.9393,
+      "Livestock, waste & land": 23.6879,
+      "Other fuels": 34.6235,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 571.0126,
       "per_capita_t_co2e": 5.8828,
@@ -13199,7 +17574,14 @@ window.MHE_DATA = {
        "CH4": 97.483,
        "N2O": 6.6702
       },
-      "electricity_kt_co2e": 182.5074
+      "fuels_kt_co2e": {
+       "Electricity": 182.5074,
+       "Gas": 131.6009,
+       "Transport fuel": 151.5236,
+       "Livestock, waste & land": 68.5783,
+       "Other fuels": 36.8025,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2015": {
@@ -13221,7 +17603,14 @@ window.MHE_DATA = {
       "CH4": 30.418,
       "N2O": 6.7416
      },
-     "electricity_kt_co2e": 147.56,
+     "fuels_kt_co2e": {
+      "Electricity": 147.56,
+      "Gas": 133.2909,
+      "Transport fuel": 150.4025,
+      "Livestock, waste & land": 21.9204,
+      "Other fuels": 32.7324,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 546.7168,
       "per_capita_t_co2e": 5.5969,
@@ -13240,7 +17629,14 @@ window.MHE_DATA = {
        "CH4": 91.2541,
        "N2O": 6.7161
       },
-      "electricity_kt_co2e": 154.7947
+      "fuels_kt_co2e": {
+       "Electricity": 154.7947,
+       "Gas": 141.8869,
+       "Transport fuel": 151.9402,
+       "Livestock, waste & land": 63.1717,
+       "Other fuels": 34.9233,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2016": {
@@ -13262,7 +17658,14 @@ window.MHE_DATA = {
       "CH4": 26.2953,
       "N2O": 6.5765
      },
-     "electricity_kt_co2e": 117.3471,
+     "fuels_kt_co2e": {
+      "Electricity": 117.3471,
+      "Gas": 131.9217,
+      "Transport fuel": 152.214,
+      "Livestock, waste & land": 19.1155,
+      "Other fuels": 31.2873,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 504.4515,
       "per_capita_t_co2e": 5.0757,
@@ -13281,7 +17684,14 @@ window.MHE_DATA = {
        "CH4": 78.886,
        "N2O": 6.5516
       },
-      "electricity_kt_co2e": 123.202
+      "fuels_kt_co2e": {
+       "Electricity": 123.202,
+       "Gas": 139.4157,
+       "Transport fuel": 153.7371,
+       "Livestock, waste & land": 54.6809,
+       "Other fuels": 33.4157,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2017": {
@@ -13303,7 +17713,14 @@ window.MHE_DATA = {
       "CH4": 27.4613,
       "N2O": 6.7893
      },
-     "electricity_kt_co2e": 98.5704,
+     "fuels_kt_co2e": {
+      "Electricity": 98.5704,
+      "Gas": 125.1541,
+      "Transport fuel": 153.3257,
+      "Livestock, waste & land": 21.0232,
+      "Other fuels": 31.4417,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 484.412,
       "per_capita_t_co2e": 4.8641,
@@ -13322,7 +17739,14 @@ window.MHE_DATA = {
        "CH4": 82.3839,
        "N2O": 6.7637
       },
-      "electricity_kt_co2e": 103.7051
+      "fuels_kt_co2e": {
+       "Electricity": 103.7051,
+       "Gas": 131.8022,
+       "Transport fuel": 154.964,
+       "Livestock, waste & land": 60.1241,
+       "Other fuels": 33.8166,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2018": {
@@ -13344,7 +17768,14 @@ window.MHE_DATA = {
       "CH4": 30.9421,
       "N2O": 6.993
      },
-     "electricity_kt_co2e": 93.5173,
+     "fuels_kt_co2e": {
+      "Electricity": 93.5173,
+      "Gas": 130.1512,
+      "Transport fuel": 151.4089,
+      "Livestock, waste & land": 24.5156,
+      "Other fuels": 33.4997,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 494.9508,
       "per_capita_t_co2e": 4.9808,
@@ -13363,7 +17794,14 @@ window.MHE_DATA = {
        "CH4": 92.8264,
        "N2O": 6.9666
       },
-      "electricity_kt_co2e": 98.5449
+      "fuels_kt_co2e": {
+       "Electricity": 98.5449,
+       "Gas": 136.9535,
+       "Transport fuel": 153.1651,
+       "Livestock, waste & land": 70.1523,
+       "Other fuels": 36.135,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2019": {
@@ -13385,7 +17823,14 @@ window.MHE_DATA = {
       "CH4": 20.8229,
       "N2O": 7.0649
      },
-     "electricity_kt_co2e": 80.011,
+     "fuels_kt_co2e": {
+      "Electricity": 80.011,
+      "Gas": 128.0597,
+      "Transport fuel": 147.2625,
+      "Livestock, waste & land": 14.9086,
+      "Other fuels": 26.5889,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 438.4496,
       "per_capita_t_co2e": 4.3952,
@@ -13404,7 +17849,14 @@ window.MHE_DATA = {
        "CH4": 62.4686,
        "N2O": 7.0382
       },
-      "electricity_kt_co2e": 84.8461
+      "fuels_kt_co2e": {
+       "Electricity": 84.8461,
+       "Gas": 134.7595,
+       "Transport fuel": 148.8713,
+       "Livestock, waste & land": 41.0313,
+       "Other fuels": 28.9415,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2020": {
@@ -13426,7 +17878,14 @@ window.MHE_DATA = {
       "CH4": 20.217,
       "N2O": 6.7789
      },
-     "electricity_kt_co2e": 70.0164,
+     "fuels_kt_co2e": {
+      "Electricity": 70.0164,
+      "Gas": 129.8351,
+      "Transport fuel": 119.2823,
+      "Livestock, waste & land": 14.7015,
+      "Other fuels": 26.2294,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 400.4732,
       "per_capita_t_co2e": 3.9991,
@@ -13445,7 +17904,14 @@ window.MHE_DATA = {
        "CH4": 60.6511,
        "N2O": 6.7533
       },
-      "electricity_kt_co2e": 74.3456
+      "fuels_kt_co2e": {
+       "Electricity": 74.3456,
+       "Gas": 136.2605,
+       "Transport fuel": 120.5446,
+       "Livestock, waste & land": 40.6821,
+       "Other fuels": 28.6404,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2021": {
@@ -13467,7 +17933,14 @@ window.MHE_DATA = {
       "CH4": 17.357,
       "N2O": 6.9701
      },
-     "electricity_kt_co2e": 75.3073,
+     "fuels_kt_co2e": {
+      "Electricity": 75.3073,
+      "Gas": 138.1655,
+      "Transport fuel": 124.6521,
+      "Livestock, waste & land": 12.429,
+      "Other fuels": 27.7075,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 412.9489,
       "per_capita_t_co2e": 4.1255,
@@ -13486,7 +17959,14 @@ window.MHE_DATA = {
        "CH4": 52.0709,
        "N2O": 6.9438
       },
-      "electricity_kt_co2e": 79.6215
+      "fuels_kt_co2e": {
+       "Electricity": 79.6215,
+       "Gas": 144.278,
+       "Transport fuel": 125.7368,
+       "Livestock, waste & land": 33.2202,
+       "Other fuels": 30.0924,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2022": {
@@ -13508,7 +17988,14 @@ window.MHE_DATA = {
       "CH4": 16.0855,
       "N2O": 6.7162
      },
-     "electricity_kt_co2e": 71.1497,
+     "fuels_kt_co2e": {
+      "Electricity": 71.1497,
+      "Gas": 114.5435,
+      "Transport fuel": 124.0349,
+      "Livestock, waste & land": 11.8705,
+      "Other fuels": 23.4344,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 377.1788,
       "per_capita_t_co2e": 3.7304,
@@ -13527,7 +18014,14 @@ window.MHE_DATA = {
        "CH4": 48.2566,
        "N2O": 6.6908
       },
-      "electricity_kt_co2e": 75.1979
+      "fuels_kt_co2e": {
+       "Electricity": 75.1979,
+       "Gas": 119.8155,
+       "Transport fuel": 124.9909,
+       "Livestock, waste & land": 31.4036,
+       "Other fuels": 25.771,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2023": {
@@ -13549,7 +18043,14 @@ window.MHE_DATA = {
       "CH4": 19.2709,
       "N2O": 6.711
      },
-     "electricity_kt_co2e": 62.4776,
+     "fuels_kt_co2e": {
+      "Electricity": 62.4776,
+      "Gas": 101.2321,
+      "Transport fuel": 128.3231,
+      "Livestock, waste & land": 15.4456,
+      "Other fuels": 22.8284,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 368.8234,
       "per_capita_t_co2e": 3.5677,
@@ -13568,7 +18069,14 @@ window.MHE_DATA = {
        "CH4": 57.8126,
        "N2O": 6.6857
       },
-      "electricity_kt_co2e": 66.1956
+      "fuels_kt_co2e": {
+       "Electricity": 66.1956,
+       "Gas": 105.8189,
+       "Transport fuel": 129.2983,
+       "Livestock, waste & land": 42.4749,
+       "Other fuels": 25.0356,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2024": {
@@ -13590,7 +18098,14 @@ window.MHE_DATA = {
       "CH4": 20.076,
       "N2O": 7.0731
      },
-     "electricity_kt_co2e": 54.9419,
+     "fuels_kt_co2e": {
+      "Electricity": 54.9419,
+      "Gas": 108.2224,
+      "Transport fuel": 129.2428,
+      "Livestock, waste & land": 16.566,
+      "Other fuels": 21.6628,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 370.7609,
       "per_capita_t_co2e": 3.506,
@@ -13609,7 +18124,14 @@ window.MHE_DATA = {
        "CH4": 60.228,
        "N2O": 7.0464
       },
-      "electricity_kt_co2e": 58.5851
+      "fuels_kt_co2e": {
+       "Electricity": 58.5851,
+       "Gas": 113.0434,
+       "Transport fuel": 130.1984,
+       "Livestock, waste & land": 45.102,
+       "Other fuels": 23.8321,
+       "Large industrial sites": 0.0
+      }
      }
     }
    }
@@ -13639,7 +18161,14 @@ window.MHE_DATA = {
       "CH4": 67.0453,
       "N2O": 16.6814
      },
-     "electricity_kt_co2e": 294.4971,
+     "fuels_kt_co2e": {
+      "Electricity": 294.4971,
+      "Gas": 184.3433,
+      "Transport fuel": 255.7077,
+      "Livestock, waste & land": 63.0591,
+      "Other fuels": 47.2813,
+      "Large industrial sites": 1.3005
+     },
      "gwp20": {
       "total_kt_co2e": 980.2167,
       "per_capita_t_co2e": 9.0696,
@@ -13658,7 +18187,14 @@ window.MHE_DATA = {
        "CH4": 201.1358,
        "N2O": 16.6184
       },
-      "electricity_kt_co2e": 312.4905
+      "fuels_kt_co2e": {
+       "Electricity": 312.4905,
+       "Gas": 195.7196,
+       "Transport fuel": 259.3089,
+       "Livestock, waste & land": 161.306,
+       "Other fuels": 50.0719,
+       "Large industrial sites": 1.3197
+      }
      }
     },
     "2006": {
@@ -13680,7 +18216,14 @@ window.MHE_DATA = {
       "CH4": 66.597,
       "N2O": 16.6174
      },
-     "electricity_kt_co2e": 303.4955,
+     "fuels_kt_co2e": {
+      "Electricity": 303.4955,
+      "Gas": 178.2491,
+      "Transport fuel": 253.0147,
+      "Livestock, waste & land": 63.648,
+      "Other fuels": 43.6143,
+      "Large industrial sites": 0.7874
+     },
      "gwp20": {
       "total_kt_co2e": 975.9403,
       "per_capita_t_co2e": 9.0034,
@@ -13699,7 +18242,14 @@ window.MHE_DATA = {
        "CH4": 199.791,
        "N2O": 16.5547
       },
-      "electricity_kt_co2e": 319.9231
+      "fuels_kt_co2e": {
+       "Electricity": 319.9231,
+       "Gas": 189.25,
+       "Transport fuel": 256.3466,
+       "Livestock, waste & land": 163.2936,
+       "Other fuels": 46.3282,
+       "Large industrial sites": 0.7987
+      }
      }
     },
     "2007": {
@@ -13721,7 +18271,14 @@ window.MHE_DATA = {
       "CH4": 56.4306,
       "N2O": 16.3953
      },
-     "electricity_kt_co2e": 295.1759,
+     "fuels_kt_co2e": {
+      "Electricity": 295.1759,
+      "Gas": 167.4478,
+      "Transport fuel": 249.4232,
+      "Livestock, waste & land": 54.2521,
+      "Other fuels": 43.8665,
+      "Large industrial sites": 0.7186
+     },
      "gwp20": {
       "total_kt_co2e": 923.6833,
       "per_capita_t_co2e": 8.4433,
@@ -13740,7 +18297,14 @@ window.MHE_DATA = {
        "CH4": 169.2917,
        "N2O": 16.3335
       },
-      "electricity_kt_co2e": 310.4405
+      "fuels_kt_co2e": {
+       "Electricity": 310.4405,
+       "Gas": 177.5785,
+       "Transport fuel": 252.6469,
+       "Livestock, waste & land": 135.7572,
+       "Other fuels": 46.5314,
+       "Large industrial sites": 0.729
+      }
      }
     },
     "2008": {
@@ -13762,7 +18326,14 @@ window.MHE_DATA = {
       "CH4": 55.4801,
       "N2O": 15.6418
      },
-     "electricity_kt_co2e": 301.8271,
+     "fuels_kt_co2e": {
+      "Electricity": 301.8271,
+      "Gas": 171.2915,
+      "Transport fuel": 239.0188,
+      "Livestock, waste & land": 52.8393,
+      "Other fuels": 38.2876,
+      "Large industrial sites": 0.6805
+     },
      "gwp20": {
       "total_kt_co2e": 914.8459,
       "per_capita_t_co2e": 8.3013,
@@ -13781,7 +18352,14 @@ window.MHE_DATA = {
        "CH4": 166.4402,
        "N2O": 15.5828
       },
-      "electricity_kt_co2e": 317.5951
+      "fuels_kt_co2e": {
+       "Electricity": 317.5951,
+       "Gas": 180.9562,
+       "Transport fuel": 241.8179,
+       "Livestock, waste & land": 132.8798,
+       "Other fuels": 40.907,
+       "Large industrial sites": 0.6898
+      }
      }
     },
     "2009": {
@@ -13803,7 +18381,14 @@ window.MHE_DATA = {
       "CH4": 100.6892,
       "N2O": 15.4235
      },
-     "electricity_kt_co2e": 259.125,
+     "fuels_kt_co2e": {
+      "Electricity": 259.125,
+      "Gas": 153.4835,
+      "Transport fuel": 235.6789,
+      "Livestock, waste & land": 98.5788,
+      "Other fuels": 34.3231,
+      "Large industrial sites": 0.6464
+     },
      "gwp20": {
       "total_kt_co2e": 983.1559,
       "per_capita_t_co2e": 8.8707,
@@ -13822,7 +18407,14 @@ window.MHE_DATA = {
        "CH4": 302.0676,
        "N2O": 15.3653
       },
-      "electricity_kt_co2e": 274.2044
+      "fuels_kt_co2e": {
+       "Electricity": 274.2044,
+       "Gas": 162.3557,
+       "Transport fuel": 238.6128,
+       "Livestock, waste & land": 270.3444,
+       "Other fuels": 36.9823,
+       "Large industrial sites": 0.6562
+      }
      }
     },
     "2010": {
@@ -13844,7 +18436,14 @@ window.MHE_DATA = {
       "CH4": 91.0563,
       "N2O": 15.6859
      },
-     "electricity_kt_co2e": 270.3765,
+     "fuels_kt_co2e": {
+      "Electricity": 270.3765,
+      "Gas": 168.0985,
+      "Transport fuel": 230.1123,
+      "Livestock, waste & land": 89.1357,
+      "Other fuels": 39.6691,
+      "Large industrial sites": 0.2857
+     },
      "gwp20": {
       "total_kt_co2e": 979.7313,
       "per_capita_t_co2e": 8.7961,
@@ -13863,7 +18462,14 @@ window.MHE_DATA = {
        "CH4": 273.169,
        "N2O": 15.6268
       },
-      "electricity_kt_co2e": 284.8793
+      "fuels_kt_co2e": {
+       "Electricity": 284.8793,
+       "Gas": 177.7395,
+       "Transport fuel": 232.6889,
+       "Livestock, waste & land": 241.5415,
+       "Other fuels": 42.5923,
+       "Large industrial sites": 0.2898
+      }
      }
     },
     "2011": {
@@ -13885,7 +18491,14 @@ window.MHE_DATA = {
       "CH4": 90.1328,
       "N2O": 15.6563
      },
-     "electricity_kt_co2e": 230.2651,
+     "fuels_kt_co2e": {
+      "Electricity": 230.2651,
+      "Gas": 143.9028,
+      "Transport fuel": 224.5496,
+      "Livestock, waste & land": 89.1159,
+      "Other fuels": 39.2035,
+      "Large industrial sites": 0.3768
+     },
      "gwp20": {
       "total_kt_co2e": 907.6204,
       "per_capita_t_co2e": 8.1087,
@@ -13904,7 +18517,14 @@ window.MHE_DATA = {
        "CH4": 270.3985,
        "N2O": 15.5972
       },
-      "electricity_kt_co2e": 242.7908
+      "fuels_kt_co2e": {
+       "Electricity": 242.7908,
+       "Gas": 153.0143,
+       "Transport fuel": 227.3507,
+       "Livestock, waste & land": 242.0677,
+       "Other fuels": 42.014,
+       "Large industrial sites": 0.3827
+      }
      }
     },
     "2012": {
@@ -13926,7 +18546,14 @@ window.MHE_DATA = {
       "CH4": 75.7664,
       "N2O": 16.1166
      },
-     "electricity_kt_co2e": 240.7601,
+     "fuels_kt_co2e": {
+      "Electricity": 240.7601,
+      "Gas": 158.5744,
+      "Transport fuel": 227.5779,
+      "Livestock, waste & land": 74.556,
+      "Other fuels": 34.0635,
+      "Large industrial sites": 0.2295
+     },
      "gwp20": {
       "total_kt_co2e": 887.2333,
       "per_capita_t_co2e": 7.8493,
@@ -13945,7 +18572,14 @@ window.MHE_DATA = {
        "CH4": 227.2992,
        "N2O": 16.0558
       },
-      "electricity_kt_co2e": 251.8725
+      "fuels_kt_co2e": {
+       "Electricity": 251.8725,
+       "Gas": 169.6391,
+       "Transport fuel": 230.0458,
+       "Livestock, waste & land": 198.7021,
+       "Other fuels": 36.741,
+       "Large industrial sites": 0.2329
+      }
      }
     },
     "2013": {
@@ -13967,7 +18601,14 @@ window.MHE_DATA = {
       "CH4": 96.408,
       "N2O": 16.1142
      },
-     "electricity_kt_co2e": 220.7813,
+     "fuels_kt_co2e": {
+      "Electricity": 220.7813,
+      "Gas": 160.554,
+      "Transport fuel": 220.707,
+      "Livestock, waste & land": 96.7413,
+      "Other fuels": 35.6628,
+      "Large industrial sites": 0.4363
+     },
      "gwp20": {
       "total_kt_co2e": 927.6379,
       "per_capita_t_co2e": 8.1795,
@@ -13986,7 +18627,14 @@ window.MHE_DATA = {
        "CH4": 289.2241,
        "N2O": 16.0534
       },
-      "electricity_kt_co2e": 229.2108
+      "fuels_kt_co2e": {
+       "Electricity": 229.2108,
+       "Gas": 170.7588,
+       "Transport fuel": 223.0545,
+       "Livestock, waste & land": 265.6994,
+       "Other fuels": 38.4718,
+       "Large industrial sites": 0.4427
+      }
      }
     },
     "2014": {
@@ -14008,7 +18656,14 @@ window.MHE_DATA = {
       "CH4": 69.1472,
       "N2O": 16.2925
      },
-     "electricity_kt_co2e": 185.3168,
+     "fuels_kt_co2e": {
+      "Electricity": 185.3168,
+      "Gas": 134.8897,
+      "Transport fuel": 222.3594,
+      "Livestock, waste & land": 70.2497,
+      "Other fuels": 38.5805,
+      "Large industrial sites": 0.2224
+     },
      "gwp20": {
       "total_kt_co2e": 789.8516,
       "per_capita_t_co2e": 6.9191,
@@ -14027,7 +18682,14 @@ window.MHE_DATA = {
        "CH4": 207.4417,
        "N2O": 16.2311
       },
-      "electricity_kt_co2e": 193.8375
+      "fuels_kt_co2e": {
+       "Electricity": 193.8375,
+       "Gas": 143.9547,
+       "Transport fuel": 224.6236,
+       "Livestock, waste & land": 185.8736,
+       "Other fuels": 41.3367,
+       "Large industrial sites": 0.2256
+      }
      }
     },
     "2015": {
@@ -14049,7 +18711,14 @@ window.MHE_DATA = {
       "CH4": 66.2113,
       "N2O": 16.6269
      },
-     "electricity_kt_co2e": 159.8301,
+     "fuels_kt_co2e": {
+      "Electricity": 159.8301,
+      "Gas": 139.8817,
+      "Transport fuel": 224.7979,
+      "Livestock, waste & land": 67.7574,
+      "Other fuels": 37.9763,
+      "Large industrial sites": 0.7531
+     },
      "gwp20": {
       "total_kt_co2e": 763.3566,
       "per_capita_t_co2e": 6.668,
@@ -14068,7 +18737,14 @@ window.MHE_DATA = {
        "CH4": 198.6338,
        "N2O": 16.5642
       },
-      "electricity_kt_co2e": 167.6663
+      "fuels_kt_co2e": {
+       "Electricity": 167.6663,
+       "Gas": 148.9028,
+       "Transport fuel": 227.0122,
+       "Livestock, waste & land": 178.2178,
+       "Other fuels": 40.7959,
+       "Large industrial sites": 0.7615
+      }
      }
     },
     "2016": {
@@ -14090,7 +18766,14 @@ window.MHE_DATA = {
       "CH4": 51.2972,
       "N2O": 16.1722
      },
-     "electricity_kt_co2e": 128.381,
+     "fuels_kt_co2e": {
+      "Electricity": 128.381,
+      "Gas": 143.3269,
+      "Transport fuel": 227.7688,
+      "Livestock, waste & land": 53.9086,
+      "Other fuels": 34.5757,
+      "Large industrial sites": 2.4205
+     },
      "gwp20": {
       "total_kt_co2e": 692.915,
       "per_capita_t_co2e": 6.02,
@@ -14109,7 +18792,14 @@ window.MHE_DATA = {
        "CH4": 153.8916,
        "N2O": 16.1112
       },
-      "electricity_kt_co2e": 134.7865
+      "fuels_kt_co2e": {
+       "Electricity": 134.7865,
+       "Gas": 151.4688,
+       "Transport fuel": 229.9672,
+       "Livestock, waste & land": 136.9388,
+       "Other fuels": 37.3063,
+       "Large industrial sites": 2.4473
+      }
      }
     },
     "2017": {
@@ -14131,7 +18821,14 @@ window.MHE_DATA = {
       "CH4": 46.0464,
       "N2O": 17.0081
      },
-     "electricity_kt_co2e": 113.0687,
+     "fuels_kt_co2e": {
+      "Electricity": 113.0687,
+      "Gas": 138.8887,
+      "Transport fuel": 230.2589,
+      "Livestock, waste & land": 49.8989,
+      "Other fuels": 26.942,
+      "Large industrial sites": 4.4347
+     },
      "gwp20": {
       "total_kt_co2e": 655.5205,
       "per_capita_t_co2e": 5.6887,
@@ -14150,7 +18847,14 @@ window.MHE_DATA = {
        "CH4": 138.1393,
        "N2O": 16.9439
       },
-      "electricity_kt_co2e": 118.9588
+      "fuels_kt_co2e": {
+       "Electricity": 118.9588,
+       "Gas": 146.2664,
+       "Transport fuel": 232.6419,
+       "Livestock, waste & land": 123.3808,
+       "Other fuels": 29.7831,
+       "Large industrial sites": 4.4894
+      }
      }
     },
     "2018": {
@@ -14172,7 +18876,14 @@ window.MHE_DATA = {
       "CH4": 44.7317,
       "N2O": 16.5187
      },
-     "electricity_kt_co2e": 103.5026,
+     "fuels_kt_co2e": {
+      "Electricity": 103.5026,
+      "Gas": 162.8466,
+      "Transport fuel": 217.3126,
+      "Livestock, waste & land": 47.7172,
+      "Other fuels": 30.7942,
+      "Large industrial sites": 3.516
+     },
      "gwp20": {
       "total_kt_co2e": 655.0904,
       "per_capita_t_co2e": 5.6907,
@@ -14191,7 +18902,14 @@ window.MHE_DATA = {
        "CH4": 134.1952,
        "N2O": 16.4564
       },
-      "electricity_kt_co2e": 109.067
+      "fuels_kt_co2e": {
+       "Electricity": 109.067,
+       "Gas": 171.3576,
+       "Transport fuel": 219.7685,
+       "Livestock, waste & land": 117.4311,
+       "Other fuels": 33.9132,
+       "Large industrial sites": 3.553
+      }
      }
     },
     "2019": {
@@ -14213,7 +18931,14 @@ window.MHE_DATA = {
       "CH4": 28.6831,
       "N2O": 16.655
      },
-     "electricity_kt_co2e": 91.4964,
+     "fuels_kt_co2e": {
+      "Electricity": 91.4964,
+      "Gas": 146.4086,
+      "Transport fuel": 209.3546,
+      "Livestock, waste & land": 32.4856,
+      "Other fuels": 27.2444,
+      "Large industrial sites": 2.8264
+     },
      "gwp20": {
       "total_kt_co2e": 567.1193,
       "per_capita_t_co2e": 4.9367,
@@ -14232,7 +18957,14 @@ window.MHE_DATA = {
        "CH4": 86.0493,
        "N2O": 16.5921
       },
-      "electricity_kt_co2e": 97.0255
+      "fuels_kt_co2e": {
+       "Electricity": 97.0255,
+       "Gas": 154.0684,
+       "Transport fuel": 211.5828,
+       "Livestock, waste & land": 71.1599,
+       "Other fuels": 30.4255,
+       "Large industrial sites": 2.8573
+      }
      }
     },
     "2020": {
@@ -14254,7 +18986,14 @@ window.MHE_DATA = {
       "CH4": 30.9857,
       "N2O": 16.3216
      },
-     "electricity_kt_co2e": 79.4663,
+     "fuels_kt_co2e": {
+      "Electricity": 79.4663,
+      "Gas": 139.7373,
+      "Transport fuel": 168.5576,
+      "Livestock, waste & land": 35.6256,
+      "Other fuels": 27.4068,
+      "Large industrial sites": 1.8554
+     },
      "gwp20": {
       "total_kt_co2e": 514.5589,
       "per_capita_t_co2e": 4.4831,
@@ -14273,7 +19012,14 @@ window.MHE_DATA = {
        "CH4": 92.9572,
        "N2O": 16.26
       },
-      "electricity_kt_co2e": 84.3799
+      "fuels_kt_co2e": {
+       "Electricity": 84.3799,
+       "Gas": 146.6527,
+       "Transport fuel": 170.3068,
+       "Livestock, waste & land": 80.6608,
+       "Other fuels": 30.6806,
+       "Large industrial sites": 1.8781
+      }
      }
     },
     "2021": {
@@ -14295,7 +19041,14 @@ window.MHE_DATA = {
       "CH4": 36.0706,
       "N2O": 17.0249
      },
-     "electricity_kt_co2e": 85.1789,
+     "fuels_kt_co2e": {
+      "Electricity": 85.1789,
+      "Gas": 146.377,
+      "Transport fuel": 182.4415,
+      "Livestock, waste & land": 41.8771,
+      "Other fuels": 28.4644,
+      "Large industrial sites": 1.8377
+     },
      "gwp20": {
       "total_kt_co2e": 558.2535,
       "per_capita_t_co2e": 4.8564,
@@ -14314,7 +19067,14 @@ window.MHE_DATA = {
        "CH4": 108.2117,
        "N2O": 16.9606
       },
-      "electricity_kt_co2e": 90.0586
+      "fuels_kt_co2e": {
+       "Electricity": 90.0586,
+       "Gas": 152.8529,
+       "Transport fuel": 183.9824,
+       "Livestock, waste & land": 97.795,
+       "Other fuels": 31.7074,
+       "Large industrial sites": 1.8572
+      }
      }
     },
     "2022": {
@@ -14336,7 +19096,14 @@ window.MHE_DATA = {
       "CH4": 35.3744,
       "N2O": 16.7886
      },
-     "electricity_kt_co2e": 81.0129,
+     "fuels_kt_co2e": {
+      "Electricity": 81.0129,
+      "Gas": 117.0865,
+      "Transport fuel": 185.3078,
+      "Livestock, waste & land": 42.0957,
+      "Other fuels": 25.2286,
+      "Large industrial sites": 1.8219
+     },
      "gwp20": {
       "total_kt_co2e": 523.239,
       "per_capita_t_co2e": 4.5647,
@@ -14355,7 +19122,14 @@ window.MHE_DATA = {
        "CH4": 106.1231,
        "N2O": 16.7253
       },
-      "electricity_kt_co2e": 85.6223
+      "fuels_kt_co2e": {
+       "Electricity": 85.6223,
+       "Gas": 122.4754,
+       "Transport fuel": 186.6856,
+       "Livestock, waste & land": 98.1834,
+       "Other fuels": 28.4329,
+       "Large industrial sites": 1.8394
+      }
      }
     },
     "2023": {
@@ -14377,7 +19151,14 @@ window.MHE_DATA = {
       "CH4": 33.3371,
       "N2O": 16.7179
      },
-     "electricity_kt_co2e": 70.4537,
+     "fuels_kt_co2e": {
+      "Electricity": 70.4537,
+      "Gas": 110.8072,
+      "Transport fuel": 184.9441,
+      "Livestock, waste & land": 40.4425,
+      "Other fuels": 24.2322,
+      "Large industrial sites": 1.8201
+     },
      "gwp20": {
       "total_kt_co2e": 499.3109,
       "per_capita_t_co2e": 4.3503,
@@ -14396,7 +19177,14 @@ window.MHE_DATA = {
        "CH4": 100.0113,
        "N2O": 16.6549
       },
-      "electricity_kt_co2e": 74.6462
+      "fuels_kt_co2e": {
+       "Electricity": 74.6462,
+       "Gas": 115.8278,
+       "Transport fuel": 186.3043,
+       "Livestock, waste & land": 93.468,
+       "Other fuels": 27.2273,
+       "Large industrial sites": 1.8374
+      }
      }
     },
     "2024": {
@@ -14418,7 +19206,14 @@ window.MHE_DATA = {
       "CH4": 28.3904,
       "N2O": 16.8167
      },
-     "electricity_kt_co2e": 59.8773,
+     "fuels_kt_co2e": {
+      "Electricity": 59.8773,
+      "Gas": 117.1745,
+      "Transport fuel": 182.633,
+      "Livestock, waste & land": 35.6495,
+      "Other fuels": 27.2478,
+      "Large industrial sites": 1.811
+     },
      "gwp20": {
       "total_kt_co2e": 481.1106,
       "per_capita_t_co2e": 4.1681,
@@ -14437,7 +19232,14 @@ window.MHE_DATA = {
        "CH4": 85.1711,
        "N2O": 16.7533
       },
-      "electricity_kt_co2e": 63.8479
+      "fuels_kt_co2e": {
+       "Electricity": 63.8479,
+       "Gas": 122.3942,
+       "Transport fuel": 183.9365,
+       "Livestock, waste & land": 78.8643,
+       "Other fuels": 30.2398,
+       "Large industrial sites": 1.8279
+      }
      }
     }
    }
@@ -14467,7 +19269,14 @@ window.MHE_DATA = {
       "CH4": 42.3021,
       "N2O": 3.7972
      },
-     "electricity_kt_co2e": 180.4269,
+     "fuels_kt_co2e": {
+      "Electricity": 180.4269,
+      "Gas": 121.9896,
+      "Transport fuel": 89.0481,
+      "Livestock, waste & land": 34.5767,
+      "Other fuels": 18.2476,
+      "Large industrial sites": 0.8429
+     },
      "gwp20": {
       "total_kt_co2e": 529.7216,
       "per_capita_t_co2e": 6.7355,
@@ -14486,7 +19295,14 @@ window.MHE_DATA = {
        "CH4": 126.9063,
        "N2O": 3.7829
       },
-      "electricity_kt_co2e": 191.4508
+      "fuels_kt_co2e": {
+       "Electricity": 191.4508,
+       "Gas": 129.5179,
+       "Transport fuel": 90.4332,
+       "Livestock, waste & land": 97.6074,
+       "Other fuels": 19.8696,
+       "Large industrial sites": 0.8429
+      }
      }
     },
     "2006": {
@@ -14508,7 +19324,14 @@ window.MHE_DATA = {
       "CH4": 40.7588,
       "N2O": 3.7635
      },
-     "electricity_kt_co2e": 185.4058,
+     "fuels_kt_co2e": {
+      "Electricity": 185.4058,
+      "Gas": 120.6971,
+      "Transport fuel": 85.8642,
+      "Livestock, waste & land": 33.5423,
+      "Other fuels": 18.3076,
+      "Large industrial sites": 0.8761
+     },
      "gwp20": {
       "total_kt_co2e": 526.1965,
       "per_capita_t_co2e": 6.6123,
@@ -14527,7 +19350,14 @@ window.MHE_DATA = {
        "CH4": 122.2765,
        "N2O": 3.7493
       },
-      "electricity_kt_co2e": 195.4416
+      "fuels_kt_co2e": {
+       "Electricity": 195.4416,
+       "Gas": 128.1462,
+       "Transport fuel": 87.1077,
+       "Livestock, waste & land": 94.7708,
+       "Other fuels": 19.8541,
+       "Large industrial sites": 0.8762
+      }
      }
     },
     "2007": {
@@ -14549,7 +19379,14 @@ window.MHE_DATA = {
       "CH4": 34.013,
       "N2O": 3.0727
      },
-     "electricity_kt_co2e": 178.2849,
+     "fuels_kt_co2e": {
+      "Electricity": 178.2849,
+      "Gas": 111.9767,
+      "Transport fuel": 85.5589,
+      "Livestock, waste & land": 27.5525,
+      "Other fuels": 19.2343,
+      "Large industrial sites": 0.1282
+     },
      "gwp20": {
       "total_kt_co2e": 490.75,
       "per_capita_t_co2e": 6.0867,
@@ -14568,7 +19405,14 @@ window.MHE_DATA = {
        "CH4": 102.039,
        "N2O": 3.0611
       },
-      "electricity_kt_co2e": 187.5047
+      "fuels_kt_co2e": {
+       "Electricity": 187.5047,
+       "Gas": 118.7513,
+       "Transport fuel": 86.7806,
+       "Livestock, waste & land": 76.8936,
+       "Other fuels": 20.6896,
+       "Large industrial sites": 0.1301
+      }
      }
     },
     "2008": {
@@ -14590,7 +19434,14 @@ window.MHE_DATA = {
       "CH4": 33.9403,
       "N2O": 2.8774
      },
-     "electricity_kt_co2e": 177.6595,
+     "fuels_kt_co2e": {
+      "Electricity": 177.6595,
+      "Gas": 114.3524,
+      "Transport fuel": 80.0058,
+      "Livestock, waste & land": 27.5781,
+      "Other fuels": 16.7023,
+      "Large industrial sites": 0.1277
+     },
      "gwp20": {
       "total_kt_co2e": 484.2954,
       "per_capita_t_co2e": 5.9256,
@@ -14609,7 +19460,14 @@ window.MHE_DATA = {
        "CH4": 101.8209,
        "N2O": 2.8665
       },
-      "electricity_kt_co2e": 186.9408
+      "fuels_kt_co2e": {
+       "Electricity": 186.9408,
+       "Gas": 120.8044,
+       "Transport fuel": 81.0465,
+       "Livestock, waste & land": 77.2379,
+       "Other fuels": 18.1365,
+       "Large industrial sites": 0.1295
+      }
      }
     },
     "2009": {
@@ -14631,7 +19489,14 @@ window.MHE_DATA = {
       "CH4": 19.0373,
       "N2O": 2.7134
      },
-     "electricity_kt_co2e": 153.2607,
+     "fuels_kt_co2e": {
+      "Electricity": 153.2607,
+      "Gas": 98.7447,
+      "Transport fuel": 77.7752,
+      "Livestock, waste & land": 13.1551,
+      "Other fuels": 15.2747,
+      "Large industrial sites": 0.1282
+     },
      "gwp20": {
       "total_kt_co2e": 396.403,
       "per_capita_t_co2e": 4.8365,
@@ -14650,7 +19515,14 @@ window.MHE_DATA = {
        "CH4": 57.1119,
        "N2O": 2.7032
       },
-      "electricity_kt_co2e": 162.1795
+      "fuels_kt_co2e": {
+       "Electricity": 162.1795,
+       "Gas": 104.4527,
+       "Transport fuel": 78.8205,
+       "Livestock, waste & land": 34.107,
+       "Other fuels": 16.7131,
+       "Large industrial sites": 0.1301
+      }
      }
     },
     "2010": {
@@ -14672,7 +19544,14 @@ window.MHE_DATA = {
       "CH4": 18.0017,
       "N2O": 2.7596
      },
-     "electricity_kt_co2e": 154.8391,
+     "fuels_kt_co2e": {
+      "Electricity": 154.8391,
+      "Gas": 107.6617,
+      "Transport fuel": 75.481,
+      "Livestock, waste & land": 12.2269,
+      "Other fuels": 17.9142,
+      "Large industrial sites": 0.1283
+     },
      "gwp20": {
       "total_kt_co2e": 404.2442,
       "per_capita_t_co2e": 4.9114,
@@ -14691,7 +19570,14 @@ window.MHE_DATA = {
        "CH4": 54.005,
        "N2O": 2.7492
       },
-      "electricity_kt_co2e": 163.1445
+      "fuels_kt_co2e": {
+       "Electricity": 163.1445,
+       "Gas": 113.8363,
+       "Transport fuel": 76.395,
+       "Livestock, waste & land": 31.2317,
+       "Other fuels": 19.5064,
+       "Large industrial sites": 0.1302
+      }
      }
     },
     "2011": {
@@ -14713,7 +19599,14 @@ window.MHE_DATA = {
       "CH4": 18.4673,
       "N2O": 2.8801
      },
-     "electricity_kt_co2e": 144.1643,
+     "fuels_kt_co2e": {
+      "Electricity": 144.1643,
+      "Gas": 88.4204,
+      "Transport fuel": 73.7723,
+      "Livestock, waste & land": 13.234,
+      "Other fuels": 16.9955,
+      "Large industrial sites": 0.128
+     },
      "gwp20": {
       "total_kt_co2e": 373.6382,
       "per_capita_t_co2e": 4.5197,
@@ -14732,7 +19625,14 @@ window.MHE_DATA = {
        "CH4": 55.402,
        "N2O": 2.8692
       },
-      "electricity_kt_co2e": 152.0064
+      "fuels_kt_co2e": {
+       "Electricity": 152.0064,
+       "Gas": 94.0189,
+       "Transport fuel": 74.76,
+       "Livestock, waste & land": 34.2052,
+       "Other fuels": 18.5179,
+       "Large industrial sites": 0.13
+      }
      }
     },
     "2012": {
@@ -14754,7 +19654,14 @@ window.MHE_DATA = {
       "CH4": 20.5062,
       "N2O": 3.2462
      },
-     "electricity_kt_co2e": 155.8994,
+     "fuels_kt_co2e": {
+      "Electricity": 155.8994,
+      "Gas": 95.1868,
+      "Transport fuel": 72.7943,
+      "Livestock, waste & land": 15.0927,
+      "Other fuels": 18.412,
+      "Large industrial sites": 0.1268
+     },
      "gwp20": {
       "total_kt_co2e": 398.5121,
       "per_capita_t_co2e": 4.7977,
@@ -14773,7 +19680,14 @@ window.MHE_DATA = {
        "CH4": 61.5187,
        "N2O": 3.234
       },
-      "electricity_kt_co2e": 163.0951
+      "fuels_kt_co2e": {
+       "Electricity": 163.0951,
+       "Gas": 101.8286,
+       "Transport fuel": 73.6469,
+       "Livestock, waste & land": 39.9223,
+       "Other fuels": 19.8907,
+       "Large industrial sites": 0.1286
+      }
      }
     },
     "2013": {
@@ -14795,7 +19709,14 @@ window.MHE_DATA = {
       "CH4": 16.6282,
       "N2O": 3.2303
      },
-     "electricity_kt_co2e": 143.2638,
+     "fuels_kt_co2e": {
+      "Electricity": 143.2638,
+      "Gas": 100.6587,
+      "Transport fuel": 71.1744,
+      "Livestock, waste & land": 11.9064,
+      "Other fuels": 19.8488,
+      "Large industrial sites": 0.1266
+     },
      "gwp20": {
       "total_kt_co2e": 380.223,
       "per_capita_t_co2e": 4.5802,
@@ -14814,7 +19735,14 @@ window.MHE_DATA = {
        "CH4": 49.8847,
        "N2O": 3.2181
       },
-      "electricity_kt_co2e": 148.7337
+      "fuels_kt_co2e": {
+       "Electricity": 148.7337,
+       "Gas": 107.0566,
+       "Transport fuel": 71.9897,
+       "Livestock, waste & land": 30.6654,
+       "Other fuels": 21.6491,
+       "Large industrial sites": 0.1285
+      }
      }
     },
     "2014": {
@@ -14836,7 +19764,14 @@ window.MHE_DATA = {
       "CH4": 16.5842,
       "N2O": 3.2617
      },
-     "electricity_kt_co2e": 121.89,
+     "fuels_kt_co2e": {
+      "Electricity": 121.89,
+      "Gas": 83.0191,
+      "Transport fuel": 71.8472,
+      "Livestock, waste & land": 12.2581,
+      "Other fuels": 20.5447,
+      "Large industrial sites": 0.1264
+     },
      "gwp20": {
       "total_kt_co2e": 342.8418,
       "per_capita_t_co2e": 4.1025,
@@ -14855,7 +19790,14 @@ window.MHE_DATA = {
        "CH4": 49.7527,
        "N2O": 3.2494
       },
-      "electricity_kt_co2e": 127.4944
+      "fuels_kt_co2e": {
+       "Electricity": 127.4944,
+       "Gas": 88.5983,
+       "Transport fuel": 72.6358,
+       "Livestock, waste & land": 31.6605,
+       "Other fuels": 22.3245,
+       "Large industrial sites": 0.1283
+      }
      }
     },
     "2015": {
@@ -14877,7 +19819,14 @@ window.MHE_DATA = {
       "CH4": 16.861,
       "N2O": 3.2334
      },
-     "electricity_kt_co2e": 104.8848,
+     "fuels_kt_co2e": {
+      "Electricity": 104.8848,
+      "Gas": 85.2388,
+      "Transport fuel": 71.1304,
+      "Livestock, waste & land": 12.6754,
+      "Other fuels": 18.7865,
+      "Large industrial sites": 0.1268
+     },
      "gwp20": {
       "total_kt_co2e": 326.5524,
       "per_capita_t_co2e": 3.8952,
@@ -14896,7 +19845,14 @@ window.MHE_DATA = {
        "CH4": 50.583,
        "N2O": 3.2212
       },
-      "electricity_kt_co2e": 110.0272
+      "fuels_kt_co2e": {
+       "Electricity": 110.0272,
+       "Gas": 90.7359,
+       "Transport fuel": 71.8879,
+       "Livestock, waste & land": 33.1568,
+       "Other fuels": 20.616,
+       "Large industrial sites": 0.1286
+      }
      }
     },
     "2016": {
@@ -14918,7 +19874,14 @@ window.MHE_DATA = {
       "CH4": 13.711,
       "N2O": 3.109
      },
-     "electricity_kt_co2e": 84.2452,
+     "fuels_kt_co2e": {
+      "Electricity": 84.2452,
+      "Gas": 86.8193,
+      "Transport fuel": 73.2487,
+      "Livestock, waste & land": 10.349,
+      "Other fuels": 18.3877,
+      "Large industrial sites": 0.1264
+     },
      "gwp20": {
       "total_kt_co2e": 300.5865,
       "per_capita_t_co2e": 3.5582,
@@ -14937,7 +19900,14 @@ window.MHE_DATA = {
        "CH4": 41.1331,
        "N2O": 3.0973
       },
-      "electricity_kt_co2e": 88.4485
+      "fuels_kt_co2e": {
+       "Electricity": 88.4485,
+       "Gas": 91.7512,
+       "Transport fuel": 74.0134,
+       "Livestock, waste & land": 26.1133,
+       "Other fuels": 20.1319,
+       "Large industrial sites": 0.1282
+      }
      }
     },
     "2017": {
@@ -14959,7 +19929,14 @@ window.MHE_DATA = {
       "CH4": 14.2528,
       "N2O": 3.1294
      },
-     "electricity_kt_co2e": 73.9745,
+     "fuels_kt_co2e": {
+      "Electricity": 73.9745,
+      "Gas": 85.372,
+      "Transport fuel": 72.7889,
+      "Livestock, waste & land": 11.3582,
+      "Other fuels": 16.4376,
+      "Large industrial sites": 0.1265
+     },
      "gwp20": {
       "total_kt_co2e": 288.5515,
       "per_capita_t_co2e": 3.4251,
@@ -14978,7 +19955,14 @@ window.MHE_DATA = {
        "CH4": 42.7583,
        "N2O": 3.1176
       },
-      "electricity_kt_co2e": 77.828
+      "fuels_kt_co2e": {
+       "Electricity": 77.828,
+       "Gas": 89.9068,
+       "Transport fuel": 73.5978,
+       "Livestock, waste & land": 28.9408,
+       "Other fuels": 18.1496,
+       "Large industrial sites": 0.1284
+      }
      }
     },
     "2018": {
@@ -15000,7 +19984,14 @@ window.MHE_DATA = {
       "CH4": 14.0813,
       "N2O": 3.0922
      },
-     "electricity_kt_co2e": 66.4466,
+     "fuels_kt_co2e": {
+      "Electricity": 66.4466,
+      "Gas": 83.8866,
+      "Transport fuel": 69.9904,
+      "Livestock, waste & land": 11.3766,
+      "Other fuels": 12.6042,
+      "Large industrial sites": 0.1265
+     },
      "gwp20": {
       "total_kt_co2e": 272.5819,
       "per_capita_t_co2e": 3.2567,
@@ -15019,7 +20010,14 @@ window.MHE_DATA = {
        "CH4": 42.244,
        "N2O": 3.0806
       },
-      "electricity_kt_co2e": 70.0188
+      "fuels_kt_co2e": {
+       "Electricity": 70.0188,
+       "Gas": 88.271,
+       "Transport fuel": 70.8313,
+       "Livestock, waste & land": 29.0259,
+       "Other fuels": 14.3064,
+       "Large industrial sites": 0.1285
+      }
      }
     },
     "2019": {
@@ -15041,7 +20039,14 @@ window.MHE_DATA = {
       "CH4": 11.1402,
       "N2O": 3.0107
      },
-     "electricity_kt_co2e": 58.6337,
+     "fuels_kt_co2e": {
+      "Electricity": 58.6337,
+      "Gas": 80.1817,
+      "Transport fuel": 68.0015,
+      "Livestock, waste & land": 8.4639,
+      "Other fuels": 13.2358,
+      "Large industrial sites": 0.1267
+     },
      "gwp20": {
       "total_kt_co2e": 250.9122,
       "per_capita_t_co2e": 3.0222,
@@ -15060,7 +20065,14 @@ window.MHE_DATA = {
        "CH4": 33.4207,
        "N2O": 2.9993
       },
-      "electricity_kt_co2e": 62.1769
+      "fuels_kt_co2e": {
+       "Electricity": 62.1769,
+       "Gas": 84.3765,
+       "Transport fuel": 68.7721,
+       "Livestock, waste & land": 20.4403,
+       "Other fuels": 15.0178,
+       "Large industrial sites": 0.1286
+      }
      }
     },
     "2020": {
@@ -15082,7 +20094,14 @@ window.MHE_DATA = {
       "CH4": 9.4546,
       "N2O": 2.8169
      },
-     "electricity_kt_co2e": 50.5204,
+     "fuels_kt_co2e": {
+      "Electricity": 50.5204,
+      "Gas": 80.6523,
+      "Transport fuel": 57.683,
+      "Livestock, waste & land": 7.1218,
+      "Other fuels": 13.1782,
+      "Large industrial sites": 0.1279
+     },
      "gwp20": {
       "total_kt_co2e": 228.1821,
       "per_capita_t_co2e": 2.7629,
@@ -15101,7 +20120,14 @@ window.MHE_DATA = {
        "CH4": 28.3638,
        "N2O": 2.8062
       },
-      "electricity_kt_co2e": 53.6442
+      "fuels_kt_co2e": {
+       "Electricity": 53.6442,
+       "Gas": 84.6437,
+       "Transport fuel": 58.3163,
+       "Livestock, waste & land": 16.4782,
+       "Other fuels": 14.9699,
+       "Large industrial sites": 0.1298
+      }
      }
     },
     "2021": {
@@ -15123,7 +20149,14 @@ window.MHE_DATA = {
       "CH4": 10.1014,
       "N2O": 2.9859
      },
-     "electricity_kt_co2e": 53.7794,
+     "fuels_kt_co2e": {
+      "Electricity": 53.7794,
+      "Gas": 82.0529,
+      "Transport fuel": 58.2583,
+      "Livestock, waste & land": 8.2505,
+      "Other fuels": 13.2909,
+      "Large industrial sites": 0.1266
+     },
      "gwp20": {
       "total_kt_co2e": 235.9502,
       "per_capita_t_co2e": 2.8715,
@@ -15142,7 +20175,14 @@ window.MHE_DATA = {
        "CH4": 30.3042,
        "N2O": 2.9746
       },
-      "electricity_kt_co2e": 56.8603
+      "fuels_kt_co2e": {
+       "Electricity": 56.8603,
+       "Gas": 85.6831,
+       "Transport fuel": 58.7904,
+       "Livestock, waste & land": 19.4195,
+       "Other fuels": 15.0686,
+       "Large industrial sites": 0.1283
+      }
      }
     },
     "2022": {
@@ -15164,7 +20204,14 @@ window.MHE_DATA = {
       "CH4": 10.3842,
       "N2O": 2.8072
      },
-     "electricity_kt_co2e": 49.9181,
+     "fuels_kt_co2e": {
+      "Electricity": 49.9181,
+      "Gas": 69.6508,
+      "Transport fuel": 56.1713,
+      "Livestock, waste & land": 8.9529,
+      "Other fuels": 12.7054,
+      "Large industrial sites": 0.1255
+     },
      "gwp20": {
       "total_kt_co2e": 218.2819,
       "per_capita_t_co2e": 2.6494,
@@ -15183,7 +20230,14 @@ window.MHE_DATA = {
        "CH4": 31.1525,
        "N2O": 2.7966
       },
-      "electricity_kt_co2e": 52.7582
+      "fuels_kt_co2e": {
+       "Electricity": 52.7582,
+       "Gas": 72.8565,
+       "Transport fuel": 56.6309,
+       "Livestock, waste & land": 21.4457,
+       "Other fuels": 14.4633,
+       "Large industrial sites": 0.1271
+      }
      }
     },
     "2023": {
@@ -15205,7 +20259,14 @@ window.MHE_DATA = {
       "CH4": 10.9591,
       "N2O": 2.5565
      },
-     "electricity_kt_co2e": 42.4895,
+     "fuels_kt_co2e": {
+      "Electricity": 42.4895,
+      "Gas": 65.2333,
+      "Transport fuel": 55.0366,
+      "Livestock, waste & land": 9.7145,
+      "Other fuels": 11.8619,
+      "Large industrial sites": 0.1254
+     },
      "gwp20": {
       "total_kt_co2e": 206.3699,
       "per_capita_t_co2e": 2.4941,
@@ -15224,7 +20285,14 @@ window.MHE_DATA = {
        "CH4": 32.8773,
        "N2O": 2.5469
       },
-      "electricity_kt_co2e": 45.0179
+      "fuels_kt_co2e": {
+       "Electricity": 45.0179,
+       "Gas": 68.1891,
+       "Transport fuel": 55.4832,
+       "Livestock, waste & land": 24.1285,
+       "Other fuels": 13.4243,
+       "Large industrial sites": 0.1269
+      }
      }
     },
     "2024": {
@@ -15246,7 +20314,14 @@ window.MHE_DATA = {
       "CH4": 9.837,
       "N2O": 2.6096
      },
-     "electricity_kt_co2e": 35.1253,
+     "fuels_kt_co2e": {
+      "Electricity": 35.1253,
+      "Gas": 68.5027,
+      "Transport fuel": 54.1468,
+      "Livestock, waste & land": 8.6892,
+      "Other fuels": 11.3466,
+      "Large industrial sites": 0.1248
+     },
      "gwp20": {
       "total_kt_co2e": 197.5995,
       "per_capita_t_co2e": 2.383,
@@ -15265,7 +20340,14 @@ window.MHE_DATA = {
        "CH4": 29.511,
        "N2O": 2.5997
       },
-      "electricity_kt_co2e": 37.4545
+      "fuels_kt_co2e": {
+       "Electricity": 37.4545,
+       "Gas": 71.5542,
+       "Transport fuel": 54.5748,
+       "Livestock, waste & land": 20.9075,
+       "Other fuels": 12.9822,
+       "Large industrial sites": 0.1263
+      }
      }
     }
    }
@@ -15295,7 +20377,14 @@ window.MHE_DATA = {
       "CH4": 69.8189,
       "N2O": 19.5099
      },
-     "electricity_kt_co2e": 265.8578,
+     "fuels_kt_co2e": {
+      "Electricity": 265.8578,
+      "Gas": 190.1012,
+      "Transport fuel": 198.313,
+      "Livestock, waste & land": 70.6181,
+      "Other fuels": 53.1806,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 917.6348,
       "per_capita_t_co2e": 7.8069,
@@ -15314,7 +20403,14 @@ window.MHE_DATA = {
        "CH4": 209.4566,
        "N2O": 19.4363
       },
-      "electricity_kt_co2e": 282.1014
+      "fuels_kt_co2e": {
+       "Electricity": 282.1014,
+       "Gas": 201.8328,
+       "Transport fuel": 201.2305,
+       "Livestock, waste & land": 176.0894,
+       "Other fuels": 56.3807,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2006": {
@@ -15336,7 +20432,14 @@ window.MHE_DATA = {
       "CH4": 68.5942,
       "N2O": 19.6914
      },
-     "electricity_kt_co2e": 276.0784,
+     "fuels_kt_co2e": {
+      "Electricity": 276.0784,
+      "Gas": 182.959,
+      "Transport fuel": 194.5986,
+      "Livestock, waste & land": 70.4364,
+      "Other fuels": 51.3357,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 912.5222,
       "per_capita_t_co2e": 7.7448,
@@ -15355,7 +20458,14 @@ window.MHE_DATA = {
        "CH4": 205.7826,
        "N2O": 19.6171
       },
-      "electricity_kt_co2e": 291.022
+      "fuels_kt_co2e": {
+       "Electricity": 291.022,
+       "Gas": 194.2508,
+       "Transport fuel": 197.2753,
+       "Livestock, waste & land": 175.6058,
+       "Other fuels": 54.3684,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2007": {
@@ -15377,7 +20487,14 @@ window.MHE_DATA = {
       "CH4": 57.9819,
       "N2O": 19.2501
      },
-     "electricity_kt_co2e": 267.3311,
+     "fuels_kt_co2e": {
+      "Electricity": 267.3311,
+      "Gas": 173.7969,
+      "Transport fuel": 194.2676,
+      "Livestock, waste & land": 60.4513,
+      "Other fuels": 51.3311,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 863.0693,
       "per_capita_t_co2e": 7.2967,
@@ -15396,7 +20513,14 @@ window.MHE_DATA = {
        "CH4": 173.9457,
        "N2O": 19.1774
       },
-      "electricity_kt_co2e": 281.1559
+      "fuels_kt_co2e": {
+       "Electricity": 281.1559,
+       "Gas": 184.3117,
+       "Transport fuel": 196.8817,
+       "Livestock, waste & land": 146.5074,
+       "Other fuels": 54.2126,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2008": {
@@ -15418,7 +20542,14 @@ window.MHE_DATA = {
       "CH4": 56.2467,
       "N2O": 18.6038
      },
-     "electricity_kt_co2e": 259.5254,
+     "fuels_kt_co2e": {
+      "Electricity": 259.5254,
+      "Gas": 178.0049,
+      "Transport fuel": 185.0565,
+      "Livestock, waste & land": 58.8505,
+      "Other fuels": 45.7089,
+      "Large industrial sites": 0.0095
+     },
      "gwp20": {
       "total_kt_co2e": 839.5791,
       "per_capita_t_co2e": 7.053,
@@ -15437,7 +20568,14 @@ window.MHE_DATA = {
        "CH4": 168.7401,
        "N2O": 18.5336
       },
-      "electricity_kt_co2e": 273.0835
+      "fuels_kt_co2e": {
+       "Electricity": 273.0835,
+       "Gas": 188.0485,
+       "Transport fuel": 187.3209,
+       "Livestock, waste & land": 142.4955,
+       "Other fuels": 48.6087,
+       "Large industrial sites": 0.0217
+      }
      }
     },
     "2009": {
@@ -15459,7 +20597,14 @@ window.MHE_DATA = {
       "CH4": 34.9515,
       "N2O": 18.6455
      },
-     "electricity_kt_co2e": 223.0032,
+     "fuels_kt_co2e": {
+      "Electricity": 223.0032,
+      "Gas": 160.5162,
+      "Transport fuel": 180.2805,
+      "Livestock, waste & land": 38.1308,
+      "Other fuels": 42.942,
+      "Large industrial sites": 0.0112
+     },
      "gwp20": {
       "total_kt_co2e": 714.7166,
       "per_capita_t_co2e": 5.9862,
@@ -15478,7 +20623,14 @@ window.MHE_DATA = {
        "CH4": 104.8545,
        "N2O": 18.5751
       },
-      "electricity_kt_co2e": 235.9808
+      "fuels_kt_co2e": {
+       "Electricity": 235.9808,
+       "Gas": 169.795,
+       "Transport fuel": 182.5911,
+       "Livestock, waste & land": 80.3151,
+       "Other fuels": 46.009,
+       "Large industrial sites": 0.0255
+      }
      }
     },
     "2010": {
@@ -15500,7 +20652,14 @@ window.MHE_DATA = {
       "CH4": 34.3731,
       "N2O": 19.3199
      },
-     "electricity_kt_co2e": 230.978,
+     "fuels_kt_co2e": {
+      "Electricity": 230.978,
+      "Gas": 176.0345,
+      "Transport fuel": 176.9977,
+      "Livestock, waste & land": 38.0142,
+      "Other fuels": 48.5974,
+      "Large industrial sites": 0.0125
+     },
      "gwp20": {
       "total_kt_co2e": 739.3077,
       "per_capita_t_co2e": 6.1555,
@@ -15519,7 +20678,14 @@ window.MHE_DATA = {
        "CH4": 103.1192,
        "N2O": 19.247
       },
-      "electricity_kt_co2e": 243.3674
+      "fuels_kt_co2e": {
+       "Electricity": 243.3674,
+       "Gas": 186.1306,
+       "Transport fuel": 179.0337,
+       "Livestock, waste & land": 78.8244,
+       "Other fuels": 51.9232,
+       "Large industrial sites": 0.0283
+      }
      }
     },
     "2011": {
@@ -15541,7 +20707,14 @@ window.MHE_DATA = {
       "CH4": 34.9452,
       "N2O": 19.196
      },
-     "electricity_kt_co2e": 214.904,
+     "fuels_kt_co2e": {
+      "Electricity": 214.904,
+      "Gas": 144.006,
+      "Transport fuel": 175.0732,
+      "Livestock, waste & land": 39.0377,
+      "Other fuels": 45.0453,
+      "Large industrial sites": 0.0115
+     },
      "gwp20": {
       "total_kt_co2e": 687.8957,
       "per_capita_t_co2e": 5.6953,
@@ -15560,7 +20733,14 @@ window.MHE_DATA = {
        "CH4": 104.8356,
        "N2O": 19.1236
       },
-      "electricity_kt_co2e": 226.5941
+      "fuels_kt_co2e": {
+       "Electricity": 226.5941,
+       "Gas": 153.124,
+       "Transport fuel": 177.3055,
+       "Livestock, waste & land": 82.5373,
+       "Other fuels": 48.3087,
+       "Large industrial sites": 0.0261
+      }
      }
     },
     "2012": {
@@ -15582,7 +20762,14 @@ window.MHE_DATA = {
       "CH4": 36.9341,
       "N2O": 19.4519
      },
-     "electricity_kt_co2e": 232.2831,
+     "fuels_kt_co2e": {
+      "Electricity": 232.2831,
+      "Gas": 153.1233,
+      "Transport fuel": 177.4834,
+      "Livestock, waste & land": 40.4609,
+      "Other fuels": 47.085,
+      "Large industrial sites": 0.0107
+     },
      "gwp20": {
       "total_kt_co2e": 724.2414,
       "per_capita_t_co2e": 5.9872,
@@ -15601,7 +20788,14 @@ window.MHE_DATA = {
        "CH4": 110.8023,
        "N2O": 19.3785
       },
-      "electricity_kt_co2e": 243.0045
+      "fuels_kt_co2e": {
+       "Electricity": 243.0045,
+       "Gas": 163.8077,
+       "Transport fuel": 179.4547,
+       "Livestock, waste & land": 87.6759,
+       "Other fuels": 50.2739,
+       "Large industrial sites": 0.0245
+      }
      }
     },
     "2013": {
@@ -15623,7 +20817,14 @@ window.MHE_DATA = {
       "CH4": 30.8867,
       "N2O": 19.5043
      },
-     "electricity_kt_co2e": 212.9708,
+     "fuels_kt_co2e": {
+      "Electricity": 212.9708,
+      "Gas": 155.1888,
+      "Transport fuel": 173.4827,
+      "Livestock, waste & land": 36.1179,
+      "Other fuels": 50.0241,
+      "Large industrial sites": 0.0101
+     },
      "gwp20": {
       "total_kt_co2e": 689.4942,
       "per_capita_t_co2e": 5.6934,
@@ -15642,7 +20843,14 @@ window.MHE_DATA = {
        "CH4": 92.66,
        "N2O": 19.4307
       },
-      "electricity_kt_co2e": 221.1022
+      "fuels_kt_co2e": {
+       "Electricity": 221.1022,
+       "Gas": 165.0526,
+       "Transport fuel": 175.3659,
+       "Livestock, waste & land": 74.6954,
+       "Other fuels": 53.255,
+       "Large industrial sites": 0.0232
+      }
      }
     },
     "2014": {
@@ -15664,7 +20872,14 @@ window.MHE_DATA = {
       "CH4": 31.2371,
       "N2O": 19.6381
      },
-     "electricity_kt_co2e": 183.5024,
+     "fuels_kt_co2e": {
+      "Electricity": 183.5024,
+      "Gas": 131.9191,
+      "Transport fuel": 173.8123,
+      "Livestock, waste & land": 37.0761,
+      "Other fuels": 45.7778,
+      "Large industrial sites": 0.0101
+     },
      "gwp20": {
       "total_kt_co2e": 634.4978,
       "per_capita_t_co2e": 5.2216,
@@ -15683,7 +20898,14 @@ window.MHE_DATA = {
        "CH4": 93.7114,
        "N2O": 19.564
       },
-      "electricity_kt_co2e": 191.9396
+      "fuels_kt_co2e": {
+       "Electricity": 191.9396,
+       "Gas": 140.7845,
+       "Transport fuel": 175.62,
+       "Livestock, waste & land": 77.2329,
+       "Other fuels": 48.8978,
+       "Large industrial sites": 0.023
+      }
      }
     },
     "2015": {
@@ -15705,7 +20927,14 @@ window.MHE_DATA = {
       "CH4": 31.2683,
       "N2O": 19.8311
      },
-     "electricity_kt_co2e": 155.4314,
+     "fuels_kt_co2e": {
+      "Electricity": 155.4314,
+      "Gas": 137.1548,
+      "Transport fuel": 173.2618,
+      "Livestock, waste & land": 37.6194,
+      "Other fuels": 43.9112,
+      "Large industrial sites": 0.0111
+     },
      "gwp20": {
       "total_kt_co2e": 609.8513,
       "per_capita_t_co2e": 4.991,
@@ -15724,7 +20953,14 @@ window.MHE_DATA = {
        "CH4": 93.8048,
        "N2O": 19.7563
       },
-      "electricity_kt_co2e": 163.0519
+      "fuels_kt_co2e": {
+       "Electricity": 163.0519,
+       "Gas": 146.0,
+       "Transport fuel": 175.0065,
+       "Livestock, waste & land": 78.7221,
+       "Other fuels": 47.0456,
+       "Large industrial sites": 0.0252
+      }
      }
     },
     "2016": {
@@ -15746,7 +20982,14 @@ window.MHE_DATA = {
       "CH4": 27.8109,
       "N2O": 19.5808
      },
-     "electricity_kt_co2e": 124.9386,
+     "fuels_kt_co2e": {
+      "Electricity": 124.9386,
+      "Gas": 140.7603,
+      "Transport fuel": 175.5739,
+      "Livestock, waste & land": 35.3997,
+      "Other fuels": 42.14,
+      "Large industrial sites": 0.1638
+     },
      "gwp20": {
       "total_kt_co2e": 574.5242,
       "per_capita_t_co2e": 4.6693,
@@ -15765,7 +21008,14 @@ window.MHE_DATA = {
        "CH4": 83.4326,
        "N2O": 19.5069
       },
-      "electricity_kt_co2e": 131.1723
+      "fuels_kt_co2e": {
+       "Electricity": 131.1723,
+       "Gas": 148.7563,
+       "Transport fuel": 177.3036,
+       "Livestock, waste & land": 72.0186,
+       "Other fuels": 45.0858,
+       "Large industrial sites": 0.1876
+      }
      }
     },
     "2017": {
@@ -15787,7 +21037,14 @@ window.MHE_DATA = {
       "CH4": 29.5351,
       "N2O": 19.9764
      },
-     "electricity_kt_co2e": 108.2346,
+     "fuels_kt_co2e": {
+      "Electricity": 108.2346,
+      "Gas": 139.5284,
+      "Transport fuel": 176.2686,
+      "Livestock, waste & land": 37.985,
+      "Other fuels": 40.6027,
+      "Large industrial sites": 2.4627
+     },
      "gwp20": {
       "total_kt_co2e": 564.0765,
       "per_capita_t_co2e": 4.555,
@@ -15806,7 +21063,14 @@ window.MHE_DATA = {
        "CH4": 88.6053,
        "N2O": 19.9011
       },
-      "electricity_kt_co2e": 113.8728
+      "fuels_kt_co2e": {
+       "Electricity": 113.8728,
+       "Gas": 146.94,
+       "Transport fuel": 178.1273,
+       "Livestock, waste & land": 78.9726,
+       "Other fuels": 43.6536,
+       "Large industrial sites": 2.5104
+      }
      }
     },
     "2018": {
@@ -15828,7 +21092,14 @@ window.MHE_DATA = {
       "CH4": 29.0001,
       "N2O": 19.7613
      },
-     "electricity_kt_co2e": 97.7772,
+     "fuels_kt_co2e": {
+      "Electricity": 97.7772,
+      "Gas": 139.6847,
+      "Transport fuel": 170.3642,
+      "Livestock, waste & land": 37.2574,
+      "Other fuels": 42.0981,
+      "Large industrial sites": 1.9037
+     },
      "gwp20": {
       "total_kt_co2e": 547.0109,
       "per_capita_t_co2e": 4.4078,
@@ -15847,7 +21118,14 @@ window.MHE_DATA = {
        "CH4": 87.0002,
        "N2O": 19.6867
       },
-      "electricity_kt_co2e": 103.0337
+      "fuels_kt_co2e": {
+       "Electricity": 103.0337,
+       "Gas": 146.9851,
+       "Transport fuel": 172.3189,
+       "Livestock, waste & land": 77.2669,
+       "Other fuels": 45.4589,
+       "Large industrial sites": 1.9472
+      }
      }
     },
     "2019": {
@@ -15869,7 +21147,14 @@ window.MHE_DATA = {
       "CH4": 24.894,
       "N2O": 20.103
      },
-     "electricity_kt_co2e": 85.7918,
+     "fuels_kt_co2e": {
+      "Electricity": 85.7918,
+      "Gas": 133.2183,
+      "Transport fuel": 165.4171,
+      "Livestock, waste & land": 33.848,
+      "Other fuels": 39.4935,
+      "Large industrial sites": 1.2088
+     },
      "gwp20": {
       "total_kt_co2e": 508.6898,
       "per_capita_t_co2e": 4.0991,
@@ -15888,7 +21173,14 @@ window.MHE_DATA = {
        "CH4": 74.6819,
        "N2O": 20.0272
       },
-      "electricity_kt_co2e": 90.9763
+      "fuels_kt_co2e": {
+       "Electricity": 90.9763,
+       "Gas": 140.188,
+       "Transport fuel": 167.2057,
+       "Livestock, waste & land": 66.1618,
+       "Other fuels": 42.9153,
+       "Large industrial sites": 1.2428
+      }
      }
     },
     "2020": {
@@ -15910,7 +21202,14 @@ window.MHE_DATA = {
       "CH4": 22.3113,
       "N2O": 19.7964
      },
-     "electricity_kt_co2e": 74.1791,
+     "fuels_kt_co2e": {
+      "Electricity": 74.1791,
+      "Gas": 134.5064,
+      "Transport fuel": 139.6925,
+      "Livestock, waste & land": 31.7751,
+      "Other fuels": 37.9817,
+      "Large industrial sites": 0.7955
+     },
      "gwp20": {
       "total_kt_co2e": 463.4781,
       "per_capita_t_co2e": 3.7372,
@@ -15929,7 +21228,14 @@ window.MHE_DATA = {
        "CH4": 66.9339,
        "N2O": 19.7217
       },
-      "electricity_kt_co2e": 78.7659
+      "fuels_kt_co2e": {
+       "Electricity": 78.7659,
+       "Gas": 141.1629,
+       "Transport fuel": 141.155,
+       "Livestock, waste & land": 60.1499,
+       "Other fuels": 41.4198,
+       "Large industrial sites": 0.8246
+      }
      }
     },
     "2021": {
@@ -15951,7 +21257,14 @@ window.MHE_DATA = {
       "CH4": 22.8505,
       "N2O": 20.0946
      },
-     "electricity_kt_co2e": 79.509,
+     "fuels_kt_co2e": {
+      "Electricity": 79.509,
+      "Gas": 135.5542,
+      "Transport fuel": 144.6784,
+      "Livestock, waste & land": 33.1898,
+      "Other fuels": 38.4526,
+      "Large industrial sites": 0.7876
+     },
      "gwp20": {
       "total_kt_co2e": 477.7967,
       "per_capita_t_co2e": 3.8387,
@@ -15970,7 +21283,14 @@ window.MHE_DATA = {
        "CH4": 68.5514,
        "N2O": 20.0187
       },
-      "electricity_kt_co2e": 84.0638
+      "fuels_kt_co2e": {
+       "Electricity": 84.0638,
+       "Gas": 141.5513,
+       "Transport fuel": 145.9231,
+       "Livestock, waste & land": 63.6455,
+       "Other fuels": 41.7979,
+       "Large industrial sites": 0.8152
+      }
      }
     },
     "2022": {
@@ -15992,7 +21312,14 @@ window.MHE_DATA = {
       "CH4": 23.114,
       "N2O": 19.9367
      },
-     "electricity_kt_co2e": 74.0304,
+     "fuels_kt_co2e": {
+      "Electricity": 74.0304,
+      "Gas": 114.7573,
+      "Transport fuel": 145.806,
+      "Livestock, waste & land": 34.2967,
+      "Other fuels": 32.4339,
+      "Large industrial sites": 0.7803
+     },
      "gwp20": {
       "total_kt_co2e": 448.2575,
       "per_capita_t_co2e": 3.5917,
@@ -16011,7 +21338,14 @@ window.MHE_DATA = {
        "CH4": 69.342,
        "N2O": 19.8615
       },
-      "electricity_kt_co2e": 78.2425
+      "fuels_kt_co2e": {
+       "Electricity": 78.2425,
+       "Gas": 120.0391,
+       "Transport fuel": 146.9121,
+       "Livestock, waste & land": 66.5775,
+       "Other fuels": 35.6805,
+       "Large industrial sites": 0.8058
+      }
      }
     },
     "2023": {
@@ -16033,7 +21367,14 @@ window.MHE_DATA = {
       "CH4": 25.2901,
       "N2O": 20.3061
      },
-     "electricity_kt_co2e": 63.2872,
+     "fuels_kt_co2e": {
+      "Electricity": 63.2872,
+      "Gas": 107.6324,
+      "Transport fuel": 144.8131,
+      "Livestock, waste & land": 37.3894,
+      "Other fuels": 32.3102,
+      "Large industrial sites": 0.7789
+     },
      "gwp20": {
       "total_kt_co2e": 436.7149,
       "per_capita_t_co2e": 3.465,
@@ -16052,7 +21393,14 @@ window.MHE_DATA = {
        "CH4": 75.8703,
        "N2O": 20.2294
       },
-      "electricity_kt_co2e": 67.0534
+      "fuels_kt_co2e": {
+       "Electricity": 67.0534,
+       "Gas": 112.5092,
+       "Transport fuel": 145.9024,
+       "Livestock, waste & land": 75.0863,
+       "Other fuels": 35.3602,
+       "Large industrial sites": 0.8035
+      }
      }
     },
     "2024": {
@@ -16074,7 +21422,14 @@ window.MHE_DATA = {
       "CH4": 24.2145,
       "N2O": 20.7045
      },
-     "electricity_kt_co2e": 52.431,
+     "fuels_kt_co2e": {
+      "Electricity": 52.431,
+      "Gas": 114.4558,
+      "Transport fuel": 139.4903,
+      "Livestock, waste & land": 36.4703,
+      "Other fuels": 27.6899,
+      "Large industrial sites": 0.7747
+     },
      "gwp20": {
       "total_kt_co2e": 419.663,
       "per_capita_t_co2e": 3.3048,
@@ -16093,7 +21448,14 @@ window.MHE_DATA = {
        "CH4": 72.6436,
        "N2O": 20.6264
       },
-      "electricity_kt_co2e": 55.9079
+      "fuels_kt_co2e": {
+       "Electricity": 55.9079,
+       "Gas": 119.5543,
+       "Transport fuel": 140.5117,
+       "Livestock, waste & land": 71.4931,
+       "Other fuels": 31.3975,
+       "Large industrial sites": 0.7984
+      }
      }
     }
    }
@@ -16123,7 +21485,14 @@ window.MHE_DATA = {
       "CH4": 75.3096,
       "N2O": 13.111
      },
-     "electricity_kt_co2e": 307.5181,
+     "fuels_kt_co2e": {
+      "Electricity": 307.5181,
+      "Gas": 211.7267,
+      "Transport fuel": 309.5548,
+      "Livestock, waste & land": 66.954,
+      "Other fuels": 61.052,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 1107.3756,
       "per_capita_t_co2e": 9.3775,
@@ -16142,7 +21511,14 @@ window.MHE_DATA = {
        "CH4": 225.9288,
        "N2O": 13.0615
       },
-      "electricity_kt_co2e": 326.307
+      "fuels_kt_co2e": {
+       "Electricity": 326.307,
+       "Gas": 224.7929,
+       "Transport fuel": 313.729,
+       "Livestock, waste & land": 178.2961,
+       "Other fuels": 64.2504,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2006": {
@@ -16164,7 +21540,14 @@ window.MHE_DATA = {
       "CH4": 72.7049,
       "N2O": 13.0546
      },
-     "electricity_kt_co2e": 322.3171,
+     "fuels_kt_co2e": {
+      "Electricity": 322.3171,
+      "Gas": 197.2753,
+      "Transport fuel": 302.114,
+      "Livestock, waste & land": 65.3411,
+      "Other fuels": 56.9489,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 1089.3569,
       "per_capita_t_co2e": 9.1208,
@@ -16183,7 +21566,14 @@ window.MHE_DATA = {
        "CH4": 218.1147,
        "N2O": 13.0054
       },
-      "electricity_kt_co2e": 339.7636
+      "fuels_kt_co2e": {
+       "Electricity": 339.7636,
+       "Gas": 209.4506,
+       "Transport fuel": 305.9315,
+       "Livestock, waste & land": 174.1346,
+       "Other fuels": 60.0766,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2007": {
@@ -16205,7 +21595,14 @@ window.MHE_DATA = {
       "CH4": 63.348,
       "N2O": 12.7311
      },
-     "electricity_kt_co2e": 311.7285,
+     "fuels_kt_co2e": {
+      "Electricity": 311.7285,
+      "Gas": 186.5242,
+      "Transport fuel": 304.4327,
+      "Livestock, waste & land": 56.7193,
+      "Other fuels": 57.3965,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 1043.4491,
       "per_capita_t_co2e": 8.6524,
@@ -16224,7 +21621,14 @@ window.MHE_DATA = {
        "CH4": 190.0439,
        "N2O": 12.683
       },
-      "electricity_kt_co2e": 327.8492
+      "fuels_kt_co2e": {
+       "Electricity": 327.8492,
+       "Gas": 197.8089,
+       "Transport fuel": 308.2017,
+       "Livestock, waste & land": 149.1909,
+       "Other fuels": 60.3984,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2008": {
@@ -16246,7 +21650,14 @@ window.MHE_DATA = {
       "CH4": 61.935,
       "N2O": 11.8761
      },
-     "electricity_kt_co2e": 315.5784,
+     "fuels_kt_co2e": {
+      "Electricity": 315.5784,
+      "Gas": 187.6448,
+      "Transport fuel": 285.3017,
+      "Livestock, waste & land": 55.0378,
+      "Other fuels": 48.4661,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 1015.854,
       "per_capita_t_co2e": 8.3739,
@@ -16265,7 +21676,14 @@ window.MHE_DATA = {
        "CH4": 185.8049,
        "N2O": 11.8313
       },
-      "electricity_kt_co2e": 332.0649
+      "fuels_kt_co2e": {
+       "Electricity": 332.0649,
+       "Gas": 198.2323,
+       "Transport fuel": 288.5201,
+       "Livestock, waste & land": 145.7012,
+       "Other fuels": 51.3355,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2009": {
@@ -16287,7 +21705,14 @@ window.MHE_DATA = {
       "CH4": 41.9732,
       "N2O": 11.8201
      },
-     "electricity_kt_co2e": 279.9963,
+     "fuels_kt_co2e": {
+      "Electricity": 279.9963,
+      "Gas": 168.9126,
+      "Transport fuel": 284.3092,
+      "Livestock, waste & land": 35.3587,
+      "Other fuels": 43.626,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 896.1048,
       "per_capita_t_co2e": 7.3225,
@@ -16306,7 +21731,14 @@ window.MHE_DATA = {
        "CH4": 125.9197,
        "N2O": 11.7755
       },
-      "electricity_kt_co2e": 296.2904
+      "fuels_kt_co2e": {
+       "Electricity": 296.2904,
+       "Gas": 178.6768,
+       "Transport fuel": 287.7441,
+       "Livestock, waste & land": 86.8478,
+       "Other fuels": 46.5457,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2010": {
@@ -16328,7 +21760,14 @@ window.MHE_DATA = {
       "CH4": 38.9645,
       "N2O": 12.4553
      },
-     "electricity_kt_co2e": 285.6062,
+     "fuels_kt_co2e": {
+      "Electricity": 285.6062,
+      "Gas": 186.665,
+      "Transport fuel": 286.9539,
+      "Livestock, waste & land": 32.9105,
+      "Other fuels": 49.4259,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 919.4434,
       "per_capita_t_co2e": 7.4005,
@@ -16347,7 +21786,14 @@ window.MHE_DATA = {
        "CH4": 116.8935,
        "N2O": 12.4083
       },
-      "electricity_kt_co2e": 300.9259
+      "fuels_kt_co2e": {
+       "Electricity": 300.9259,
+       "Gas": 197.3707,
+       "Transport fuel": 290.0598,
+       "Livestock, waste & land": 78.5036,
+       "Other fuels": 52.5835,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2011": {
@@ -16369,7 +21815,14 @@ window.MHE_DATA = {
       "CH4": 41.1858,
       "N2O": 12.612
      },
-     "electricity_kt_co2e": 271.5337,
+     "fuels_kt_co2e": {
+      "Electricity": 271.5337,
+      "Gas": 152.3978,
+      "Transport fuel": 282.9049,
+      "Livestock, waste & land": 35.7131,
+      "Other fuels": 46.7348,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 871.6085,
       "per_capita_t_co2e": 6.9257,
@@ -16388,7 +21841,14 @@ window.MHE_DATA = {
        "CH4": 123.5575,
        "N2O": 12.5644
       },
-      "electricity_kt_co2e": 286.3043
+      "fuels_kt_co2e": {
+       "Electricity": 286.3043,
+       "Gas": 162.0471,
+       "Transport fuel": 286.3274,
+       "Livestock, waste & land": 87.1461,
+       "Other fuels": 49.7834,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2012": {
@@ -16410,7 +21870,14 @@ window.MHE_DATA = {
       "CH4": 43.0742,
       "N2O": 13.23
      },
-     "electricity_kt_co2e": 288.2137,
+     "fuels_kt_co2e": {
+      "Electricity": 288.2137,
+      "Gas": 168.1486,
+      "Transport fuel": 277.9515,
+      "Livestock, waste & land": 37.5103,
+      "Other fuels": 42.0236,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 899.9462,
       "per_capita_t_co2e": 7.1152,
@@ -16429,7 +21896,14 @@ window.MHE_DATA = {
        "CH4": 129.2226,
        "N2O": 13.1801
       },
-      "electricity_kt_co2e": 301.5165
+      "fuels_kt_co2e": {
+       "Electricity": 301.5165,
+       "Gas": 179.8814,
+       "Transport fuel": 280.8733,
+       "Livestock, waste & land": 92.7347,
+       "Other fuels": 44.9403,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2013": {
@@ -16451,7 +21925,14 @@ window.MHE_DATA = {
       "CH4": 36.3222,
       "N2O": 13.0735
      },
-     "electricity_kt_co2e": 267.0591,
+     "fuels_kt_co2e": {
+      "Electricity": 267.0591,
+      "Gas": 173.7181,
+      "Transport fuel": 274.4946,
+      "Livestock, waste & land": 32.2772,
+      "Other fuels": 42.4584,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 862.6025,
       "per_capita_t_co2e": 6.7789,
@@ -16470,7 +21951,14 @@ window.MHE_DATA = {
        "CH4": 108.9666,
        "N2O": 13.0242
       },
-      "electricity_kt_co2e": 277.2556
+      "fuels_kt_co2e": {
+       "Electricity": 277.2556,
+       "Gas": 184.7596,
+       "Transport fuel": 277.3216,
+       "Livestock, waste & land": 77.792,
+       "Other fuels": 45.4736,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2014": {
@@ -16492,7 +21980,14 @@ window.MHE_DATA = {
       "CH4": 36.1201,
       "N2O": 13.2735
      },
-     "electricity_kt_co2e": 226.41,
+     "fuels_kt_co2e": {
+      "Electricity": 226.41,
+      "Gas": 147.7997,
+      "Transport fuel": 276.8985,
+      "Livestock, waste & land": 32.8622,
+      "Other fuels": 44.8798,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 801.0402,
       "per_capita_t_co2e": 6.2457,
@@ -16511,7 +22006,14 @@ window.MHE_DATA = {
        "CH4": 108.3603,
        "N2O": 13.2234
       },
-      "electricity_kt_co2e": 236.8202
+      "fuels_kt_co2e": {
+       "Electricity": 236.8202,
+       "Gas": 157.7323,
+       "Transport fuel": 279.6289,
+       "Livestock, waste & land": 79.049,
+       "Other fuels": 47.8098,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2015": {
@@ -16533,7 +22035,14 @@ window.MHE_DATA = {
       "CH4": 36.5904,
       "N2O": 13.0142
      },
-     "electricity_kt_co2e": 190.5829,
+     "fuels_kt_co2e": {
+      "Electricity": 190.5829,
+      "Gas": 151.1985,
+      "Transport fuel": 281.0484,
+      "Livestock, waste & land": 33.4321,
+      "Other fuels": 44.1467,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 773.5404,
       "per_capita_t_co2e": 6.03,
@@ -16552,7 +22061,14 @@ window.MHE_DATA = {
        "CH4": 109.7713,
        "N2O": 12.9651
       },
-      "electricity_kt_co2e": 199.927
+      "fuels_kt_co2e": {
+       "Electricity": 199.927,
+       "Gas": 160.9494,
+       "Transport fuel": 283.7317,
+       "Livestock, waste & land": 81.7823,
+       "Other fuels": 47.1501,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2016": {
@@ -16574,7 +22090,14 @@ window.MHE_DATA = {
       "CH4": 32.0362,
       "N2O": 12.6501
      },
-     "electricity_kt_co2e": 154.5466,
+     "fuels_kt_co2e": {
+      "Electricity": 154.5466,
+      "Gas": 153.828,
+      "Transport fuel": 291.0804,
+      "Livestock, waste & land": 30.1316,
+      "Other fuels": 41.221,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 734.8322,
       "per_capita_t_co2e": 5.7049,
@@ -16593,7 +22116,14 @@ window.MHE_DATA = {
        "CH4": 96.1085,
        "N2O": 12.6023
       },
-      "electricity_kt_co2e": 162.2575
+      "fuels_kt_co2e": {
+       "Electricity": 162.2575,
+       "Gas": 162.5664,
+       "Transport fuel": 293.7991,
+       "Livestock, waste & land": 71.9868,
+       "Other fuels": 44.2224,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2017": {
@@ -16615,7 +22145,14 @@ window.MHE_DATA = {
       "CH4": 31.5038,
       "N2O": 12.3383
      },
-     "electricity_kt_co2e": 137.0464,
+     "fuels_kt_co2e": {
+      "Electricity": 137.0464,
+      "Gas": 153.3104,
+      "Transport fuel": 291.7921,
+      "Livestock, waste & land": 29.5355,
+      "Other fuels": 39.2804,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 713.9258,
       "per_capita_t_co2e": 5.5178,
@@ -16634,7 +22171,14 @@ window.MHE_DATA = {
        "CH4": 94.5113,
        "N2O": 12.2918
       },
-      "electricity_kt_co2e": 144.1855
+      "fuels_kt_co2e": {
+       "Electricity": 144.1855,
+       "Gas": 161.4542,
+       "Transport fuel": 294.7267,
+       "Livestock, waste & land": 71.065,
+       "Other fuels": 42.4945,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2018": {
@@ -16656,7 +22200,14 @@ window.MHE_DATA = {
       "CH4": 31.7295,
       "N2O": 12.1762
      },
-     "electricity_kt_co2e": 125.6356,
+     "fuels_kt_co2e": {
+      "Electricity": 125.6356,
+      "Gas": 157.525,
+      "Transport fuel": 277.7616,
+      "Livestock, waste & land": 29.7664,
+      "Other fuels": 39.9429,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 694.0446,
       "per_capita_t_co2e": 5.3177,
@@ -16675,7 +22226,14 @@ window.MHE_DATA = {
        "CH4": 95.1885,
        "N2O": 12.1303
       },
-      "electricity_kt_co2e": 132.3898
+      "fuels_kt_co2e": {
+       "Electricity": 132.3898,
+       "Gas": 165.758,
+       "Transport fuel": 280.8234,
+       "Livestock, waste & land": 71.6683,
+       "Other fuels": 43.4051,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2019": {
@@ -16697,7 +22255,14 @@ window.MHE_DATA = {
       "CH4": 27.155,
       "N2O": 12.3128
      },
-     "electricity_kt_co2e": 113.8435,
+     "fuels_kt_co2e": {
+      "Electricity": 113.8435,
+      "Gas": 150.6781,
+      "Transport fuel": 266.7499,
+      "Livestock, waste & land": 25.6681,
+      "Other fuels": 35.1373,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 646.3403,
       "per_capita_t_co2e": 4.89,
@@ -16716,7 +22281,14 @@ window.MHE_DATA = {
        "CH4": 81.4649,
        "N2O": 12.2663
       },
-      "electricity_kt_co2e": 120.723
+      "fuels_kt_co2e": {
+       "Electricity": 120.723,
+       "Gas": 158.5612,
+       "Transport fuel": 269.5166,
+       "Livestock, waste & land": 58.8954,
+       "Other fuels": 38.6441,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2020": {
@@ -16738,7 +22310,14 @@ window.MHE_DATA = {
       "CH4": 23.7985,
       "N2O": 11.6889
      },
-     "electricity_kt_co2e": 96.6047,
+     "fuels_kt_co2e": {
+      "Electricity": 96.6047,
+      "Gas": 162.9532,
+      "Transport fuel": 216.1966,
+      "Livestock, waste & land": 22.5732,
+      "Other fuels": 36.2494,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 582.1299,
       "per_capita_t_co2e": 4.3413,
@@ -16757,7 +22336,14 @@ window.MHE_DATA = {
        "CH4": 71.3955,
        "N2O": 11.6448
       },
-      "electricity_kt_co2e": 102.5779
+      "fuels_kt_co2e": {
+       "Electricity": 102.5779,
+       "Gas": 171.0175,
+       "Transport fuel": 218.3914,
+       "Livestock, waste & land": 50.2449,
+       "Other fuels": 39.8982,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2021": {
@@ -16779,7 +22365,14 @@ window.MHE_DATA = {
       "CH4": 24.2525,
       "N2O": 11.929
      },
-     "electricity_kt_co2e": 103.4557,
+     "fuels_kt_co2e": {
+      "Electricity": 103.4557,
+      "Gas": 163.7624,
+      "Transport fuel": 227.5535,
+      "Livestock, waste & land": 23.7442,
+      "Other fuels": 39.9074,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 606.8831,
       "per_capita_t_co2e": 4.431,
@@ -16798,7 +22391,14 @@ window.MHE_DATA = {
        "CH4": 72.7574,
        "N2O": 11.884
       },
-      "electricity_kt_co2e": 109.3824
+      "fuels_kt_co2e": {
+       "Electricity": 109.3824,
+       "Gas": 171.0073,
+       "Transport fuel": 229.4318,
+       "Livestock, waste & land": 53.1658,
+       "Other fuels": 43.8958,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2022": {
@@ -16820,7 +22420,14 @@ window.MHE_DATA = {
       "CH4": 24.306,
       "N2O": 11.4446
      },
-     "electricity_kt_co2e": 98.1093,
+     "fuels_kt_co2e": {
+      "Electricity": 98.1093,
+      "Gas": 141.1427,
+      "Transport fuel": 233.0305,
+      "Livestock, waste & land": 24.4477,
+      "Other fuels": 32.5206,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 577.8196,
       "per_capita_t_co2e": 4.1533,
@@ -16839,7 +22446,14 @@ window.MHE_DATA = {
        "CH4": 72.918,
        "N2O": 11.4014
       },
-      "electricity_kt_co2e": 103.6913
+      "fuels_kt_co2e": {
+       "Electricity": 103.6913,
+       "Gas": 147.6389,
+       "Transport fuel": 234.7142,
+       "Livestock, waste & land": 55.422,
+       "Other fuels": 36.3532,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2023": {
@@ -16861,7 +22475,14 @@ window.MHE_DATA = {
       "CH4": 26.5566,
       "N2O": 11.5463
      },
-     "electricity_kt_co2e": 83.099,
+     "fuels_kt_co2e": {
+      "Electricity": 83.099,
+      "Gas": 127.8562,
+      "Transport fuel": 232.2198,
+      "Livestock, waste & land": 27.4455,
+      "Other fuels": 32.578,
+      "Large industrial sites": 0.0
+     },
      "gwp20": {
       "total_kt_co2e": 556.2681,
       "per_capita_t_co2e": 3.9452,
@@ -16880,7 +22501,14 @@ window.MHE_DATA = {
        "CH4": 79.6698,
        "N2O": 11.5027
       },
-      "electricity_kt_co2e": 88.0441
+      "fuels_kt_co2e": {
+       "Electricity": 88.0441,
+       "Gas": 133.6492,
+       "Transport fuel": 233.8838,
+       "Livestock, waste & land": 64.4158,
+       "Other fuels": 36.2753,
+       "Large industrial sites": 0.0
+      }
      }
     },
     "2024": {
@@ -16902,7 +22530,14 @@ window.MHE_DATA = {
       "CH4": 25.2398,
       "N2O": 11.77
      },
-     "electricity_kt_co2e": 69.7075,
+     "fuels_kt_co2e": {
+      "Electricity": 69.7075,
+      "Gas": 137.2189,
+      "Transport fuel": 229.2029,
+      "Livestock, waste & land": 26.0571,
+      "Other fuels": 32.013,
+      "Large industrial sites": 0.0006
+     },
      "gwp20": {
       "total_kt_co2e": 544.6353,
       "per_capita_t_co2e": 3.8104,
@@ -16921,7 +22556,14 @@ window.MHE_DATA = {
        "CH4": 75.7195,
        "N2O": 11.7256
       },
-      "electricity_kt_co2e": 74.33
+      "fuels_kt_co2e": {
+       "Electricity": 74.33,
+       "Gas": 143.3315,
+       "Transport fuel": 230.7954,
+       "Livestock, waste & land": 60.0409,
+       "Other fuels": 36.1369,
+       "Large industrial sites": 0.0006
+      }
      }
     }
    }

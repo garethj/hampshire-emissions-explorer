@@ -38,7 +38,9 @@ YEARS = [2020, 2021]
 FOOTPRINT_YEARS = {2019: (800.0, 450.0), 2020: (700.0, 400.0)}
 SECTORS_SUBS = {
     "Transport": ["Transport Road"],
-    "Agriculture": ["Agriculture Livestock"],
+    "Agriculture": ["Agriculture Livestock", "Agriculture 'Other'"],
+    "Industry": ["Industry 'Other'", "Large Industrial Installations"],
+    "Waste": ["Waste 'Other'"],
     "Domestic": ["Domestic Electricity", "Domestic Gas"],
     "Commercial": ["Commercial Electricity"],
 }
@@ -167,20 +169,46 @@ class TestProcessPipelineFixture(unittest.TestCase):
             self.assertAlmostEqual(uk["per_capita_t_co2e"], total / pop, places=3)
             self.assertAlmostEqual(uk["gwp20"]["per_capita_t_co2e"], total_gwp20 / pop, places=3)
 
-    def test_electricity_sums_only_electricity_subsectors_across_sectors(self):
-        # Domestic and Commercial each have one electricity sub-sector in the fixture; Domestic Gas
-        # and the other sectors must stay out of it.
+    def test_fuels_regroup_every_subsector_across_sectors(self):
+        # Which sectors' sub-sectors make up each fuel. Every sub-sector of a sector has the same
+        # value in the fixture. An "'Other'" is fuel, except waste's.
+        made_of = {
+            "Electricity": ["Domestic", "Commercial"],
+            "Gas": ["Domestic"],
+            "Transport fuel": ["Transport"],
+            "Livestock, waste & land": ["Agriculture", "Waste"],
+            "Other fuels": ["Agriculture", "Industry"],
+            "Large industrial sites": ["Industry"],
+        }
         for year in YEARS:
-            expected = expected_gwp20 = 0.0
-            for la in lc.MID_HAMPSHIRE_LAS:
-                for sector in ("Domestic", "Commercial"):
-                    for gas in GASES:
-                        v = la_base_value(la, year, sector, gas) * lc.MID_HAMPSHIRE_RETAINED_FRACTION[la]
-                        expected += v
-                        expected_gwp20 += v * GWP20[gas] / GWP100[gas]
             yd = self.out["regions"]["mid-hampshire"]["years"][str(year)]
-            self.assertAlmostEqual(yd["electricity_kt_co2e"], expected, places=2)
-            self.assertAlmostEqual(yd["gwp20"]["electricity_kt_co2e"], expected_gwp20, places=2)
+            self.assertEqual(set(yd["fuels_kt_co2e"]), set(made_of))
+            for fuel, sectors in made_of.items():
+                expected = expected_gwp20 = 0.0
+                for la in lc.MID_HAMPSHIRE_LAS:
+                    for sector in sectors:
+                        for gas in GASES:
+                            v = la_base_value(la, year, sector, gas) * lc.MID_HAMPSHIRE_RETAINED_FRACTION[la]
+                            expected += v
+                            expected_gwp20 += v * GWP20[gas] / GWP100[gas]
+                self.assertAlmostEqual(yd["fuels_kt_co2e"][fuel], expected, places=2, msg=fuel)
+                self.assertAlmostEqual(yd["gwp20"]["fuels_kt_co2e"][fuel], expected_gwp20, places=2, msg=fuel)
+
+    def test_a_new_kind_of_subsector_stops_the_pipeline(self):
+        # Rather than quietly dropping out of the fuel totals.
+        with TemporaryDirectory() as tmp:
+            src = os.path.join(tmp, "fixture.csv")
+            write_fixture_csv(src)
+            with open(src) as f:
+                text = f.read()
+            with open(src, "w") as f:
+                f.write(text.replace("Commercial Electricity", "Commercial Hydrogen"))
+            ods = os.path.join(tmp, "footprint.ods")
+            write_footprint_ods(ods, FOOTPRINT_YEARS)
+            result = subprocess.run([sys.executable, os.path.join(DATA_DIR, "process.py"), src, ods], cwd=tmp,
+                                    env=dict(os.environ, PYTHONPATH=DATA_DIR), capture_output=True, text=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Commercial Hydrogen", result.stderr)
 
     def test_per_capita_matches_population_weighted_average(self):
         year = YEARS[0]

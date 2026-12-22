@@ -128,8 +128,12 @@
         <h3 id="sector-chart-title">Winchester emissions per person by sector, 2023</h3>
         <button class="info-btn" data-info="sector-chart" aria-label="About this chart">i</button>
       </div>
-      <div class="sector-detail-row" id="sector-detail-toggle-group">
-        <label class="detail-toggle">
+      <div class="sector-detail-row">
+        <div class="seg-toggle" role="group" aria-label="Choose emissions breakdown">
+          <button class="seg-btn is-active" data-sector-view="sector">By sector</button>
+          <button class="seg-btn" data-sector-view="fuel">By fuel</button>
+        </div>
+        <label class="detail-toggle" id="sector-detail-toggle-group">
           <input type="checkbox" id="sector-detail-toggle" autocomplete="off">
           <span>Show sub-sector detail</span>
         </label>

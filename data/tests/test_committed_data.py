@@ -150,15 +150,25 @@ class TestEmissionsInvariants(unittest.TestCase):
             assertClose(self, total, yd["total_kt_co2e"], 0.05,
                         f"{key} {year} ({horizon}): gases don't sum to total")
 
-    def test_electricity_matches_latest_year_subsectors_and_is_part_of_total(self):
+    def test_fuels_sum_to_total_and_match_latest_year_subsectors(self):
         detail = EMISSIONS["subsector_detail_latest_year"]
+        fuel_of = EMISSIONS["meta"]["fuel_of_subsector"]
         for key, year, horizon, yd in self.iter_year_data():
-            self.assertGreater(yd["electricity_kt_co2e"], 0, f"{key} {year} ({horizon})")
-            self.assertLess(yd["electricity_kt_co2e"], yd["total_kt_co2e"], f"{key} {year} ({horizon})")
+            fuels = yd["fuels_kt_co2e"]
+            self.assertEqual(list(fuels), EMISSIONS["meta"]["fuels"])
+            assertClose(self, sum(fuels.values()), yd["total_kt_co2e"], 0.05,
+                        f"{key} {year} ({horizon}): fuels don't sum to total")
+            # Transport is all fuel, and only land use can take emissions out of the air.
+            assertClose(self, fuels["Transport fuel"], yd["sectors_kt_co2e"]["Transport"], 0.05, f"{key} {year} ({horizon})")
+            self.assertGreater(fuels["Electricity"], 0, f"{key} {year} ({horizon})")
+            for fuel, value in fuels.items():
+                if fuel != "Livestock, waste & land":
+                    self.assertGreaterEqual(value, 0, f"{key} {year} ({horizon}): {fuel}")
             if str(year) == str(detail["year"]):
                 root = detail["gwp20"] if horizon == "gwp20" else detail
-                expected = sum(v for subs in root[key].values() for sub, v in subs.items() if "Electricity" in sub)
-                assertClose(self, yd["electricity_kt_co2e"], expected, 0.05, f"{key} {year} ({horizon})")
+                for fuel, value in fuels.items():
+                    expected = sum(v for subs in root[key].values() for sub, v in subs.items() if fuel_of[sub] == fuel)
+                    assertClose(self, value, expected, 0.05, f"{key} {year} ({horizon}): {fuel}")
 
     def test_per_capita_matches_total_over_population(self):
         for key, year, horizon, yd in self.iter_year_data():

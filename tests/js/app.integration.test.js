@@ -267,6 +267,7 @@ const LINK_SETTINGS = {
   "compare=all": "#compare-constituents-toggle",
   "change=1": "#pct-change-toggle",
   "footprint=1": "#footprint-toggle",
+  "emissions=fuel": '[data-sector-view="fuel"]',
   "subsectors=1": "#sector-detail-toggle",
   "units=ktoe": '[data-energy-unit="toe"]',
   "consumption=sector": '[data-consumption-view="sector"]',
@@ -296,7 +297,8 @@ test("the URL carries every setting, and opening it shows exactly the same scree
     ["view=trend", "footprint=1"],
     ["metric=total", "compare=all", "change=1"],
     ["metric=total", "view=trend", "scale=fixed", "compare=all", "change=1", "footprint=1", "units=ktoe", "consumption=sector"],
-    ["horizon=20", "subsectors=1", "fuels=all"],
+    ["horizon=20", "emissions=fuel", "subsectors=1", "fuels=all"],
+    ["view=trend", "scale=fixed", "emissions=fuel"],
   ];
   for (const region of ["winchester", "south-west-hampshire", "hampshire-solent"]) {
     for (const settings of sets) {
@@ -400,7 +402,7 @@ test("every chart has a description with its figures, and its table and button a
 test("every figure in every chart's pop-ups is in its table, so nothing needs a mouse", async () => {
   // A pop-up's breakdown of a sector or fuel group is in the table with the detail box ticked.
   const settings = ["", "&metric=total", "&view=trend", "&view=trend&metric=total", "&view=trend&footprint=1", "&view=trend&change=1&footprint=1", "&change=1",
-    "&units=ktoe&consumption=sector", "&view=trend&units=ktoe&consumption=sector", "&view=trend&metric=total&compare=all&horizon=20"];
+    "&emissions=fuel", "&view=trend&emissions=fuel", "&units=ktoe&consumption=sector", "&view=trend&units=ktoe&consumption=sector", "&view=trend&metric=total&compare=all&horizon=20"];
   const detail = "&subsectors=1&fuels=all";
   const figures = (text) => text.replace(/CO2e?|DUKES \d{4}|(vs|since) \d{4}/g, "").match(/\d[\d,]*(\.\d+)?/g) || [];
   let checked = 0;
@@ -437,6 +439,42 @@ test("every figure in every chart's pop-ups is in its table, so nothing needs a 
   assert.ok(checked > 5000, `only ${checked} figures checked`);
 });
 
+test("emissions by fuel: switches, adds up, and leaves out what an area hardly has", async () => {
+  const { window, errors } = await loadApp({ region: "winchester" });
+  const doc = window.document;
+  const labels = () => Array.from(doc.querySelectorAll('#sector-chart svg text[text-anchor="end"]')).map((t) => t.textContent);
+  const cells = () => Array.from(doc.querySelectorAll("#sector-table tbody tr")).map((r) => Array.from(r.children).map((c) => c.textContent));
+  const fuels = window.MHE_DATA.regions.winchester.years[window.MHE_DATA.meta.years.at(-1)].fuels_kt_co2e;
+  fireClick(window, doc.querySelector('[data-metric="total"]'));
+  fireClick(window, doc.querySelector('[data-sector-view="fuel"]'));
+
+  assert.match(doc.getElementById("sector-chart-title").textContent, /^Winchester emissions by fuel, /);
+  // Biggest first. Winchester has no large industrial sites, so only the table lists them.
+  const order = Object.keys(fuels).sort((a, b) => fuels[b] - fuels[a]);
+  assert.deepEqual(cells().map((r) => r[0]), order);
+  assert.deepEqual(labels(), order.filter((f) => f !== "Large industrial sites"));
+  assert.ok(Math.abs(cells().reduce((sum, r) => sum + parseFloat(r[2]), 0) - 100) < 0.5);
+
+  const box = doc.getElementById("sector-detail-toggle");
+  box.checked = true;
+  fireChange(window, box);
+  assert.ok(cells().some((r) => r[0] === "Gas" && r[1] === "Domestic Gas"));
+  assert.ok(labels().includes("Gas — Domestic"), labels().join());
+
+  const names = () => Array.from(doc.querySelectorAll("#sector-chart .line-label")).map((e) => e.textContent);
+  fireClick(window, doc.querySelector('[data-view="historical"]'));
+  assert.equal(names().length, 5);
+  const sel = doc.getElementById("region-select");
+  sel.value = "new-forest";
+  fireChange(window, sel);
+  assert.ok(names().includes("Large industrial sites"));
+  // The switch has to stay reachable here, where the sub-sector tickbox beside it is hidden.
+  assert.equal(doc.querySelector('[data-sector-view="sector"]').closest(".is-hidden"), null);
+  fireClick(window, doc.querySelector('[data-sector-view="sector"]'));
+  assert.ok(names().includes("Domestic"));
+  assert.deepEqual(errors, []);
+});
+
 test("each trend line is named at its end, not only in the colour legend", async () => {
   const { window } = await loadApp({ region: "gosport" });
   const doc = window.document;
@@ -458,7 +496,7 @@ test("buttons say which of them is selected, and a change of view is announced",
   assert.equal(status.textContent, "");
   fireClick(window, doc.querySelector('[data-metric="total"]'));
   assert.equal(status.textContent, "Charts updated. Now showing " + doc.getElementById("sector-chart-title").textContent + ".");
-  for (const selector of ['[data-view="historical"]', '[data-horizon="gwp20"]', '[data-scale-mode="fixed"]', '[data-energy-unit="toe"]', '[data-consumption-view="sector"]', "#reset-controls"]) {
+  for (const selector of ['[data-view="historical"]', '[data-horizon="gwp20"]', '[data-scale-mode="fixed"]', '[data-energy-unit="toe"]', '[data-sector-view="fuel"]', '[data-consumption-view="sector"]', "#reset-controls"]) {
     fireClick(window, doc.querySelector(selector));
     check();
   }
@@ -1420,14 +1458,14 @@ test("trend dialog says how much of every region's fall came from electricity, o
       const at = y => { const yd = DATA.regions[key].years[y]; return horizon === "gwp20" ? yd.gwp20 : yd; };
       const a = at(y0), b = at(y1);
       const fall = a.total_kt_co2e - b.total_kt_co2e;
-      const elecFall = a.electricity_kt_co2e - b.electricity_kt_co2e;
-      const rest = yd => yd.total_kt_co2e - yd.electricity_kt_co2e;
+      const elecFall = a.fuels_kt_co2e.Electricity - b.fuels_kt_co2e.Electricity;
+      const rest = yd => yd.total_kt_co2e - yd.fuels_kt_co2e.Electricity;
       const text = figure.textContent;
       [
         `In ${name}, emissions fell ${pct(fall / a.total_kt_co2e)} from ${y0} to ${y1}`,
         `Electricity accounts for ${pct(elecFall / fall)} of that fall`,
         `everything else fell ${pct(1 - rest(b) / rest(a))}`,
-        `Electricity is now only ${pct(b.electricity_kt_co2e / b.total_kt_co2e)}`
+        `Electricity is now only ${pct(b.fuels_kt_co2e.Electricity / b.total_kt_co2e)}`
       ].forEach(part => assert.ok(text.includes(part), `${key} (${horizon}): expected "${part}" in "${text}"`));
       doc.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Escape" }));
     }
