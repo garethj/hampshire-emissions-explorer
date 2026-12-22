@@ -1,4 +1,4 @@
-# Project instructions — Hampshire Emissions Explorer
+# Project instructions — Hampshire and the Solent Emissions Explorer
 
 ## Don't clutter the main page — put explanatory/derived text in the chart's (i) dialog instead
 

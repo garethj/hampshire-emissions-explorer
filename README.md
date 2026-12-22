@@ -1,4 +1,4 @@
-# Hampshire Emissions Explorer
+# Hampshire and the Solent Emissions Explorer
 
 A small, static, client-side dashboard comparing greenhouse gas emissions across every Hampshire local authority and every proposed future unitary — 20 regions in four tiers: the 11 historic districts and 3 current unitaries (Portsmouth, Southampton, Isle of Wight) as they exist today; Hampshire, the county council area those 11 districts sit within (i.e. everything except Portsmouth, Southampton and Isle of Wight); the four unitary authorities the Government is minded to create in place of the 11 districts, Portsmouth and Southampton (North Hampshire, Mid-Hampshire, South East Hampshire, South West Hampshire), shown as provisional since that decision (10 December 2026) isn't final; and Hampshire and the Solent, the Combined County Authority sitting above all of them. Built for the Hampshire Local Government Reorganisation working group, and branded as a [WinACC](https://www.winacc.org.uk/) (Winchester Action on the Climate Crisis) tool.
 
