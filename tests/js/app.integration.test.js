@@ -31,6 +31,11 @@ function setCompare(window, mode) {
   fireChange(window, box);
 }
 
+// Clicks "% change", or "Amounts".
+function setChange(window, on) {
+  fireClick(window, window.document.querySelector(`[data-show="${on ? "change" : "amounts"}"]`));
+}
+
 // Generation is shown only up to the latest year emissions and consumption also cover.
 function latestShownGenerationYear(DATA, ENERGY_DATA) {
   return Math.max(...ENERGY_DATA.meta.generation_years.filter((y) =>
@@ -265,7 +270,7 @@ const LINK_SETTINGS = {
   "horizon=20": '[data-horizon="gwp20"]',
   "scale=fixed": '[data-scale-mode="fixed"]',
   "compare=all": "#compare-constituents-toggle",
-  "change=1": "#pct-change-toggle",
+  "change=1": '[data-show="change"]',
   "footprint=1": "#footprint-toggle",
   "emissions=fuel": '[data-sector-view="fuel"]',
   "subsectors=1": "#sector-detail-toggle",
@@ -318,9 +323,9 @@ test("the plain address stays plain, and turning a setting off takes it out of t
   const { window } = await loadApp();
   assert.equal(window.location.search, "");
   Object.values(LINK_SETTINGS).forEach((selector) => assert.ok(window.document.querySelector(selector), selector));
-  use(window, "#pct-change-toggle");
+  setChange(window, true);
   assert.equal(window.location.search, "?change=1");
-  use(window, "#pct-change-toggle");
+  setChange(window, false);
   assert.equal(window.location.search, "");
   assert.equal(window.history.length, 1, "settings shouldn't add Back button stops");
 });
@@ -401,7 +406,7 @@ test("every chart has a description with its figures, and its table and button a
 
 test("every figure in every chart's pop-ups is in its table, so nothing needs a mouse", async () => {
   // A pop-up's breakdown of a sector or fuel group is in the table with the detail box ticked.
-  const settings = ["", "&metric=total", "&view=trend", "&view=trend&metric=total", "&view=trend&footprint=1", "&view=trend&change=1&footprint=1", "&change=1",
+  const settings = ["", "&metric=total", "&view=trend", "&view=trend&metric=total", "&view=trend&footprint=1", "&view=trend&change=1&footprint=1", "&change=1", "&change=1&metric=total&emissions=fuel", "&view=trend&change=1&metric=total&emissions=fuel",
     "&emissions=fuel", "&view=trend&emissions=fuel", "&units=ktoe&consumption=sector", "&view=trend&units=ktoe&consumption=sector", "&view=trend&metric=total&compare=all&horizon=20"];
   const detail = "&subsectors=1&fuels=all";
   const figures = (text) => text.replace(/CO2e?|DUKES \d{4}|(vs|since) \d{4}/g, "").match(/\d[\d,]*(\.\d+)?/g) || [];
@@ -538,11 +543,11 @@ test("info modal opens with non-empty content and closes on Escape", async () =>
   assert.ok(doc.getElementById("modal-overlay").classList.contains("is-hidden"));
 });
 
-test("only the area, metric and view are pinned, and More options says what's been changed inside it", async () => {
+test("only the area, metric, view and amounts or % change are pinned, and More options says what's been changed inside it", async () => {
   const { window } = await loadApp({ search: "?horizon=20&units=ktoe&metric=total" });
   const doc = window.document;
   const pinned = Array.from(doc.querySelectorAll("#control-panel :is(select, .seg-btn)")).map((e) => e.id || Object.keys(e.dataset)[0]);
-  assert.deepEqual([...new Set(pinned)], ["region-select", "metric", "view"]);
+  assert.deepEqual([...new Set(pinned)], ["region-select", "metric", "view", "show"]);
   const button = doc.getElementById("more-options-toggle"), panel = doc.getElementById("more-options");
   for (const name of ["horizon", "scale-mode", "energy-unit"]) assert.equal(panel.querySelectorAll(`[data-${name}]`).length, 2);
   assert.equal(button.textContent, "More options: 20-year horizon, ktoe units");
@@ -1782,7 +1787,7 @@ test("the trend chart's tickboxes work in every combination, for every region", 
         for (const pct of [false, true]) {
           for (const footprint of [false, true]) {
             setCompare(window, compare ? "constituents" : "context");
-            set(window, "pct-change-toggle", pct);
+            setChange(window, pct);
             set(window, "footprint-toggle", footprint);
             const combo = `${key} ${metric} compare=${compare} pct=${pct} footprint=${footprint}`;
             assert.deepEqual(dom.errors, [], combo);
@@ -1833,9 +1838,7 @@ test("UK average shows per person and in % change, never on plain totals", async
         click("horizon", "gwp100");
       }
     }
-    const box = doc.getElementById("pct-change-toggle");
-    box.checked = true;
-    fireChange(window, box);
+    setChange(window, true);
     click("metric", "total");
     assert.equal(refs(), 1, "UK should show in % change on totals");
   }
@@ -1846,17 +1849,10 @@ test("% change view compares each region with its own 2005 figure, on both metri
     const { window } = await loadApp({ region });
     const { DATA } = getData(window);
     const doc = window.document;
-    const box = doc.getElementById("pct-change-toggle");
-    const label = doc.getElementById("pct-change-toggle-label");
-
-    // Off by default, and labelled with the year it compares with in each view.
-    assert.match(label.textContent, /since 2023/);
+    // Off by default.
+    assert.doesNotMatch(doc.getElementById("trend-chart-title").textContent, /%/);
     fireClick(window, doc.querySelector('[data-view="historical"]'));
-    assert.match(label.textContent, /since 2005/);
-    assert.equal(box.checked, false);
-
-    box.checked = true;
-    fireChange(window, box);
+    setChange(window, true);
     setCompare(window, "constituents");
 
     for (const metric of ["total", "per_capita"]) {
@@ -1894,9 +1890,7 @@ test("% change axis is the same for every region and scale mode, and its lines s
     const { window } = await loadApp({ region: key });
     const doc = window.document;
     fireClick(window, doc.querySelector('[data-view="historical"]'));
-    const box = doc.getElementById("pct-change-toggle");
-    box.checked = true;
-    fireChange(window, box);
+    setChange(window, true);
     if (withFootprint) setFootprint(window, true);
     for (const mode of ["auto", "fixed"]) {
       fireClick(window, doc.querySelector(`[data-scale-mode="${mode}"]`));
@@ -1914,27 +1908,18 @@ test("% change axis is the same for every region and scale mode, and its lines s
   }
 });
 
-test("footprint and % change can be ticked together, each compared with its own 2005 figure", async () => {
-  const pctOn = (window, on) => {
-    const box = window.document.getElementById("pct-change-toggle");
-    box.checked = on;
-    fireChange(window, box);
-  };
+test("footprint and % change can be used together, each compared with its own 2005 figure", async () => {
   for (const footprintFirst of [true, false]) {
     const { window } = await loadApp({ region: "winchester" });
     const { DATA } = getData(window);
     const doc = window.document;
     const fp = doc.getElementById("footprint-toggle");
-    const pct = doc.getElementById("pct-change-toggle");
     fireClick(window, doc.querySelector('[data-view="historical"]'));
-    if (footprintFirst) { setFootprint(window, true); pctOn(window, true); }
-    else { pctOn(window, true); setFootprint(window, true); }
+    if (footprintFirst) { setFootprint(window, true); setChange(window, true); }
+    else { setChange(window, true); setFootprint(window, true); }
 
     // Whichever is ticked first, neither disables or unticks the other.
-    for (const box of [fp, pct]) {
-      assert.equal(box.disabled, false);
-      assert.equal(box.checked, true);
-    }
+    assert.ok(!fp.disabled && fp.checked);
     assert.equal(doc.querySelectorAll("#trend-chart path.footprint-line").length, 3);
 
     const header = Array.from(doc.querySelectorAll("#trend-table thead th")).map((th) => th.textContent);
@@ -1958,9 +1943,7 @@ test("latest-year % change ranks every plotted area against the year before, in 
     const dom = await loadApp({ region });
     const { window } = dom;
     const doc = window.document;
-    const box = doc.getElementById("pct-change-toggle");
-    box.checked = true;
-    fireChange(window, box);
+    setChange(window, true);
     for (const compare of ["context", "constituents"]) {
       setCompare(window, compare);
       for (const metric of ["total", "per_capita"]) {
@@ -2001,16 +1984,14 @@ test("latest-year % change ranks every plotted area against the year before, in 
 test("Winchester's 2024 total rose while its emissions per person fell, and the dialog says so", async () => {
   const { window } = await loadApp({ region: "hampshire" });
   const doc = window.document;
-  const box = doc.getElementById("pct-change-toggle");
-  box.checked = true;
-  fireChange(window, box);
+  setChange(window, true);
   setCompare(window, "constituents");
   const winchester = () => tableRows(window, "trend-table").find((r) => r[0] === "Winchester")[3];
   assert.equal(winchester(), "-0.6%");
   fireClick(window, doc.querySelector('[data-metric="total"]'));
   assert.equal(winchester(), "+1.2%");
   assert.equal(tableRows(window, "trend-table")[0][0], "Winchester");
-  fireClick(window, doc.querySelector('[data-info="trend-chart"]'));
+  fireClick(window, doc.querySelector('[data-info="change-toggle"]'));
   const text = doc.getElementById("modal-body").textContent;
   for (const figure of ["+1.2%", "-0.6%", "-12.0%", "+5.2%"]) assert.ok(text.includes(figure), figure);
 });
@@ -2018,18 +1999,119 @@ test("Winchester's 2024 total rose while its emissions per person fell, and the 
 test("latest-year view ignores the footprint tickbox and keeps % change, and going back restores both", async () => {
   const { window } = await loadApp({ region: "winchester" });
   const doc = window.document;
-  const boxes = ["pct-change-toggle", "footprint-toggle"].map((id) => doc.getElementById(id));
+  const box = doc.getElementById("footprint-toggle");
+  const title = () => doc.getElementById("trend-chart-title").textContent;
   fireClick(window, doc.querySelector('[data-view="historical"]'));
-  boxes.forEach((box) => { box.checked = true; fireChange(window, box); });
+  setFootprint(window, true);
+  setChange(window, true);
 
   fireClick(window, doc.querySelector('[data-view="latest"]'));
-  assert.match(doc.getElementById("trend-chart-title").textContent, /% change.*2023–2024/);
-  assert.ok(!boxes[0].disabled && boxes[0].checked);
-  assert.ok(boxes[1].disabled && !boxes[1].checked);
+  assert.match(title(), /% change.*2023–2024/);
+  assert.ok(box.disabled && !box.checked);
 
   fireClick(window, doc.querySelector('[data-view="historical"]'));
-  assert.match(doc.getElementById("trend-chart-title").textContent, /% change/);
-  boxes.forEach((box) => assert.ok(!box.disabled && box.checked, box.id));
+  assert.match(title(), /% change/);
+  assert.ok(!box.disabled && box.checked);
+});
+
+// What the breakdown charts show under "% change", worked out from the data by itself: each category's
+// figures in the years compared, and the area's total in the first.
+function changeFigures(window, region, chart, search) {
+  const { DATA, ENERGY_DATA } = getData(window), trend = search.includes("view=trend"), perPerson = !search.includes("metric=total");
+  const years = chart === "generation" ? ENERGY_DATA.meta.generation_years.filter((y) => y <= 2024) : DATA.meta.years;
+  const shown = trend ? years : years.slice(-2);
+  const each = (y, v) => (perPerson ? v / DATA.regions[region].years[y].population_thousands : v);
+  const parts = (y) => {
+    const yd = DATA.regions[region].years[y], em = search.includes("horizon=20") ? yd.gwp20 : yd, e = ENERGY_DATA.regions[region];
+    if (chart === "sector") return search.includes("emissions=fuel") ? em.fuels_kt_co2e : em.sectors_kt_co2e;
+    if (chart === "gas") return em.gases_kt_co2e;
+    if (chart === "generation") return { Solar: e.generation[y].by_technology_mwh.Solar };
+    return e.consumption[y].sector_ktoe;
+  };
+  return { years: shown, parts: Object.keys(parts(shown[0])).map((name) => ({ name, values: shown.map((y) => each(y, parts(y)[name])) })),
+    total: Object.values(parts(shown[0])).reduce((a, v) => a + v, 0) / (perPerson ? DATA.regions[region].years[shown[0]].population_thousands : 1) };
+}
+
+test("% change is right on every breakdown chart, for every region, and n/a where a percentage means nothing", async () => {
+  const { window } = await loadApp({ search: "?change=1&consumption=sector" });
+  const doc = window.document, { DATA } = getData(window), sel = doc.getElementById("region-select");
+  const label = { LULUCF: "Land use & forestry", CH4: "CH4 (methane)", N2O: "N2O (nitrous oxide)", "Industrial, Commercial and other": "Industrial, commercial & other" };
+  let checked = 0, na = 0;
+  for (const settings of [[], ["metric=total", "emissions=fuel"], ["horizon=20", "scale=fixed"], ["view=trend"], ["view=trend", "metric=total", "emissions=fuel", "horizon=20", "scale=fixed"]]) {
+    const search = settings.map((x) => "&" + x).join(""), trend = settings.includes("view=trend");
+    fireClick(window, doc.getElementById("reset-controls"));
+    ["change=1", "consumption=sector", ...settings].forEach((x) => use(window, LINK_SETTINGS[x]));
+    for (const { key } of DATA.meta.region_index) {
+      sel.value = key;
+      fireChange(window, sel);
+      for (const chart of ["sector", "gas", "generation", "consumption"]) {
+        const where = `${key}${search} ${chart}`;
+        assert.match(doc.getElementById(`${chart}-chart-title`).textContent, /: % change in .*, (2005|2014|2023)–2024/, where);
+        const { years, parts, total } = changeFigures(window, key, chart, search);
+        const header = Array.from(doc.querySelectorAll(`#${chart}-table thead th`)).map((th) => th.textContent);
+        const rows = tableRows(window, `${chart}-table`);
+        const spoken = doc.querySelector(`#${chart}-chart svg`).getAttribute("aria-label");
+        for (const { name, values } of parts) {
+          const text = label[name] || name, first = values[0];
+          const cells = trend ? rows.map((row) => row[header.findIndex((h) => h.startsWith(text + " ("))]) : [rows.find((row) => row[0] === text)[4]];
+          const comparable = first >= total * (trend ? 0.01 : 0.001) && first > 0 && values.every((v) => v >= 0);
+          cells.forEach((cell, i) => {
+            checked++;
+            if (!comparable) { na++; assert.match(cell, /^n\/a/, `${where} ${name}`); return; }
+            const expected = (values[trend ? i : 1] / first - 1) * 100;
+            assert.ok(Math.abs(num(cell) - expected) < 0.06, `${where} ${name} ${years[i]}: ${cell}, expected ${expected}`);
+          });
+          // A line that can't be drawn is named under the chart instead.
+          if (trend) {
+            assert.equal(spoken.includes(text + " went"), comparable, `${where} ${name}`);
+            assert.equal(/Not shown: (.*)$/.exec(doc.querySelector(`#${chart}-chart .legend`).textContent)?.[1].includes(text) || false, !comparable, `${where} ${name}`);
+          }
+        }
+        // Everything stays inside the plot, with rises right of zero and falls left of it.
+        doc.querySelectorAll(`#${chart}-chart rect`).forEach((bar) => {
+          const x = Number(bar.getAttribute("x")), w = Number(bar.getAttribute("width"));
+          assert.ok(x >= 0 && x + w <= 860.5, `${where}: bar at ${x}, ${w} wide`);
+        });
+        doc.querySelectorAll(`#${chart}-chart path:not(.label-leader)`).forEach((path) => {
+          path.getAttribute("d").match(/,(-?[\d.]+)/g).forEach((m) => assert.ok(+m.slice(1) >= 19.9 && +m.slice(1) <= 308.1, `${where}: line leaves the plot`));
+        });
+      }
+    }
+  }
+  assert.ok(checked > 5000 && na > 200, `${checked} checked, ${na} n/a`);
+});
+
+test("sub-sectors and fuel types show their change from the year before", async () => {
+  const { window } = await loadApp({ search: "?change=1&metric=total&subsectors=1&fuels=all" });
+  const { DATA, ENERGY_DATA } = getData(window);
+  const subs = (which) => Object.assign({}, ...Object.values(DATA[`subsector_detail_${which}_year`].winchester));
+  const before = subs("previous"), after = subs("latest");
+  const rows = tableRows(window, "sector-table");
+  assert.equal(rows.length, Object.keys(after).length);
+  const gas = rows.find((r) => r[1] === "Commercial Gas");
+  assert.ok(Math.abs(num(gas[5]) - (after["Commercial Gas"] / before["Commercial Gas"] - 1) * 100) < 0.06, gas.join());
+  assert.match(gas[4], /^\+6\.\d kt$/);
+  const coal = tableRows(window, "consumption-table").find((r) => /Coal/.test(r[0]));
+  const fuels = (y) => ENERGY_DATA.regions.winchester.consumption[y].fuels_ktoe;
+  assert.ok(coal && fuels(2024).Coal < fuels(2023).Coal && /^-/.test(coal[3]), String(coal));
+});
+
+test("consumption by fuel keeps to amounts in the % change trend, and says so", async () => {
+  const { window } = await loadApp({ search: "?view=trend&change=1" });
+  const doc = window.document, title = () => doc.getElementById("consumption-chart-title").textContent;
+  const amounts = (await loadApp({ search: "?view=trend" })).window.document.getElementById("consumption-table").textContent;
+  assert.match(title(), /\(amounts, not % change\)$/);
+  assert.equal(doc.getElementById("consumption-table").textContent, amounts);
+  use(window, '[data-consumption-view="sector"]');
+  assert.match(title(), /: % change in energy consumption per person by sector, 2005–2024$/);
+  assert.match(doc.getElementById("generation-chart-title").textContent, /% change in solar electricity generation/);
+});
+
+test("a tiny change neither fills the chart nor shows as -0.0%", async () => {
+  const { window } = await loadApp({ search: "?change=1" });
+  const doc = window.document;
+  assert.doesNotMatch(doc.getElementById("panel-dashboard").textContent, /-0\.0%|[+-]0 kg/);
+  doc.querySelectorAll("#consumption-chart .change-bar").forEach((bar) => assert.ok(Number(bar.getAttribute("width")) < 60));
 });
 
 test("footprint table columns are territorial × that year's UK ratio, and blank where DEFRA has no figure yet", async () => {

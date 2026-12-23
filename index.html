@@ -43,14 +43,21 @@
       </div>
       <div class="control-group">
         <div class="seg-toggle" role="group" aria-label="Choose metric">
-          <button class="seg-btn is-active" data-metric="per_capita">Per person</button>
+          <button class="seg-btn is-active" data-metric="per_capita"><span class="long-label">Per person</span><span class="short-label">Person</span></button>
           <button class="seg-btn" data-metric="total">Totals</button>
         </div>
         <button class="info-btn" data-info="metric-toggle" aria-label="About per-person figures">i</button>
       </div>
       <div class="seg-toggle" role="group" aria-label="Choose view">
-        <button class="seg-btn is-active" data-view="latest">Latest year</button>
+        <button class="seg-btn is-active" data-view="latest"><span class="long-label">Latest year</span><span class="short-label">Latest</span></button>
         <button class="seg-btn" data-view="historical"><span class="long-label">Historical trend</span><span class="short-label">Trend</span></button>
+      </div>
+      <div class="control-group">
+        <div class="seg-toggle" role="group" aria-label="Choose amounts or % change">
+          <button class="seg-btn is-active" data-show="amounts">Amounts</button>
+          <button class="seg-btn" data-show="change">% change</button>
+        </div>
+        <button class="info-btn" data-info="change-toggle" aria-label="About % change">i</button>
       </div>
     </div>
 
@@ -106,10 +113,6 @@
             <span id="compare-constituents-toggle-text">Compare councils in Mid-Hampshire</span>
           </label>
         </span>
-        <label class="detail-toggle" id="pct-change-toggle-label">
-          <input type="checkbox" id="pct-change-toggle" autocomplete="off">
-          <span id="pct-change-toggle-text">% change since 2023</span>
-        </label>
         <span class="detail-toggle-group" id="footprint-toggle-group">
           <label class="detail-toggle">
             <input type="checkbox" id="footprint-toggle" autocomplete="off">

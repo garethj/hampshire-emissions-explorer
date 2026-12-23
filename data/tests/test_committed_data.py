@@ -200,23 +200,18 @@ class TestEmissionsInvariants(unittest.TestCase):
                     assertClose(self, g20, expected, max(0.02, abs(expected) * 0.002),
                                 f"{key} {year}: {gas} gwp20 doesn't match gwp100 * GWP20/GWP100 ratio")
 
-    def test_subsector_detail_sums_to_sector_total_latest_year(self):
-        latest = str(EMISSIONS["subsector_detail_latest_year"]["year"])
-        for key in REGION_KEYS:
-            detail = EMISSIONS["subsector_detail_latest_year"][key]
-            yd = EMISSIONS["regions"][key]["years"][latest]
-            for sector, subs in detail.items():
-                assertClose(self, sum(subs.values()), yd["sectors_kt_co2e"][sector], 0.05,
-                            f"{key} {sector}: sub-sectors don't sum to sector total")
-
-    def test_gwp20_subsector_detail_sums_to_sector_total(self):
-        latest = str(EMISSIONS["subsector_detail_latest_year"]["year"])
-        for key in REGION_KEYS:
-            detail = EMISSIONS["subsector_detail_latest_year"]["gwp20"][key]
-            yd = EMISSIONS["regions"][key]["years"][latest]
-            for sector, subs in detail.items():
-                assertClose(self, sum(subs.values()), yd["gwp20"]["sectors_kt_co2e"][sector], 0.05,
-                            f"{key} {sector} (gwp20): sub-sectors don't sum to sector total")
+    def test_subsector_detail_sums_to_sector_total(self):
+        years = EMISSIONS["meta"]["years"]
+        for name, year in (("latest", years[-1]), ("previous", years[-2])):
+            detail = EMISSIONS[f"subsector_detail_{name}_year"]
+            self.assertEqual(detail["year"], year)
+            for key in REGION_KEYS:
+                yd = EMISSIONS["regions"][key]["years"][str(year)]
+                for by_sector, sectors in ((detail[key], yd["sectors_kt_co2e"]), (detail["gwp20"][key], yd["gwp20"]["sectors_kt_co2e"])):
+                    self.assertEqual(set(by_sector), set(sectors))
+                    for sector, subs in by_sector.items():
+                        assertClose(self, sum(subs.values()), sectors[sector], 0.05,
+                                    f"{key} {sector} {year}: sub-sectors don't sum to sector total")
 
 
 class TestEmissionsHierarchy(unittest.TestCase):

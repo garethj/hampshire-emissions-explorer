@@ -222,11 +222,13 @@ def subsector_detail(detail_map, la_list, year, la_weight=None):
                 agg[sector][sub] += v * w
     return {s: {k: round(v, 4) for k, v in subs.items()} for s, subs in agg.items()}
 
-out["subsector_detail_latest_year"] = {
-    "year": latest,
-    **{r["key"]: subsector_detail(detail, r["las"], latest, r["weight"]) for r in REGION_DEFS},
-    "gwp20": {r["key"]: subsector_detail(detail_gwp20, r["las"], latest, r["weight"]) for r in REGION_DEFS}
-}
+# The latest year's, and the year before's for the site's % change view.
+for name, year in (("latest", latest), ("previous", years[-2])):
+    out[f"subsector_detail_{name}_year"] = {
+        "year": year,
+        **{r["key"]: subsector_detail(detail, r["las"], year, r["weight"]) for r in REGION_DEFS},
+        "gwp20": {r["key"]: subsector_detail(detail_gwp20, r["las"], year, r["weight"]) for r in REGION_DEFS}
+    }
 
 with open("mid_hampshire_emissions.json", "w") as f:
     json.dump(out, f, indent=1)

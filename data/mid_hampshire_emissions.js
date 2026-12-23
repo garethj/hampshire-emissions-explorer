@@ -354,7 +354,7 @@ window.MHE_DATA = {
     }
    }
   },
-  "generated": "2026-12-22"
+  "generated": "2026-12-23"
  },
  "areas_km2": {
   "Portsmouth": 60.1359,
@@ -24732,6 +24732,1989 @@ window.MHE_DATA = {
     "Waste": {
      "Landfill": 18.4258,
      "Waste 'Other'": 27.2939
+    }
+   }
+  }
+ },
+ "subsector_detail_previous_year": {
+  "year": 2023,
+  "hampshire-solent": {
+   "Agriculture": {
+    "Agriculture Electricity": 11.6647,
+    "Agriculture Gas": 17.5204,
+    "Agriculture Livestock": 214.9376,
+    "Agriculture 'Other'": 123.8535,
+    "Agriculture Soils": 166.7819
+   },
+   "Commercial": {
+    "Commercial Electricity": 489.4743,
+    "Commercial Gas": 248.7174,
+    "Commercial 'Other'": 72.8409
+   },
+   "Domestic": {
+    "Domestic Electricity": 562.2093,
+    "Domestic Gas": 1386.0605,
+    "Domestic 'Other'": 220.7582
+   },
+   "Industry": {
+    "Industry Electricity": 143.6006,
+    "Industry Gas": 114.7991,
+    "Industry 'Other'": 262.6764,
+    "Large Industrial Installations": 67.2341
+   },
+   "LULUCF": {
+    "Net Emissions: Bioenergy crops": -0.8133,
+    "Net Emissions: Cropland mineral soils change": 92.7236,
+    "Net Emissions: Forestry": -478.1714,
+    "Net Emissions: Grassland mineral soils change": -112.9523,
+    "Net Emissions: Other LULUCF": 4.2011,
+    "Net Emissions: Peatland": 53.8702,
+    "Net Emissions: Settlements": 58.1229
+   },
+   "Public Sector": {
+    "Public Sector Electricity": 84.7777,
+    "Public Sector Gas": 151.5188,
+    "Public Sector 'Other'": 32.4903
+   },
+   "Transport": {
+    "Diesel Railways": 36.0293,
+    "Road Transport (A roads)": 1218.2161,
+    "Road Transport (Minor roads)": 1265.1536,
+    "Road Transport (Motorways)": 821.3783,
+    "Transport 'Other'": 66.4217
+   },
+   "Waste": {
+    "Landfill": 187.076,
+    "Waste 'Other'": 241.2022
+   }
+  },
+  "north-hampshire": {
+   "Agriculture": {
+    "Agriculture Electricity": 3.4317,
+    "Agriculture Gas": 0.4576,
+    "Agriculture Livestock": 35.313,
+    "Agriculture 'Other'": 30.0919,
+    "Agriculture Soils": 37.9449
+   },
+   "Commercial": {
+    "Commercial Electricity": 121.0981,
+    "Commercial Gas": 53.4417,
+    "Commercial 'Other'": 15.1599
+   },
+   "Domestic": {
+    "Domestic Electricity": 107.5869,
+    "Domestic Gas": 283.7294,
+    "Domestic 'Other'": 48.3574
+   },
+   "Industry": {
+    "Industry Electricity": 24.3864,
+    "Industry Gas": 10.2629,
+    "Industry 'Other'": 50.3096,
+    "Large Industrial Installations": 0.6357
+   },
+   "LULUCF": {
+    "Net Emissions: Bioenergy crops": -0.2149,
+    "Net Emissions: Cropland mineral soils change": 23.1734,
+    "Net Emissions: Forestry": -105.3836,
+    "Net Emissions: Grassland mineral soils change": -20.44,
+    "Net Emissions: Other LULUCF": 0.5067,
+    "Net Emissions: Peatland": 8.0388,
+    "Net Emissions: Settlements": 10.3755
+   },
+   "Public Sector": {
+    "Public Sector Electricity": 12.4536,
+    "Public Sector Gas": 21.5042,
+    "Public Sector 'Other'": 4.7298
+   },
+   "Transport": {
+    "Diesel Railways": 15.8088,
+    "Road Transport (A roads)": 261.9681,
+    "Road Transport (Minor roads)": 247.5583,
+    "Road Transport (Motorways)": 229.7906,
+    "Transport 'Other'": 14.8332
+   },
+   "Waste": {
+    "Landfill": 35.0608,
+    "Waste 'Other'": 64.8695
+   }
+  },
+  "mid-hampshire": {
+   "Agriculture": {
+    "Agriculture Electricity": 6.0259,
+    "Agriculture Gas": 2.0036,
+    "Agriculture Livestock": 133.0242,
+    "Agriculture 'Other'": 73.3424,
+    "Agriculture Soils": 103.3053
+   },
+   "Commercial": {
+    "Commercial Electricity": 133.2889,
+    "Commercial Gas": 47.0194,
+    "Commercial 'Other'": 22.8289
+   },
+   "Domestic": {
+    "Domestic Electricity": 163.1105,
+    "Domestic Gas": 376.8773,
+    "Domestic 'Other'": 107.4399
+   },
+   "Industry": {
+    "Industry Electricity": 39.857,
+    "Industry Gas": 29.2325,
+    "Industry 'Other'": 93.8149,
+    "Large Industrial Installations": 56.4646
+   },
+   "LULUCF": {
+    "Net Emissions: Bioenergy crops": -0.4888,
+    "Net Emissions: Cropland mineral soils change": 55.9301,
+    "Net Emissions: Forestry": -307.6189,
+    "Net Emissions: Grassland mineral soils change": -69.1391,
+    "Net Emissions: Other LULUCF": 2.9278,
+    "Net Emissions: Peatland": 34.9514,
+    "Net Emissions: Settlements": 22.0197
+   },
+   "Public Sector": {
+    "Public Sector Electricity": 22.468,
+    "Public Sector Gas": 36.1318,
+    "Public Sector 'Other'": 8.5094
+   },
+   "Transport": {
+    "Diesel Railways": 12.4647,
+    "Road Transport (A roads)": 545.0753,
+    "Road Transport (Minor roads)": 493.1159,
+    "Road Transport (Motorways)": 271.4212,
+    "Transport 'Other'": 16.6862
+   },
+   "Waste": {
+    "Landfill": 44.8883,
+    "Waste 'Other'": 56.181
+   }
+  },
+  "south-east-hampshire": {
+   "Agriculture": {
+    "Agriculture Electricity": 0.6031,
+    "Agriculture Gas": 0.1327,
+    "Agriculture Livestock": 12.8142,
+    "Agriculture 'Other'": 6.9583,
+    "Agriculture Soils": 8.4821
+   },
+   "Commercial": {
+    "Commercial Electricity": 116.2957,
+    "Commercial Gas": 75.5761,
+    "Commercial 'Other'": 16.4132
+   },
+   "Domestic": {
+    "Domestic Electricity": 143.2634,
+    "Domestic Gas": 381.3053,
+    "Domestic 'Other'": 27.4371
+   },
+   "Industry": {
+    "Industry Electricity": 39.5472,
+    "Industry Gas": 34.6075,
+    "Industry 'Other'": 64.1751,
+    "Large Industrial Installations": 7.0363
+   },
+   "LULUCF": {
+    "Net Emissions: Bioenergy crops": -0.0372,
+    "Net Emissions: Cropland mineral soils change": 4.2097,
+    "Net Emissions: Forestry": -21.583,
+    "Net Emissions: Grassland mineral soils change": -6.6259,
+    "Net Emissions: Other LULUCF": 0.2328,
+    "Net Emissions: Peatland": 0.7152,
+    "Net Emissions: Settlements": 12.5976
+   },
+   "Public Sector": {
+    "Public Sector Electricity": 28.0588,
+    "Public Sector Gas": 27.6446,
+    "Public Sector 'Other'": 11.7287
+   },
+   "Transport": {
+    "Diesel Railways": 1.8152,
+    "Road Transport (A roads)": 227.5897,
+    "Road Transport (Minor roads)": 276.3782,
+    "Road Transport (Motorways)": 170.4096,
+    "Transport 'Other'": 8.6519
+   },
+   "Waste": {
+    "Landfill": 46.5526,
+    "Waste 'Other'": 62.9654
+   }
+  },
+  "south-west-hampshire": {
+   "Agriculture": {
+    "Agriculture Electricity": 0.5234,
+    "Agriculture Gas": 0.1774,
+    "Agriculture Livestock": 7.9587,
+    "Agriculture 'Other'": 4.1492,
+    "Agriculture Soils": 5.9456
+   },
+   "Commercial": {
+    "Commercial Electricity": 87.6623,
+    "Commercial Gas": 43.7575,
+    "Commercial 'Other'": 12.2289
+   },
+   "Domestic": {
+    "Domestic Electricity": 105.1626,
+    "Domestic Gas": 246.0428,
+    "Domestic 'Other'": 20.2779
+   },
+   "Industry": {
+    "Industry Electricity": 33.9798,
+    "Industry Gas": 27.363,
+    "Industry 'Other'": 43.2436,
+    "Large Industrial Installations": 1.6438
+   },
+   "LULUCF": {
+    "Net Emissions: Bioenergy crops": -0.0221,
+    "Net Emissions: Cropland mineral soils change": 2.6804,
+    "Net Emissions: Forestry": -14.027,
+    "Net Emissions: Grassland mineral soils change": -3.6851,
+    "Net Emissions: Other LULUCF": 0.1138,
+    "Net Emissions: Peatland": 8.171,
+    "Net Emissions: Settlements": 7.8758
+   },
+   "Public Sector": {
+    "Public Sector Electricity": 15.6177,
+    "Public Sector Gas": 49.4852,
+    "Public Sector 'Other'": 5.6896
+   },
+   "Transport": {
+    "Diesel Railways": 5.9407,
+    "Road Transport (A roads)": 122.849,
+    "Road Transport (Minor roads)": 199.4013,
+    "Road Transport (Motorways)": 149.7569,
+    "Transport 'Other'": 25.1822
+   },
+   "Waste": {
+    "Landfill": 32.8471,
+    "Waste 'Other'": 44.3596
+   }
+  },
+  "isle-of-wight": {
+   "Agriculture": {
+    "Agriculture Electricity": 1.0807,
+    "Agriculture Gas": 14.7492,
+    "Agriculture Livestock": 25.8274,
+    "Agriculture 'Other'": 9.3117,
+    "Agriculture Soils": 11.1039
+   },
+   "Commercial": {
+    "Commercial Electricity": 31.1293,
+    "Commercial Gas": 28.9227,
+    "Commercial 'Other'": 6.21
+   },
+   "Domestic": {
+    "Domestic Electricity": 43.0859,
+    "Domestic Gas": 98.1058,
+    "Domestic 'Other'": 17.246
+   },
+   "Industry": {
+    "Industry Electricity": 5.8302,
+    "Industry Gas": 13.3332,
+    "Industry 'Other'": 11.1333,
+    "Large Industrial Installations": 1.4537
+   },
+   "LULUCF": {
+    "Net Emissions: Bioenergy crops": -0.0502,
+    "Net Emissions: Cropland mineral soils change": 6.7299,
+    "Net Emissions: Forestry": -29.559,
+    "Net Emissions: Grassland mineral soils change": -13.0622,
+    "Net Emissions: Other LULUCF": 0.42,
+    "Net Emissions: Peatland": 1.9938,
+    "Net Emissions: Settlements": 5.2542
+   },
+   "Public Sector": {
+    "Public Sector Electricity": 6.1797,
+    "Public Sector Gas": 16.7529,
+    "Public Sector 'Other'": 1.8328
+   },
+   "Transport": {
+    "Road Transport (A roads)": 60.734,
+    "Road Transport (Minor roads)": 48.6999,
+    "Transport 'Other'": 1.0682
+   },
+   "Waste": {
+    "Landfill": 27.7271,
+    "Waste 'Other'": 12.8267
+   }
+  },
+  "portsmouth": {
+   "Agriculture": {
+    "Agriculture Electricity": 0.0714,
+    "Agriculture Gas": 0.0417,
+    "Agriculture Livestock": 1.7876,
+    "Agriculture 'Other'": 0.4465,
+    "Agriculture Soils": 0.3935
+   },
+   "Commercial": {
+    "Commercial Electricity": 55.434,
+    "Commercial Gas": 40.2981,
+    "Commercial 'Other'": 7.339
+   },
+   "Domestic": {
+    "Domestic Electricity": 49.6794,
+    "Domestic Gas": 129.9842,
+    "Domestic 'Other'": 6.7071
+   },
+   "Industry": {
+    "Industry Electricity": 13.723,
+    "Industry Gas": 30.0812,
+    "Industry 'Other'": 24.6201,
+    "Large Industrial Installations": 4.3118
+   },
+   "LULUCF": {
+    "Net Emissions: Bioenergy crops": -0.0004,
+    "Net Emissions: Cropland mineral soils change": 0.0534,
+    "Net Emissions: Forestry": 0.0359,
+    "Net Emissions: Grassland mineral soils change": -0.6347,
+    "Net Emissions: Other LULUCF": 0.0003,
+    "Net Emissions: Peatland": 0.0097,
+    "Net Emissions: Settlements": 2.9334
+   },
+   "Public Sector": {
+    "Public Sector Electricity": 17.1236,
+    "Public Sector Gas": 11.4191,
+    "Public Sector 'Other'": 6.0527
+   },
+   "Transport": {
+    "Diesel Railways": 0.796,
+    "Road Transport (A roads)": 85.9573,
+    "Road Transport (Minor roads)": 93.1339,
+    "Road Transport (Motorways)": 57.7784,
+    "Transport 'Other'": 3.0752
+   },
+   "Waste": {
+    "Landfill": 16.1704,
+    "Waste 'Other'": 9.2007
+   }
+  },
+  "southampton": {
+   "Agriculture": {
+    "Agriculture Electricity": 0.0866,
+    "Agriculture Gas": 0.0806,
+    "Agriculture Livestock": 0.4286,
+    "Agriculture 'Other'": 0.3139,
+    "Agriculture Soils": 0.2279
+   },
+   "Commercial": {
+    "Commercial Electricity": 60.0824,
+    "Commercial Gas": 27.3342,
+    "Commercial 'Other'": 7.2356
+   },
+   "Domestic": {
+    "Domestic Electricity": 65.2016,
+    "Domestic Gas": 138.1016,
+    "Domestic 'Other'": 7.9502
+   },
+   "Industry": {
+    "Industry Electricity": 12.3938,
+    "Industry Gas": 19.7913,
+    "Industry 'Other'": 23.5233,
+    "Large Industrial Installations": 1.5171
+   },
+   "LULUCF": {
+    "Net Emissions: Bioenergy crops": -0.0001,
+    "Net Emissions: Cropland mineral soils change": 0.0166,
+    "Net Emissions: Forestry": -1.9132,
+    "Net Emissions: Grassland mineral soils change": -0.2445,
+    "Net Emissions: Other LULUCF": -0.0025,
+    "Net Emissions: Peatland": 0.3879,
+    "Net Emissions: Settlements": 3.9417
+   },
+   "Public Sector": {
+    "Public Sector Electricity": 11.5793,
+    "Public Sector Gas": 41.1979,
+    "Public Sector 'Other'": 3.5828
+   },
+   "Transport": {
+    "Diesel Railways": 3.3991,
+    "Road Transport (A roads)": 76.9533,
+    "Road Transport (Minor roads)": 113.9726,
+    "Road Transport (Motorways)": 15.5409,
+    "Transport 'Other'": 18.8879
+   },
+   "Waste": {
+    "Landfill": 23.3911,
+    "Waste 'Other'": 29.3858
+   }
+  },
+  "hampshire": {
+   "Agriculture": {
+    "Agriculture Electricity": 10.426,
+    "Agriculture Gas": 2.6488,
+    "Agriculture Livestock": 186.8939,
+    "Agriculture 'Other'": 113.7813,
+    "Agriculture Soils": 155.0565
+   },
+   "Commercial": {
+    "Commercial Electricity": 342.8285,
+    "Commercial Gas": 152.1623,
+    "Commercial 'Other'": 52.0564
+   },
+   "Domestic": {
+    "Domestic Electricity": 404.2425,
+    "Domestic Gas": 1019.8689,
+    "Domestic 'Other'": 188.8549
+   },
+   "Industry": {
+    "Industry Electricity": 111.6536,
+    "Industry Gas": 51.5934,
+    "Industry 'Other'": 203.3998,
+    "Large Industrial Installations": 59.9515
+   },
+   "LULUCF": {
+    "Net Emissions: Bioenergy crops": -0.7626,
+    "Net Emissions: Cropland mineral soils change": 85.9238,
+    "Net Emissions: Forestry": -446.7351,
+    "Net Emissions: Grassland mineral soils change": -99.0108,
+    "Net Emissions: Other LULUCF": 3.7833,
+    "Net Emissions: Peatland": 51.4788,
+    "Net Emissions: Settlements": 45.9935
+   },
+   "Public Sector": {
+    "Public Sector Electricity": 49.8952,
+    "Public Sector Gas": 82.1489,
+    "Public Sector 'Other'": 21.022
+   },
+   "Transport": {
+    "Diesel Railways": 31.8342,
+    "Road Transport (A roads)": 994.5715,
+    "Road Transport (Minor roads)": 1009.3472,
+    "Road Transport (Motorways)": 748.059,
+    "Transport 'Other'": 43.3904
+   },
+   "Waste": {
+    "Landfill": 119.7874,
+    "Waste 'Other'": 189.789
+   }
+  },
+  "winchester": {
+   "Agriculture": {
+    "Agriculture Electricity": 1.6875,
+    "Agriculture Gas": 0.3139,
+    "Agriculture Livestock": 48.2561,
+    "Agriculture 'Other'": 25.577,
+    "Agriculture Soils": 39.7929
+   },
+   "Commercial": {
+    "Commercial Electricity": 42.737,
+    "Commercial Gas": 15.9078,
+    "Commercial 'Other'": 7.3365
+   },
+   "Domestic": {
+    "Domestic Electricity": 40.638,
+    "Domestic Gas": 91.7854,
+    "Domestic 'Other'": 27.6834
+   },
+   "Industry": {
+    "Industry Electricity": 7.6136,
+    "Industry Gas": 1.7777,
+    "Industry 'Other'": 24.0945
+   },
+   "LULUCF": {
+    "Net Emissions: Bioenergy crops": -0.1916,
+    "Net Emissions: Cropland mineral soils change": 20.3244,
+    "Net Emissions: Forestry": -58.5495,
+    "Net Emissions: Grassland mineral soils change": -17.4987,
+    "Net Emissions: Other LULUCF": 1.0008,
+    "Net Emissions: Peatland": 8.3951,
+    "Net Emissions: Settlements": 5.1324
+   },
+   "Public Sector": {
+    "Public Sector Electricity": 8.4566,
+    "Public Sector Gas": 16.1482,
+    "Public Sector 'Other'": 2.9716
+   },
+   "Transport": {
+    "Diesel Railways": 5.8554,
+    "Road Transport (A roads)": 107.9155,
+    "Road Transport (Minor roads)": 123.5913,
+    "Road Transport (Motorways)": 146.0303,
+    "Transport 'Other'": 5.2263
+   },
+   "Waste": {
+    "Landfill": 8.2311,
+    "Waste 'Other'": 14.0197
+   }
+  },
+  "east-hampshire": {
+   "Agriculture": {
+    "Agriculture Electricity": 1.0004,
+    "Agriculture Gas": 0.1918,
+    "Agriculture Livestock": 25.9325,
+    "Agriculture 'Other'": 17.0972,
+    "Agriculture Soils": 23.0598
+   },
+   "Commercial": {
+    "Commercial Electricity": 18.8034,
+    "Commercial Gas": 7.1505,
+    "Commercial 'Other'": 3.7508
+   },
+   "Domestic": {
+    "Domestic Electricity": 40.8877,
+    "Domestic Gas": 98.3267,
+    "Domestic 'Other'": 23.0726
+   },
+   "Industry": {
+    "Industry Electricity": 8.1554,
+    "Industry Gas": 3.0301,
+    "Industry 'Other'": 16.0615
+   },
+   "LULUCF": {
+    "Net Emissions: Bioenergy crops": -0.1136,
+    "Net Emissions: Cropland mineral soils change": 12.609,
+    "Net Emissions: Forestry": -72.8051,
+    "Net Emissions: Grassland mineral soils change": -13.8351,
+    "Net Emissions: Other LULUCF": 0.4566,
+    "Net Emissions: Peatland": 0.0,
+    "Net Emissions: Settlements": 4.7538
+   },
+   "Public Sector": {
+    "Public Sector Electricity": 4.3281,
+    "Public Sector Gas": 7.1338,
+    "Public Sector 'Other'": 1.7936
+   },
+   "Transport": {
+    "Diesel Railways": 0.1749,
+    "Road Transport (A roads)": 149.0191,
+    "Road Transport (Minor roads)": 115.9847,
+    "Road Transport (Motorways)": 10.449,
+    "Transport 'Other'": 4.0312
+   },
+   "Waste": {
+    "Landfill": 14.0835,
+    "Waste 'Other'": 12.8378
+   }
+  },
+  "new-forest": {
+   "Agriculture": {
+    "Agriculture Electricity": 2.1327,
+    "Agriculture Gas": 1.4588,
+    "Agriculture Livestock": 34.5486,
+    "Agriculture 'Other'": 12.8908,
+    "Agriculture Soils": 13.1886
+   },
+   "Commercial": {
+    "Commercial Electricity": 48.0336,
+    "Commercial Gas": 12.0481,
+    "Commercial 'Other'": 7.4983
+   },
+   "Domestic": {
+    "Domestic Electricity": 54.0485,
+    "Domestic Gas": 138.4155,
+    "Domestic 'Other'": 25.0615
+   },
+   "Industry": {
+    "Industry Electricity": 12.5947,
+    "Industry Gas": 15.3051,
+    "Industry 'Other'": 39.3182,
+    "Large Industrial Installations": 55.4597
+   },
+   "LULUCF": {
+    "Net Emissions: Bioenergy crops": -0.051,
+    "Net Emissions: Cropland mineral soils change": 6.8183,
+    "Net Emissions: Forestry": -138.2748,
+    "Net Emissions: Grassland mineral soils change": -25.4729,
+    "Net Emissions: Other LULUCF": 0.7777,
+    "Net Emissions: Peatland": 0.258,
+    "Net Emissions: Settlements": 8.7652
+   },
+   "Public Sector": {
+    "Public Sector Electricity": 5.8458,
+    "Public Sector Gas": 7.1939,
+    "Public Sector 'Other'": 2.3518
+   },
+   "Transport": {
+    "Diesel Railways": 2.1974,
+    "Road Transport (A roads)": 173.8578,
+    "Road Transport (Minor roads)": 180.1517,
+    "Road Transport (Motorways)": 35.0774,
+    "Transport 'Other'": 4.1914
+   },
+   "Waste": {
+    "Landfill": 12.1545,
+    "Waste 'Other'": 17.6144
+   }
+  },
+  "test-valley": {
+   "Agriculture": {
+    "Agriculture Electricity": 1.6039,
+    "Agriculture Gas": 0.0911,
+    "Agriculture Livestock": 33.8558,
+    "Agriculture 'Other'": 24.1488,
+    "Agriculture Soils": 36.4076
+   },
+   "Commercial": {
+    "Commercial Electricity": 31.6213,
+    "Commercial Gas": 15.2758,
+    "Commercial 'Other'": 5.7286
+   },
+   "Domestic": {
+    "Domestic Electricity": 40.3589,
+    "Domestic Gas": 76.7801,
+    "Domestic 'Other'": 41.0079
+   },
+   "Industry": {
+    "Industry Electricity": 14.795,
+    "Industry Gas": 10.9308,
+    "Industry 'Other'": 20.0302,
+    "Large Industrial Installations": 1.1316
+   },
+   "LULUCF": {
+    "Net Emissions: Bioenergy crops": -0.1772,
+    "Net Emissions: Cropland mineral soils change": 21.3015,
+    "Net Emissions: Forestry": -59.0754,
+    "Net Emissions: Grassland mineral soils change": -17.1474,
+    "Net Emissions: Other LULUCF": 0.8985,
+    "Net Emissions: Peatland": 29.8296,
+    "Net Emissions: Settlements": 4.8907
+   },
+   "Public Sector": {
+    "Public Sector Electricity": 5.4176,
+    "Public Sector Gas": 8.2326,
+    "Public Sector 'Other'": 2.0086
+   },
+   "Transport": {
+    "Diesel Railways": 4.9568,
+    "Road Transport (A roads)": 161.7424,
+    "Road Transport (Minor roads)": 109.3791,
+    "Road Transport (Motorways)": 95.7992,
+    "Transport 'Other'": 4.5987
+   },
+   "Waste": {
+    "Landfill": 14.806,
+    "Waste 'Other'": 16.1537
+   }
+  },
+  "basingstoke-and-deane": {
+   "Agriculture": {
+    "Agriculture Electricity": 2.9866,
+    "Agriculture Gas": 0.0955,
+    "Agriculture Livestock": 28.4001,
+    "Agriculture 'Other'": 24.3212,
+    "Agriculture Soils": 31.549
+   },
+   "Commercial": {
+    "Commercial Electricity": 47.858,
+    "Commercial Gas": 21.6675,
+    "Commercial 'Other'": 8.2845
+   },
+   "Domestic": {
+    "Domestic Electricity": 53.6631,
+    "Domestic Gas": 124.1276,
+    "Domestic 'Other'": 35.5047
+   },
+   "Industry": {
+    "Industry Electricity": 16.5294,
+    "Industry Gas": 6.8215,
+    "Industry 'Other'": 21.9241,
+    "Large Industrial Installations": 0.5791
+   },
+   "LULUCF": {
+    "Net Emissions: Bioenergy crops": -0.1852,
+    "Net Emissions: Cropland mineral soils change": 19.7664,
+    "Net Emissions: Forestry": -63.8111,
+    "Net Emissions: Grassland mineral soils change": -14.8424,
+    "Net Emissions: Other LULUCF": 0.5179,
+    "Net Emissions: Peatland": 7.1218,
+    "Net Emissions: Settlements": 4.7779
+   },
+   "Public Sector": {
+    "Public Sector Electricity": 6.551,
+    "Public Sector Gas": 7.7458,
+    "Public Sector 'Other'": 2.2255
+   },
+   "Transport": {
+    "Diesel Railways": 12.0684,
+    "Road Transport (A roads)": 171.0258,
+    "Road Transport (Minor roads)": 129.8634,
+    "Road Transport (Motorways)": 123.0961,
+    "Transport 'Other'": 5.432
+   },
+   "Waste": {
+    "Landfill": 15.5923,
+    "Waste 'Other'": 39.4883
+   }
+  },
+  "hart": {
+   "Agriculture": {
+    "Agriculture Electricity": 0.4093,
+    "Agriculture Gas": 0.2397,
+    "Agriculture Livestock": 6.3914,
+    "Agriculture 'Other'": 5.4577,
+    "Agriculture Soils": 6.2563
+   },
+   "Commercial": {
+    "Commercial Electricity": 43.6062,
+    "Commercial Gas": 11.5794,
+    "Commercial 'Other'": 3.3008
+   },
+   "Domestic": {
+    "Domestic Electricity": 29.6873,
+    "Domestic Gas": 88.4868,
+    "Domestic 'Other'": 8.7627
+   },
+   "Industry": {
+    "Industry Electricity": 2.5968,
+    "Industry Gas": 0.7548,
+    "Industry 'Other'": 14.8672,
+    "Large Industrial Installations": 0.0566
+   },
+   "LULUCF": {
+    "Net Emissions: Bioenergy crops": -0.0293,
+    "Net Emissions: Cropland mineral soils change": 3.3495,
+    "Net Emissions: Forestry": -36.8813,
+    "Net Emissions: Grassland mineral soils change": -5.2173,
+    "Net Emissions: Other LULUCF": 0.0012,
+    "Net Emissions: Peatland": 0.917,
+    "Net Emissions: Settlements": 3.3366
+   },
+   "Public Sector": {
+    "Public Sector Electricity": 2.5914,
+    "Public Sector Gas": 6.645,
+    "Public Sector 'Other'": 1.1716
+   },
+   "Transport": {
+    "Diesel Railways": 2.1695,
+    "Road Transport (A roads)": 39.5821,
+    "Road Transport (Minor roads)": 70.1762,
+    "Road Transport (Motorways)": 85.7875,
+    "Transport 'Other'": 2.4348
+   },
+   "Waste": {
+    "Landfill": 10.51,
+    "Waste 'Other'": 16.7896
+   }
+  },
+  "rushmoor": {
+   "Agriculture": {
+    "Agriculture Electricity": 0.0358,
+    "Agriculture Gas": 0.1224,
+    "Agriculture Livestock": 0.5216,
+    "Agriculture 'Other'": 0.3129,
+    "Agriculture Soils": 0.1396
+   },
+   "Commercial": {
+    "Commercial Electricity": 29.634,
+    "Commercial Gas": 20.1948,
+    "Commercial 'Other'": 3.5746
+   },
+   "Domestic": {
+    "Domestic Electricity": 24.2365,
+    "Domestic Gas": 71.1149,
+    "Domestic 'Other'": 4.0899
+   },
+   "Industry": {
+    "Industry Electricity": 5.2602,
+    "Industry Gas": 2.6867,
+    "Industry 'Other'": 13.5183
+   },
+   "LULUCF": {
+    "Net Emissions: Bioenergy crops": -0.0004,
+    "Net Emissions: Cropland mineral soils change": 0.0575,
+    "Net Emissions: Forestry": -4.6911,
+    "Net Emissions: Grassland mineral soils change": -0.3803,
+    "Net Emissions: Other LULUCF": -0.0124,
+    "Net Emissions: Settlements": 2.261
+   },
+   "Public Sector": {
+    "Public Sector Electricity": 3.3112,
+    "Public Sector Gas": 7.1134,
+    "Public Sector 'Other'": 1.3327
+   },
+   "Transport": {
+    "Diesel Railways": 1.5708,
+    "Road Transport (A roads)": 51.3601,
+    "Road Transport (Minor roads)": 47.5187,
+    "Road Transport (Motorways)": 20.907,
+    "Transport 'Other'": 6.9664
+   },
+   "Waste": {
+    "Landfill": 8.9585,
+    "Waste 'Other'": 8.5916
+   }
+  },
+  "fareham": {
+   "Agriculture": {
+    "Agriculture Electricity": 0.133,
+    "Agriculture Gas": 0.008,
+    "Agriculture Livestock": 1.6454,
+    "Agriculture 'Other'": 1.7497,
+    "Agriculture Soils": 1.7645
+   },
+   "Commercial": {
+    "Commercial Electricity": 26.7034,
+    "Commercial Gas": 15.0515,
+    "Commercial 'Other'": 3.2716
+   },
+   "Domestic": {
+    "Domestic Electricity": 30.3184,
+    "Domestic Gas": 86.9532,
+    "Domestic 'Other'": 6.5408
+   },
+   "Industry": {
+    "Industry Electricity": 9.4817,
+    "Industry Gas": 2.0663,
+    "Industry 'Other'": 10.2276,
+    "Large Industrial Installations": 1.8201
+   },
+   "LULUCF": {
+    "Net Emissions: Bioenergy crops": -0.0092,
+    "Net Emissions: Cropland mineral soils change": 1.0079,
+    "Net Emissions: Forestry": -4.0496,
+    "Net Emissions: Grassland mineral soils change": -1.5385,
+    "Net Emissions: Other LULUCF": 0.0793,
+    "Net Emissions: Peatland": 0.0409,
+    "Net Emissions: Settlements": 3.733
+   },
+   "Public Sector": {
+    "Public Sector Electricity": 3.817,
+    "Public Sector Gas": 6.7283,
+    "Public Sector 'Other'": 2.4426
+   },
+   "Transport": {
+    "Diesel Railways": 0.7816,
+    "Road Transport (A roads)": 43.037,
+    "Road Transport (Minor roads)": 57.7303,
+    "Road Transport (Motorways)": 81.4001,
+    "Transport 'Other'": 1.995
+   },
+   "Waste": {
+    "Landfill": 16.0733,
+    "Waste 'Other'": 21.6956
+   }
+  },
+  "gosport": {
+   "Agriculture": {
+    "Agriculture Electricity": 0.0045,
+    "Agriculture Livestock": 0.9684,
+    "Agriculture 'Other'": 0.2002,
+    "Agriculture Soils": 0.2216
+   },
+   "Commercial": {
+    "Commercial Electricity": 11.0582,
+    "Commercial Gas": 10.2235,
+    "Commercial 'Other'": 1.6316
+   },
+   "Domestic": {
+    "Domestic Electricity": 21.3198,
+    "Domestic Gas": 50.8187,
+    "Domestic 'Other'": 3.3097
+   },
+   "Industry": {
+    "Industry Electricity": 6.8772,
+    "Industry Gas": 0.4842,
+    "Industry 'Other'": 5.8591,
+    "Large Industrial Installations": 0.1254
+   },
+   "LULUCF": {
+    "Net Emissions: Bioenergy crops": -0.0002,
+    "Net Emissions: Cropland mineral soils change": 0.0217,
+    "Net Emissions: Forestry": -0.5938,
+    "Net Emissions: Grassland mineral soils change": -0.3798,
+    "Net Emissions: Other LULUCF": 0.0103,
+    "Net Emissions: Peatland": 0.4737,
+    "Net Emissions: Settlements": 1.7283
+   },
+   "Public Sector": {
+    "Public Sector Electricity": 3.2299,
+    "Public Sector Gas": 3.7069,
+    "Public Sector 'Other'": 0.8613
+   },
+   "Transport": {
+    "Road Transport (A roads)": 11.0139,
+    "Road Transport (Minor roads)": 42.7437,
+    "Transport 'Other'": 1.279
+   },
+   "Waste": {
+    "Landfill": 4.6126,
+    "Waste 'Other'": 2.6519
+   }
+  },
+  "havant": {
+   "Agriculture": {
+    "Agriculture Electricity": 0.1753,
+    "Agriculture Gas": 0.0412,
+    "Agriculture Livestock": 2.6351,
+    "Agriculture 'Other'": 0.8946,
+    "Agriculture Soils": 1.0358
+   },
+   "Commercial": {
+    "Commercial Electricity": 18.7344,
+    "Commercial Gas": 8.3507,
+    "Commercial 'Other'": 3.3273
+   },
+   "Domestic": {
+    "Domestic Electricity": 33.6424,
+    "Domestic Gas": 93.7163,
+    "Domestic 'Other'": 6.0859
+   },
+   "Industry": {
+    "Industry Electricity": 7.8203,
+    "Industry Gas": 1.3885,
+    "Industry 'Other'": 20.0217,
+    "Large Industrial Installations": 0.7789
+   },
+   "LULUCF": {
+    "Net Emissions: Bioenergy crops": -0.0027,
+    "Net Emissions: Cropland mineral soils change": 0.389,
+    "Net Emissions: Forestry": -2.5045,
+    "Net Emissions: Grassland mineral soils change": -1.178,
+    "Net Emissions: Other LULUCF": 0.0377,
+    "Net Emissions: Settlements": 3.2283
+   },
+   "Public Sector": {
+    "Public Sector Electricity": 2.9149,
+    "Public Sector Gas": 4.1356,
+    "Public Sector 'Other'": 1.9808
+   },
+   "Transport": {
+    "Diesel Railways": 0.0728,
+    "Road Transport (A roads)": 58.2333,
+    "Road Transport (Minor roads)": 59.0271,
+    "Road Transport (Motorways)": 26.0235,
+    "Transport 'Other'": 1.4564
+   },
+   "Waste": {
+    "Landfill": 6.9675,
+    "Waste 'Other'": 26.7814
+   }
+  },
+  "eastleigh": {
+   "Agriculture": {
+    "Agriculture Electricity": 0.2572,
+    "Agriculture Gas": 0.0866,
+    "Agriculture Livestock": 3.739,
+    "Agriculture 'Other'": 1.1311,
+    "Agriculture Soils": 1.6409
+   },
+   "Commercial": {
+    "Commercial Electricity": 24.039,
+    "Commercial Gas": 14.7128,
+    "Commercial 'Other'": 4.3518
+   },
+   "Domestic": {
+    "Domestic Electricity": 35.4418,
+    "Domestic Gas": 99.3436,
+    "Domestic 'Other'": 7.7357
+   },
+   "Industry": {
+    "Industry Electricity": 19.9293,
+    "Industry Gas": 6.3477,
+    "Industry 'Other'": 17.4774
+   },
+   "LULUCF": {
+    "Net Emissions: Bioenergy crops": -0.0022,
+    "Net Emissions: Cropland mineral soils change": 0.2786,
+    "Net Emissions: Forestry": -5.4987,
+    "Net Emissions: Grassland mineral soils change": -1.5204,
+    "Net Emissions: Other LULUCF": 0.0157,
+    "Net Emissions: Peatland": 4.4429,
+    "Net Emissions: Settlements": 3.3865
+   },
+   "Public Sector": {
+    "Public Sector Electricity": 3.4318,
+    "Public Sector Gas": 7.3655,
+    "Public Sector 'Other'": 1.8818
+   },
+   "Transport": {
+    "Diesel Railways": 1.9865,
+    "Road Transport (A roads)": 27.7844,
+    "Road Transport (Minor roads)": 73.1809,
+    "Road Transport (Motorways)": 123.4888,
+    "Transport 'Other'": 5.7793
+   },
+   "Waste": {
+    "Landfill": 7.7981,
+    "Waste 'Other'": 13.165
+   }
+  },
+  "gwp20": {
+   "hampshire-solent": {
+    "Agriculture": {
+     "Agriculture Electricity": 12.3587,
+     "Agriculture Gas": 18.3141,
+     "Agriculture Livestock": 592.0863,
+     "Agriculture 'Other'": 125.6074,
+     "Agriculture Soils": 166.2417
+    },
+    "Commercial": {
+     "Commercial Electricity": 518.6018,
+     "Commercial Gas": 259.9865,
+     "Commercial 'Other'": 77.0677
+    },
+    "Domestic": {
+     "Domestic Electricity": 595.6651,
+     "Domestic Gas": 1448.8615,
+     "Domestic 'Other'": 259.8298
+    },
+    "Industry": {
+     "Industry Electricity": 152.1459,
+     "Industry Gas": 120.0007,
+     "Industry 'Other'": 269.8907,
+     "Large Industrial Installations": 68.7691
+    },
+    "LULUCF": {
+     "Net Emissions: Bioenergy crops": -0.8133,
+     "Net Emissions: Cropland mineral soils change": 92.7062,
+     "Net Emissions: Forestry": -477.9137,
+     "Net Emissions: Grassland mineral soils change": -112.9524,
+     "Net Emissions: Other LULUCF": 4.2011,
+     "Net Emissions: Peatland": 67.5431,
+     "Net Emissions: Settlements": 58.1045
+    },
+    "Public Sector": {
+     "Public Sector Electricity": 89.8227,
+     "Public Sector Gas": 158.384,
+     "Public Sector 'Other'": 34.1361
+    },
+    "Transport": {
+     "Diesel Railways": 36.2437,
+     "Road Transport (A roads)": 1226.4189,
+     "Road Transport (Minor roads)": 1274.5784,
+     "Road Transport (Motorways)": 826.6109,
+     "Transport 'Other'": 67.6243
+    },
+    "Waste": {
+     "Landfill": 561.228,
+     "Waste 'Other'": 489.0965
+    }
+   },
+   "north-hampshire": {
+    "Agriculture": {
+     "Agriculture Electricity": 3.6359,
+     "Agriculture Gas": 0.4783,
+     "Agriculture Livestock": 97.0699,
+     "Agriculture 'Other'": 30.4688,
+     "Agriculture Soils": 37.8231
+    },
+    "Commercial": {
+     "Commercial Electricity": 128.3044,
+     "Commercial Gas": 55.8631,
+     "Commercial 'Other'": 16.0061
+    },
+    "Domestic": {
+     "Domestic Electricity": 113.9891,
+     "Domestic Gas": 296.5848,
+     "Domestic 'Other'": 56.2912
+    },
+    "Industry": {
+     "Industry Electricity": 25.8376,
+     "Industry Gas": 10.728,
+     "Industry 'Other'": 51.4868,
+     "Large Industrial Installations": 0.7936
+    },
+    "LULUCF": {
+     "Net Emissions: Bioenergy crops": -0.2149,
+     "Net Emissions: Cropland mineral soils change": 23.1693,
+     "Net Emissions: Forestry": -105.3265,
+     "Net Emissions: Grassland mineral soils change": -20.44,
+     "Net Emissions: Other LULUCF": 0.5067,
+     "Net Emissions: Peatland": 9.6444,
+     "Net Emissions: Settlements": 10.3722
+    },
+    "Public Sector": {
+     "Public Sector Electricity": 13.1947,
+     "Public Sector Gas": 22.4785,
+     "Public Sector 'Other'": 4.9804
+    },
+    "Transport": {
+     "Diesel Railways": 15.9033,
+     "Road Transport (A roads)": 263.7222,
+     "Road Transport (Minor roads)": 249.3826,
+     "Road Transport (Motorways)": 231.2529,
+     "Transport 'Other'": 15.0724
+    },
+    "Waste": {
+     "Landfill": 105.1825,
+     "Waste 'Other'": 141.4312
+    }
+   },
+   "mid-hampshire": {
+    "Agriculture": {
+     "Agriculture Electricity": 6.3844,
+     "Agriculture Gas": 2.0942,
+     "Agriculture Livestock": 366.2576,
+     "Agriculture 'Other'": 74.4074,
+     "Agriculture Soils": 102.9685
+    },
+    "Commercial": {
+     "Commercial Electricity": 141.2207,
+     "Commercial Gas": 49.1498,
+     "Commercial 'Other'": 24.0907
+    },
+    "Domestic": {
+     "Domestic Electricity": 172.8169,
+     "Domestic Gas": 393.9532,
+     "Domestic 'Other'": 120.5057
+    },
+    "Industry": {
+     "Industry Electricity": 42.2288,
+     "Industry Gas": 30.557,
+     "Industry 'Other'": 96.3987,
+     "Large Industrial Installations": 57.4545
+    },
+    "LULUCF": {
+     "Net Emissions: Bioenergy crops": -0.4888,
+     "Net Emissions: Cropland mineral soils change": 55.9196,
+     "Net Emissions: Forestry": -307.4531,
+     "Net Emissions: Grassland mineral soils change": -69.1391,
+     "Net Emissions: Other LULUCF": 2.9278,
+     "Net Emissions: Peatland": 44.3403,
+     "Net Emissions: Settlements": 22.0128
+    },
+    "Public Sector": {
+     "Public Sector Electricity": 23.805,
+     "Public Sector Gas": 37.7689,
+     "Public Sector 'Other'": 8.9222
+    },
+    "Transport": {
+     "Diesel Railways": 12.5384,
+     "Road Transport (A roads)": 548.5403,
+     "Road Transport (Minor roads)": 496.5809,
+     "Road Transport (Motorways)": 273.1444,
+     "Transport 'Other'": 17.2115
+    },
+    "Waste": {
+     "Landfill": 134.665,
+     "Waste 'Other'": 116.21
+    }
+   },
+   "south-east-hampshire": {
+    "Agriculture": {
+     "Agriculture Electricity": 0.6389,
+     "Agriculture Gas": 0.1387,
+     "Agriculture Livestock": 35.0657,
+     "Agriculture 'Other'": 7.0599,
+     "Agriculture Soils": 8.4539
+    },
+    "Commercial": {
+     "Commercial Electricity": 123.2162,
+     "Commercial Gas": 79.0004,
+     "Commercial 'Other'": 17.3925
+    },
+    "Domestic": {
+     "Domestic Electricity": 151.7887,
+     "Domestic Gas": 398.5818,
+     "Domestic 'Other'": 36.3727
+    },
+    "Industry": {
+     "Industry Electricity": 41.9006,
+     "Industry Gas": 36.1756,
+     "Industry 'Other'": 66.1761,
+     "Large Industrial Installations": 7.3712
+    },
+    "LULUCF": {
+     "Net Emissions: Bioenergy crops": -0.0372,
+     "Net Emissions: Cropland mineral soils change": 4.2089,
+     "Net Emissions: Forestry": -21.5714,
+     "Net Emissions: Grassland mineral soils change": -6.6259,
+     "Net Emissions: Other LULUCF": 0.2328,
+     "Net Emissions: Peatland": 0.9241,
+     "Net Emissions: Settlements": 12.5936
+    },
+    "Public Sector": {
+     "Public Sector Electricity": 29.7285,
+     "Public Sector Gas": 28.8972,
+     "Public Sector 'Other'": 12.3182
+    },
+    "Transport": {
+     "Diesel Railways": 1.8261,
+     "Road Transport (A roads)": 229.224,
+     "Road Transport (Minor roads)": 278.5776,
+     "Road Transport (Motorways)": 171.5024,
+     "Transport 'Other'": 8.8376
+    },
+    "Waste": {
+     "Landfill": 139.6578,
+     "Waste 'Other'": 118.7658
+    }
+   },
+   "south-west-hampshire": {
+    "Agriculture": {
+     "Agriculture Electricity": 0.5545,
+     "Agriculture Gas": 0.1854,
+     "Agriculture Livestock": 21.4658,
+     "Agriculture 'Other'": 4.2116,
+     "Agriculture Soils": 5.926
+    },
+    "Commercial": {
+     "Commercial Electricity": 92.8789,
+     "Commercial Gas": 45.7401,
+     "Commercial 'Other'": 13.0814
+    },
+    "Domestic": {
+     "Domestic Electricity": 111.4206,
+     "Domestic Gas": 257.1907,
+     "Domestic 'Other'": 26.1507
+    },
+    "Industry": {
+     "Industry Electricity": 36.0018,
+     "Industry Gas": 28.6028,
+     "Industry 'Other'": 44.3273,
+     "Large Industrial Installations": 1.6758
+    },
+    "LULUCF": {
+     "Net Emissions: Bioenergy crops": -0.0221,
+     "Net Emissions: Cropland mineral soils change": 2.6799,
+     "Net Emissions: Forestry": -14.0194,
+     "Net Emissions: Grassland mineral soils change": -3.6851,
+     "Net Emissions: Other LULUCF": 0.1138,
+     "Net Emissions: Peatland": 10.1913,
+     "Net Emissions: Settlements": 7.8734
+    },
+    "Public Sector": {
+     "Public Sector Electricity": 16.5471,
+     "Public Sector Gas": 51.7274,
+     "Public Sector 'Other'": 5.9905
+    },
+    "Transport": {
+     "Diesel Railways": 5.9759,
+     "Road Transport (A roads)": 123.7749,
+     "Road Transport (Minor roads)": 200.9851,
+     "Road Transport (Motorways)": 150.7112,
+     "Transport 'Other'": 25.4064
+    },
+    "Waste": {
+     "Landfill": 98.5414,
+     "Waste 'Other'": 83.4694
+    }
+   },
+   "isle-of-wight": {
+    "Agriculture": {
+     "Agriculture Electricity": 1.145,
+     "Agriculture Gas": 15.4174,
+     "Agriculture Livestock": 72.2273,
+     "Agriculture 'Other'": 9.4597,
+     "Agriculture Soils": 11.0702
+    },
+    "Commercial": {
+     "Commercial Electricity": 32.9817,
+     "Commercial Gas": 30.2332,
+     "Commercial 'Other'": 6.497
+    },
+    "Domestic": {
+     "Domestic Electricity": 45.6498,
+     "Domestic Gas": 102.5509,
+     "Domestic 'Other'": 20.5095
+    },
+    "Industry": {
+     "Industry Electricity": 6.1772,
+     "Industry Gas": 13.9373,
+     "Industry 'Other'": 11.5018,
+     "Large Industrial Installations": 1.4739
+    },
+    "LULUCF": {
+     "Net Emissions: Bioenergy crops": -0.0502,
+     "Net Emissions: Cropland mineral soils change": 6.7285,
+     "Net Emissions: Forestry": -29.5433,
+     "Net Emissions: Grassland mineral soils change": -13.0622,
+     "Net Emissions: Other LULUCF": 0.42,
+     "Net Emissions: Peatland": 2.443,
+     "Net Emissions: Settlements": 5.2526
+    },
+    "Public Sector": {
+     "Public Sector Electricity": 6.5474,
+     "Public Sector Gas": 17.5119,
+     "Public Sector 'Other'": 1.9247
+    },
+    "Transport": {
+     "Road Transport (A roads)": 61.1574,
+     "Road Transport (Minor roads)": 49.0523,
+     "Transport 'Other'": 1.0964
+    },
+    "Waste": {
+     "Landfill": 83.1813,
+     "Waste 'Other'": 29.22
+    }
+   },
+   "portsmouth": {
+    "Agriculture": {
+     "Agriculture Electricity": 0.0756,
+     "Agriculture Gas": 0.0436,
+     "Agriculture Livestock": 4.9171,
+     "Agriculture 'Other'": 0.4545,
+     "Agriculture Soils": 0.3921
+    },
+    "Commercial": {
+     "Commercial Electricity": 58.7328,
+     "Commercial Gas": 42.124,
+     "Commercial 'Other'": 7.7801
+    },
+    "Domestic": {
+     "Domestic Electricity": 52.6357,
+     "Domestic Gas": 135.8736,
+     "Domestic 'Other'": 9.115
+    },
+    "Industry": {
+     "Industry Electricity": 14.5396,
+     "Industry Gas": 31.4442,
+     "Industry 'Other'": 25.5598,
+     "Large Industrial Installations": 4.6035
+    },
+    "LULUCF": {
+     "Net Emissions: Bioenergy crops": -0.0004,
+     "Net Emissions: Cropland mineral soils change": 0.0534,
+     "Net Emissions: Forestry": 0.0359,
+     "Net Emissions: Grassland mineral soils change": -0.6347,
+     "Net Emissions: Other LULUCF": 0.0003,
+     "Net Emissions: Peatland": 0.0205,
+     "Net Emissions: Settlements": 2.9325
+    },
+    "Public Sector": {
+     "Public Sector Electricity": 18.1426,
+     "Public Sector Gas": 11.9365,
+     "Public Sector 'Other'": 6.3551
+    },
+    "Transport": {
+     "Diesel Railways": 0.8008,
+     "Road Transport (A roads)": 86.5787,
+     "Road Transport (Minor roads)": 93.8803,
+     "Road Transport (Motorways)": 58.1496,
+     "Transport 'Other'": 3.129
+    },
+    "Waste": {
+     "Landfill": 48.5112,
+     "Waste 'Other'": 21.7395
+    }
+   },
+   "southampton": {
+    "Agriculture": {
+     "Agriculture Electricity": 0.0918,
+     "Agriculture Gas": 0.0843,
+     "Agriculture Livestock": 1.098,
+     "Agriculture 'Other'": 0.3239,
+     "Agriculture Soils": 0.2271
+    },
+    "Commercial": {
+     "Commercial Electricity": 63.6578,
+     "Commercial Gas": 28.5727,
+     "Commercial 'Other'": 7.7357
+    },
+    "Domestic": {
+     "Domestic Electricity": 69.0816,
+     "Domestic Gas": 144.3589,
+     "Domestic 'Other'": 10.7475
+    },
+    "Industry": {
+     "Industry Electricity": 13.1313,
+     "Industry Gas": 20.688,
+     "Industry 'Other'": 23.9341,
+     "Large Industrial Installations": 1.5487
+    },
+    "LULUCF": {
+     "Net Emissions: Bioenergy crops": -0.0001,
+     "Net Emissions: Cropland mineral soils change": 0.0165,
+     "Net Emissions: Forestry": -1.9122,
+     "Net Emissions: Grassland mineral soils change": -0.2445,
+     "Net Emissions: Other LULUCF": -0.0025,
+     "Net Emissions: Peatland": 0.5176,
+     "Net Emissions: Settlements": 3.9405
+    },
+    "Public Sector": {
+     "Public Sector Electricity": 12.2684,
+     "Public Sector Gas": 43.0645,
+     "Public Sector 'Other'": 3.7874
+    },
+    "Transport": {
+     "Diesel Railways": 3.4193,
+     "Road Transport (A roads)": 77.5578,
+     "Road Transport (Minor roads)": 114.891,
+     "Road Transport (Motorways)": 15.6397,
+     "Transport 'Other'": 19.0216
+    },
+    "Waste": {
+     "Landfill": 70.1733,
+     "Waste 'Other'": 52.4739
+    }
+   },
+   "hampshire": {
+    "Agriculture": {
+     "Agriculture Electricity": 11.0464,
+     "Agriculture Gas": 2.7687,
+     "Agriculture Livestock": 513.844,
+     "Agriculture 'Other'": 115.3693,
+     "Agriculture Soils": 154.5524
+    },
+    "Commercial": {
+     "Commercial Electricity": 363.2295,
+     "Commercial Gas": 159.0566,
+     "Commercial 'Other'": 55.0549
+    },
+    "Domestic": {
+     "Domestic Electricity": 428.2981,
+     "Domestic Gas": 1066.0781,
+     "Domestic 'Other'": 219.4578
+    },
+    "Industry": {
+     "Industry Electricity": 118.2978,
+     "Industry Gas": 53.9312,
+     "Industry 'Other'": 208.895,
+     "Large Industrial Installations": 61.1431
+    },
+    "LULUCF": {
+     "Net Emissions: Bioenergy crops": -0.7626,
+     "Net Emissions: Cropland mineral soils change": 85.9078,
+     "Net Emissions: Forestry": -446.4941,
+     "Net Emissions: Grassland mineral soils change": -99.0109,
+     "Net Emissions: Other LULUCF": 3.7833,
+     "Net Emissions: Peatland": 64.5619,
+     "Net Emissions: Settlements": 45.979
+    },
+    "Public Sector": {
+     "Public Sector Electricity": 52.8644,
+     "Public Sector Gas": 85.8711,
+     "Public Sector 'Other'": 22.0689
+    },
+    "Transport": {
+     "Diesel Railways": 32.0236,
+     "Road Transport (A roads)": 1001.125,
+     "Road Transport (Minor roads)": 1016.7549,
+     "Road Transport (Motorways)": 752.8216,
+     "Transport 'Other'": 44.3774
+    },
+    "Waste": {
+     "Landfill": 359.3622,
+     "Waste 'Other'": 385.6631
+    }
+   },
+   "winchester": {
+    "Agriculture": {
+     "Agriculture Electricity": 1.7879,
+     "Agriculture Gas": 0.3281,
+     "Agriculture Livestock": 133.4762,
+     "Agriculture 'Other'": 25.8585,
+     "Agriculture Soils": 39.6622
+    },
+    "Commercial": {
+     "Commercial Electricity": 45.2802,
+     "Commercial Gas": 16.6286,
+     "Commercial 'Other'": 7.7815
+    },
+    "Domestic": {
+     "Domestic Electricity": 43.0563,
+     "Domestic Gas": 95.9442,
+     "Domestic 'Other'": 30.8039
+    },
+    "Industry": {
+     "Industry Electricity": 8.0666,
+     "Industry Gas": 1.8583,
+     "Industry 'Other'": 24.5921
+    },
+    "LULUCF": {
+     "Net Emissions: Bioenergy crops": -0.1916,
+     "Net Emissions: Cropland mineral soils change": 20.3209,
+     "Net Emissions: Forestry": -58.5182,
+     "Net Emissions: Grassland mineral soils change": -17.4987,
+     "Net Emissions: Other LULUCF": 1.0008,
+     "Net Emissions: Peatland": 10.55,
+     "Net Emissions: Settlements": 5.1308
+    },
+    "Public Sector": {
+     "Public Sector Electricity": 8.9598,
+     "Public Sector Gas": 16.8798,
+     "Public Sector 'Other'": 3.1093
+    },
+    "Transport": {
+     "Diesel Railways": 5.8898,
+     "Road Transport (A roads)": 108.5927,
+     "Road Transport (Minor roads)": 124.4346,
+     "Road Transport (Motorways)": 146.9532,
+     "Transport 'Other'": 5.3871
+    },
+    "Waste": {
+     "Landfill": 24.6932,
+     "Waste 'Other'": 31.8629
+    }
+   },
+   "east-hampshire": {
+    "Agriculture": {
+     "Agriculture Electricity": 1.06,
+     "Agriculture Gas": 0.2004,
+     "Agriculture Livestock": 71.1559,
+     "Agriculture 'Other'": 17.3306,
+     "Agriculture Soils": 22.9842
+    },
+    "Commercial": {
+     "Commercial Electricity": 19.9223,
+     "Commercial Gas": 7.4745,
+     "Commercial 'Other'": 3.9541
+    },
+    "Domestic": {
+     "Domestic Electricity": 43.3209,
+     "Domestic Gas": 102.7817,
+     "Domestic 'Other'": 26.1687
+    },
+    "Industry": {
+     "Industry Electricity": 8.6407,
+     "Industry Gas": 3.1673,
+     "Industry 'Other'": 16.8612
+    },
+    "LULUCF": {
+     "Net Emissions: Bioenergy crops": -0.1136,
+     "Net Emissions: Cropland mineral soils change": 12.6067,
+     "Net Emissions: Forestry": -72.7658,
+     "Net Emissions: Grassland mineral soils change": -13.8351,
+     "Net Emissions: Other LULUCF": 0.4566,
+     "Net Emissions: Peatland": 0.0,
+     "Net Emissions: Settlements": 4.7523
+    },
+    "Public Sector": {
+     "Public Sector Electricity": 4.5856,
+     "Public Sector Gas": 7.4571,
+     "Public Sector 'Other'": 1.8854
+    },
+    "Transport": {
+     "Diesel Railways": 0.1759,
+     "Road Transport (A roads)": 149.9585,
+     "Road Transport (Minor roads)": 116.8095,
+     "Road Transport (Motorways)": 10.5161,
+     "Transport 'Other'": 4.2453
+    },
+    "Waste": {
+     "Landfill": 42.2506,
+     "Waste 'Other'": 24.9616
+    }
+   },
+   "new-forest": {
+    "Agriculture": {
+     "Agriculture Electricity": 2.2596,
+     "Agriculture Gas": 1.5248,
+     "Agriculture Livestock": 95.7277,
+     "Agriculture 'Other'": 13.2056,
+     "Agriculture Soils": 13.1465
+    },
+    "Commercial": {
+     "Commercial Electricity": 50.892,
+     "Commercial Gas": 12.594,
+     "Commercial 'Other'": 7.8723
+    },
+    "Domestic": {
+     "Domestic Electricity": 57.2648,
+     "Domestic Gas": 144.687,
+     "Domestic 'Other'": 29.4635
+    },
+    "Industry": {
+     "Industry Electricity": 13.3442,
+     "Industry Gas": 15.9986,
+     "Industry 'Other'": 40.1157,
+     "Large Industrial Installations": 56.4463
+    },
+    "LULUCF": {
+     "Net Emissions: Bioenergy crops": -0.051,
+     "Net Emissions: Cropland mineral soils change": 6.8168,
+     "Net Emissions: Forestry": -138.1999,
+     "Net Emissions: Grassland mineral soils change": -25.473,
+     "Net Emissions: Other LULUCF": 0.7777,
+     "Net Emissions: Peatland": 1.5276,
+     "Net Emissions: Settlements": 8.7624
+    },
+    "Public Sector": {
+     "Public Sector Electricity": 6.1937,
+     "Public Sector Gas": 7.5198,
+     "Public Sector 'Other'": 2.4662
+    },
+    "Transport": {
+     "Diesel Railways": 2.2103,
+     "Road Transport (A roads)": 174.9753,
+     "Road Transport (Minor roads)": 181.441,
+     "Road Transport (Motorways)": 35.3029,
+     "Transport 'Other'": 4.2899
+    },
+    "Waste": {
+     "Landfill": 36.4636,
+     "Waste 'Other'": 33.6689
+    }
+   },
+   "test-valley": {
+    "Agriculture": {
+     "Agriculture Electricity": 1.6992,
+     "Agriculture Gas": 0.0952,
+     "Agriculture Livestock": 92.087,
+     "Agriculture 'Other'": 24.4685,
+     "Agriculture Soils": 36.2893
+    },
+    "Commercial": {
+     "Commercial Electricity": 33.503,
+     "Commercial Gas": 15.9679,
+     "Commercial 'Other'": 6.0509
+    },
+    "Domestic": {
+     "Domestic Electricity": 42.7606,
+     "Domestic Gas": 80.2589,
+     "Domestic 'Other'": 44.4728
+    },
+    "Industry": {
+     "Industry Electricity": 15.6754,
+     "Industry Gas": 11.4261,
+     "Industry 'Other'": 20.7564,
+     "Large Industrial Installations": 1.1353
+    },
+    "LULUCF": {
+     "Net Emissions: Bioenergy crops": -0.1772,
+     "Net Emissions: Cropland mineral soils change": 21.2973,
+     "Net Emissions: Forestry": -59.0438,
+     "Net Emissions: Grassland mineral soils change": -17.1474,
+     "Net Emissions: Other LULUCF": 0.8985,
+     "Net Emissions: Peatland": 36.6011,
+     "Net Emissions: Settlements": 4.8892
+    },
+    "Public Sector": {
+     "Public Sector Electricity": 5.74,
+     "Public Sector Gas": 8.6056,
+     "Public Sector 'Other'": 2.1084
+    },
+    "Transport": {
+     "Diesel Railways": 4.9865,
+     "Road Transport (A roads)": 162.7738,
+     "Road Transport (Minor roads)": 110.1399,
+     "Road Transport (Motorways)": 96.4082,
+     "Transport 'Other'": 4.7047
+    },
+    "Waste": {
+     "Landfill": 44.418,
+     "Waste 'Other'": 34.8485
+    }
+   },
+   "basingstoke-and-deane": {
+    "Agriculture": {
+     "Agriculture Electricity": 3.1643,
+     "Agriculture Gas": 0.0998,
+     "Agriculture Livestock": 78.3263,
+     "Agriculture 'Other'": 24.6222,
+     "Agriculture Soils": 31.4477
+    },
+    "Commercial": {
+     "Commercial Electricity": 50.7059,
+     "Commercial Gas": 22.6493,
+     "Commercial 'Other'": 8.7109
+    },
+    "Domestic": {
+     "Domestic Electricity": 56.8565,
+     "Domestic Gas": 129.7517,
+     "Domestic 'Other'": 39.6657
+    },
+    "Industry": {
+     "Industry Electricity": 17.5131,
+     "Industry Gas": 7.1305,
+     "Industry 'Other'": 22.5906,
+     "Large Industrial Installations": 0.7364
+    },
+    "LULUCF": {
+     "Net Emissions: Bioenergy crops": -0.1852,
+     "Net Emissions: Cropland mineral soils change": 19.7629,
+     "Net Emissions: Forestry": -63.7768,
+     "Net Emissions: Grassland mineral soils change": -14.8424,
+     "Net Emissions: Other LULUCF": 0.5179,
+     "Net Emissions: Peatland": 8.4386,
+     "Net Emissions: Settlements": 4.7763
+    },
+    "Public Sector": {
+     "Public Sector Electricity": 6.9408,
+     "Public Sector Gas": 8.0968,
+     "Public Sector 'Other'": 2.3501
+    },
+    "Transport": {
+     "Diesel Railways": 12.1403,
+     "Road Transport (A roads)": 172.1343,
+     "Road Transport (Minor roads)": 130.7935,
+     "Road Transport (Motorways)": 123.8802,
+     "Transport 'Other'": 5.5568
+    },
+    "Waste": {
+     "Landfill": 46.7769,
+     "Waste 'Other'": 95.4311
+    }
+   },
+   "hart": {
+    "Agriculture": {
+     "Agriculture Electricity": 0.4337,
+     "Agriculture Gas": 0.2506,
+     "Agriculture Livestock": 17.3476,
+     "Agriculture 'Other'": 5.5281,
+     "Agriculture Soils": 6.2363
+    },
+    "Commercial": {
+     "Commercial Electricity": 46.2011,
+     "Commercial Gas": 12.104,
+     "Commercial 'Other'": 3.4807
+    },
+    "Domestic": {
+     "Domestic Electricity": 31.4539,
+     "Domestic Gas": 92.4961,
+     "Domestic 'Other'": 10.9312
+    },
+    "Industry": {
+     "Industry Electricity": 2.7513,
+     "Industry Gas": 0.789,
+     "Industry 'Other'": 15.0857,
+     "Large Industrial Installations": 0.0573
+    },
+    "LULUCF": {
+     "Net Emissions: Bioenergy crops": -0.0293,
+     "Net Emissions: Cropland mineral soils change": 3.3489,
+     "Net Emissions: Forestry": -36.8611,
+     "Net Emissions: Grassland mineral soils change": -5.2173,
+     "Net Emissions: Other LULUCF": 0.0012,
+     "Net Emissions: Peatland": 1.2058,
+     "Net Emissions: Settlements": 3.3356
+    },
+    "Public Sector": {
+     "Public Sector Electricity": 2.7456,
+     "Public Sector Gas": 6.9461,
+     "Public Sector 'Other'": 1.2324
+    },
+    "Transport": {
+     "Diesel Railways": 2.1826,
+     "Road Transport (A roads)": 39.841,
+     "Road Transport (Minor roads)": 70.6857,
+     "Road Transport (Motorways)": 86.3323,
+     "Transport 'Other'": 2.4885
+    },
+    "Waste": {
+     "Landfill": 31.5301,
+     "Waste 'Other'": 29.1719
+    }
+   },
+   "rushmoor": {
+    "Agriculture": {
+     "Agriculture Electricity": 0.038,
+     "Agriculture Gas": 0.1279,
+     "Agriculture Livestock": 1.396,
+     "Agriculture 'Other'": 0.3185,
+     "Agriculture Soils": 0.1391
+    },
+    "Commercial": {
+     "Commercial Electricity": 31.3974,
+     "Commercial Gas": 21.1098,
+     "Commercial 'Other'": 3.8144
+    },
+    "Domestic": {
+     "Domestic Electricity": 25.6788,
+     "Domestic Gas": 74.3371,
+     "Domestic 'Other'": 5.6943
+    },
+    "Industry": {
+     "Industry Electricity": 5.5732,
+     "Industry Gas": 2.8085,
+     "Industry 'Other'": 13.8104
+    },
+    "LULUCF": {
+     "Net Emissions: Bioenergy crops": -0.0004,
+     "Net Emissions: Cropland mineral soils change": 0.0574,
+     "Net Emissions: Forestry": -4.6886,
+     "Net Emissions: Grassland mineral soils change": -0.3803,
+     "Net Emissions: Other LULUCF": -0.0124,
+     "Net Emissions: Settlements": 2.2603
+    },
+    "Public Sector": {
+     "Public Sector Electricity": 3.5083,
+     "Public Sector Gas": 7.4357,
+     "Public Sector 'Other'": 1.398
+    },
+    "Transport": {
+     "Diesel Railways": 1.5803,
+     "Road Transport (A roads)": 51.7469,
+     "Road Transport (Minor roads)": 47.9035,
+     "Road Transport (Motorways)": 21.0404,
+     "Transport 'Other'": 7.0271
+    },
+    "Waste": {
+     "Landfill": 26.8756,
+     "Waste 'Other'": 16.8282
+    }
+   },
+   "fareham": {
+    "Agriculture": {
+     "Agriculture Electricity": 0.1409,
+     "Agriculture Gas": 0.0083,
+     "Agriculture Livestock": 4.2914,
+     "Agriculture 'Other'": 1.7778,
+     "Agriculture Soils": 1.7587
+    },
+    "Commercial": {
+     "Commercial Electricity": 28.2925,
+     "Commercial Gas": 15.7335,
+     "Commercial 'Other'": 3.4993
+    },
+    "Domestic": {
+     "Domestic Electricity": 32.1226,
+     "Domestic Gas": 90.893,
+     "Domestic 'Other'": 8.8681
+    },
+    "Industry": {
+     "Industry Electricity": 10.046,
+     "Industry Gas": 2.1599,
+     "Industry 'Other'": 10.5284,
+     "Large Industrial Installations": 1.8374
+    },
+    "LULUCF": {
+     "Net Emissions: Bioenergy crops": -0.0092,
+     "Net Emissions: Cropland mineral soils change": 1.0077,
+     "Net Emissions: Forestry": -4.0475,
+     "Net Emissions: Grassland mineral soils change": -1.5385,
+     "Net Emissions: Other LULUCF": 0.0793,
+     "Net Emissions: Peatland": 0.0505,
+     "Net Emissions: Settlements": 3.7318
+    },
+    "Public Sector": {
+     "Public Sector Electricity": 4.0442,
+     "Public Sector Gas": 7.0331,
+     "Public Sector 'Other'": 2.5538
+    },
+    "Transport": {
+     "Diesel Railways": 0.7864,
+     "Road Transport (A roads)": 43.3641,
+     "Road Transport (Minor roads)": 58.1925,
+     "Road Transport (Motorways)": 81.9211,
+     "Transport 'Other'": 2.0403
+    },
+    "Waste": {
+     "Landfill": 48.2198,
+     "Waste 'Other'": 39.9238
+    }
+   },
+   "gosport": {
+    "Agriculture": {
+     "Agriculture Electricity": 0.0047,
+     "Agriculture Livestock": 2.6884,
+     "Agriculture 'Other'": 0.2026,
+     "Agriculture Soils": 0.2207
+    },
+    "Commercial": {
+     "Commercial Electricity": 11.7162,
+     "Commercial Gas": 10.6867,
+     "Commercial 'Other'": 1.7149
+    },
+    "Domestic": {
+     "Domestic Electricity": 22.5885,
+     "Domestic Gas": 53.1213,
+     "Domestic 'Other'": 4.5459
+    },
+    "Industry": {
+     "Industry Electricity": 7.2865,
+     "Industry Gas": 0.5062,
+     "Industry 'Other'": 6.0555,
+     "Large Industrial Installations": 0.1269
+    },
+    "LULUCF": {
+     "Net Emissions: Bioenergy crops": -0.0002,
+     "Net Emissions: Cropland mineral soils change": 0.0216,
+     "Net Emissions: Forestry": -0.5935,
+     "Net Emissions: Grassland mineral soils change": -0.3798,
+     "Net Emissions: Other LULUCF": 0.0103,
+     "Net Emissions: Peatland": 0.6131,
+     "Net Emissions: Settlements": 1.7277
+    },
+    "Public Sector": {
+     "Public Sector Electricity": 3.422,
+     "Public Sector Gas": 3.8749,
+     "Public Sector 'Other'": 0.9053
+    },
+    "Transport": {
+     "Road Transport (A roads)": 11.1014,
+     "Road Transport (Minor roads)": 43.0902,
+     "Transport 'Other'": 1.2916
+    },
+    "Waste": {
+     "Landfill": 13.8377,
+     "Waste 'Other'": 5.9823
+    }
+   },
+   "havant": {
+    "Agriculture": {
+     "Agriculture Electricity": 0.1857,
+     "Agriculture Gas": 0.0431,
+     "Agriculture Livestock": 7.2912,
+     "Agriculture 'Other'": 0.909,
+     "Agriculture Soils": 1.0322
+    },
+    "Commercial": {
+     "Commercial Electricity": 19.8493,
+     "Commercial Gas": 8.7291,
+     "Commercial 'Other'": 3.5076
+    },
+    "Domestic": {
+     "Domestic Electricity": 35.6444,
+     "Domestic Gas": 97.9625,
+     "Domestic 'Other'": 8.4204
+    },
+    "Industry": {
+     "Industry Electricity": 8.2856,
+     "Industry Gas": 1.4515,
+     "Industry 'Other'": 20.4301,
+     "Large Industrial Installations": 0.8035
+    },
+    "LULUCF": {
+     "Net Emissions: Bioenergy crops": -0.0027,
+     "Net Emissions: Cropland mineral soils change": 0.3889,
+     "Net Emissions: Forestry": -2.5032,
+     "Net Emissions: Grassland mineral soils change": -1.178,
+     "Net Emissions: Other LULUCF": 0.0377,
+     "Net Emissions: Settlements": 3.2272
+    },
+    "Public Sector": {
+     "Public Sector Electricity": 3.0884,
+     "Public Sector Gas": 4.323,
+     "Public Sector 'Other'": 2.0931
+    },
+    "Transport": {
+     "Diesel Railways": 0.0732,
+     "Road Transport (A roads)": 58.6467,
+     "Road Transport (Minor roads)": 59.5035,
+     "Road Transport (Motorways)": 26.1911,
+     "Transport 'Other'": 1.4879
+    },
+    "Waste": {
+     "Landfill": 20.9024,
+     "Waste 'Other'": 45.8906
+    }
+   },
+   "eastleigh": {
+    "Agriculture": {
+     "Agriculture Electricity": 0.2724,
+     "Agriculture Gas": 0.0905,
+     "Agriculture Livestock": 10.0563,
+     "Agriculture 'Other'": 1.1478,
+     "Agriculture Soils": 1.6354
+    },
+    "Commercial": {
+     "Commercial Electricity": 25.4695,
+     "Commercial Gas": 15.3794,
+     "Commercial 'Other'": 4.6682
+    },
+    "Domestic": {
+     "Domestic Electricity": 37.5509,
+     "Domestic Gas": 103.8448,
+     "Domestic 'Other'": 10.4234
+    },
+    "Industry": {
+     "Industry Electricity": 21.1152,
+     "Industry Gas": 6.6353,
+     "Industry 'Other'": 18.069
+    },
+    "LULUCF": {
+     "Net Emissions: Bioenergy crops": -0.0022,
+     "Net Emissions: Cropland mineral soils change": 0.2786,
+     "Net Emissions: Forestry": -5.4957,
+     "Net Emissions: Grassland mineral soils change": -1.5204,
+     "Net Emissions: Other LULUCF": 0.0157,
+     "Net Emissions: Peatland": 5.5752,
+     "Net Emissions: Settlements": 3.3854
+    },
+    "Public Sector": {
+     "Public Sector Electricity": 3.636,
+     "Public Sector Gas": 7.6992,
+     "Public Sector 'Other'": 1.967
+    },
+    "Transport": {
+     "Diesel Railways": 1.9983,
+     "Road Transport (A roads)": 27.9904,
+     "Road Transport (Minor roads)": 73.761,
+     "Road Transport (Motorways)": 124.2761,
+     "Transport 'Other'": 5.8581
+    },
+    "Waste": {
+     "Landfill": 23.3943,
+     "Waste 'Other'": 27.0933
     }
    }
   }

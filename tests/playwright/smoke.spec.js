@@ -87,7 +87,7 @@ test("modal title and close button stay in view when the body content is scrolle
 });
 
 test("the pinned bar is small, and More options opens in place to change the scale and units", async ({ page }) => {
-  for (const [width, height, most] of [[1100, 800, 64], [375, 667, 104]]) {
+  for (const [width, height, most] of [[1100, 800, 110], [700, 800, 110], [375, 667, 146]]) {
     await page.setViewportSize({ width, height });
     for (const query of ["", "?region=south-west-hampshire"]) {
       await page.goto("index.html" + query);
@@ -190,7 +190,7 @@ test("bar chart value labels never overflow the chart's SVG viewBox, even for th
 });
 
 test("More options stays in reach while open, and closing it doesn't move the charts", async ({ page }) => {
-  for (const [width, height, most] of [[1100, 800, 150], [375, 667, 280]]) {
+  for (const [width, height, most] of [[1100, 800, 200], [375, 667, 320]]) {
     await page.setViewportSize({ width, height });
     await page.goto("index.html");
     await page.click("#more-options-toggle");
@@ -225,7 +225,7 @@ test("changing a setting never moves the chart being looked at, anywhere on the 
         const press = (selector) => () => document.querySelector(selector).click();
         const steps = [
           ['fixed scale', press('[data-scale-mode="fixed"]')], ["by fuel", press('[data-sector-view="fuel"]')], ["toe", press('[data-energy-unit="toe"]')], ["Winchester", area("winchester")],
-          ["trend", press('[data-view="historical"]')], ["20-year", press('[data-horizon="gwp20"]')], ["totals", press('[data-metric="total"]')],
+          ["trend", press('[data-view="historical"]')], ["20-year", press('[data-horizon="gwp20"]')], ["totals", press('[data-metric="total"]')], ["% change", press('[data-show="change"]')],
           ["Gosport", area("gosport")], ["latest", press('[data-view="latest"]')], ["Hampshire", area("hampshire")], ["close options", press("#more-options-toggle")], ["reset", press("#reset-controls")]];
         window.scrollTo(0, where);
         await frame();
@@ -287,7 +287,7 @@ test("a shared link opens the same view, Reset clears it without moving the page
   await expect(page.locator("#reset-controls")).toBeHidden();
   await page.click('[data-metric="total"]');
   await page.check("#compare-constituents-toggle");
-  await page.check("#pct-change-toggle");
+  await page.click('[data-show="change"]');
   expect(new URL(page.url()).search).toBe("?region=hampshire&metric=total&compare=all&change=1");
   await expect(page.locator("#reset-controls")).toBeVisible();
   expect((await panel.boundingBox()).height).toBe(height);
@@ -355,7 +355,9 @@ test("chart text stays full size and inside the chart at every width, without ov
     await page.setViewportSize({ width, height: 844 });
     for (const query of ["?region=south-west-hampshire&subsectors=1", "?region=new-forest&metric=total&units=ktoe&consumption=sector", "?region=new-forest&metric=total&fuels=all&scale=fixed",
       "?region=winchester" + EVERYTHING, "?region=portsmouth&compare=all" + EVERYTHING, "?region=new-forest&metric=total&view=trend&consumption=sector",
-      "?region=new-forest&emissions=fuel&subsectors=1", "?region=hampshire-solent&metric=total&emissions=fuel&subsectors=1", "?region=new-forest&view=trend&emissions=fuel"]) {
+      "?region=new-forest&emissions=fuel&subsectors=1", "?region=hampshire-solent&metric=total&emissions=fuel&subsectors=1", "?region=new-forest&view=trend&emissions=fuel",
+      "?region=fareham&change=1&metric=total&subsectors=1&fuels=all", "?region=south-west-hampshire&change=1&scale=fixed", "?region=portsmouth&change=1&view=trend&consumption=sector",
+      "?region=hart&view=trend", "?region=portsmouth&scale=fixed"]) {
       await page.goto("index.html" + query);
       const problems = await page.evaluate(() => {
         const out = [];
@@ -506,7 +508,7 @@ test("the trend chart's options stay on one line on a desktop", async ({ page })
   await page.setViewportSize({ width: 1100, height: 900 });
   await page.goto("index.html?region=isle-of-wight&view=trend");
   const tops = await page.locator("#trend-options-row label").evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
-  expect(tops.length).toBe(3);
+  expect(tops.length).toBe(2);
   expect(Math.max(...tops) - Math.min(...tops)).toBeLessThan(6);
 });
 
@@ -515,7 +517,7 @@ test(`all 11 district names and values fit on a phone, at a readable size (% cha
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("index.html?region=hampshire");
   await page.check("#compare-constituents-toggle");
-  if (pct) await page.check("#pct-change-toggle");
+  if (pct) await page.click('[data-show="change"]');
   expect(await overflowingValueLabels(page, "#trend-chart svg")).toEqual([]);
   const smallest = await page.locator("#trend-chart svg").evaluate((svg) =>
     Math.min(...Array.from(svg.querySelectorAll("text")).map((t) => t.getBoundingClientRect().height)));
@@ -527,10 +529,9 @@ test(`all 11 district names and values fit on a phone, at a readable size (% cha
 test("'% change' names the year it compares with, and its tooltip stays on screen on a phone", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("index.html?region=winchester");
-  await expect(page.locator("#pct-change-toggle-label")).toContainText("since 2023");
   await page.click('[data-view="historical"]');
-  await page.check("#pct-change-toggle");
-  await expect(page.locator("#trend-chart-title")).toContainText("% change");
+  await page.click('[data-show="change"]');
+  await expect(page.locator("#trend-chart-title")).toContainText("% change in emissions per person, 2005–2024");
 
   const chart = page.locator("#trend-chart svg");
   await chart.scrollIntoViewIfNeeded();
