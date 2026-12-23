@@ -2016,7 +2016,7 @@ test("latest-year view ignores the footprint tickbox and keeps % change, and goi
 });
 
 // What the breakdown charts show under "% change", worked out from the data by itself: each category's
-// figures in the years compared, and the area's total in the first.
+// figures in the years compared.
 function changeFigures(window, region, chart, search) {
   const { DATA, ENERGY_DATA } = getData(window), trend = search.includes("view=trend"), perPerson = !search.includes("metric=total");
   const years = chart === "generation" ? ENERGY_DATA.meta.generation_years.filter((y) => y <= 2024) : DATA.meta.years;
@@ -2029,8 +2029,7 @@ function changeFigures(window, region, chart, search) {
     if (chart === "generation") return { Solar: e.generation[y].by_technology_mwh.Solar };
     return e.consumption[y].sector_ktoe;
   };
-  return { years: shown, parts: Object.keys(parts(shown[0])).map((name) => ({ name, values: shown.map((y) => each(y, parts(y)[name])) })),
-    total: Object.values(parts(shown[0])).reduce((a, v) => a + v, 0) / (perPerson ? DATA.regions[region].years[shown[0]].population_thousands : 1) };
+  return { years: shown, parts: Object.keys(parts(shown[0])).map((name) => ({ name, values: shown.map((y) => each(y, parts(y)[name])) })) };
 }
 
 test("% change is right on every breakdown chart, for every region, and n/a where a percentage means nothing", async () => {
@@ -2048,14 +2047,14 @@ test("% change is right on every breakdown chart, for every region, and n/a wher
       for (const chart of ["sector", "gas", "generation", "consumption"]) {
         const where = `${key}${search} ${chart}`;
         assert.match(doc.getElementById(`${chart}-chart-title`).textContent, /: % change in .*, (2005|2014|2023)–2024/, where);
-        const { years, parts, total } = changeFigures(window, key, chart, search);
+        const { years, parts } = changeFigures(window, key, chart, search);
         const header = Array.from(doc.querySelectorAll(`#${chart}-table thead th`)).map((th) => th.textContent);
         const rows = tableRows(window, `${chart}-table`);
         const spoken = doc.querySelector(`#${chart}-chart svg`).getAttribute("aria-label");
         for (const { name, values } of parts) {
           const text = label[name] || name, first = values[0];
           const cells = trend ? rows.map((row) => row[header.findIndex((h) => h.startsWith(text + " ("))]) : [rows.find((row) => row[0] === text)[4]];
-          const comparable = first >= total * 0.001 && first > 0 && values.every((v) => v >= 0);
+          const comparable = first > 0;
           cells.forEach((cell, i) => {
             checked++;
             if (!comparable) { na++; assert.match(cell, /^n\/a/, `${where} ${name}`); return; }
@@ -2081,6 +2080,27 @@ test("% change is right on every breakdown chart, for every region, and n/a wher
     }
   }
   assert.ok(checked > 5000 && na > 200, `${checked} checked, ${na} n/a`);
+});
+
+test("a category that goes below zero is drawn falling past -100%, and tiny sub-sectors stay n/a", async () => {
+  const { window } = await loadApp({ search: "?region=new-forest&view=trend&change=1&emissions=fuel&metric=total" });
+  const doc = window.document;
+  assert.match(doc.querySelector("#sector-chart svg").getAttribute("aria-label"), /Livestock, waste & land went from 0\.0% to -3\d\d\.\d%/);
+  const ticks = Array.from(doc.querySelectorAll("#sector-chart text")).map((t) => t.textContent);
+  assert.ok(ticks.includes("-400%") && ticks.includes("0%"), ticks.join());
+
+  // Basingstoke's agricultural gas rose several hundred per cent, from under 0.1% of its total.
+  for (const search of ["&subsectors=1", ""]) {
+    const latest = (await loadApp({ search: "?region=basingstoke-and-deane&change=1&metric=total" + search })).window;
+    if (search) {
+      assert.equal(tableRows(latest, "sector-table").find((row) => row[1] === "Agriculture Gas")[5], "n/a");
+      assert.doesNotMatch(latest.document.querySelector("#sector-chart svg").getAttribute("aria-label"), /Agriculture — Gas/);
+    } else {
+      // Grouped bars have no such limit, down to large industrial sites at 0.04%.
+      use(latest, '[data-sector-view="fuel"]');
+      assert.match(latest.document.querySelector("#sector-chart svg").getAttribute("aria-label"), /Large industrial sites: -\d/);
+    }
+  }
 });
 
 test("sub-sectors and fuel types show their change from the year before", async () => {

@@ -372,7 +372,7 @@ test("chart text stays full size and inside the chart at every width, without ov
       "?region=winchester" + EVERYTHING, "?region=portsmouth&compare=all" + EVERYTHING, "?region=new-forest&metric=total&view=trend&consumption=sector",
       "?region=new-forest&emissions=fuel&subsectors=1", "?region=hampshire-solent&metric=total&emissions=fuel&subsectors=1", "?region=new-forest&view=trend&emissions=fuel",
       "?region=fareham&change=1&metric=total&subsectors=1&fuels=all", "?region=south-west-hampshire&change=1&scale=fixed", "?region=portsmouth&change=1&view=trend&consumption=sector",
-      "?region=hart&view=trend", "?region=portsmouth&scale=fixed", "?region=winchester&change=1&view=trend&fuels=all", "?region=hart&change=1&view=trend&scale=fixed&fuels=all"]) {
+      "?region=hart&view=trend", "?region=portsmouth&scale=fixed", "?region=winchester&change=1&view=trend&fuels=all", "?region=hart&change=1&view=trend&scale=fixed&fuels=all", "?region=new-forest&change=1&view=trend&emissions=fuel", "?region=fareham&change=1&view=trend"]) {
       await page.goto("index.html" + query);
       const problems = await page.evaluate(() => {
         const out = [];

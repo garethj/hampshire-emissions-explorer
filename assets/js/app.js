@@ -1048,11 +1048,10 @@
   // The sector, gas and energy charts under "% change". The trend chart has its own, as it compares
   // areas rather than parts of one.
 
-  // A percentage means nothing from a negative figure (land use & forestry, usually) or to one, and
-  // little from one under 0.1% of the area's total, so those are "n/a".
-  const LEAST_SHARE = 0.001;
-  function percentChange(before, after, total) {
-    return before > 0 && after >= 0 && before >= total * LEAST_SHARE ? (after / before - 1) * 100 : null;
+  // There's no sensible percentage from zero or a negative figure (land use & forestry, usually), so
+  // those are "n/a". To a negative one is fine: a fall of more than 100%.
+  function percentChange(before, after) {
+    return before > 0 ? (after / before - 1) * 100 : null;
   }
 
   function fmtSigned(v, valueText) {
@@ -1063,17 +1062,19 @@
   // Latest year against the one before: a bar per category either side of zero, still in order of size,
   // each with the actual change beside it so that a big % of very little doesn't mislead.
   //   c: { years: [before, after]; rowsFor(regionKey), returning { label, names, color, before, after,
-  //     total, subs } per category, `names` being its table cells and `subs()`, if given, the
-  //     { label, before, after } it's made of; nameHeaders, valueText, unit, metric, note, horizons, rowH;
+  //     least, subs } per category, `names` being its table cells, `least` the smallest figure worth a
+  //     percentage, if there is one, and `subs()`, if given, the { label, before, after, least } it's
+  //     made of; nameHeaders, valueText, unit, metric, note, horizons, rowH;
   //     changeText(v), a rise or fall with its sign and unit }
   function buildChangeLatest(name, regionKey, c) {
     const [py, ly] = c.years;
-    const pct = r => percentChange(r.before, r.after, r.total);
+    const pct = r => (r.before >= (r.least || 0) ? percentChange(r.before, r.after) : null);
     const pctText = r => { const v = pct(r); return v === null ? "n/a" : fmtPct(v); };
     const moved = r => c.changeText(r.after - r.before);
     const rows = c.rowsFor(regionKey);
-    // Too small to matter in either year: left to the table, as in the amounts view.
-    const big = r => Math.max(Math.abs(r.before), Math.abs(r.after)) >= r.total * LEAST_SHARE, shown = rows.filter(big);
+    // Nothing there, or too small to matter, in either year: left to the table.
+    const big = r => { const most = Math.max(Math.abs(r.before), Math.abs(r.after)); return most > 0 && most >= (r.least || 0); };
+    const shown = rows.filter(big);
 
     const bar = r => ({ label: r.label, value: pct(r) || 0, valueText: pctText(r) + " (" + moved(r) + ")" });
     // Everything the axis has to fit.
@@ -1085,7 +1086,7 @@
     drawBars(document.getElementById(name + "-chart"), shown.map(r => ({
       ...bar(r), color: r.color, barClass: "change-bar",
       tooltip: (tt) => {
-        const line = x => pctText({ ...x, total: r.total }) + " (" + moved(x) + ", from " + c.valueText(x.before) + " to " + c.valueText(x.after) + ")";
+        const line = x => pctText(x) + " (" + moved(x) + ", from " + c.valueText(x.before) + " to " + c.valueText(x.after) + ")";
         ttTitle(tt, r.label);
         ttRow(tt, r.color, "Since " + py, line(r));
         ((r.subs && r.subs()) || []).forEach((sub, i) => ttSubRow(tt, sub.label, line(sub), i === 0));
@@ -1099,17 +1100,16 @@
     renderTable(name + "-table", c.nameHeaders.concat(c.unit + " (" + py + ")", c.unit + " (" + ly + ")", "Change", "% change since " + py),
       rows.map(r => r.names.concat(c.valueText(r.before), c.valueText(r.after), moved(r), pctText(r))),
       populationNote(regionKey, ly, c.metric) + (c.note || "") +
-        (rows.some(r => pct(r) === null) ? "\"n/a\" is where the " + py + " figure is negative or too small for a percentage to mean anything." : ""));
+        (rows.some(r => pct(r) === null) ? "\"n/a\" is where the " + py + " figure is " + (rows.some(r => r.least) ? "zero, negative or too small for a percentage to mean anything." : "zero or negative, so there's no percentage to work out.") : ""));
   }
 
   // Every year against the first: a line per category, starting from zero.
-  //   c: { years; seriesFor(regionKey), returning { name, color, amounts, base } per category, `base`
-  //     being the area's total in the first year; valueText, unit, metric, horizons, floor }
+  //   c: { years; seriesFor(regionKey), returning { name, color, amounts } per category; valueText, unit, metric, horizons, floor }
   function buildChangeHistorical(name, regionKey, c) {
     const container = document.getElementById(name + "-chart"), first = c.years[0];
     const lines = key => c.seriesFor(key).map(s => {
-      const comparable = s.amounts.every(v => percentChange(s.amounts[0], v, s.base) !== null);
-      return { ...s, comparable: comparable, values: s.amounts.map(v => comparable ? percentChange(s.amounts[0], v, s.base) : null), nullText: "n/a" };
+      const comparable = s.amounts[0] > 0;
+      return { ...s, comparable: comparable, values: s.amounts.map(v => percentChange(s.amounts[0], v)), nullText: "n/a" };
     });
     const series = lines(regionKey), shown = series.filter(s => s.comparable);
     const spanned = shown.flatMap(s => s.values);
@@ -1117,9 +1117,12 @@
       c.horizons.forEach(h => withHorizon(h, () => REGIONS.forEach(r => spanned.push(...lines(r.key).flatMap(s => s.values)))));
     }
     // Round gridlines, always with one at 0%, to judge the lines against.
-    const floor = Math.min(0, ...spanned) < 0 ? -100 : c.floor, top = Math.max(0, ...spanned);
-    const step = [20, 25, 50, 100, 200, 500, 1000, 2000, 5000].find(x => (top - floor) / x <= 6) || top;
-    const ticks = floor < 0 ? [-100] : [0];
+    const low = Math.min(0, ...spanned), top = Math.max(0, ...spanned);
+    const span = top - Math.min(low < 0 ? -100 : c.floor, low);
+    const step = [20, 25, 50, 100, 200, 500, 1000, 2000, 5000].find(x => span / x <= 6) || span;
+    // Down to -100%, or below where something has gone from above zero to below it.
+    const floor = low < -100 ? Math.floor(low / step) * step : low < 0 ? -100 : c.floor;
+    const ticks = [floor];
     while (ticks[ticks.length - 1] < Math.max(top, 0) || ticks.length < 2) {
       const last = ticks[ticks.length - 1];
       ticks.push(last < 0 ? Math.min(0, last + step) : last + step);
@@ -1145,13 +1148,13 @@
     const people = c.metric === "per_capita";
     renderTable(name + "-table", ["Year"].concat(series.map(s => s.name + " (% change since " + first + ", " + c.unit + ")"), people ? "Population" : []),
       c.years.map((y, i) => [y].concat(series.map(s => seriesText(s, i, fmtPct) + " (" + c.valueText(s.amounts[i]) + ")"), people ? fmtPopulation(regionPopulation(regionKey, y)) : [])),
-      left.length ? "\"n/a\" is where a figure is negative, or was too small in " + first + " for a percentage to mean anything." : "");
+      left.length ? "\"n/a\" is where the " + first + " figure is zero or negative, so there's no percentage to work out." : "");
   }
 
   // The "Axis" row of those charts' dialogs.
   function changeScaleNote(floor) {
     if (currentView === "latest") return "In the % change view, the fixed axis fits the biggest rise and fall among all 20 regions, and auto fits only this area's.";
-    return "In the % change view, the axis starts at " + floor + "%. The fixed axis goes up to the biggest rise among all 20 regions, and auto to this area's.";
+    return "In the % change view, the axis starts at " + floor + "%" + (floor < 0 ? ", or lower where a figure has gone below zero" : "") + ". The fixed axis fits the biggest rise and fall among all 20 regions, and auto fits only this area's.";
   }
 
   function changeTitle(regionKey, what, first, last) {
@@ -1170,7 +1173,7 @@
     const years = DATA.meta.years, valueText = v => fmtValue(metric, v);
     buildChangeHistorical(name, regionKey, {
       years: years, valueText: valueText, unit: unitLabel(metric), metric: metric, horizons: BOTH_HORIZONS, floor: -100,
-      seriesFor: key => parts(key).map(p => ({ name: p.label, color: p.color, amounts: years.map(p.value), base: regionMetricValue(key, years[0], metric) }))
+      seriesFor: key => parts(key).map(p => ({ name: p.label, color: p.color, amounts: years.map(p.value) }))
     });
   }
 
@@ -2445,23 +2448,25 @@
   function buildSectorChangeLatest(regionKey, ly, metric, detail) {
     const py = pctChangeBaseYear(), byFuel = currentSectorView === "fuel";
     // Matched on the full name: a short label isn't always unique within a fuel.
+    // Many are tiny, and a percentage from one could be enormous, so only those over 0.1% of the
+    // area's total get one.
     const subsFor = (key, category) => {
+      const least = regionMetricValue(key, py, metric) * 0.001;
       const was = Object.fromEntries(sectorSubrowsFor(key, py, category, metric).map(x => [x.name, x.value]));
-      return sectorSubrowsFor(key, ly, category, metric).map(x => ({ ...x, before: was[x.name] || 0, after: x.value }));
+      return sectorSubrowsFor(key, ly, category, metric).map(x => ({ ...x, before: was[x.name] || 0, after: x.value, least: least }));
     };
     buildChangeLatest("sector", regionKey, {
       years: [py, ly], valueText: v => fmtValue(metric, v), unit: unitLabel(metric), changeText: emissionsChangeText(metric), metric: metric, horizons: BOTH_HORIZONS,
       nameHeaders: [byFuel ? "Fuel" : "Sector"].concat(detail ? "Sub-sector" : []), rowH: detail ? 26 : null,
       note: detail ? "" : "Tick \"Show sub-sector detail\" to see what each " + currentSectorView + " is made up of. ",
       rowsFor: key => {
-        const total = regionMetricValue(key, py, metric);
         const categories = sectorCategories().map(s => ({
-          label: sectorLabel(s), names: [sectorLabel(s)], color: categoryColor(s), total: total, category: s,
+          label: sectorLabel(s), names: [sectorLabel(s)], color: categoryColor(s), category: s,
           before: sectorMetricValue(key, py, s, metric), after: sectorMetricValue(key, ly, s, metric), subs: () => subsFor(key, s)
         })).sort((a, b) => b.after - a.after);
         if (!detail) return categories;
         return categories.flatMap(c => c.subs().map(x => ({
-          ...x, label: subsectorRowLabel(x, byFuel), names: subsectorNames(x), color: c.color, total: total, subs: null
+          ...x, label: subsectorRowLabel(x, byFuel), names: subsectorNames(x), color: c.color, subs: null
         })));
       }
     });
@@ -2577,7 +2582,7 @@
       } else {
         buildChangeLatest("gas", regionKey, {
           years: [py, ly], valueText: v => fmtValue(metric, v), unit: unitLabel(metric), changeText: emissionsChangeText(metric), metric: metric, horizons: BOTH_HORIZONS, nameHeaders: ["Gas"],
-          rowsFor: key => GAS_ORDER.map(g => ({ label: GAS_LABEL[g], names: [GAS_LABEL[g]], color: categoryColor(g), total: regionMetricValue(key, py, metric),
+          rowsFor: key => GAS_ORDER.map(g => ({ label: GAS_LABEL[g], names: [GAS_LABEL[g]], color: categoryColor(g),
             before: gasMetricValue(key, py, g, metric), after: gasMetricValue(key, ly, g, metric) }))
         });
       }
@@ -2725,10 +2730,10 @@
       generationScaleNoteText = changeScaleNote(0);
       if (view === "historical") {
         buildChangeHistorical("generation", regionKey, { ...common, years: years, floor: 0,
-          seriesFor: key => [{ name: "Solar", color: categoryColor("Solar"), amounts: years.map(y => solar(key, y)), base: solar(key, years[0]) }] });
+          seriesFor: key => [{ name: "Solar", color: categoryColor("Solar"), amounts: years.map(y => solar(key, y)) }] });
       } else {
         buildChangeLatest("generation", regionKey, { ...common, years: [base, gy], changeText: v => fmtSigned(v, common.valueText) + " " + common.unit.replace("/person", ""), nameHeaders: ["Technology"],
-          rowsFor: key => [{ label: "Solar", names: ["Solar"], color: categoryColor("Solar"), total: solar(key, base), before: solar(key, base), after: solar(key, gy) }] });
+          rowsFor: key => [{ label: "Solar", names: ["Solar"], color: categoryColor("Solar"), before: solar(key, base), after: solar(key, gy) }] });
       }
       labelTable("generation");
       return;
@@ -2851,12 +2856,11 @@
 
     if (showChange) {
       const cats = consumptionCategories(detail, axis), value = (key, y, c) => consumptionValue(key, y, c.key, detail, metric, axis);
-      const total = (key, y) => cats.reduce((sum, c) => sum + value(key, y, c), 0);
       const common = { valueText: v => fmtConsumptionMetric(metric, unit, v), unit: consumptionUnitLabel(metric, unit), metric: metric, horizons: [currentHorizon] };
       consumptionScaleNoteText = changeScaleNote(-100);
       if (view === "historical") {
         buildChangeHistorical("consumption", regionKey, { ...common, years: years, floor: -100,
-          seriesFor: key => cats.map(c => ({ name: c.label, color: categoryColor(c.key), amounts: years.map(y => value(key, y, c)), base: total(key, base) })) });
+          seriesFor: key => cats.map(c => ({ name: c.label, color: categoryColor(c.key), amounts: years.map(y => value(key, y, c)) })) });
       } else {
         const subs = (key, c) => {
           const was = axis === "fuel" && !detail && fuelSimpleBreakdown(key, base, c.key, metric);
@@ -2864,7 +2868,7 @@
         };
         buildChangeLatest("consumption", regionKey, { ...common, years: [base, cy], changeText: v => fmtSigned(v, common.valueText) + " " + common.unit.replace("/person", ""), nameHeaders: [axis === "sector" ? "Sector" : "Source"],
           note: axis === "fuel" && !detail ? "Tick \"Show all fuel types\" to see what each group is made up of. " : "",
-          rowsFor: key => cats.map(c => ({ label: c.label, names: [c.label], color: categoryColor(c.key), total: total(key, base), before: value(key, base, c), after: value(key, cy, c), subs: () => subs(key, c) }))
+          rowsFor: key => cats.map(c => ({ label: c.label, names: [c.label], color: categoryColor(c.key), before: value(key, base, c), after: value(key, cy, c), subs: () => subs(key, c) }))
             .sort((a, b) => b.after - a.after) });
       }
       labelTable("consumption");
@@ -3047,7 +3051,8 @@
       readIt: [
         "\"Latest year\" compares with the year before, and one year can be a blip. The historical trend compares every year with the first: 2005, or 2014 for solar.",
         "A big percentage can be a small amount. The breakdown charts keep their bars in order of size, biggest first, and give the actual change in brackets.",
-        "\"n/a\" means the earlier figure was negative, as land use & forestry usually is, or too small to compare with.",
+        "A fall of more than 100% means a category went from adding emissions to absorbing more than it adds, as livestock, waste & land has in New Forest.",
+        "\"n/a\" means there's no sensible percentage, usually because the earlier figure was below zero, as land use & forestry is in most areas.",
         "A flat line hasn't changed much compared with the others on that chart. Green energy has grown so fast since 2005 that it flattens every other line in energy consumption by fuel.",
         "The generation chart shows only solar."
       ],
@@ -3063,7 +3068,7 @@
             yearChange(2020) + " in 2020, during the pandemic, and " + yearChange(2021) + " in 2021.";
         }],
         ["Large falls", "An area that started with unusually high emissions can show a large fall from a single cause, as New Forest does. See [[trend-chart|Total emissions over time]]."],
-        ["What's left out", "Bars under 0.1% of the area's total in both years are left off the chart but kept in its table. The historical trend leaves out any line that was under 0.1% in the first year, or is ever negative, and names it under the chart. Everything else is shown, however flat."],
+        ["What's left out", "Anything that started at zero or below. A rise in what land absorbs, from -34 to -41 kt, would come out as \"+20%\", which looks like a rise in emissions. The historical trend names those lines under the chart. Sub-sectors under 0.1% of the area's total are left out too, as many are tiny and a percentage from one can be enormous. Everything else is shown, however flat, and the tables have every figure."],
         ["Why only solar", "DESNZ hides some plants' output in some years, so a change in any other technology, or in the total, may only be a figure appearing or disappearing. Solar is never hidden. Where little was installed in 2014, a single solar farm can add hundreds of per cent. See [[generation-chart|Renewable electricity generation by technology]]."]
       ]
     },
