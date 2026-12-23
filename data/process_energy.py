@@ -39,9 +39,10 @@ SECTOR_CATEGORIES = ["Domestic", "Transport", "Industrial, Commercial and other"
 
 # Groups the workbook's 12 raw technology columns into a handful of chart-friendly buckets.
 # Wave/Tidal is folded into "Other" rather than "Wind" since it's a distinct (marine, not wind)
-# technology that's negligible in these local authorities. "Other" also absorbs the gap between
-# the sum of the visible columns and the workbook's own "Total" column, which is where DESNZ's
-# small-plant disclosure suppression (cells marked "[X]") ends up — see note_suppression below.
+# technology that's negligible in these local authorities. "Other" also absorbs any gap between the
+# sum of the visible columns and the workbook's own "Total" column, so that the groups always add up
+# to it. There's no gap in practice: DESNZ's Total leaves out the cells it suppresses ("[X]"), so
+# their output is missing from both. See note_suppression below.
 TECH_GROUPS = {
     # Same column under two names: DESNZ renamed it in the release covering 2014-2025.
     "Solar": ["Photovoltaics", "Solar PV"],
@@ -83,23 +84,33 @@ def numeric(v):
     return v if isinstance(v, (int, float)) else 0.0
 
 
-def read_generation_year(wb, year):
-    sheet_name = f"LA - Generation, {year}"
+def read_renewable_sheet(wb, sheet_name):
+    """One of the workbook's per-year sheets as {local authority: {column: cell}}, or None."""
     if sheet_name not in wb.sheetnames:
         return None
-    ws = wb[sheet_name]
     header = None
     by_la = {}
-    for row in ws.iter_rows(values_only=True):
+    for row in wb[sheet_name].iter_rows(values_only=True):
         if header is None:
             if row and row[0] == "Local Authority Code [note 1]":
                 header = [normalize_header(h) for h in row]
                 check_generation_header([h for h in header[4:] if h], sheet_name)
             continue
-        la = row[1]
-        if la not in ALL_LAS:
-            continue
-        cols = {header[i]: row[i] for i in range(4, len(header)) if header[i]}
+        if row[1] in ALL_LAS:
+            by_la[row[1]] = {header[i]: row[i] for i in range(4, len(header)) if header[i]}
+    return by_la
+
+
+def read_generation_year(wb, year):
+    generation = read_renewable_sheet(wb, f"LA - Generation, {year}")
+    if generation is None:
+        return None
+    # DESNZ hides some plants' output, but not their capacity: the only sign of what's missing.
+    capacity = read_renewable_sheet(wb, f"LA - Capacity, {year}")
+    if capacity is None:
+        sys.exit(f"No capacity sheet for {year}, needed to size the generation DESNZ suppresses.")
+    by_la = {}
+    for la, cols in generation.items():
         total = numeric(cols.get("Total"))
         groups = {}
         accounted = 0.0
@@ -107,10 +118,14 @@ def read_generation_year(wb, year):
             v = sum(numeric(cols.get(c)) for c in raw_cols)
             groups[group] = v
             accounted += v
-        # Suppressed ("[X]") cells are treated as 0 above; fold the (small) residual against the
-        # workbook's own Total into "Other" so group totals still sum exactly to DESNZ's figure.
+        # See TECH_GROUPS: keeps the groups adding up to DESNZ's Total.
         groups["Other"] += max(0.0, total - accounted)
-        by_la[la] = {"total_mwh": total, "by_technology_mwh": groups}
+        # Suppressed cells count as 0 above, so record them, with the capacity of the plants behind them.
+        hidden = {
+            group: {c: numeric(capacity[la].get(c)) for c in raw_cols if cols.get(c) == "[X]"}
+            for group, raw_cols in TECH_GROUPS.items()
+        }
+        by_la[la] = {"total_mwh": total, "by_technology_mwh": groups, "hidden": hidden}
     return by_la
 
 
@@ -186,6 +201,14 @@ def build_region_series(per_year_la, la_list, la_weight, value_key):
                 for g in TECH_GROUP_NAMES
             }
             out[year] = {"total_mwh": round(total, 3), "by_technology_mwh": groups}
+            hidden = {}
+            for la in present:
+                for group, columns in by_la[la]["hidden"].items():
+                    for column, mw in columns.items():
+                        found = hidden.setdefault(group, {})
+                        found[column] = round(found.get(column, 0) + mw * weight(la), 3)
+            if hidden:
+                out[year]["hidden_capacity_mw"] = hidden
         else:
             total = sum(by_la[la]["electricity_consumption_mwh"] * weight(la) for la in present)
             fuels = {
@@ -249,7 +272,7 @@ def main():
             "note_dukes_electricity_mix": "\"greenPct\" is DUKES table 6.5a's \"Share of renewable generation\" for Great Britain as a whole, not a local figure — the national grid pools generation, so no dataset ties a specific area's electricity consumption back to specific generation sources. \"fossilPct\" is the remainder (100 minus greenPct), which is DUKES's usual simplification for a two-way green/fossil split, but strictly includes nuclear and net imports alongside fossil fuel, not fossil fuel alone.",
             "units_consumption": "ktoe (kilotonnes of oil equivalent), except electricity_consumption_mwh which is MWh",
             "note_boundary": "Same Mid-Hampshire / Hampshire and the Solent constituent local authorities and Mid-Hampshire population-based retained fractions as mid_hampshire_emissions.json — see that file's note_boundary for the full explanation.",
-            "note_suppression": "DESNZ suppresses some small per-technology generation cells (marked \"[X]\" in the source workbook) to avoid revealing individual plants' output. This site treats suppressed cells as 0 for their own technology group and adds the (small) gap between the visible columns and DESNZ's own published Total into the \"Other\" group, so technology totals always sum exactly to DESNZ's published local authority total. The consumption-by-fuel dataset has no equivalent suppression.",
+            "note_suppression": "DESNZ suppresses some generation cells (marked \"[X]\" in the source workbook) to avoid revealing individual plants' output, and leaves them out of its published local authority totals too. Every generation figure here that covers a suppressed cell is therefore a minimum. hidden_capacity_mw lists, by technology group and then DESNZ's own technology, the capacity in MW of the plants whose output is suppressed that year (capacity isn't suppressed), scaled for split districts like every other figure. Suppression was much heavier from 2019, and 2015 is the only year with none in these local authorities, so totals can't be compared between years where hidden_capacity_mw differs. Solar is never suppressed here. The consumption-by-fuel dataset has no equivalent suppression.",
             "note_ktoe_conversion": "Energy consumption is published in ktoe (kilotonnes of oil equivalent); electricity_consumption_mwh converts the Electricity fuel category to MWh using the standard DUKES/IEA factor of 1 toe = 11.63 MWh, for comparison against renewable generation (also in MWh). The consumption-by-fuel chart displays all fuels in ktoe, DESNZ's native unit.",
             "note_industrial_consumption": "DESNZ's energy consumption dataset counts every unit of fuel burned within a local authority's boundary, including fuel used by large industrial sites (e.g. oil refining) to make products that are then consumed elsewhere — it measures fuel burned on-site, not fuel used by local residents and businesses. DESNZ's emissions statistics attribute CO2 by point-source location under separate rules, and don't necessarily scale with this consumption total in the same way. So a local authority with a large single industrial site (New Forest's oil refining is the clearest example in this dataset) can show a consumption total that looks disproportionately high next to its emissions total, without either figure being wrong — they're measuring different things. The consumption chart's \"by sector\" view (Domestic / Transport / Industrial, Commercial and other) exists to make this visible: a high \"Industrial, Commercial and other\" share relative to Domestic and Transport is the signal that a large non-household energy user, rather than local demand, is driving the area's total.",
             "generated": date.today().isoformat(),

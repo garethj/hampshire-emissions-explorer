@@ -299,6 +299,23 @@ class TestEnergyInvariants(unittest.TestCase):
                 assertClose(self, total, g["total_mwh"], 0.5,
                             f"{key} {year}: technology groups don't sum to total_mwh")
 
+    def test_hidden_generation_is_recorded(self):
+        # DESNZ hides some plants' output, and leaves it out of its totals. The site's wording relies on
+        # solar never being hidden, and on 2015 being the one year with nothing hidden.
+        for key, r in ENERGY["regions"].items():
+            for year, g in r["generation"].items():
+                hidden = g.get("hidden_capacity_mw", {})
+                self.assertNotIn("Solar", hidden, f"{key} {year}: solar is hidden")
+                self.assertTrue(set(hidden) <= set(g["by_technology_mwh"]))
+                if year == "2015":
+                    self.assertEqual(hidden, {}, f"{key}: something is hidden in 2015")
+        for key in ("portsmouth", "new-forest", "basingstoke-and-deane"):
+            for year, g in ENERGY["regions"][key]["generation"].items():
+                self.assertEqual("Municipal Solid Waste" in g.get("hidden_capacity_mw", {}).get("Bioenergy & waste", {}), year != "2015",
+                                 f"{key} {year}: the dialog says this waste plant is hidden in every year but 2015")
+        portsmouth = ENERGY["regions"]["portsmouth"]["generation"]["2024"]["hidden_capacity_mw"]
+        self.assertEqual(portsmouth, {"Bioenergy & waste": {"Landfill Gas": 4.16, "Municipal Solid Waste": 16.0}})
+
     def test_solar_is_not_mislabelled_as_other(self):
         # "Other" absorbs any gap against DESNZ's Total, so an unmatched solar column still passes
         # the sum check above. Solar has dominated this area in every published year.

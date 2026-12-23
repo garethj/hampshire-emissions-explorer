@@ -48,6 +48,7 @@
   // info modal (dynamicIntro below) rather than as a permanent on-page note, so region/year/
   // metric changes don't need a second render path just to keep this one sentence in sync.
   let generationNoteText = "";
+  let generationHiddenText = "";
 
   // "Why did emissions fall?" for the selected region: the trend dialog's dynamicIntro, and the
   // electricity-use comparison in its method rows. Recomputed on every buildTrendChart() call.
@@ -844,13 +845,21 @@
 
   // The sector, gas and energy charts' historical view: one line per series, each named at its end so
   // that telling them apart doesn't rest on colour.
-  //   series: { name, color, values }, one value per year
+  //   series: { name, color, values }, one value per year, null where there's none to plot. Optionally
+  //     `nullText`, what to call a null, and `atLeast`, true for each year whose value is a minimum,
+  //     where the line is dashed.
   //   o: { minVal, maxVal } is the axis; axisText(v) and valueText(v) format a figure without and with
   //     its unit; tooltip(tt, yearIndex) fills in the crosshair's tooltip.
   function drawLines(container, years, series, o) {
     const W = chartWidth(container), narrow = W < NARROW_CHART, H = narrow ? 320 : 340;
     const labelSize = narrow ? 11.5 : 12, lineH = narrow ? 13 : 15;
-    const labels = series.map(s => wrapText(s.name, W < 400 ? 78 : narrow ? 140 : 200, labelSize));
+    const last = years.length - 1;
+    const endName = s => {
+      if (s.values[last] !== null) return s.name;
+      const from = years[s.values.findLastIndex(v => v !== null) + 1];
+      return s.name + " (" + s.nullText + (from === years[last] ? " in " : " since ") + from + ")";
+    };
+    const labels = series.map(s => wrapText(endName(s), W < 400 ? 78 : narrow ? 140 : 200, labelSize));
     const labelW = Math.max(...labels.flat().map(line => textWidth(line, labelSize)));
     const ticks = [0, 1, 2, 3, 4, 5].map(t => o.minVal + ((o.maxVal - o.minVal) / 5) * t);
     const M = {
@@ -859,9 +868,8 @@
     };
     const plotW = W - M.left - M.right;
     const plotH = H - M.top - M.bottom;
-    const last = years.length - 1;
     const svg = createChartSvg(container, W, H, "Line chart. From " + years[0] + " to " + years[last] + ": " +
-      series.map(s => s.name + " went from " + o.valueText(s.values[0]) + " to " + o.valueText(s.values[last])).join("; ") + ".");
+      series.map(s => s.name + " went from " + seriesText(s, 0, o.valueText) + " to " + seriesText(s, last, o.valueText)).join("; ") + ".");
 
     const xScale = i => M.left + (i / last) * plotW;
     const yScale = v => M.top + plotH - ((v - o.minVal) / (o.maxVal - o.minVal)) * plotH;
@@ -880,13 +888,31 @@
     el("line", { x1: M.left, x2: M.left + plotW, y1: yScale(0), y2: yScale(0), stroke: cssVar("--baseline"), "stroke-width": "1" }, svg);
 
     series.forEach(s => {
-      const d = s.values.map((v, i) => (i === 0 ? "M" : "L") + xScale(i).toFixed(1) + "," + yScale(v).toFixed(1)).join(" ");
-      el("path", { d: d, fill: "none", stroke: s.color, "stroke-width": "2", "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
+      // Stretches of points to join up: a new one starts after a gap, and where solid meets dashed.
+      const point = i => xScale(i).toFixed(1) + "," + yScale(s.values[i]).toFixed(1);
+      const minimum = i => !!(s.atLeast && s.atLeast[i]);
+      const runs = [];
+      s.values.forEach((v, i) => {
+        if (v === null) return;
+        const joins = i > 0 && s.values[i - 1] !== null, dashed = joins && (minimum(i) || minimum(i - 1));
+        const run = runs[runs.length - 1];
+        if (joins && (run.points.length === 1 || run.dashed === dashed)) { run.points.push(point(i)); run.dashed = dashed; }
+        else runs.push({ dashed: dashed, points: joins ? [point(i - 1), point(i)] : [point(i)] });
+      });
+      runs.forEach(run => {
+        if (run.points.length === 1) {
+          const [cx, cy] = run.points[0].split(",");
+          el("circle", { cx: cx, cy: cy, r: "2.5", fill: s.color }, svg);
+          return;
+        }
+        const path = el("path", { d: "M" + run.points.join(" L"), fill: "none", stroke: s.color, "stroke-width": "2", "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
+        if (run.dashed) path.setAttribute("stroke-dasharray", "5 5");
+      });
     });
 
     const endX = M.left + plotW;
     const items = series.map((s, i) => {
-      const lineY = yScale(s.values[last]);
+      const lineY = yScale(s.values.findLast(v => v !== null));
       return { color: s.color, lines: labels[i], lineY: lineY, y: lineY, h: labels[i].length * lineH + 2 };
     });
     spreadLabels(items, 4, H - 14).forEach(it => {
@@ -914,7 +940,14 @@
     const legendWrap = document.createElement("div");
     legendWrap.className = "legend";
     series.forEach(s => legendWrap.appendChild(legendItemLine(s.color, s.name)));
+    if (series.some(s => s.atLeast && s.values.some((v, i) => v !== null && s.atLeast[i]))) legendWrap.appendChild(legendItemDashed("At least this much (some output isn't published)"));
     container.appendChild(legendWrap);
+  }
+
+  // A series' figure for one year as text, wherever it's shown.
+  function seriesText(s, i, valueText) {
+    if (s.values[i] === null) return s.nullText;
+    return (s.atLeast && s.atLeast[i] ? "at least " : "") + valueText(s.values[i]);
   }
 
   // The crosshair tooltip those charts share: every series that year, largest first, with its share of
@@ -924,7 +957,7 @@
       const yearTotal = series.reduce((a, s) => a + s.values[idx], 0) || 1;
       ttTitle(tt, String(years[idx]));
       series.slice().sort((a, b) => b.values[idx] - a.values[idx]).forEach(s => {
-        ttRow(tt, s.color, s.name, valueText(s.values[idx]) + " (" + fmtRatioPct(s.values[idx] / yearTotal * 100) + ")");
+        ttRow(tt, s.color, s.name, seriesText(s, idx, valueText) + (s.values[idx] === null ? "" : " (" + fmtRatioPct(s.values[idx] / yearTotal * 100) + ")"));
         if (extra) extra(tt, s, idx);
       });
       ttPopulationRow(tt, regionKey, years[idx], metric, true);
@@ -976,18 +1009,18 @@
   // The sector, gas and energy charts' latest-year table. `names(r)` gives a row's name cells.
   function renderShareTable(id, nameHeaders, names, rows, total, valueText, unit, year, note) {
     renderTable(id, nameHeaders.concat(unit + " (" + year + ")", "% of total"),
-      rows.map(r => names(r).concat(valueText(r.value), fmtRatioPct(r.value / total * 100))), note);
+      rows.map(r => names(r).concat(valueText(r.value, r), r.value === null ? "–" : fmtRatioPct(r.value / total * 100))), note);
   }
 
   // Their historical table: each cell a figure and its share of that year's total. `extra` adds
   // columns: [header, cell(yearIndex)].
-  function renderSeriesTable(id, years, series, valueText, unit, regionKey, metric, extra) {
+  function renderSeriesTable(id, years, series, valueText, unit, regionKey, metric, extra, note) {
     const more = (extra || []).concat(metric === "per_capita" ? [["Population", i => fmtPopulation(regionPopulation(regionKey, years[i]))]] : []);
     renderTable(id, ["Year"].concat(series.map(s => s.name + " (" + unit + ", % of total)"), more.map(m => m[0])),
       years.map((y, i) => {
         const total = series.reduce((a, s) => a + s.values[i], 0) || 1;
-        return [y].concat(series.map(s => valueText(s.values[i]) + " (" + fmtRatioPct(s.values[i] / total * 100) + ")"), more.map(m => m[1](i)));
-      }));
+        return [y].concat(series.map(s => seriesText(s, i, valueText) + (s.values[i] === null ? "" : " (" + fmtRatioPct(s.values[i] / total * 100) + ")")), more.map(m => m[1](i)));
+      }), note);
   }
 
   // Ties a chart's table, and the button that shows it, to the chart's title, so that neither is just
@@ -1124,6 +1157,30 @@
 
   function energyGeneration(regionKey, year) {
     return ENERGY_DATA.regions[regionKey].generation[year];
+  }
+
+  // DESNZ hides ("suppresses") some plants' output, from its own totals too, so an area with any has
+  // generated more than its figures say. It does publish those plants' capacity, which says whether
+  // that matters: this is whether they could have made at least 2% of what's published, running flat
+  // out all year. 2% leaves out things like one farm's wind turbine.
+  function hidesOutput(regionKey, year, tech) {
+    const gen = energyGeneration(regionKey, year);
+    return hiddenMw(regionKey, year, tech) * 8760 >= gen.total_mwh * 0.02;
+  }
+
+  function hiddenMw(regionKey, year, tech) {
+    return Object.values((energyGeneration(regionKey, year).hidden_capacity_mw || {})[tech] || {}).reduce((a, mw) => a + mw, 0);
+  }
+
+  function hiddenTechnologies(regionKey, year) {
+    return ENERGY_TECH_ORDER.filter(t => hiddenMw(regionKey, year, t) > 0 && hidesOutput(regionKey, year, t));
+  }
+
+  // A technology's published output, or null if what there is of it is hidden.
+  function publishedGeneration(regionKey, year, tech, metric) {
+    const gen = energyGeneration(regionKey, year), raw = gen.by_technology_mwh[tech];
+    if (hiddenTechnologies(regionKey, year).includes(tech) && isNegligible(raw, gen.total_mwh)) return null;
+    return generationMetricValue(regionKey, year, raw, metric);
   }
 
   function energyConsumption(regionKey, year) {
@@ -2457,8 +2514,28 @@
     const total = generationMetricValue(regionKey, gy, gen.total_mwh, metric);
     const share = energyGenerationShareOfDemand(regionKey, gy);
     const label = metric === "total" ? "Total renewable generation, " : "Renewable generation per person, ";
-    generationNoteText = label + gy + ": " + fmtGenerationMetric(metric, unit, total) + " " + generationUnitLabel(metric, unit) +
-      (share === null ? "." : " — equivalent to " + fmtRatioPct(share) + " of estimated local electricity demand (generation and demand aren't directly connected via the shared national grid).");
+    const atLeast = hiddenTechnologies(regionKey, gy).length ? "at least " : "";
+    generationNoteText = label + gy + ": " + atLeast + fmtGenerationMetric(metric, unit, total) + " " + generationUnitLabel(metric, unit) +
+      (share === null ? "." : " — equivalent to " + atLeast + fmtRatioPct(share) + " of estimated local electricity demand (generation and demand aren't directly connected via the shared national grid).") +
+      (atLeast ? " Some plants' output isn't published." : "");
+    generationHiddenText = hiddenGenerationText(regionKey, gy, metric, unit);
+  }
+
+  // The generation dialog's "Hidden figures" row: which plants are missing here, and what the same
+  // technologies generated in 2015, the only year DESNZ hid nothing in these areas (checked by a test).
+  function hiddenGenerationText(regionKey, gy, metric, unit) {
+    const names = { "Municipal Solid Waste": "energy from waste", "Onshore Wind": "onshore wind", "Hydro": "hydro" };
+    const hidden = Object.entries(energyGeneration(regionKey, gy).hidden_capacity_mw || {});
+    const plants = hidden.flatMap(([, columns]) => Object.entries(columns)).sort((a, b) => b[1] - a[1])
+      .map(([name, mw]) => (names[name] || name.toLowerCase()) + " (" + (mw < 0.05 ? "under 0.1" : mw.toLocaleString("en-GB", { maximumFractionDigits: 1 })) + " MW)");
+    const text = "DESNZ hides a technology's output where publishing it would reveal an individual plant's, and leaves it out of its published totals too. It hides much more from 2019 than before, so a fall that year may only be a figure disappearing. The three energy-from-waste plants, in Portsmouth, New Forest and Basingstoke and Deane, are hidden in every year but 2015. Solar is never hidden. DESNZ does publish the hidden plants' capacity. ";
+    if (!plants.length) return text + "Nothing is hidden for " + REGION_LABEL[regionKey] + " in " + gy + ".";
+    const major = hiddenTechnologies(regionKey, gy);
+    const in2015 = major.filter(t => energyGeneration(regionKey, 2015).by_technology_mwh[t] > 0).map(t =>
+      t + " generated " + fmtGenerationMetric(metric, unit, generationMetricValue(regionKey, 2015, energyGeneration(regionKey, 2015).by_technology_mwh[t], metric)) + " " + generationUnitLabel(metric, unit));
+    return text + "For " + REGION_LABEL[regionKey] + " in " + gy + ", that's " + plants.join(", ") + "." +
+      (in2015.length ? " In 2015, when nothing was hidden, " + in2015.join(" and ") + " here." : "") +
+      (major.length ? "" : " That's too little to change the picture, so this area's figures aren't marked \"at least\".");
   }
 
   function yearSpan(years) {
@@ -2518,21 +2595,26 @@
   function buildGenerationChartLatest(container, regionKey, gy, metric, unit) {
     const gen = energyGeneration(regionKey, gy);
     const total = generationMetricValue(regionKey, gy, gen.total_mwh, metric);
-    const rows = ENERGY_TECH_ORDER.map(t => ({ name: t, value: generationMetricValue(regionKey, gy, gen.by_technology_mwh[t], metric) }))
-      .sort((a, b) => b.value - a.value);
-    const shown = rows.filter(r => !isNegligible(r.value, total));
+    const hidden = hiddenTechnologies(regionKey, gy);
+    const rows = ENERGY_TECH_ORDER.map(t => ({ name: t, value: publishedGeneration(regionKey, gy, t, metric), atLeast: hidden.includes(t) }))
+      .sort((a, b) => b.value - a.value || b.atLeast - a.atLeast);
+    const shown = rows.filter(r => r.atLeast || !isNegligible(r.value, total));
     const formatGenerationLabel = v => fmtGenerationMetric(metric, unit, v) + " " + generationUnitLabel(metric, unit);
+    const text = r => r.value === null ? "not published" : (r.atLeast ? "at least " : "") + formatGenerationLabel(r.value);
     const tierMax = generationTierMax(regionKey, metric, gy);
+    const margin = latestBarRightMargin(rows, formatGenerationLabel, tierMax);
     drawBars(container, (shown.length ? shown : rows).map(r => ({
-      label: r.name, value: r.value, valueText: formatGenerationLabel(r.value), color: categoryColor(r.name),
+      label: r.name, value: r.value || 0, valueText: text(r), color: categoryColor(r.name),
       tooltip: (tt) => {
         ttTitle(tt, r.name);
-        ttRow(tt, categoryColor(r.name), gy + "", formatGenerationLabel(r.value) + " (" + fmtRatioPct(r.value / total * 100) + " of total)");
+        ttRow(tt, categoryColor(r.name), gy + "", text(r) + (r.value === null ? "" : " (" + fmtRatioPct(r.value / total * 100) + (hidden.length ? " of what's published)" : " of total)")));
         ttPopulationRow(tt, regionKey, gy, metric, true);
       }
     })), {
       lo: 0, hi: currentScaleMode === "fixed" ? tierMax : (Math.max(...rows.map(r => r.value)) || 1),
-      rowH: 40, gap: 14, barH: 26, fontSize: 12.5, left: 150, right: latestBarRightMargin(rows, formatGenerationLabel, tierMax)
+      rowH: 40, gap: 14, barH: 26, fontSize: 12.5, left: 150, wholeRow: true,
+      // Fixed scale needs the same margin for every area, so always leaves room for "at least".
+      right: margin + (currentScaleMode === "fixed" || rows.some(r => r.atLeast) ? 60 : 0)
     });
 
     buildGenerationTableLatest(regionKey, gy, rows, total, metric, unit);
@@ -2542,7 +2624,9 @@
     const series = ENERGY_TECH_ORDER.map(t => ({
       name: t,
       color: categoryColor(t),
-      values: years.map(y => generationMetricValue(regionKey, y, energyGeneration(regionKey, y).by_technology_mwh[t], metric))
+      values: years.map(y => publishedGeneration(regionKey, y, t, metric)),
+      atLeast: years.map(y => hiddenTechnologies(regionKey, y).includes(t)),
+      nullText: "not published"
     }));
 
     const valueText = v => fmtGenerationMetric(metric, unit, v) + " " + generationUnitLabel(metric, unit);
@@ -2557,13 +2641,17 @@
     buildGenerationTableHistorical(regionKey, years, series, metric, unit);
   }
 
+  const HIDDEN_NOTE = "\"At least\" and \"not published\" are where DESNZ hides some plants' output, so percentages are of what's published. ";
+
   function buildGenerationTableLatest(regionKey, gy, rows, total, metric, unit) {
-    renderShareTable("generation-table", ["Technology"], r => [r.name], rows, total, v => fmtGenerationMetric(metric, unit, v),
-      generationUnitLabel(metric, unit), gy, populationNote(regionKey, gy, metric));
+    renderShareTable("generation-table", ["Technology"], r => [r.name], rows, total,
+      (v, r) => v === null ? "not published" : (r.atLeast ? "at least " : "") + fmtGenerationMetric(metric, unit, v),
+      generationUnitLabel(metric, unit), gy, populationNote(regionKey, gy, metric) + (rows.some(r => r.atLeast) ? HIDDEN_NOTE : ""));
   }
 
   function buildGenerationTableHistorical(regionKey, years, series, metric, unit) {
-    renderSeriesTable("generation-table", years, series, v => fmtGenerationMetric(metric, unit, v), generationUnitLabel(metric, unit), regionKey, metric);
+    renderSeriesTable("generation-table", years, series, v => fmtGenerationMetric(metric, unit, v), generationUnitLabel(metric, unit), regionKey, metric, [],
+      series.some(s => s.atLeast.includes(true)) ? HIDDEN_NOTE : "");
   }
 
   // ---------------- consumption chart (latest bars / historical lines) ----------------
@@ -2944,8 +3032,9 @@
       summary: "Renewable electricity physically produced within the area, split by technology.",
       dynamicIntro: () => generationNoteText,
       readIt: [
-        "The technologies are Solar (photovoltaics), Wind (onshore and offshore), Hydro, Bioenergy & waste, and Other (wave and tidal, plus a small residual). Any that make up less than 0.1% of an area's generation are left off its chart, but are in its table.",
+        "The technologies are Solar (photovoltaics), Wind (onshore and offshore), Hydro, Bioenergy & waste, and Other (wave and tidal). Any that make up less than 0.1% of an area's generation are left off its chart, but are in its table.",
         "This is generation, not consumption: how much is produced here, regardless of where it's ultimately used.",
+        "\"At least\", \"not published\" and dashed lines mark output DESNZ hides to protect individual plants. The area generated more than its figures show.",
         "The demand comparison is not self-sufficiency. Great Britain runs one shared grid, so local generation is exported and pooled rather than routed to local homes."
       ],
       axisNote: () => generationScaleNoteText,
@@ -2953,7 +3042,7 @@
         ["Source", "DESNZ regional renewable electricity statistics, by local authority."],
         ["Coverage", generationCoverageText],
         ["Why the grid matters", "Electricity from a local wind farm or solar array isn't routed to local homes and businesses. It's exported to the grid and pooled with generation from everywhere else, while local demand draws from that same shared pool. A ratio near or above 100% means an area generates roughly as much renewable electricity as it consumes in total — not that it's disconnected from the grid, or self-sufficient in practice."],
-        ["Suppressed figures", "DESNZ suppresses some small per-technology figures, shown as \"[X]\" in its source workbook, to avoid revealing individual plants' output. This mainly affects Wind, Hydro and Bioenergy in these mostly solar-dominated local authorities. This site treats a suppressed cell as 0 for its own technology, and folds the resulting small gap against DESNZ's own published total into \"Other\", so the bars always sum exactly to DESNZ's figure."],
+        ["Hidden figures", () => generationHiddenText],
         ["Demand comparison", "The electricity consumption figure behind it is published in ktoe and converted here to MWh — see [[energy-unit-toggle|Energy units]]. The energy units option doesn't change the percentage, since it's a ratio of two totals."],
         ["Composite regions", "Each technology is the sum of that technology's figure across the constituent districts, scaled as described in [[region-toggle|Choosing an area]]."]
       ],

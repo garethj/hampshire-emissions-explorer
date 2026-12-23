@@ -597,12 +597,60 @@ test("technologies under 0.1% of generation are left off the chart in any units,
       const spoken = doc.querySelector("#generation-chart svg").getAttribute("aria-label");
       const table = doc.getElementById("generation-table").textContent;
       Object.keys(years[0].by_technology_mwh).forEach((tech) => {
-        const some = years.some((g) => g.by_technology_mwh[tech] > 0 && g.by_technology_mwh[tech] >= g.total_mwh * 0.001);
+        // Hidden output counts too, where those plants could have made 2% of what's published.
+        const some = years.some((g) => (g.by_technology_mwh[tech] > 0 && g.by_technology_mwh[tech] >= g.total_mwh * 0.001) || hides(g, tech));
         assert.equal(spoken.includes(tech), some, `${region}${settings} ${tech}`);
         assert.ok(table.includes(tech), tech);
       });
     }
   }
+});
+
+// Whether DESNZ hides enough of a technology's output for the site to say so.
+function hides(g, tech) {
+  const mw = Object.values((g.hidden_capacity_mw || {})[tech] || {}).reduce((a, v) => a + v, 0);
+  return mw > 0 && mw * 8760 >= g.total_mwh * 0.02;
+}
+
+test("generation DESNZ hides is never shown as zero, or a total missing it as exact, for any region", async () => {
+  const { DATA } = getData((await loadApp()).window);
+  let hidden = 0, minimum = 0;
+  for (const { key } of DATA.meta.region_index) {
+    for (const search of ["", "&metric=total", "&view=trend"]) {
+      const { window } = await loadApp({ search: `?region=${key}${search}` });
+      const doc = window.document, { ENERGY_DATA } = getData(window);
+      const techs = ENERGY_DATA.meta.technology_groups, rows = tableRows(window, "generation-table");
+      const header = Array.from(doc.querySelectorAll("#generation-table thead th")).map((th) => th.textContent);
+      const latest = latestShownGenerationYear(DATA, ENERGY_DATA);
+      const check = (year, tech, cell) => {
+        const g = ENERGY_DATA.regions[key].generation[year];
+        const expected = !hides(g, tech) ? /^[\d,.]+/ : g.by_technology_mwh[tech] < g.total_mwh * 0.001 ? /^not published$/ : /^at least [\d,.]+/;
+        assert.match(cell, expected, `${key} ${year} ${tech}`);
+        if (cell === "not published") hidden++;
+        if (cell.startsWith("at least")) minimum++;
+      };
+      if (search === "&view=trend") rows.forEach((row) => techs.forEach((t) => check(row[0], t, row[header.findIndex((h) => h.startsWith(t))])));
+      else rows.forEach((row) => check(latest, row[0], row[1]));
+      const any = techs.some((t) => hides(ENERGY_DATA.regions[key].generation[latest], t));
+      fireClick(window, doc.querySelector('[data-info="generation-chart"]'));
+      const lead = doc.querySelector("#modal-body").textContent;
+      assert.equal(/: at least [\d,.]+ .* equivalent to at least/.test(lead), any, key);
+    }
+  }
+  assert.ok(hidden > 50 && minimum > 50, `${hidden} hidden, ${minimum} minimum`);
+});
+
+test("Portsmouth's hidden waste plant breaks the trend line rather than taking it to zero", async () => {
+  const { window } = await loadApp({ search: "?region=portsmouth&view=trend&metric=total" });
+  const doc = window.document;
+  const label = Array.from(doc.querySelectorAll("#generation-chart .line-label")).map((t) => t.textContent);
+  assert.ok(label.some((t) => t.includes("not published since 2019")), label.join());
+  const dashed = doc.querySelectorAll("#generation-chart path[stroke-dasharray]");
+  assert.ok(dashed.length > 0);
+  assert.match(doc.querySelector("#generation-chart .legend").textContent, /At least this much/);
+  fireClick(window, doc.querySelector('[data-info="generation-chart"]'));
+  const row = doc.getElementById("modal-body").textContent;
+  assert.match(row, /energy from waste \(16 MW\), landfill gas \(4\.2 MW\)\. In 2015, when nothing was hidden, Bioenergy & waste generated 77\.5 GWh here/);
 });
 
 test("LULUCF is called Land use & forestry wherever a chart names it", async () => {
@@ -683,7 +731,7 @@ test("generation chart's info modal shows a % of demand figure consistent with t
 
   fireClick(window, doc.querySelector('[data-info="generation-chart"]'));
   const bodyText = doc.getElementById("modal-body").textContent;
-  const match = bodyText.match(/equivalent to ([\d.]+)% of estimated local electricity demand/);
+  const match = bodyText.match(/equivalent to at least ([\d.]+)% of estimated local electricity demand/);
   assert.ok(match, `modal body didn't contain the expected sentence: ${bodyText}`);
 
   const gy = latestShownGenerationYear(DATA, ENERGY_DATA);

@@ -2,7 +2,7 @@
 End-to-end fixture test for process_energy.py — runs the real script against tiny synthetic
 xlsx workbooks (same shape as DESNZ's real renewable-generation, TFEC and DUKES 6.5 releases),
 including a disclosure-suppressed ("[X]") cell, to check the technology-grouping /
-suppression-folding / region-rollup / DUKES-parsing logic without needing the real source
+suppressed-output / region-rollup / DUKES-parsing logic without needing the real source
 workbooks (the renewable and TFEC ones are ~4MB each; DUKES 6.5 is much smaller but still a
 real download).
 """
@@ -37,7 +37,7 @@ TFEC_HEADER = [
 ]
 
 
-def build_generation_workbook(path, header=GENERATION_HEADER):
+def build_generation_workbook(path, header=GENERATION_HEADER, with_capacity=True):
     wb = openpyxl.Workbook()
     wb.remove(wb.active)
     ws = wb.create_sheet(f"LA - Generation, {YEAR}")
@@ -45,13 +45,20 @@ def build_generation_workbook(path, header=GENERATION_HEADER):
     # Winchester: fully disclosed, no suppression. Solar=100, OnshoreWind=50, everything else 0,
     # Total = exactly the visible sum (200 = 100+50+... wait keep simple: Total=150).
     ws.append(["E1", "Winchester", "R1", "South East", 100, 50, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 150])
-    # East Hampshire: one column suppressed ("[X]") and Total exceeds the visible sum by the
-    # suppressed plant's real (undisclosed) output — must land entirely in "Other".
-    ws.append(["E2", "East Hampshire", "R1", "South East", 40, "[X]", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 65])
+    # East Hampshire: two technologies suppressed ("[X]") and, as in DESNZ's workbook, left out of
+    # the Total too. The capacity sheet below still gives their size.
+    ws.append(["E2", "East Hampshire", "R1", "South East", 40, "[X]", 0, 0, 0, 0, "[X]", 0, 0, 0, 0, 0, 40])
+    # Fareham: a Total above the visible sum, which DESNZ's workbook doesn't have at present.
+    ws.append(["E3", "Fareham", "R1", "South East", 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 15])
     for la in lc.ALL_LAS:
-        if la in ("Winchester", "East Hampshire"):
+        if la in ("Winchester", "East Hampshire", "Fareham"):
             continue
         ws.append([f"E{la}", la, "R1", "South East", 10, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 15])
+    if with_capacity:
+        ws = wb.create_sheet(f"LA - Capacity, {YEAR}")
+        ws.append(header)
+        for la in lc.ALL_LAS:
+            ws.append([f"E{la}", la, "R1", "South East", 9, 0.5, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 11.5])
     wb.save(path)
 
 
@@ -110,14 +117,35 @@ class TestProcessEnergyFixture(unittest.TestCase):
     def test_process_energy_py_exits_cleanly(self):
         self.assertEqual(self.process_result.returncode, 0, self.process_result.stderr)
 
-    def test_suppressed_cell_folds_into_other_and_total_still_matches(self):
+    def test_suppressed_output_is_recorded_as_hidden_not_invented(self):
         gen = self.out["regions"]["east-hampshire"]["generation"][str(YEAR)]
-        self.assertEqual(gen["total_mwh"], 65.0)
-        # Visible Solar=40, suppressed Onshore Wind treated as 0 -> gap of 65-40=25 folds into Other.
+        self.assertEqual(gen["total_mwh"], 40.0)
         self.assertAlmostEqual(gen["by_technology_mwh"]["Solar"], 40.0, places=3)
-        self.assertAlmostEqual(gen["by_technology_mwh"]["Other"], 25.0, places=3)
-        total = sum(gen["by_technology_mwh"].values())
-        self.assertAlmostEqual(total, gen["total_mwh"], places=3)
+        self.assertAlmostEqual(gen["by_technology_mwh"]["Other"], 0.0, places=3)
+        self.assertEqual(gen["hidden_capacity_mw"], {"Wind": {"Onshore Wind": 0.5}, "Bioenergy & waste": {"Landfill Gas": 2}})
+
+    def test_hidden_capacity_is_scaled_for_split_districts_and_absent_where_nothing_is_hidden(self):
+        year, share = str(YEAR), lc.MID_HAMPSHIRE_RETAINED_FRACTION["East Hampshire"]
+        mid = self.out["regions"]["mid-hampshire"]["generation"][year]["hidden_capacity_mw"]
+        self.assertAlmostEqual(mid["Bioenergy & waste"]["Landfill Gas"], 2 * share, places=3)
+        self.assertNotIn("hidden_capacity_mw", self.out["regions"]["winchester"]["generation"][year])
+
+    def test_a_missing_capacity_sheet_stops_the_run(self):
+        with TemporaryDirectory() as tmp:
+            gen_path = os.path.join(tmp, "gen.xlsx")
+            build_generation_workbook(gen_path, with_capacity=False)
+            result = subprocess.run(
+                [sys.executable, os.path.join(DATA_DIR, "process_energy.py"), gen_path,
+                 os.path.join(self.tmpdir.name, "tfec.xlsx"), os.path.join(self.tmpdir.name, "dukes.xlsx")],
+                cwd=tmp, env=dict(os.environ, PYTHONPATH=DATA_DIR), capture_output=True, text=True,
+            )
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("capacity", result.stderr)
+
+    def test_any_gap_against_the_total_goes_to_other(self):
+        gen = self.out["regions"]["fareham"]["generation"][str(YEAR)]
+        self.assertAlmostEqual(gen["by_technology_mwh"]["Other"], 5.0, places=3)
+        self.assertAlmostEqual(sum(gen["by_technology_mwh"].values()), gen["total_mwh"], places=3)
 
     def test_unsuppressed_technology_totals_exact(self):
         gen = self.out["regions"]["winchester"]["generation"][str(YEAR)]
@@ -161,8 +189,8 @@ class TestProcessEnergyFixture(unittest.TestCase):
             15.0 * lc.MID_HAMPSHIRE_RETAINED_FRACTION[la] if la != "Winchester" else 150.0 * lc.MID_HAMPSHIRE_RETAINED_FRACTION[la]
             for la in lc.MID_HAMPSHIRE_LAS
         )
-        # East Hampshire is in MID_HAMPSHIRE_LAS too, and it uses 65 not 15/150 — recompute properly.
-        totals = {"Winchester": 150.0, "East Hampshire": 65.0, "New Forest": 15.0, "Test Valley": 15.0}
+        # East Hampshire is in MID_HAMPSHIRE_LAS too, and it uses 40 not 15/150 — recompute properly.
+        totals = {"Winchester": 150.0, "East Hampshire": 40.0, "New Forest": 15.0, "Test Valley": 15.0}
         expected = sum(totals[la] * lc.MID_HAMPSHIRE_RETAINED_FRACTION[la] for la in lc.MID_HAMPSHIRE_LAS)
         actual = self.out["regions"]["mid-hampshire"]["generation"][year]["total_mwh"]
         self.assertAlmostEqual(actual, expected, places=2)
@@ -197,7 +225,7 @@ class TestProcessEnergyFixture(unittest.TestCase):
             self.assertAlmostEqual(entry["greenPct"] + entry["fossilPct"], 100.0, places=3)
 
     def test_hampshire_solent_generation_sums_all_las_unweighted(self):
-        expected = 150.0 + 65.0 + 15.0 * (len(lc.HAMPSHIRE_SOLENT_LAS) - 2)
+        expected = 150.0 + 40.0 + 15.0 * (len(lc.HAMPSHIRE_SOLENT_LAS) - 2)
         actual = self.out["regions"]["hampshire-solent"]["generation"][str(YEAR)]["total_mwh"]
         self.assertAlmostEqual(actual, expected, places=2)
 

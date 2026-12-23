@@ -188,10 +188,10 @@ window.MHE_ENERGY_DATA = {
   "note_dukes_electricity_mix": "\"greenPct\" is DUKES table 6.5a's \"Share of renewable generation\" for Great Britain as a whole, not a local figure \u2014 the national grid pools generation, so no dataset ties a specific area's electricity consumption back to specific generation sources. \"fossilPct\" is the remainder (100 minus greenPct), which is DUKES's usual simplification for a two-way green/fossil split, but strictly includes nuclear and net imports alongside fossil fuel, not fossil fuel alone.",
   "units_consumption": "ktoe (kilotonnes of oil equivalent), except electricity_consumption_mwh which is MWh",
   "note_boundary": "Same Mid-Hampshire / Hampshire and the Solent constituent local authorities and Mid-Hampshire population-based retained fractions as mid_hampshire_emissions.json \u2014 see that file's note_boundary for the full explanation.",
-  "note_suppression": "DESNZ suppresses some small per-technology generation cells (marked \"[X]\" in the source workbook) to avoid revealing individual plants' output. This site treats suppressed cells as 0 for their own technology group and adds the (small) gap between the visible columns and DESNZ's own published Total into the \"Other\" group, so technology totals always sum exactly to DESNZ's published local authority total. The consumption-by-fuel dataset has no equivalent suppression.",
+  "note_suppression": "DESNZ suppresses some generation cells (marked \"[X]\" in the source workbook) to avoid revealing individual plants' output, and leaves them out of its published local authority totals too. Every generation figure here that covers a suppressed cell is therefore a minimum. hidden_capacity_mw lists, by technology group and then DESNZ's own technology, the capacity in MW of the plants whose output is suppressed that year (capacity isn't suppressed), scaled for split districts like every other figure. Suppression was much heavier from 2019, and 2015 is the only year with none in these local authorities, so totals can't be compared between years where hidden_capacity_mw differs. Solar is never suppressed here. The consumption-by-fuel dataset has no equivalent suppression.",
   "note_ktoe_conversion": "Energy consumption is published in ktoe (kilotonnes of oil equivalent); electricity_consumption_mwh converts the Electricity fuel category to MWh using the standard DUKES/IEA factor of 1 toe = 11.63 MWh, for comparison against renewable generation (also in MWh). The consumption-by-fuel chart displays all fuels in ktoe, DESNZ's native unit.",
   "note_industrial_consumption": "DESNZ's energy consumption dataset counts every unit of fuel burned within a local authority's boundary, including fuel used by large industrial sites (e.g. oil refining) to make products that are then consumed elsewhere \u2014 it measures fuel burned on-site, not fuel used by local residents and businesses. DESNZ's emissions statistics attribute CO2 by point-source location under separate rules, and don't necessarily scale with this consumption total in the same way. So a local authority with a large single industrial site (New Forest's oil refining is the clearest example in this dataset) can show a consumption total that looks disproportionately high next to its emissions total, without either figure being wrong \u2014 they're measuring different things. The consumption chart's \"by sector\" view (Domestic / Transport / Industrial, Commercial and other) exists to make this visible: a high \"Industrial, Commercial and other\" share relative to Domestic and Transport is the signal that a large non-household energy user, rather than local demand, is driving the area's total.",
-  "generated": "2026-12-22"
+  "generated": "2026-12-23"
  },
  "regions": {
   "hampshire-solent": {
@@ -205,6 +205,11 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 37.9,
       "Bioenergy & waste": 159010.88,
       "Other": 0.01
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Municipal Solid Waste": 41.5
+      }
      }
     },
     "2015": {
@@ -225,6 +230,15 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 86.36,
       "Bioenergy & waste": 143075.98,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 1.01
+      },
+      "Bioenergy & waste": {
+       "Municipal Solid Waste": 43.8,
+       "Plant Biomass": 2.39
+      }
      }
     },
     "2017": {
@@ -235,6 +249,15 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 118.57,
       "Bioenergy & waste": 140152.06,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 1.01
+      },
+      "Bioenergy & waste": {
+       "Municipal Solid Waste": 43.8,
+       "Plant Biomass": 2.39
+      }
      }
     },
     "2018": {
@@ -245,6 +268,11 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 125.6,
       "Bioenergy & waste": 152388.29,
       "Other": 0.02
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Municipal Solid Waste": 43.8
+      }
      }
     },
     "2019": {
@@ -255,6 +283,21 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 135.12,
       "Bioenergy & waste": 68923.1,
       "Other": 0.02
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 1.08
+      },
+      "Hydro": {
+       "Hydro": 0.0
+      },
+      "Bioenergy & waste": {
+       "Sewage Gas": 6.68,
+       "Landfill Gas": 10.14,
+       "Municipal Solid Waste": 42.0,
+       "Plant Biomass": 2.79,
+       "Anaerobic Digestion": 1.4
+      }
      }
     },
     "2020": {
@@ -265,6 +308,21 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 147.13,
       "Bioenergy & waste": 67921.5,
       "Other": 0.01
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 1.08
+      },
+      "Hydro": {
+       "Hydro": 0.0
+      },
+      "Bioenergy & waste": {
+       "Sewage Gas": 6.68,
+       "Landfill Gas": 10.14,
+       "Municipal Solid Waste": 42.0,
+       "Plant Biomass": 2.79,
+       "Anaerobic Digestion": 1.4
+      }
      }
     },
     "2021": {
@@ -275,6 +333,21 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 118.79,
       "Bioenergy & waste": 69687.53,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 1.08
+      },
+      "Hydro": {
+       "Hydro": 0.0
+      },
+      "Bioenergy & waste": {
+       "Sewage Gas": 6.68,
+       "Landfill Gas": 10.14,
+       "Municipal Solid Waste": 42.0,
+       "Plant Biomass": 2.79,
+       "Anaerobic Digestion": 4.4
+      }
      }
     },
     "2022": {
@@ -285,6 +358,21 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 85.24,
       "Bioenergy & waste": 66286.23,
       "Other": 0.01
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 1.08
+      },
+      "Hydro": {
+       "Hydro": 0.0
+      },
+      "Bioenergy & waste": {
+       "Sewage Gas": 6.68,
+       "Landfill Gas": 10.14,
+       "Municipal Solid Waste": 40.0,
+       "Plant Biomass": 2.79,
+       "Anaerobic Digestion": 4.4
+      }
      }
     },
     "2023": {
@@ -295,6 +383,21 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 97.55,
       "Bioenergy & waste": 72937.14,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 1.08
+      },
+      "Hydro": {
+       "Hydro": 0.0
+      },
+      "Bioenergy & waste": {
+       "Sewage Gas": 6.68,
+       "Landfill Gas": 9.54,
+       "Municipal Solid Waste": 40.0,
+       "Plant Biomass": 2.79,
+       "Anaerobic Digestion": 4.4
+      }
      }
     },
     "2024": {
@@ -305,6 +408,21 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 83.27,
       "Bioenergy & waste": 68164.01,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 1.08
+      },
+      "Hydro": {
+       "Hydro": 0.0
+      },
+      "Bioenergy & waste": {
+       "Sewage Gas": 6.68,
+       "Landfill Gas": 10.14,
+       "Municipal Solid Waste": 40.0,
+       "Plant Biomass": 2.79,
+       "Anaerobic Digestion": 4.4
+      }
      }
     },
     "2025": {
@@ -315,6 +433,21 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 143.88,
       "Bioenergy & waste": 67752.56,
       "Other": 0.01
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 1.08
+      },
+      "Hydro": {
+       "Hydro": 0.0
+      },
+      "Bioenergy & waste": {
+       "Sewage Gas": 6.68,
+       "Landfill Gas": 10.14,
+       "Municipal Solid Waste": 40.0,
+       "Plant Biomass": 2.79,
+       "Anaerobic Digestion": 4.4
+      }
      }
     }
    },
@@ -672,6 +805,11 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 24618.57,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Municipal Solid Waste": 8.0
+      }
      }
     },
     "2015": {
@@ -692,6 +830,15 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 28718.11,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 1.0
+      },
+      "Bioenergy & waste": {
+       "Municipal Solid Waste": 8.1,
+       "Plant Biomass": 0.75
+      }
      }
     },
     "2017": {
@@ -702,6 +849,15 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 34874.04,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 1.0
+      },
+      "Bioenergy & waste": {
+       "Municipal Solid Waste": 8.1,
+       "Plant Biomass": 0.75
+      }
      }
     },
     "2018": {
@@ -712,6 +868,11 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 36599.64,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Municipal Solid Waste": 8.1
+      }
      }
     },
     "2019": {
@@ -722,6 +883,20 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 20866.07,
       "Other": 0.01
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 1.01
+      },
+      "Hydro": {
+       "Hydro": 0.0
+      },
+      "Bioenergy & waste": {
+       "Sewage Gas": 2.9,
+       "Landfill Gas": 1.4,
+       "Municipal Solid Waste": 8.1,
+       "Plant Biomass": 0.8
+      }
      }
     },
     "2020": {
@@ -732,6 +907,20 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 20951.42,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 1.01
+      },
+      "Hydro": {
+       "Hydro": 0.0
+      },
+      "Bioenergy & waste": {
+       "Sewage Gas": 2.9,
+       "Landfill Gas": 1.4,
+       "Municipal Solid Waste": 8.0,
+       "Plant Biomass": 0.8
+      }
      }
     },
     "2021": {
@@ -742,6 +931,20 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 24503.43,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 1.01
+      },
+      "Hydro": {
+       "Hydro": 0.0
+      },
+      "Bioenergy & waste": {
+       "Sewage Gas": 2.9,
+       "Landfill Gas": 1.4,
+       "Municipal Solid Waste": 8.0,
+       "Plant Biomass": 0.8
+      }
      }
     },
     "2022": {
@@ -752,6 +955,20 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 27341.57,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 1.01
+      },
+      "Hydro": {
+       "Hydro": 0.0
+      },
+      "Bioenergy & waste": {
+       "Sewage Gas": 2.9,
+       "Landfill Gas": 1.4,
+       "Municipal Solid Waste": 8.0,
+       "Plant Biomass": 0.8
+      }
      }
     },
     "2023": {
@@ -762,6 +979,20 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 34818.32,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 1.01
+      },
+      "Hydro": {
+       "Hydro": 0.0
+      },
+      "Bioenergy & waste": {
+       "Sewage Gas": 2.9,
+       "Landfill Gas": 0.8,
+       "Municipal Solid Waste": 8.0,
+       "Plant Biomass": 0.8
+      }
      }
     },
     "2024": {
@@ -772,6 +1003,20 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 33470.41,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 1.01
+      },
+      "Hydro": {
+       "Hydro": 0.0
+      },
+      "Bioenergy & waste": {
+       "Sewage Gas": 2.9,
+       "Landfill Gas": 1.4,
+       "Municipal Solid Waste": 8.0,
+       "Plant Biomass": 0.8
+      }
      }
     },
     "2025": {
@@ -782,6 +1027,20 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 34021.99,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 1.01
+      },
+      "Hydro": {
+       "Hydro": 0.0
+      },
+      "Bioenergy & waste": {
+       "Sewage Gas": 2.9,
+       "Landfill Gas": 1.4,
+       "Municipal Solid Waste": 8.0,
+       "Plant Biomass": 0.8
+      }
      }
     }
    },
@@ -1139,6 +1398,11 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 36.122,
       "Bioenergy & waste": 57910.766,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Municipal Solid Waste": 17.5
+      }
      }
     },
     "2015": {
@@ -1159,6 +1423,12 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 83.528,
       "Bioenergy & waste": 48519.765,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Municipal Solid Waste": 17.9,
+       "Plant Biomass": 1.5
+      }
      }
     },
     "2017": {
@@ -1169,6 +1439,12 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 114.845,
       "Bioenergy & waste": 42629.83,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Municipal Solid Waste": 17.9,
+       "Plant Biomass": 1.5
+      }
      }
     },
     "2018": {
@@ -1179,6 +1455,11 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 121.794,
       "Bioenergy & waste": 49574.796,
       "Other": 0.01
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Municipal Solid Waste": 17.9
+      }
      }
     },
     "2019": {
@@ -1189,6 +1470,21 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 132.046,
       "Bioenergy & waste": 34808.19,
       "Other": 0.01
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 0.057
+      },
+      "Bioenergy & waste": {
+       "Plant Biomass": 1.842,
+       "Municipal Solid Waste": 17.9,
+       "Anaerobic Digestion": 0.009,
+       "Sewage Gas": 0.293,
+       "Landfill Gas": 0.87
+      },
+      "Hydro": {
+       "Hydro": 0.0
+      }
      }
     },
     "2020": {
@@ -1199,6 +1495,21 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 143.783,
       "Bioenergy & waste": 34812.32,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 0.057
+      },
+      "Bioenergy & waste": {
+       "Plant Biomass": 1.842,
+       "Municipal Solid Waste": 18.0,
+       "Anaerobic Digestion": 0.009,
+       "Sewage Gas": 0.293,
+       "Landfill Gas": 0.87
+      },
+      "Hydro": {
+       "Hydro": 0.0
+      }
      }
     },
     "2021": {
@@ -1209,6 +1520,21 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 116.088,
       "Bioenergy & waste": 33068.27,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 0.057
+      },
+      "Bioenergy & waste": {
+       "Plant Biomass": 1.842,
+       "Municipal Solid Waste": 18.0,
+       "Anaerobic Digestion": 0.009,
+       "Sewage Gas": 0.293,
+       "Landfill Gas": 0.87
+      },
+      "Hydro": {
+       "Hydro": 0.0
+      }
      }
     },
     "2022": {
@@ -1219,6 +1545,21 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 83.301,
       "Bioenergy & waste": 28843.19,
       "Other": 0.01
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 0.057
+      },
+      "Bioenergy & waste": {
+       "Plant Biomass": 1.842,
+       "Municipal Solid Waste": 16.0,
+       "Anaerobic Digestion": 0.009,
+       "Sewage Gas": 0.293,
+       "Landfill Gas": 0.87
+      },
+      "Hydro": {
+       "Hydro": 0.0
+      }
      }
     },
     "2023": {
@@ -1229,6 +1570,21 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 95.331,
       "Bioenergy & waste": 28779.05,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 0.057
+      },
+      "Bioenergy & waste": {
+       "Plant Biomass": 1.842,
+       "Municipal Solid Waste": 16.0,
+       "Anaerobic Digestion": 0.009,
+       "Sewage Gas": 0.293,
+       "Landfill Gas": 0.87
+      },
+      "Hydro": {
+       "Hydro": 0.0
+      }
      }
     },
     "2024": {
@@ -1239,6 +1595,21 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 81.376,
       "Bioenergy & waste": 25544.35,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 0.057
+      },
+      "Bioenergy & waste": {
+       "Plant Biomass": 1.842,
+       "Municipal Solid Waste": 16.0,
+       "Anaerobic Digestion": 0.009,
+       "Sewage Gas": 0.293,
+       "Landfill Gas": 0.87
+      },
+      "Hydro": {
+       "Hydro": 0.0
+      }
      }
     },
     "2025": {
@@ -1249,6 +1620,21 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 140.607,
       "Bioenergy & waste": 25222.43,
       "Other": 0.009
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 0.057
+      },
+      "Bioenergy & waste": {
+       "Plant Biomass": 1.842,
+       "Municipal Solid Waste": 16.0,
+       "Anaerobic Digestion": 0.009,
+       "Sewage Gas": 0.293,
+       "Landfill Gas": 0.87
+      },
+      "Hydro": {
+       "Hydro": 0.0
+      }
      }
     }
    },
@@ -1606,6 +1992,11 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.629,
       "Bioenergy & waste": 35746.87,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Municipal Solid Waste": 16.0
+      }
      }
     },
     "2015": {
@@ -1626,6 +2017,11 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 1.743,
       "Bioenergy & waste": 25297.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Municipal Solid Waste": 16.0
+      }
      }
     },
     "2017": {
@@ -1636,6 +2032,11 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 2.435,
       "Bioenergy & waste": 24679.435,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Municipal Solid Waste": 16.0
+      }
      }
     },
     "2018": {
@@ -1646,6 +2047,11 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 2.615,
       "Bioenergy & waste": 25090.254,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Municipal Solid Waste": 16.0
+      }
      }
     },
     "2019": {
@@ -1656,6 +2062,17 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 3.074,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Sewage Gas": 2.0,
+       "Landfill Gas": 6.26,
+       "Municipal Solid Waste": 16.0,
+       "Plant Biomass": 0.008
+      },
+      "Wind": {
+       "Onshore Wind": 0.003
+      }
      }
     },
     "2020": {
@@ -1666,6 +2083,17 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 3.347,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Sewage Gas": 2.0,
+       "Landfill Gas": 6.26,
+       "Municipal Solid Waste": 16.0,
+       "Plant Biomass": 0.008
+      },
+      "Wind": {
+       "Onshore Wind": 0.003
+      }
      }
     },
     "2021": {
@@ -1676,6 +2104,17 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 2.702,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Sewage Gas": 2.0,
+       "Landfill Gas": 6.26,
+       "Municipal Solid Waste": 16.0,
+       "Plant Biomass": 0.008
+      },
+      "Wind": {
+       "Onshore Wind": 0.003
+      }
      }
     },
     "2022": {
@@ -1686,6 +2125,17 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 1.939,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Sewage Gas": 2.0,
+       "Landfill Gas": 6.26,
+       "Municipal Solid Waste": 16.0,
+       "Plant Biomass": 0.008
+      },
+      "Wind": {
+       "Onshore Wind": 0.003
+      }
      }
     },
     "2023": {
@@ -1696,6 +2146,17 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 2.219,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Sewage Gas": 2.0,
+       "Landfill Gas": 6.26,
+       "Municipal Solid Waste": 16.0,
+       "Plant Biomass": 0.008
+      },
+      "Wind": {
+       "Onshore Wind": 0.003
+      }
      }
     },
     "2024": {
@@ -1706,6 +2167,17 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 1.894,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Sewage Gas": 2.0,
+       "Landfill Gas": 6.26,
+       "Municipal Solid Waste": 16.0,
+       "Plant Biomass": 0.008
+      },
+      "Wind": {
+       "Onshore Wind": 0.003
+      }
      }
     },
     "2025": {
@@ -1716,6 +2188,17 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 3.273,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Sewage Gas": 2.0,
+       "Landfill Gas": 6.26,
+       "Municipal Solid Waste": 16.0,
+       "Plant Biomass": 0.008
+      },
+      "Wind": {
+       "Onshore Wind": 0.003
+      }
      }
     }
    },
@@ -2093,6 +2576,11 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 1.088,
       "Bioenergy & waste": 26833.825,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 0.01
+      }
      }
     },
     "2017": {
@@ -2103,6 +2591,11 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 1.29,
       "Bioenergy & waste": 24143.385,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 0.01
+      }
      }
     },
     "2018": {
@@ -2123,6 +2616,19 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 13248.84,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 0.01
+      },
+      "Bioenergy & waste": {
+       "Sewage Gas": 1.137,
+       "Anaerobic Digestion": 0.001,
+       "Landfill Gas": 0.11
+      },
+      "Hydro": {
+       "Hydro": 0.0
+      }
      }
     },
     "2020": {
@@ -2133,6 +2639,19 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 12157.76,
       "Other": 0.01
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 0.01
+      },
+      "Bioenergy & waste": {
+       "Sewage Gas": 1.137,
+       "Anaerobic Digestion": 0.001,
+       "Landfill Gas": 0.11
+      },
+      "Hydro": {
+       "Hydro": 0.0
+      }
      }
     },
     "2021": {
@@ -2143,6 +2662,19 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 12115.83,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 0.01
+      },
+      "Bioenergy & waste": {
+       "Anaerobic Digestion": 3.001,
+       "Sewage Gas": 1.137,
+       "Landfill Gas": 0.11
+      },
+      "Hydro": {
+       "Hydro": 0.0
+      }
      }
     },
     "2022": {
@@ -2153,6 +2685,19 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 10101.47,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 0.01
+      },
+      "Bioenergy & waste": {
+       "Anaerobic Digestion": 3.001,
+       "Sewage Gas": 1.137,
+       "Landfill Gas": 0.11
+      },
+      "Hydro": {
+       "Hydro": 0.0
+      }
      }
     },
     "2023": {
@@ -2163,6 +2708,19 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 9339.77,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 0.01
+      },
+      "Bioenergy & waste": {
+       "Anaerobic Digestion": 3.001,
+       "Sewage Gas": 1.137,
+       "Landfill Gas": 0.11
+      },
+      "Hydro": {
+       "Hydro": 0.0
+      }
      }
     },
     "2024": {
@@ -2173,6 +2731,19 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 9149.25,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 0.01
+      },
+      "Bioenergy & waste": {
+       "Anaerobic Digestion": 3.001,
+       "Sewage Gas": 1.137,
+       "Landfill Gas": 0.11
+      },
+      "Hydro": {
+       "Hydro": 0.0
+      }
      }
     },
     "2025": {
@@ -2183,6 +2754,19 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 8508.14,
       "Other": 0.001
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 0.01
+      },
+      "Bioenergy & waste": {
+       "Anaerobic Digestion": 3.001,
+       "Sewage Gas": 1.137,
+       "Landfill Gas": 0.11
+      },
+      "Hydro": {
+       "Hydro": 0.0
+      }
      }
     }
    },
@@ -2560,6 +3144,12 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 13707.28,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Municipal Solid Waste": 1.8,
+       "Plant Biomass": 0.14
+      }
      }
     },
     "2017": {
@@ -2570,6 +3160,12 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 13825.37,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Municipal Solid Waste": 1.8,
+       "Plant Biomass": 0.14
+      }
      }
     },
     "2018": {
@@ -2580,6 +3176,11 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 19810.62,
       "Other": 0.01
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Municipal Solid Waste": 1.8
+      }
      }
     },
     "2019": {
@@ -2590,6 +3191,14 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Anaerobic Digestion": 1.39,
+       "Sewage Gas": 0.35,
+       "Landfill Gas": 1.5,
+       "Plant Biomass": 0.14
+      }
      }
     },
     "2020": {
@@ -2600,6 +3209,14 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Anaerobic Digestion": 1.39,
+       "Sewage Gas": 0.35,
+       "Landfill Gas": 1.5,
+       "Plant Biomass": 0.14
+      }
      }
     },
     "2021": {
@@ -2610,6 +3227,14 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Anaerobic Digestion": 1.39,
+       "Sewage Gas": 0.35,
+       "Landfill Gas": 1.5,
+       "Plant Biomass": 0.14
+      }
      }
     },
     "2022": {
@@ -2620,6 +3245,14 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Anaerobic Digestion": 1.39,
+       "Sewage Gas": 0.35,
+       "Landfill Gas": 1.5,
+       "Plant Biomass": 0.14
+      }
      }
     },
     "2023": {
@@ -2630,6 +3263,14 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Anaerobic Digestion": 1.39,
+       "Sewage Gas": 0.35,
+       "Landfill Gas": 1.5,
+       "Plant Biomass": 0.14
+      }
      }
     },
     "2024": {
@@ -2640,6 +3281,14 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Anaerobic Digestion": 1.39,
+       "Sewage Gas": 0.35,
+       "Landfill Gas": 1.5,
+       "Plant Biomass": 0.14
+      }
      }
     },
     "2025": {
@@ -2650,6 +3299,14 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Anaerobic Digestion": 1.39,
+       "Sewage Gas": 0.35,
+       "Landfill Gas": 1.5,
+       "Plant Biomass": 0.14
+      }
      }
     }
    },
@@ -3007,6 +3664,11 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 16278.87,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Municipal Solid Waste": 16.0
+      }
      }
     },
     "2015": {
@@ -3027,6 +3689,11 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 7637.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Municipal Solid Waste": 16.0
+      }
      }
     },
     "2017": {
@@ -3037,6 +3704,11 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 7635.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Municipal Solid Waste": 16.0
+      }
      }
     },
     "2018": {
@@ -3047,6 +3719,11 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 9445.87,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Municipal Solid Waste": 16.0
+      }
      }
     },
     "2019": {
@@ -3057,6 +3734,12 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Landfill Gas": 4.16,
+       "Municipal Solid Waste": 16.0
+      }
      }
     },
     "2020": {
@@ -3067,6 +3750,12 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Landfill Gas": 4.16,
+       "Municipal Solid Waste": 16.0
+      }
      }
     },
     "2021": {
@@ -3077,6 +3766,12 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Landfill Gas": 4.16,
+       "Municipal Solid Waste": 16.0
+      }
      }
     },
     "2022": {
@@ -3087,6 +3782,12 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Landfill Gas": 4.16,
+       "Municipal Solid Waste": 16.0
+      }
      }
     },
     "2023": {
@@ -3097,6 +3798,12 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Landfill Gas": 4.16,
+       "Municipal Solid Waste": 16.0
+      }
      }
     },
     "2024": {
@@ -3107,6 +3814,12 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Landfill Gas": 4.16,
+       "Municipal Solid Waste": 16.0
+      }
      }
     },
     "2025": {
@@ -3117,6 +3830,12 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Landfill Gas": 4.16,
+       "Municipal Solid Waste": 16.0
+      }
      }
     }
    },
@@ -3524,6 +4243,11 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Sewage Gas": 1.1
+      }
      }
     },
     "2020": {
@@ -3534,6 +4258,11 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Sewage Gas": 1.1
+      }
      }
     },
     "2021": {
@@ -3544,6 +4273,11 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Sewage Gas": 1.1
+      }
      }
     },
     "2022": {
@@ -3554,6 +4288,11 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Sewage Gas": 1.1
+      }
      }
     },
     "2023": {
@@ -3564,6 +4303,11 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Sewage Gas": 1.1
+      }
      }
     },
     "2024": {
@@ -3574,6 +4318,11 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Sewage Gas": 1.1
+      }
      }
     },
     "2025": {
@@ -3584,6 +4333,11 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Sewage Gas": 1.1
+      }
      }
     }
    },
@@ -3941,6 +4695,11 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 37.9,
       "Bioenergy & waste": 124070.56,
       "Other": 0.01
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Municipal Solid Waste": 25.5
+      }
      }
     },
     "2015": {
@@ -3961,6 +4720,15 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 86.36,
       "Bioenergy & waste": 114614.7,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 1.01
+      },
+      "Bioenergy & waste": {
+       "Municipal Solid Waste": 26.0,
+       "Plant Biomass": 2.25
+      }
      }
     },
     "2017": {
@@ -3971,6 +4739,15 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 118.57,
       "Bioenergy & waste": 112079.69,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 1.01
+      },
+      "Bioenergy & waste": {
+       "Municipal Solid Waste": 26.0,
+       "Plant Biomass": 2.25
+      }
      }
     },
     "2018": {
@@ -3981,6 +4758,11 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 125.6,
       "Bioenergy & waste": 117702.8,
       "Other": 0.01
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Municipal Solid Waste": 26.0
+      }
      }
     },
     "2019": {
@@ -3991,6 +4773,21 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 135.12,
       "Bioenergy & waste": 68923.1,
       "Other": 0.02
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 1.08
+      },
+      "Hydro": {
+       "Hydro": 0.0
+      },
+      "Bioenergy & waste": {
+       "Sewage Gas": 5.23,
+       "Landfill Gas": 4.48,
+       "Municipal Solid Waste": 26.0,
+       "Plant Biomass": 2.65,
+       "Anaerobic Digestion": 0.01
+      }
      }
     },
     "2020": {
@@ -4001,6 +4798,21 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 147.13,
       "Bioenergy & waste": 67921.5,
       "Other": 0.01
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 1.08
+      },
+      "Hydro": {
+       "Hydro": 0.0
+      },
+      "Bioenergy & waste": {
+       "Sewage Gas": 5.23,
+       "Landfill Gas": 4.48,
+       "Municipal Solid Waste": 26.0,
+       "Plant Biomass": 2.65,
+       "Anaerobic Digestion": 0.01
+      }
      }
     },
     "2021": {
@@ -4011,6 +4823,21 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 118.79,
       "Bioenergy & waste": 69687.53,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 1.08
+      },
+      "Hydro": {
+       "Hydro": 0.0
+      },
+      "Bioenergy & waste": {
+       "Sewage Gas": 5.23,
+       "Landfill Gas": 4.48,
+       "Municipal Solid Waste": 26.0,
+       "Plant Biomass": 2.65,
+       "Anaerobic Digestion": 3.01
+      }
      }
     },
     "2022": {
@@ -4021,6 +4848,21 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 85.24,
       "Bioenergy & waste": 66286.23,
       "Other": 0.01
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 1.08
+      },
+      "Hydro": {
+       "Hydro": 0.0
+      },
+      "Bioenergy & waste": {
+       "Sewage Gas": 5.23,
+       "Landfill Gas": 4.48,
+       "Municipal Solid Waste": 24.0,
+       "Plant Biomass": 2.65,
+       "Anaerobic Digestion": 3.01
+      }
      }
     },
     "2023": {
@@ -4031,6 +4873,21 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 97.55,
       "Bioenergy & waste": 72937.14,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 1.08
+      },
+      "Hydro": {
+       "Hydro": 0.0
+      },
+      "Bioenergy & waste": {
+       "Sewage Gas": 5.23,
+       "Landfill Gas": 3.88,
+       "Municipal Solid Waste": 24.0,
+       "Plant Biomass": 2.65,
+       "Anaerobic Digestion": 3.01
+      }
      }
     },
     "2024": {
@@ -4041,6 +4898,21 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 83.27,
       "Bioenergy & waste": 68164.01,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 1.08
+      },
+      "Hydro": {
+       "Hydro": 0.0
+      },
+      "Bioenergy & waste": {
+       "Sewage Gas": 5.23,
+       "Landfill Gas": 4.48,
+       "Municipal Solid Waste": 24.0,
+       "Plant Biomass": 2.65,
+       "Anaerobic Digestion": 3.01
+      }
      }
     },
     "2025": {
@@ -4051,6 +4923,21 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 143.88,
       "Bioenergy & waste": 67752.56,
       "Other": 0.01
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 1.08
+      },
+      "Hydro": {
+       "Hydro": 0.0
+      },
+      "Bioenergy & waste": {
+       "Sewage Gas": 5.23,
+       "Landfill Gas": 4.48,
+       "Municipal Solid Waste": 24.0,
+       "Plant Biomass": 2.65,
+       "Anaerobic Digestion": 3.01
+      }
      }
     }
    },
@@ -4458,6 +5345,14 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 135.12,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 0.04
+      },
+      "Bioenergy & waste": {
+       "Plant Biomass": 0.35
+      }
      }
     },
     "2020": {
@@ -4468,6 +5363,14 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 147.13,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 0.04
+      },
+      "Bioenergy & waste": {
+       "Plant Biomass": 0.35
+      }
      }
     },
     "2021": {
@@ -4478,6 +5381,14 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 118.79,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 0.04
+      },
+      "Bioenergy & waste": {
+       "Plant Biomass": 0.35
+      }
      }
     },
     "2022": {
@@ -4488,6 +5399,14 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 85.24,
       "Bioenergy & waste": 0.0,
       "Other": 0.01
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 0.04
+      },
+      "Bioenergy & waste": {
+       "Plant Biomass": 0.35
+      }
      }
     },
     "2023": {
@@ -4498,6 +5417,14 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 97.55,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 0.04
+      },
+      "Bioenergy & waste": {
+       "Plant Biomass": 0.35
+      }
      }
     },
     "2024": {
@@ -4508,6 +5435,14 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 83.27,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 0.04
+      },
+      "Bioenergy & waste": {
+       "Plant Biomass": 0.35
+      }
      }
     },
     "2025": {
@@ -4518,6 +5453,14 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 143.88,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 0.04
+      },
+      "Bioenergy & waste": {
+       "Plant Biomass": 0.35
+      }
      }
     }
    },
@@ -4925,6 +5868,11 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 0.01
+      }
      }
     },
     "2020": {
@@ -4935,6 +5883,11 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 0.01
+      }
      }
     },
     "2021": {
@@ -4945,6 +5898,11 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 0.01
+      }
      }
     },
     "2022": {
@@ -4955,6 +5913,11 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 0.01
+      }
      }
     },
     "2023": {
@@ -4965,6 +5928,11 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 0.01
+      }
      }
     },
     "2024": {
@@ -4975,6 +5943,11 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 0.01
+      }
      }
     },
     "2025": {
@@ -4985,6 +5958,11 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 0.01
+      }
      }
     }
    },
@@ -5342,6 +6320,11 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 50785.92,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Municipal Solid Waste": 17.5
+      }
      }
     },
     "2015": {
@@ -5362,6 +6345,12 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 40479.18,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Municipal Solid Waste": 17.9,
+       "Plant Biomass": 1.5
+      }
      }
     },
     "2017": {
@@ -5372,6 +6361,12 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 34495.19,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Municipal Solid Waste": 17.9,
+       "Plant Biomass": 1.5
+      }
      }
     },
     "2018": {
@@ -5382,6 +6377,11 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 40700.83,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Municipal Solid Waste": 17.9
+      }
      }
     },
     "2019": {
@@ -5392,6 +6392,15 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 34808.19,
       "Other": 0.01
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 0.01
+      },
+      "Bioenergy & waste": {
+       "Municipal Solid Waste": 17.9,
+       "Plant Biomass": 1.5
+      }
      }
     },
     "2020": {
@@ -5402,6 +6411,15 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 34812.32,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 0.01
+      },
+      "Bioenergy & waste": {
+       "Municipal Solid Waste": 18.0,
+       "Plant Biomass": 1.5
+      }
      }
     },
     "2021": {
@@ -5412,6 +6430,15 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 33068.27,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 0.01
+      },
+      "Bioenergy & waste": {
+       "Municipal Solid Waste": 18.0,
+       "Plant Biomass": 1.5
+      }
      }
     },
     "2022": {
@@ -5422,6 +6449,15 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 28843.19,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 0.01
+      },
+      "Bioenergy & waste": {
+       "Municipal Solid Waste": 16.0,
+       "Plant Biomass": 1.5
+      }
      }
     },
     "2023": {
@@ -5432,6 +6468,15 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 28779.05,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 0.01
+      },
+      "Bioenergy & waste": {
+       "Municipal Solid Waste": 16.0,
+       "Plant Biomass": 1.5
+      }
      }
     },
     "2024": {
@@ -5442,6 +6487,15 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 25544.35,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 0.01
+      },
+      "Bioenergy & waste": {
+       "Municipal Solid Waste": 16.0,
+       "Plant Biomass": 1.5
+      }
      }
     },
     "2025": {
@@ -5452,6 +6506,15 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 25222.43,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 0.01
+      },
+      "Bioenergy & waste": {
+       "Municipal Solid Waste": 16.0,
+       "Plant Biomass": 1.5
+      }
      }
     }
    },
@@ -5859,6 +6922,16 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Hydro": {
+       "Hydro": 0.0
+      },
+      "Bioenergy & waste": {
+       "Anaerobic Digestion": 0.01,
+       "Sewage Gas": 0.33,
+       "Landfill Gas": 0.98
+      }
      }
     },
     "2020": {
@@ -5869,6 +6942,16 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Hydro": {
+       "Hydro": 0.0
+      },
+      "Bioenergy & waste": {
+       "Anaerobic Digestion": 0.01,
+       "Sewage Gas": 0.33,
+       "Landfill Gas": 0.98
+      }
      }
     },
     "2021": {
@@ -5879,6 +6962,16 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Hydro": {
+       "Hydro": 0.0
+      },
+      "Bioenergy & waste": {
+       "Anaerobic Digestion": 0.01,
+       "Sewage Gas": 0.33,
+       "Landfill Gas": 0.98
+      }
      }
     },
     "2022": {
@@ -5889,6 +6982,16 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Hydro": {
+       "Hydro": 0.0
+      },
+      "Bioenergy & waste": {
+       "Anaerobic Digestion": 0.01,
+       "Sewage Gas": 0.33,
+       "Landfill Gas": 0.98
+      }
      }
     },
     "2023": {
@@ -5899,6 +7002,16 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Hydro": {
+       "Hydro": 0.0
+      },
+      "Bioenergy & waste": {
+       "Anaerobic Digestion": 0.01,
+       "Sewage Gas": 0.33,
+       "Landfill Gas": 0.98
+      }
      }
     },
     "2024": {
@@ -5909,6 +7022,16 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Hydro": {
+       "Hydro": 0.0
+      },
+      "Bioenergy & waste": {
+       "Anaerobic Digestion": 0.01,
+       "Sewage Gas": 0.33,
+       "Landfill Gas": 0.98
+      }
      }
     },
     "2025": {
@@ -5919,6 +7042,16 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 0.0,
       "Other": 0.01
+     },
+     "hidden_capacity_mw": {
+      "Hydro": {
+       "Hydro": 0.0
+      },
+      "Bioenergy & waste": {
+       "Anaerobic Digestion": 0.01,
+       "Sewage Gas": 0.33,
+       "Landfill Gas": 0.98
+      }
      }
     }
    },
@@ -6276,6 +7409,11 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 21849.57,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Municipal Solid Waste": 8.0
+      }
      }
     },
     "2015": {
@@ -6296,6 +7434,15 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 25114.11,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 1.0
+      },
+      "Bioenergy & waste": {
+       "Municipal Solid Waste": 8.1,
+       "Plant Biomass": 0.75
+      }
      }
     },
     "2017": {
@@ -6306,6 +7453,15 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 31274.04,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 1.0
+      },
+      "Bioenergy & waste": {
+       "Municipal Solid Waste": 8.1,
+       "Plant Biomass": 0.75
+      }
      }
     },
     "2018": {
@@ -6316,6 +7472,11 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 33465.7,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Municipal Solid Waste": 8.1
+      }
      }
     },
     "2019": {
@@ -6326,6 +7487,20 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 20866.07,
       "Other": 0.01
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 1.0
+      },
+      "Hydro": {
+       "Hydro": 0.0
+      },
+      "Bioenergy & waste": {
+       "Sewage Gas": 2.9,
+       "Landfill Gas": 0.8,
+       "Municipal Solid Waste": 8.1,
+       "Plant Biomass": 0.75
+      }
      }
     },
     "2020": {
@@ -6336,6 +7511,20 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 20951.42,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 1.0
+      },
+      "Hydro": {
+       "Hydro": 0.0
+      },
+      "Bioenergy & waste": {
+       "Sewage Gas": 2.9,
+       "Landfill Gas": 0.8,
+       "Municipal Solid Waste": 8.0,
+       "Plant Biomass": 0.75
+      }
      }
     },
     "2021": {
@@ -6346,6 +7535,20 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 24503.43,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 1.0
+      },
+      "Hydro": {
+       "Hydro": 0.0
+      },
+      "Bioenergy & waste": {
+       "Sewage Gas": 2.9,
+       "Landfill Gas": 0.8,
+       "Municipal Solid Waste": 8.0,
+       "Plant Biomass": 0.75
+      }
      }
     },
     "2022": {
@@ -6356,6 +7559,20 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 27341.57,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 1.0
+      },
+      "Hydro": {
+       "Hydro": 0.0
+      },
+      "Bioenergy & waste": {
+       "Sewage Gas": 2.9,
+       "Landfill Gas": 0.8,
+       "Municipal Solid Waste": 8.0,
+       "Plant Biomass": 0.75
+      }
      }
     },
     "2023": {
@@ -6366,6 +7583,20 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 32844.32,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 1.0
+      },
+      "Hydro": {
+       "Hydro": 0.0
+      },
+      "Bioenergy & waste": {
+       "Sewage Gas": 2.9,
+       "Landfill Gas": 0.8,
+       "Municipal Solid Waste": 8.0,
+       "Plant Biomass": 0.75
+      }
      }
     },
     "2024": {
@@ -6376,6 +7607,20 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 33470.41,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 1.0
+      },
+      "Hydro": {
+       "Hydro": 0.0
+      },
+      "Bioenergy & waste": {
+       "Sewage Gas": 2.9,
+       "Landfill Gas": 0.8,
+       "Municipal Solid Waste": 8.0,
+       "Plant Biomass": 0.75
+      }
      }
     },
     "2025": {
@@ -6386,6 +7631,20 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 34021.99,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 1.0
+      },
+      "Hydro": {
+       "Hydro": 0.0
+      },
+      "Bioenergy & waste": {
+       "Sewage Gas": 2.9,
+       "Landfill Gas": 0.8,
+       "Municipal Solid Waste": 8.0,
+       "Plant Biomass": 0.75
+      }
      }
     }
    },
@@ -6793,6 +8052,15 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 0.01
+      },
+      "Bioenergy & waste": {
+       "Landfill Gas": 0.6,
+       "Plant Biomass": 0.05
+      }
      }
     },
     "2020": {
@@ -6803,6 +8071,15 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 0.01
+      },
+      "Bioenergy & waste": {
+       "Landfill Gas": 0.6,
+       "Plant Biomass": 0.05
+      }
      }
     },
     "2021": {
@@ -6813,6 +8090,15 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 0.01
+      },
+      "Bioenergy & waste": {
+       "Landfill Gas": 0.6,
+       "Plant Biomass": 0.05
+      }
      }
     },
     "2022": {
@@ -6823,6 +8109,15 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 0.01
+      },
+      "Bioenergy & waste": {
+       "Landfill Gas": 0.6,
+       "Plant Biomass": 0.05
+      }
      }
     },
     "2023": {
@@ -6833,6 +8128,14 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 1974.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 0.01
+      },
+      "Bioenergy & waste": {
+       "Plant Biomass": 0.05
+      }
      }
     },
     "2024": {
@@ -6843,6 +8146,15 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 0.01
+      },
+      "Bioenergy & waste": {
+       "Landfill Gas": 0.6,
+       "Plant Biomass": 0.05
+      }
      }
     },
     "2025": {
@@ -6853,6 +8165,15 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 0.01
+      },
+      "Bioenergy & waste": {
+       "Landfill Gas": 0.6,
+       "Plant Biomass": 0.05
+      }
      }
     }
    },
@@ -8661,6 +9982,12 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Sewage Gas": 2.0,
+       "Landfill Gas": 2.1
+      }
      }
     },
     "2020": {
@@ -8671,6 +9998,12 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Sewage Gas": 2.0,
+       "Landfill Gas": 2.1
+      }
      }
     },
     "2021": {
@@ -8681,6 +10014,12 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Sewage Gas": 2.0,
+       "Landfill Gas": 2.1
+      }
      }
     },
     "2022": {
@@ -8691,6 +10030,12 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Sewage Gas": 2.0,
+       "Landfill Gas": 2.1
+      }
      }
     },
     "2023": {
@@ -8701,6 +10046,12 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Sewage Gas": 2.0,
+       "Landfill Gas": 2.1
+      }
      }
     },
     "2024": {
@@ -8711,6 +10062,12 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Sewage Gas": 2.0,
+       "Landfill Gas": 2.1
+      }
      }
     },
     "2025": {
@@ -8721,6 +10078,12 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 0.0,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Bioenergy & waste": {
+       "Sewage Gas": 2.0,
+       "Landfill Gas": 2.1
+      }
      }
     }
    },
@@ -9098,6 +10461,11 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 18702.94,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 0.01
+      }
      }
     },
     "2017": {
@@ -9108,6 +10476,11 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 16616.34,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 0.01
+      }
      }
     },
     "2018": {
@@ -9128,6 +10501,11 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 13248.84,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 0.01
+      }
      }
     },
     "2020": {
@@ -9138,6 +10516,11 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 12157.76,
       "Other": 0.01
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 0.01
+      }
      }
     },
     "2021": {
@@ -9148,6 +10531,14 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 12115.83,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 0.01
+      },
+      "Bioenergy & waste": {
+       "Anaerobic Digestion": 3.0
+      }
      }
     },
     "2022": {
@@ -9158,6 +10549,14 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 10101.47,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 0.01
+      },
+      "Bioenergy & waste": {
+       "Anaerobic Digestion": 3.0
+      }
      }
     },
     "2023": {
@@ -9168,6 +10567,14 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 9339.77,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 0.01
+      },
+      "Bioenergy & waste": {
+       "Anaerobic Digestion": 3.0
+      }
      }
     },
     "2024": {
@@ -9178,6 +10585,14 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 9149.25,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 0.01
+      },
+      "Bioenergy & waste": {
+       "Anaerobic Digestion": 3.0
+      }
      }
     },
     "2025": {
@@ -9188,6 +10603,14 @@ window.MHE_ENERGY_DATA = {
       "Hydro": 0.0,
       "Bioenergy & waste": 8508.14,
       "Other": 0.0
+     },
+     "hidden_capacity_mw": {
+      "Wind": {
+       "Onshore Wind": 0.01
+      },
+      "Bioenergy & waste": {
+       "Anaerobic Digestion": 3.0
+      }
      }
     }
    },
