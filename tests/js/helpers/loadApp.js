@@ -1,10 +1,10 @@
 "use strict";
 // Loads the real index.html + app.js (unmodified) into a jsdom document, exactly as a browser
 // would via <script src>, so integration tests exercise the actual control-wiring/rendering code
-// path rather than a re-implementation of it. Two jsdom gaps are patched below because they'd
-// otherwise break code paths that work fine in a real browser but aren't implemented in jsdom:
-// SVGElement.getBBox() (used for label-collision avoidance in the historical trend chart) and
-// window.matchMedia (used to re-render on OS theme change).
+// path rather than a re-implementation of it. Three jsdom gaps are patched below, for things that
+// work fine in a real browser but aren't implemented in jsdom: SVGElement.getBBox() (used for
+// label-collision avoidance in the historical trend chart), window.matchMedia (used to re-render on
+// OS theme change) and window.scrollTo (used to keep a chart still when a setting changes).
 
 const fs = require("fs");
 const path = require("path");
@@ -86,6 +86,11 @@ async function loadApp({ region, search, scale, base = "http://localhost/", patc
     addEventListener: () => {},
     removeEventListener: () => {},
   }));
+
+  // jsdom's scrollTo does nothing but print a "Not implemented" stack trace, once per control
+  // change, which buries the test results and reads like a failure. jsdom has no layout to scroll;
+  // the Playwright suite checks the scrolling itself.
+  window.scrollTo = () => {};
 
   await new Promise((resolve) => {
     if (window.document.readyState === "complete") {
