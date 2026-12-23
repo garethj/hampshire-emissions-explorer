@@ -255,6 +255,21 @@ test("changing a setting never moves the chart being looked at, anywhere on the 
 
 // Regression test for a real bug: a jump to a card (in-page search, a fragment link) could leave its
 // heading behind the pinned control panel.
+test("showing all fuel types never moves the page, however tall the window", async ({ page }) => {
+  for (const height of [700, 1300, 1800, 1950, 2100]) {
+    await page.setViewportSize({ width: 1300, height });
+    await page.goto("index.html?change=1");
+    const box = page.locator("#consumption-detail-toggle"), top = () => box.evaluate((e) => e.getBoundingClientRect().top);
+    await box.click();
+    await page.evaluate(() => window.scrollTo(0, 1e6));
+    const before = await top();
+    for (let i = 0; i < 4; i++) {
+      await box.click();
+      expect(Math.abs((await top()) - before), `at ${height}px, click ${i + 1}`).toBeLessThan(1);
+    }
+  }
+});
+
 test("a heading clears the pinned control panel when jumped to", async ({ page }) => {
   for (const width of [1100, 375]) {
     await page.setViewportSize({ width, height: 700 });
@@ -357,7 +372,7 @@ test("chart text stays full size and inside the chart at every width, without ov
       "?region=winchester" + EVERYTHING, "?region=portsmouth&compare=all" + EVERYTHING, "?region=new-forest&metric=total&view=trend&consumption=sector",
       "?region=new-forest&emissions=fuel&subsectors=1", "?region=hampshire-solent&metric=total&emissions=fuel&subsectors=1", "?region=new-forest&view=trend&emissions=fuel",
       "?region=fareham&change=1&metric=total&subsectors=1&fuels=all", "?region=south-west-hampshire&change=1&scale=fixed", "?region=portsmouth&change=1&view=trend&consumption=sector",
-      "?region=hart&view=trend", "?region=portsmouth&scale=fixed"]) {
+      "?region=hart&view=trend", "?region=portsmouth&scale=fixed", "?region=winchester&change=1&view=trend&fuels=all", "?region=hart&change=1&view=trend&scale=fixed&fuels=all"]) {
       await page.goto("index.html" + query);
       const problems = await page.evaluate(() => {
         const out = [];

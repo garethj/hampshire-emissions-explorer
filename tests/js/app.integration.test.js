@@ -1157,45 +1157,49 @@ test("gas chart's fixed-scale latest view scans only the latest year, not full h
     `test assumption broken: expected ${ly}'s CO2 (${latestCO2}) to be below the historical peak (${historicalPeakCO2}) — otherwise this test can't tell latest-year scoping apart from an all-years scan`);
 });
 
-test("fixed scale mode's sector chart latest-year bars use a symmetric shared-scale magnitude (diverging LULUCF-aware)", async () => {
-  const dom = await loadApp({ region: "new-forest", scale: "fixed" });
-  const { window } = dom;
-  const { DATA } = getData(window);
-  const doc = window.document;
+// A bar chart that runs either side of zero: each bar's signed length and label, and the zero line.
+function divergingBars(window, chart) {
+  const svg = window.document.querySelector(`#${chart}-chart svg`), at = (e, name) => Number(e.getAttribute(name));
+  const zero = at(svg.querySelector("line"), "x1");
+  return { zero, bars: Array.from(svg.querySelectorAll("rect.sector-bar, rect.change-bar")).map((bar) => {
+    const label = Array.from(svg.querySelectorAll("text")).find((t) => t.getAttribute("font-weight") === "700" && Math.abs(at(t, "y") - 4 - at(bar, "y") - at(bar, "height") / 2) < 1);
+    const width = label.textContent.length * at(label, "font-size") * 0.56, left = label.getAttribute("text-anchor") === "end";
+    return { length: at(bar, "x") + at(bar, "width") / 2 < zero ? -at(bar, "width") : at(bar, "width"), text: label.textContent,
+      edge: at(label, "x") + (left ? -width : width) };
+  }) };
+}
 
-  fireClick(window, doc.querySelector('[data-metric="per_capita"]'));
-
-  // Independently recompute the expected magnitude: the largest |value| of any sector, in any
-  // year, for any region, under either GWP horizon — mirrors sectorTierMax in app.js (per-capita
-  // figures share one scale across all 19 regions, not just New Forest's own tier, and across both
-  // horizons at once — see tierScopeKey/withHorizon), including LULUCF's negative values (Math.abs,
-  // not a plain max). The latest-year bar chart is symmetric either side of zero, since a diverging
-  // bar's left/right length needs one consistent scale.
-  let expectedMax = 0;
-  for (const r of DATA.meta.region_index.map((x) => x.key)) {
-    for (const year of DATA.meta.years) {
-      const yd = DATA.regions[r].years[year];
-      for (const sectors of [yd.sectors_kt_co2e, yd.gwp20.sectors_kt_co2e]) {
-        for (const v of Object.values(sectors)) {
-          const abs = Math.abs(v / yd.population_thousands);
-          if (abs > expectedMax) expectedMax = abs;
-        }
+test("bars either side of zero use the whole chart, whether grouped or split up", async () => {
+  for (const search of ["?change=1", "?change=1&subsectors=1&fuels=all", "?region=new-forest", "?region=new-forest&subsectors=1&metric=total", "?region=fareham&change=1&metric=total&subsectors=1"]) {
+    const { window } = await loadApp({ search });
+    for (const chart of search.includes("change=1") ? ["sector", "gas", "consumption"] : ["sector"]) {
+      const { zero, bars } = divergingBars(window, chart);
+      const ends = bars.map((b) => b.edge).concat(zero);
+      // The furthest label on the right reaches the edge, and all of the space between them is used.
+      assert.ok(Math.max(...ends) > 845 && Math.max(...ends) <= 860, `${search} ${chart}: right edge ${Math.max(...ends)}`);
+      if (bars.some((b) => b.length < 0)) {
+        const labels = Array.from(window.document.querySelectorAll(`#${chart}-chart text:not([font-weight="700"])`));
+        const labelEnd = Math.max(...labels.map((t) => Number(t.getAttribute("x")) + (t.getAttribute("text-anchor") === "end" ? 0 : t.textContent.length * Number(t.getAttribute("font-size")) * 0.56)));
+        const gap = Math.min(...ends) - labelEnd;
+        assert.ok(gap >= 0 && gap < 20, `${search} ${chart}: ${gap}px wasted after the labels`);
       }
     }
   }
+});
 
-  // The zero baseline sits at the SVG's horizontal midpoint (zeroX = M.left + plotW/2); a bar's
-  // width as a fraction of the plot half-width, times expectedMax, gives back the axis scale
-  // implied by that bar, capped at the plot's own half-width.
-  const svg = doc.querySelector("#sector-chart svg");
-  const vb = svg.getAttribute("viewBox").split(" ").map(Number);
-  const M = { left: 130, right: 70 };
-  const plotHalfWidth = (vb[2] - M.left - M.right) / 2;
-  const rects = Array.from(svg.querySelectorAll("rect.sector-bar"));
-  const widestBarWidth = Math.max(...rects.map((r) => Number(r.getAttribute("width"))));
-  assert.ok(widestBarWidth <= plotHalfWidth + 1,
-    `widest sector bar (${widestBarWidth}px) shouldn't exceed the fixed-scale plot half-width (${plotHalfWidth}px)`);
-  assert.ok(expectedMax > 0, "sanity check: expected some non-zero sector value somewhere");
+test("fixed scale gives every area's sector chart the same axis on both sides of zero, separately for sub-sectors", async () => {
+  for (const search of ["", "&subsectors=1", "&change=1", "&change=1&subsectors=1"]) {
+    const seen = new Set();
+    for (const region of ["winchester", "new-forest", "gosport", "hampshire-solent"]) {
+      const { window } = await loadApp({ search: `?scale=fixed&region=${region}${search}` });
+      const { zero, bars } = divergingBars(window, "sector");
+      bars.forEach((b) => assert.ok(b.edge >= 0 && b.edge <= 860.5, `${region}${search}: ${b.text} at ${b.edge}`));
+      const longest = bars.reduce((a, b) => (Math.abs(b.length) > Math.abs(a.length) ? b : a));
+      seen.add(Math.round(zero));
+      assert.equal(Math.sign(longest.length), Math.sign(parseFloat(longest.text)), region + search);
+    }
+    assert.equal(seen.size, 1, `zero moved between areas${search}: ${[...seen]}`);
+  }
 });
 
 test("fixed scale mode's sector chart historical trend uses the shared range's actual positive/negative extents independently, not a symmetric magnitude", async () => {
@@ -1287,9 +1291,8 @@ test("each fixed-scale chart's info dialog states which control combination curr
   assert.match(infoIntro("gas-chart"), /\b\d{4}\b/);
   assert.match(infoIntro("trend-chart"), /\b\d{4}\b/);
 
-  // The latest-year view uses a different fixed-scale scope (sectorTierMax's symmetric magnitude,
-  // scanning only the latest year) from the historical view's range (sectorTierRange, scanning
-  // full history) — so its dialog text should read differently, not just repeat the same sentence.
+  // The latest-year view uses a different fixed-scale scope (scanning only the latest
+  // year) from the historical view's (scanning full history) — so its dialog text should read differently, not just repeat the same sentence.
   fireClick(window, doc.querySelector('[data-view="latest"]'));
   const latestIntro = infoIntro("sector-chart");
   assert.notEqual(latestIntro, sectorIntro,
@@ -1323,16 +1326,14 @@ test("sector chart's sub-sector detail view scales fixed axis to the shared late
 
   const svg = doc.querySelector("#sector-chart svg");
   const vb = svg.getAttribute("viewBox").split(" ").map(Number);
-  const plotHalfWidth = (vb[2] - 235 - 70) / 2; // W - left - right margins (see buildSectorChartLatest), halved either side of zero
   const rects = Array.from(svg.querySelectorAll("rect.sector-bar"));
   const widestBarWidth = Math.max(...rects.map((r) => Number(r.getAttribute("width"))));
 
-  // The widest sub-sector bar shouldn't exceed what the shared max would allow — a looser check
-  // than the exact-pixel comparisons above, since sub-sector detail can't scan full history the
-  // way the top-level view does, but it should still never let one region's own sub-sector exceed
-  // the shared axis.
-  assert.ok(widestBarWidth <= plotHalfWidth + 1,
-    `widest sub-sector bar (${widestBarWidth}px) shouldn't exceed the fixed-scale plot half-width (${plotHalfWidth}px)`);
+  // A looser check than the exact-pixel comparisons above: no bar goes past the shared maximum.
+  const own = Math.max(...Object.values(DATA.subsector_detail_latest_year.winchester).flatMap((subs) => Object.values(subs))) / DATA.regions.winchester.years[ly].population_thousands;
+  const plotWidth = (vb[2] - 235) * own / expectedMax;
+  assert.ok(widestBarWidth <= plotWidth + 1,
+    `widest sub-sector bar (${widestBarWidth}px) shouldn't exceed its share of the fixed axis (${plotWidth}px)`);
   assert.ok(expectedMax > 0, "sanity check: expected some non-zero sub-sector detail somewhere");
 });
 
@@ -2054,13 +2055,14 @@ test("% change is right on every breakdown chart, for every region, and n/a wher
         for (const { name, values } of parts) {
           const text = label[name] || name, first = values[0];
           const cells = trend ? rows.map((row) => row[header.findIndex((h) => h.startsWith(text + " ("))]) : [rows.find((row) => row[0] === text)[4]];
-          const comparable = first >= total * (trend ? 0.01 : 0.001) && first > 0 && values.every((v) => v >= 0);
+          const comparable = first >= total * 0.001 && first > 0 && values.every((v) => v >= 0);
           cells.forEach((cell, i) => {
             checked++;
             if (!comparable) { na++; assert.match(cell, /^n\/a/, `${where} ${name}`); return; }
             const expected = (values[trend ? i : 1] / first - 1) * 100;
             assert.ok(Math.abs(num(cell) - expected) < 0.06, `${where} ${name} ${years[i]}: ${cell}, expected ${expected}`);
           });
+          if (trend) assert.ok(Array.from(doc.querySelectorAll(`#${chart}-chart text`)).some((t) => t.textContent === "0%"), `${where}: no 0% gridline`);
           // A line that can't be drawn is named under the chart instead.
           if (trend) {
             assert.equal(spoken.includes(text + " went"), comparable, `${where} ${name}`);
@@ -2096,22 +2098,24 @@ test("sub-sectors and fuel types show their change from the year before", async 
   assert.ok(coal && fuels(2024).Coal < fuels(2023).Coal && /^-/.test(coal[3]), String(coal));
 });
 
-test("consumption by fuel keeps to amounts in the % change trend, and says so", async () => {
-  const { window } = await loadApp({ search: "?view=trend&change=1" });
-  const doc = window.document, title = () => doc.getElementById("consumption-chart-title").textContent;
-  const amounts = (await loadApp({ search: "?view=trend" })).window.document.getElementById("consumption-table").textContent;
-  assert.match(title(), /\(amounts, not % change\)$/);
-  assert.equal(doc.getElementById("consumption-table").textContent, amounts);
-  use(window, '[data-consumption-view="sector"]');
-  assert.match(title(), /: % change in energy consumption per person by sector, 2005–2024$/);
-  assert.match(doc.getElementById("generation-chart-title").textContent, /% change in solar electricity generation/);
+test("consumption by fuel shows % change since 2005 too, keeping the lines that green energy flattens", async () => {
+  for (const [search, lines] of [["", ["Fossil fuels", "Green energy"]], ["&fuels=all", ["Oil (petroleum)", "Gas", "Coal", "Bioenergy & waste", "Renewable electricity"]]]) {
+    const { window } = await loadApp({ search: "?view=trend&change=1&metric=total" + search });
+    const doc = window.document, { ENERGY_DATA } = getData(window);
+    assert.match(doc.getElementById("consumption-chart-title").textContent, /: % change in .*, 2005–2024$/);
+    const spoken = doc.querySelector("#consumption-chart svg").getAttribute("aria-label");
+    lines.forEach((name) => assert.ok(spoken.includes(name + " went from 0.0% to "), `${name}: ${spoken}`));
+    if (!search) continue;
+    const header = Array.from(doc.querySelectorAll("#consumption-table thead th")).map((th) => th.textContent);
+    const fuels = (y) => ENERGY_DATA.regions.winchester.consumption[y].fuels_ktoe;
+    const cell = tableRows(window, "consumption-table").at(-1)[header.findIndex((h) => h.startsWith("Bioenergy"))];
+    assert.ok(Math.abs(num(cell) - (fuels(2024)["Bioenergy and wastes"] / fuels(2005)["Bioenergy and wastes"] - 1) * 100) < 0.06, cell);
+  }
 });
 
-test("a tiny change neither fills the chart nor shows as -0.0%", async () => {
+test("a tiny change doesn't show as -0.0%", async () => {
   const { window } = await loadApp({ search: "?change=1" });
-  const doc = window.document;
-  assert.doesNotMatch(doc.getElementById("panel-dashboard").textContent, /-0\.0%|[+-]0 kg/);
-  doc.querySelectorAll("#consumption-chart .change-bar").forEach((bar) => assert.ok(Number(bar.getAttribute("width")) < 60));
+  assert.doesNotMatch(window.document.getElementById("panel-dashboard").textContent, /-0\.0%|[+-]0 kg/);
 });
 
 test("footprint table columns are territorial × that year's UK ratio, and blank where DEFRA has no figure yet", async () => {

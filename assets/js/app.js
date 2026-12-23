@@ -60,7 +60,7 @@
   // recomputed on every build*Chart() call for the chart in question and surfaced inside that
   // chart's info modal (dynamicIntro below), the same pattern as generationNoteText above. Useful
   // because the answer is rarely the obviously-selected region/year: for the sector, gas and trend
-  // charts it can come from the *other* GWP horizon entirely (see sectorTierMax/gasTierMax/
+  // charts it can come from the *other* GWP horizon entirely (see sectorTierRange/gasTierMax/
   // trendGlobalMax's own comments), and for per-person figures it can come from a region outside
   // the selected one's own tier (see tierScopeKey).
   let sectorScaleNoteText = "";
@@ -747,6 +747,23 @@
   // labels take less room.
   const NARROW_CHART = 560;
 
+  // The axis for bars that can run either side of zero: the largest scale at which every bar still fits
+  // with its figure beyond its end. Zero goes wherever that puts it, not in the middle, so a chart with
+  // one small negative doesn't lose half its width. `bars` is { value, valueText }; fontSize is 0 where
+  // the figures aren't beside the bars.
+  function fitBars(bars, room, fontSize) {
+    const side = negative => bars.filter(b => (b.value < 0) === negative)
+      .map(b => ({ size: Math.abs(b.value), text: fontSize && textWidth(b.valueText, fontSize) + 10 })).concat({ size: 0, text: 0 });
+    const left = side(true), right = side(false);
+    let scale = Infinity;
+    left.forEach(a => right.forEach(b => {
+      if (a.size + b.size) scale = Math.min(scale, (room - a.text - b.text) / (a.size + b.size));
+    }));
+    if (scale === Infinity) scale = room;
+    const zero = Math.max(...left.map(a => a.size * scale + a.text));
+    return { lo: -zero / scale, hi: (room - zero) / scale };
+  }
+
   // `description` is what a screen reader says in place of the drawing.
   function createChartSvg(container, W, H, description) {
     const title = document.getElementById(container.id + "-title").textContent;
@@ -795,11 +812,13 @@
   // One labelled horizontal bar per row, drawn from zero.
   //   rows: { label, value, valueText, color, tooltip(tt), spoken, bold, barClass }. `spoken` is the
   //     figure with its unit, for the description, where valueText leaves the unit out.
-  //   o: { lo, hi } is the axis, `lo` being 0 or negative; { rowH, gap, barH, fontSize, left, right }
+  //   o: { lo, hi } is the axis, `lo` being 0 or negative, or { fit } the bars it has to fit, for
+  //     fitBars() to work it out and allow for their figures; { rowH, gap, barH, fontSize, left, right }
   //     the layout beside the bars on a wide chart; { labelsLeft } lines the labels up on the left;
   //     { wholeRow } makes the whole row respond to the pointer, for bars that can be tiny.
   function drawBars(container, rows, o) {
     const W = chartWidth(container), narrow = W < NARROW_CHART;
+    if (o.fit) o = { ...o, right: 0, ...fitBars(o.fit, narrow ? W - 4 : W - o.left, narrow ? 0 : o.fontSize) };
     const M = narrow ? { top: 4, right: 2, bottom: 4, left: 2 } : { top: 10, right: o.right, bottom: 10, left: o.left };
     const plotW = W - M.left - M.right;
     const fontSize = narrow ? 13 : o.fontSize, lineH = 17;
@@ -850,7 +869,7 @@
   //   series: { name, color, values }, one value per year, null where there's none to plot. Optionally
   //     `nullText`, what to call a null, and `atLeast`, true for each year whose value is a minimum,
   //     where the line is dashed.
-  //   o: { minVal, maxVal } is the axis; axisText(v) and valueText(v) format a figure without and with
+  //   o: { minVal, maxVal } is the axis, with { ticks } its gridlines if not five even steps; axisText(v) and valueText(v) format a figure without and with
   //     its unit; tooltip(tt, yearIndex) fills in the crosshair's tooltip.
   function drawLines(container, years, series, o) {
     const W = chartWidth(container), narrow = W < NARROW_CHART, H = narrow ? 320 : 340;
@@ -863,7 +882,7 @@
     };
     const labels = series.map(s => wrapText(endName(s), W < 400 ? 78 : narrow ? 140 : 200, labelSize));
     const labelW = Math.max(...labels.flat().map(line => textWidth(line, labelSize)));
-    const ticks = [0, 1, 2, 3, 4, 5].map(t => o.minVal + ((o.maxVal - o.minVal) / 5) * t);
+    const ticks = o.ticks || [0, 1, 2, 3, 4, 5].map(t => o.minVal + ((o.maxVal - o.minVal) / 5) * t);
     const M = {
       top: 20, right: Math.ceil(labelW) + 26, bottom: 32,
       left: narrow ? Math.ceil(Math.max(...ticks.map(v => textWidth(o.axisText(v), 11)))) + 12 : 64
@@ -1030,10 +1049,10 @@
   // areas rather than parts of one.
 
   // A percentage means nothing from a negative figure (land use & forestry, usually) or to one, and
-  // little from a tiny one, so those are "n/a". `share` is the least part of the area's total the
-  // figure compared with can be.
-  function percentChange(before, after, total, share) {
-    return before > 0 && after >= 0 && before >= total * share ? (after / before - 1) * 100 : null;
+  // little from one under 0.1% of the area's total, so those are "n/a".
+  const LEAST_SHARE = 0.001;
+  function percentChange(before, after, total) {
+    return before > 0 && after >= 0 && before >= total * LEAST_SHARE ? (after / before - 1) * 100 : null;
   }
 
   function fmtSigned(v, valueText) {
@@ -1048,27 +1067,23 @@
   //     { label, before, after } it's made of; nameHeaders, valueText, unit, metric, note, horizons, rowH;
   //     changeText(v), a rise or fall with its sign and unit }
   function buildChangeLatest(name, regionKey, c) {
-    const [py, ly] = c.years, share = 0.001;
-    const pct = r => percentChange(r.before, r.after, r.total, share);
+    const [py, ly] = c.years;
+    const pct = r => percentChange(r.before, r.after, r.total);
     const pctText = r => { const v = pct(r); return v === null ? "n/a" : fmtPct(v); };
     const moved = r => c.changeText(r.after - r.before);
     const rows = c.rowsFor(regionKey);
     // Too small to matter in either year: left to the table, as in the amounts view.
-    const shown = rows.filter(r => Math.max(Math.abs(r.before), Math.abs(r.after)) >= r.total * share);
+    const big = r => Math.max(Math.abs(r.before), Math.abs(r.after)) >= r.total * LEAST_SHARE, shown = rows.filter(big);
 
-    const spanned = shown.map(pct);
+    const bar = r => ({ label: r.label, value: pct(r) || 0, valueText: pctText(r) + " (" + moved(r) + ")" });
+    // Everything the axis has to fit.
+    const spanned = shown.map(bar);
     if (currentScaleMode === "fixed") {
-      c.horizons.forEach(h => withHorizon(h, () => REGIONS.forEach(r => spanned.push(...c.rowsFor(r.key).map(pct)))));
+      c.horizons.forEach(h => withHorizon(h, () => REGIONS.forEach(r => spanned.push(...c.rowsFor(r.key).filter(big).map(bar)))));
     }
-    // At least 5 points wide on the longer side, or a change of 0.1% would fill the chart.
-    let lo = Math.min(0, ...spanned), hi = Math.max(0, ...spanned);
-    if (-lo > hi) lo = Math.min(lo, -5);
-    else hi = Math.max(hi, 5);
-    const text = r => pctText(r) + " (" + moved(r) + ")";
-    const fontSize = 12.5, textW = Math.ceil(Math.max(...shown.map(r => estimateLabelWidth(text(r))))) + 12;
-    const labelW = Math.ceil(Math.max(...shown.map(r => textWidth(r.label, fontSize)))) + 12;
+    const fontSize = 12.5;
     drawBars(document.getElementById(name + "-chart"), shown.map(r => ({
-      label: r.label, value: pct(r) || 0, valueText: text(r), color: r.color, barClass: "change-bar",
+      ...bar(r), color: r.color, barClass: "change-bar",
       tooltip: (tt) => {
         const line = x => pctText({ ...x, total: r.total }) + " (" + moved(x) + ", from " + c.valueText(x.before) + " to " + c.valueText(x.after) + ")";
         ttTitle(tt, r.label);
@@ -1077,8 +1092,8 @@
         ttPopulationRow(tt, regionKey, ly, c.metric, true);
       }
     })), {
-      lo: lo, hi: hi, rowH: c.rowH || 34, gap: 6, barH: c.rowH ? 18 : 24, fontSize: fontSize, labelsLeft: true, wholeRow: true,
-      left: labelW + (lo < 0 ? textW : 0), right: hi > 0 || shown.some(r => pct(r) === null) ? textW : 6
+      fit: spanned, rowH: c.rowH || 34, gap: 6, barH: c.rowH ? 18 : 24, fontSize: fontSize, labelsLeft: true, wholeRow: true,
+      left: Math.ceil(Math.max(...spanned.map(b => textWidth(b.label, fontSize)))) + 12
     });
 
     renderTable(name + "-table", c.nameHeaders.concat(c.unit + " (" + py + ")", c.unit + " (" + ly + ")", "Change", "% change since " + py),
@@ -1092,21 +1107,25 @@
   //     being the area's total in the first year; valueText, unit, metric, horizons, floor }
   function buildChangeHistorical(name, regionKey, c) {
     const container = document.getElementById(name + "-chart"), first = c.years[0];
-    // 1% of the total, not 0.1%: a line that starts from almost nothing sets the axis for all the others.
     const lines = key => c.seriesFor(key).map(s => {
-      const comparable = s.amounts.every(v => percentChange(s.amounts[0], v, s.base, 0.01) !== null);
-      return { ...s, comparable: comparable, values: s.amounts.map(v => comparable ? percentChange(s.amounts[0], v, s.base, 0.01) : null), nullText: "n/a" };
+      const comparable = s.amounts.every(v => percentChange(s.amounts[0], v, s.base) !== null);
+      return { ...s, comparable: comparable, values: s.amounts.map(v => comparable ? percentChange(s.amounts[0], v, s.base) : null), nullText: "n/a" };
     });
     const series = lines(regionKey), shown = series.filter(s => s.comparable);
     const spanned = shown.flatMap(s => s.values);
     if (currentScaleMode === "fixed") {
       c.horizons.forEach(h => withHorizon(h, () => REGIONS.forEach(r => spanned.push(...lines(r.key).flatMap(s => s.values)))));
     }
-    const top = Math.max(0, ...spanned), step = 10 ** Math.floor(Math.log10(top || 1));
+    // Round gridlines, always with one at 0%, to judge the lines against.
+    const floor = Math.min(0, ...spanned) < 0 ? -100 : c.floor, top = Math.max(0, ...spanned);
+    const step = [20, 25, 50, 100, 200, 500, 1000, 2000, 5000].find(x => (top - floor) / x <= 6) || top;
+    const ticks = floor < 0 ? [-100] : [0];
+    while (ticks[ticks.length - 1] < Math.max(top, 0) || ticks.length < 2) {
+      const last = ticks[ticks.length - 1];
+      ticks.push(last < 0 ? Math.min(0, last + step) : last + step);
+    }
     drawLines(container, c.years, shown, {
-      minVal: Math.min(c.floor, ...spanned),
-      // From -100, a multiple of 25 gives whole-number gridlines; from 0, a round number does.
-      maxVal: c.floor < 0 ? Math.ceil(top / 25) * 25 : Math.ceil(top / step) * step || 1,
+      minVal: floor, maxVal: ticks[ticks.length - 1], ticks: ticks,
       axisText: v => Math.round(v).toLocaleString("en-GB") + "%", valueText: fmtPct,
       tooltip: (tt, i) => {
         ttTitle(tt, String(c.years[i]));
@@ -1131,7 +1150,7 @@
 
   // The "Axis" row of those charts' dialogs.
   function changeScaleNote(floor) {
-    if (currentView === "latest") return "In the % change view, the fixed axis fits the biggest rise and fall among all 20 regions, and auto fits only this area's, but is never narrower than 5%.";
+    if (currentView === "latest") return "In the % change view, the fixed axis fits the biggest rise and fall among all 20 regions, and auto fits only this area's.";
     return "In the % change view, the axis starts at " + floor + "%. The fixed axis goes up to the biggest rise among all 20 regions, and auto to this area's.";
   }
 
@@ -1468,89 +1487,34 @@
     return consumptionTierMaxMetaCache[consumptionTierMaxKey(regionKey, metric, detail, axis, onlyYear)];
   }
 
-  // Sector chart's bars diverge from a centre zero line (LULUCF usually runs negative), so its
-  // fixed-scale maximum is the largest *magnitude* seen either side of zero, not a plain max — the
-  // same idea as generationTierMax/consumptionTierMax above (including the onlyYear parameter for
-  // the same latest-view-vs-historical-view reason). Also scans *both* GWP horizons rather than
-  // just the active one: unlike region tier (a population artifact per-person washes out — see
-  // tierScopeKey), a horizon switch is a real change to the underlying numbers, but sharing one
-  // range across both means flipping the 100/20-year toggle for a single region doesn't rescale
-  // the axis, making that comparison legible too — auto scale is still there for whichever horizon
-  // ends up looking compressed. The site only bakes in sub-sector detail for the latest two years
-  // (DATA.subsector_detail_latest_year has no history) regardless of onlyYear, since there's
-  // nothing else to scan.
-  const sectorTierMaxCache = {};
-  const sectorTierMaxMetaCache = {};
-  function sectorTierMaxKey(regionKey, metric, detail, onlyYear) {
-    return [tierScopeKey(regionKey, metric), currentSectorView, metric, detail, onlyYear || "all"].join("|");
-  }
-  function sectorTierMax(regionKey, metric, detail, onlyYear) {
-    const cacheKey = sectorTierMaxKey(regionKey, metric, detail, onlyYear);
-    if (sectorTierMaxCache[cacheKey] !== undefined) return sectorTierMaxCache[cacheKey];
-    const regions = tierScopeRegions(regionKey, metric);
-    const t = newExtentTracker();
-    for (const horizon of ["gwp100", "gwp20"]) {
-      withHorizon(horizon, () => {
-        if (detail) {
-          const ly = latestYear();
-          for (const r of regions) {
-            for (const sector of sectorCategories()) {
-              for (const row of sectorSubrowsFor(r, ly, sector, metric)) {
-                const abs = Math.abs(row.value);
-                trackMax(t, abs, { region: r, year: ly, category: row.name, value: row.value, horizon: horizon });
-              }
-            }
-          }
-        } else {
-          const years = onlyYear ? [onlyYear] : DATA.meta.years;
-          for (const r of regions) {
-            for (const year of years) {
-              for (const sector of sectorCategories()) {
-                const raw = sectorMetricValue(r, year, sector, metric);
-                trackMax(t, Math.abs(raw), { region: r, year: year, category: sector, value: raw, horizon: horizon });
-              }
-            }
-          }
-        }
-      });
-    }
-    sectorTierMaxMetaCache[cacheKey] = t.maxSetter;
-    return (sectorTierMaxCache[cacheKey] = t.max || 1);
-  }
-  // Which (region, year, sector[, horizon]) currently sets sectorTierMax's symmetric magnitude —
-  // see describeSetter/the sector chart's dynamicIntro.
-  function sectorTierMaxSetter(regionKey, metric, detail, onlyYear) {
-    sectorTierMax(regionKey, metric, detail, onlyYear);
-    return sectorTierMaxMetaCache[sectorTierMaxKey(regionKey, metric, detail, onlyYear)];
-  }
-
-  // The historical (line) chart's fixed-scale axis needs the tier's actual positive and negative
-  // extents separately, not a symmetric ±sectorTierMax — a line chart's vertical position isn't a
-  // left/right length comparison the way the diverging bar chart's is, so there's no need to waste
-  // axis space forcing the negative side to match whatever the largest *positive* sector happens
-  // to be somewhere in the tier (this was a real bug: LULUCF's actual negative range is far
-  // smaller than some other sector's positive peak, so the symmetric version left a large blank
-  // band below zero on every region's chart). Only used by the historical view, so always scans
-  // every year — no onlyYear parameter needed here.
+  // The sector chart can run either side of zero (LULUCF is usually negative), so its fixed scale needs
+  // the highest and the lowest figure — otherwise the same idea as generationTierMax/consumptionTierMax
+  // above, including onlyYear. It covers *both* GWP horizons: unlike region tier (a population artifact
+  // that per-person figures wash out — see tierScopeKey), a horizon switch is a real change to the
+  // numbers, and one range across both means it doesn't rescale the axis. The site only bakes in
+  // sub-sector detail for the latest two years, and the detail is only shown in the latest-year view,
+  // so that always scans the latest year. Grouped and detailed bars are separate ranges.
   const sectorTierRangeCache = {};
   const sectorTierRangeMetaCache = {};
-  function sectorTierRangeKey(regionKey, metric) {
-    return [tierScopeKey(regionKey, metric), currentSectorView, metric].join("|");
+  function sectorTierRangeKey(regionKey, metric, detail, onlyYear) {
+    return [tierScopeKey(regionKey, metric), currentSectorView, metric, detail, onlyYear || "all"].join("|");
   }
-  function sectorTierRange(regionKey, metric) {
-    const cacheKey = sectorTierRangeKey(regionKey, metric);
+  function sectorTierRange(regionKey, metric, detail, onlyYear) {
+    const cacheKey = sectorTierRangeKey(regionKey, metric, detail, onlyYear);
     if (sectorTierRangeCache[cacheKey] !== undefined) return sectorTierRangeCache[cacheKey];
-    const regions = tierScopeRegions(regionKey, metric);
+    const years = detail ? [latestYear()] : onlyYear ? [onlyYear] : DATA.meta.years;
     const t = newExtentTracker();
     for (const horizon of ["gwp100", "gwp20"]) {
       withHorizon(horizon, () => {
-        for (const r of regions) {
-          for (const year of DATA.meta.years) {
+        for (const r of tierScopeRegions(regionKey, metric)) {
+          for (const year of years) {
             for (const sector of sectorCategories()) {
-              const v = sectorMetricValue(r, year, sector, metric);
-              const setter = { region: r, year: year, category: sector, value: v, horizon: horizon };
-              trackMax(t, v, setter);
-              trackMin(t, v, setter);
+              const rows = detail ? sectorSubrowsFor(r, year, sector, metric) : [{ name: sector, value: sectorMetricValue(r, year, sector, metric) }];
+              for (const row of rows) {
+                const setter = { region: r, year: year, category: row.name, value: row.value, horizon: horizon };
+                trackMax(t, row.value, setter);
+                trackMin(t, row.value, setter);
+              }
             }
           }
         }
@@ -1561,13 +1525,13 @@
   }
   // Which (region, year, sector, horizon) currently sets sectorTierRange's ceiling/floor — see
   // describeSetter/the sector chart's dynamicIntro.
-  function sectorTierRangeSetter(regionKey, metric) {
-    sectorTierRange(regionKey, metric);
-    return sectorTierRangeMetaCache[sectorTierRangeKey(regionKey, metric)];
+  function sectorTierRangeSetter(regionKey, metric, detail, onlyYear) {
+    sectorTierRange(regionKey, metric, detail, onlyYear);
+    return sectorTierRangeMetaCache[sectorTierRangeKey(regionKey, metric, detail, onlyYear)];
   }
 
   // Gases are never negative, so this is a plain max (no divergence to account for) — otherwise
-  // the same idea as sectorTierMax above, including scanning both horizons and the onlyYear
+  // the same idea as sectorTierRange above, including scanning both horizons and the onlyYear
   // dependence.
   const gasTierMaxCache = {};
   const gasTierMaxMetaCache = {};
@@ -2337,7 +2301,6 @@
   // The trend chart as a bar per row, for sets of regions too long for the upright bars, or a chart too
   // narrow for them. `minVal` is 0 or negative and `maxVal` 0 or positive.
   function buildTrendRows(container, rows, minVal, maxVal, ly, metric) {
-    const valueW = 66;
     drawBars(container, rows.map(r => ({
       label: r.label, value: r.value, valueText: r.valueText, color: r.color, bold: r.key === currentRegion,
       barClass: "trend-row-bar" + (r.key === currentRegion ? " is-selected" : "") + (r.isReference ? " uk-reference" : ""),
@@ -2347,8 +2310,8 @@
         if (!r.isReference) ttPopulationRow(tt, r.key, ly, metric, true);
       }
     })), {
-      lo: minVal, hi: maxVal, rowH: 28, gap: 0, barH: 19, fontSize: 13, labelsLeft: true, wholeRow: true,
-      left: 190 + (minVal < 0 ? valueW : 0), right: maxVal > 0 ? valueW : 6
+      lo: minVal, hi: maxVal, fit: showChange && [minVal, maxVal].map(v => ({ value: v, valueText: fmtPct(v) })), rowH: 28, gap: 0, barH: 19, fontSize: 13, labelsLeft: true, wholeRow: true,
+      left: 190, right: 66
     });
   }
 
@@ -2467,20 +2430,9 @@
       labelTable("sector");
       return;
     }
-    if (view === "historical") {
-      const range = sectorTierRangeSetter(regionKey, metric);
-      const topDesc = range && describeSetter(range.maxSetter, valueFmt);
-      const bottomDesc = range && describeSetter(range.minSetter, valueFmt);
-      sectorScaleNoteText = topDesc
-        ? "Currently reaches up to " + topDesc +
-          (bottomDesc ? ", and down to " + bottomDesc + "." : ".")
-        : "";
-    } else {
-      const setter = sectorTierMaxSetter(regionKey, metric, currentDetail, ly);
-      sectorScaleNoteText = setter
-        ? "Currently set by " + describeSetter(setter, valueFmt) + "."
-        : "";
-    }
+    const range = view === "historical" ? sectorTierRangeSetter(regionKey, metric, false) : sectorTierRangeSetter(regionKey, metric, currentDetail, ly);
+    const topDesc = describeSetter(range.maxSetter, valueFmt), bottomDesc = describeSetter(range.minSetter, valueFmt);
+    sectorScaleNoteText = topDesc ? "Currently reaches up to " + topDesc + (bottomDesc ? ", and down to " + bottomDesc : "") + "." : "";
 
     if (view === "historical") {
       buildSectorChartHistorical(container, regionKey, metric);
@@ -2555,15 +2507,11 @@
         }
       };
     });
-    const values = rows.map(r => r.value);
-    const fixed = currentScaleMode === "fixed";
-    const maxAbs = fixed ? sectorTierMax(regionKey, metric, detail, ly) : Math.max(...values.map(Math.abs)) || 1;
-    // Zero sits in the middle, unless the chart is too narrow to leave half of it nearly empty.
-    const fit = !fixed && chartWidth(container) < NARROW_CHART;
+    const range = currentScaleMode === "fixed" && sectorTierRange(regionKey, metric, detail, ly);
     drawBars(container, barRows, {
-      lo: fit ? Math.min(0, ...values) : -maxAbs, hi: fit ? Math.max(0, ...values) : maxAbs,
+      fit: range ? [range.min, range.max].map(v => ({ value: v, valueText: fmtAxisValue(metric, v) })) : barRows,
       rowH: detail ? 26 : 34, gap: detail ? 3 : 6, barH: detail ? 18 : 24, fontSize: detail ? 11 : 12.5,
-      left: detail ? 235 : byFuel ? 165 : 130, right: 70
+      left: detail ? 235 : byFuel ? 165 : 130
     });
 
     buildSectorTableLatest(regionKey, ly, rows, metric, detail);
@@ -2580,7 +2528,7 @@
     const shown = series.filter(s => currentSectorView === "sector" ||
       s.values.some((v, i) => !isNegligible(Math.abs(v), regionMetricValue(regionKey, years[i], metric))));
     const allValues = series.flatMap(s => s.values);
-    const fixedRange = currentScaleMode === "fixed" ? sectorTierRange(regionKey, metric) : null;
+    const fixedRange = currentScaleMode === "fixed" ? sectorTierRange(regionKey, metric, false) : null;
     const valueText = v => fmtValue(metric, v) + " " + unitShort(metric);
     drawLines(container, years, shown, {
       minVal: (fixedRange ? fixedRange.min : Math.min(...allValues, 0)) * 1.08,
@@ -2895,16 +2843,13 @@
     const metricLabel = metric === "total"
       ? "energy consumption by " + (axis === "sector" ? "sector" : (detail ? "fuel type" : "source"))
       : "energy consumption per person by " + (axis === "sector" ? "sector" : (detail ? "fuel type" : "source"));
-    // By fuel, the historical view keeps to amounts: green energy started so low in 2005 that its rise of
-    // several hundred per cent would flatten every other line. The title says so.
-    const asChange = showChange && !(view === "historical" && axis === "fuel");
     const base = view === "historical" ? years[0] : years[years.length - 2];
-    document.getElementById("consumption-chart-title").textContent = asChange
+    document.getElementById("consumption-chart-title").textContent = showChange
       ? changeTitle(regionKey, metricLabel, base, cy)
       : REGION_LABEL[regionKey] + " " + metricLabel + ", " +
-        (view === "historical" ? (years[0] + "–" + cy) : cy) + (showChange ? " (amounts, not % change)" : "");
+        (view === "historical" ? (years[0] + "–" + cy) : cy);
 
-    if (asChange) {
+    if (showChange) {
       const cats = consumptionCategories(detail, axis), value = (key, y, c) => consumptionValue(key, y, c.key, detail, metric, axis);
       const total = (key, y) => cats.reduce((sum, c) => sum + value(key, y, c), 0);
       const common = { valueText: v => fmtConsumptionMetric(metric, unit, v), unit: consumptionUnitLabel(metric, unit), metric: metric, horizons: [currentHorizon] };
@@ -3103,7 +3048,8 @@
         "\"Latest year\" compares with the year before, and one year can be a blip. The historical trend compares every year with the first: 2005, or 2014 for solar.",
         "A big percentage can be a small amount. The breakdown charts keep their bars in order of size, biggest first, and give the actual change in brackets.",
         "\"n/a\" means the earlier figure was negative, as land use & forestry usually is, or too small to compare with.",
-        "The generation chart shows only solar. Energy consumption by fuel stays as amounts in the historical trend."
+        "A flat line hasn't changed much compared with the others on that chart. Green energy has grown so fast since 2005 that it flattens every other line in energy consumption by fuel.",
+        "The generation chart shows only solar."
       ],
       method: [
         ["Calculated here", "Each figure compared with the same area's own earlier figure. DESNZ doesn't publish these percentages. They follow the \"Per person\" or \"Totals\" setting and the time horizon."],
@@ -3117,9 +3063,8 @@
             yearChange(2020) + " in 2020, during the pandemic, and " + yearChange(2021) + " in 2021.";
         }],
         ["Large falls", "An area that started with unusually high emissions can show a large fall from a single cause, as New Forest does. See [[trend-chart|Total emissions over time]]."],
-        ["What's left out", "In the latest year, anything under 0.1% of the area's total in both years is left off the chart but kept in its table. The historical trend leaves out any category that was under 1% of the area's total in the first year, or is ever negative, and names it under the chart. A line starting from almost nothing would set the axis for all the others."],
-        ["Why only solar", "DESNZ hides some plants' output in some years, so a change in any other technology, or in the total, may only be a figure appearing or disappearing. Solar is never hidden. Where little was installed in 2014, a single solar farm can add hundreds of per cent. See [[generation-chart|Renewable electricity generation by technology]]."],
-        ["Consumption by fuel", "Bioenergy and renewable electricity were so small in 2005 that their rise, of several hundred per cent in many areas, would flatten every other line. Choose \"By sector\" on that chart to see its change since 2005. See [[consumption-chart|Energy consumption by fuel]]."]
+        ["What's left out", "Bars under 0.1% of the area's total in both years are left off the chart but kept in its table. The historical trend leaves out any line that was under 0.1% in the first year, or is ever negative, and names it under the chart. Everything else is shown, however flat."],
+        ["Why only solar", "DESNZ hides some plants' output in some years, so a change in any other technology, or in the total, may only be a figure appearing or disappearing. Solar is never hidden. Where little was installed in 2014, a single solar farm can add hundreds of per cent. See [[generation-chart|Renewable electricity generation by technology]]."]
       ]
     },
     "horizon-toggle": {
@@ -3164,7 +3109,7 @@
         ["The trend chart", "On fixed scale, always one maximum across all 20 regions, on either metric, because a single trend chart can show more than one tier at once: a district alongside its own unitary and Hampshire and the Solent."],
         ["Latest year vs historical", "The two views deliberately use different fixed maxima. \"Latest year\" scales to the highest value across the comparison set in that one year, so a genuine decline since 2005 doesn't leave every current bar looking artificially small against a much higher historical peak. \"Historical trend\" scales to the highest value across the set's entire published history, so its line doesn't rescale as you scan across years. The two are never on screen together, so expect the axis to change when you switch — that's by design, not a bug."],
         ["Both GWP horizons at once", "The sector, gas and trend charts' fixed scale spans both time horizons. Sharing one range means flipping that toggle for a single region doesn't rescale the axis either, so a genuine change in the picture — methane-heavy sectors growing under the 20-year weighting — stays visible as a change in bar or line size rather than a moving axis. If that leaves the 100-year view looking compressed, use auto scale. See [[horizon-toggle|100-year vs 20-year time horizon]]."],
-        ["Sector chart exceptions", "Its latest-year bars use a symmetric axis either side of zero, set by the largest magnitude in either direction, since a diverging bar's left and right lengths need one consistent scale to stay comparable. Its historical trend line instead uses the comparison set's actual highest and lowest values independently, because a line's vertical position isn't a length comparison in the same way. And its sub-sector detail view only ever scans the latest year for a shared maximum, whichever view is selected, because this site only shows sub-sectors for that year."]
+        ["Sector chart exceptions", "Its fixed axis runs from the lowest figure in the comparison set to the highest, because land use & forestry is usually below zero. Its sub-sector detail view only ever scans the latest year for a shared maximum, whichever view is selected, because this site only shows sub-sectors for that year."]
       ]
     },
     "trend-chart": {
@@ -3761,8 +3706,8 @@
     const pinned = document.getElementById(document.getElementById("more").classList.contains("is-open") ? "more" : "control-panel");
     const top = pinned.getBoundingClientRect().bottom;
     held = null;
-    // At the top of the page, let things move as usual.
-    if (document.querySelector(".section-title").getBoundingClientRect().top >= top) return;
+    // A page-wide control at the top of the page: let things move as usual.
+    if (!ev.target.closest(".card") && document.querySelector(".section-title").getBoundingClientRect().top >= top) return;
     const visible = e => { const r = e.getBoundingClientRect(); return Math.min(r.bottom, window.innerHeight) - Math.max(r.top, top); };
     // The chart the control belongs to, or for a page-wide one, whichever fills most of the screen.
     const card = ev.target.closest(".card") || Array.from(document.querySelectorAll(".card")).reduce((a, b) => (visible(b) > visible(a) ? b : a));
@@ -3777,7 +3722,8 @@
     const target = window.scrollY + held.card.getBoundingClientRect().top - held.top;
     held = null;
     main.style.minHeight = "";
-    naturalHeight = root.scrollHeight;
+    // Not the root's scrollHeight, which is never less than the window's.
+    naturalHeight = document.body.offsetHeight;
     // If the page is now too short to stay put, leave a gap above the footer until it's scrolled away.
     const gap = target + root.clientHeight - naturalHeight;
     if (gap > 0) main.style.minHeight = main.offsetHeight + gap + "px";
@@ -3786,7 +3732,7 @@
 
   function dropGap() {
     const main = document.querySelector("main"), root = document.documentElement;
-    if (!held && main.style.minHeight && window.scrollY + root.clientHeight <= naturalHeight) main.style.minHeight = "";
+    if (!held && main.style.minHeight && (window.scrollY === 0 || window.scrollY + root.clientHeight <= naturalHeight)) main.style.minHeight = "";
   }
 
   function wireEvents() {
